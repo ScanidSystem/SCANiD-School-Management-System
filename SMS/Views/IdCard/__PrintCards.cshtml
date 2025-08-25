@@ -1,0 +1,114 @@
+﻿@model IdCardViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Students ID Cards";
+}
+
+
+@if(Model != null && Model.Students != null && Model.Students.Count > 0)
+{
+    int row = 0;
+    int columns = 0;
+    
+    @foreach(var student in Model.Students)
+    {
+        if(columns == 10)
+        {
+            columns = 0;
+            <div style="page-break-after: always;">page break</div>
+        }
+
+                      var photopath = student.photopath;
+                       if(string.IsNullOrEmpty(@photopath))
+                       {
+                           photopath = "~/img/default-photo.jpeg";
+                       }
+                       var schoolphotopath = Model.Logo;
+                       if(string.IsNullOrEmpty(@schoolphotopath))
+                       {
+                           photopath = "~/img/SCANIDlogo.png";
+                       }
+                       var principalsign = Model.Sign;
+                       var cardbackground = Model.Card;
+         <table style="float:left;width:480;min-width:480;height:270;min-height:270;background-size:480px 270px;background-repeat: no-repeat;" background="@cardbackground" class="table">
+            <tr> 
+                   <td cellpadding="1">
+                        <table>
+                             <tr>
+                                    <td>
+                                         <table style="margin-top:50px;">
+                                               <tr>
+                                                   <td width="27%" style="text-align:center;font-size:15px;">
+                                                       <img class="photocirclestyle" style="height:90px;width:90px;" src="@photopath" />
+                                                       <br/>
+                                                       <b style="text-align:center;color:orangered">GR NO. : @student.grno</b>
+                                                       <br/>
+                                                   </td>
+                                                    <td style="text-align:center;">
+                                                        <table cellpadding="4" style="margin-top:0px;">
+                                                            <tr>
+                                                                   <td colspan="3">
+                                                                        @*<b>  @student.fname.ToUpper().Trim() @student.mname.ToUpper().Trim() @student.lname.ToUpper().Trim() </b>*@
+                                                                        <b>  @student.fname.ToUpper().Trim() @student.mname.ToUpper().Trim() @student.lname.ToUpper().Trim() </b>
+                                                                   </td>
+                                                            </tr>
+                                                             <tr>
+                                                                 <td width="60%">
+                                                                   <b>  STD : @student.std &nbsp;&nbsp;&nbsp;  DIV : @student.div </b>
+                                                                 </td>
+                                                                 <td width="40%">
+                                                                     <b>@student.dob</b>
+                                                                 </td>
+                                                            </tr>
+                                                             <tr>
+                                                                   <td colspan="3" style="font-size:11px;">
+                                                                        <div style="margin-left:40px;min-height:50px;margin-top:0px">
+                                                                            <label >@student.address</label>
+                                                                      </div>
+                                                                   </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <table style="margin-top:0px;margin-top:-10px">
+                                                                        <tr>
+                                                                            <td colspan="3">
+                                                                                  <b style="margin-left:40px;"> @student.mobile </b>
+                                                                            </td>
+                                                                        <tr>
+                                                                    </table>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                   </td>
+                                               </tr>
+                                          </table>
+                                    </td>
+                                </tr>
+                        </table>
+                    </td>
+                </tr>
+             </table>
+        columns ++;
+    }
+}
+else 
+{
+    <script>
+    </script>
+}
+
+<style>
+    table {
+      /*  width: 100% !important;*/
+    }
+
+    tr {
+       /* margin-top: 25px !important;*/
+    }
+
+    td {
+        word-wrap: break-word;
+    }
+  .breakhere { page-break-after: always }
+</style>

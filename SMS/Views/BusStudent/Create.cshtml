@@ -1,0 +1,165 @@
+﻿@model BusStudentViewModel
+
+@{
+    ViewData["Title"] = "New Bus Student";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Bus Students</h3>
+    <ul>
+        <li>
+            <a href="/busstudent/all">All Bus Student</a>
+        </li>
+        <li>New Bus Student</li>
+    </ul>
+</div>
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Create Bus Student</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("Create", "busstudent", FormMethod.Post, new { }))
+        {
+            @Html.HiddenFor( m=> m.grno, new { id ="hiddenGR"})
+            @Html.HiddenFor( m=> m.studentname, new { id ="hiddenStudentname"})
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.section, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.section, new SelectList(Model.sections, "Value", "Name"),"Select Section" , new{ id="ddlSection", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.section,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{ id="ddlStandard", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"),"Select Division" , new{ id="ddlDivision", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.studentid, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.studentid, new SelectList(Model.students, "Value", "Name"),"Select Student" , new{ id="ddlStudent", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.studentid,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.mob, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.mob, new{ id="txtMobile",maxlength="10", @class="form-control", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.mob,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.cardid, new { @class="" })
+                            @Html.TextBoxFor(m => m.cardid, new{ id="txtcardid",maxlength="10", @class="form-control", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.cardid,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.rfid, new { @class="" })
+                            @Html.TextBoxFor(m => m.rfid, new{ id="txtrfid", maxlength="100",@class="form-control", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.rfid,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.academicyear, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.academicyear, new{ id="txtAcademicYear", disabled="disabled", maxlength="100",@class="form-control", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.academicyear,string.Empty,new{ @class="required" })
+                            @Html.HiddenFor(a => a.academicyear)
+                        </div>
+                        <div class="col-xl-12 col-lg-24 col-12 form-group">
+                            @Html.LabelFor(m => m.address, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.address, new{ id="txtaddress", maxlength="200",@class="form-control", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.address,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.busgroupname, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.busgroupname, new SelectList(Model.busgroups, "Value", "Name"),"Select Bus Group" , new{ id="ddlBusGroup", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.busgroupname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.busnumber, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.busnumber, new SelectList(Model.busnumbers, "Value", "Name"),"Select Bus Number" , new{ id="ddlBusNumber", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.busnumber,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+
+    $("#ddlSection").on("change", function () {
+        getstudents();
+    });
+
+    $("#ddlStandard").on("change", function () {
+        getstudents();
+    });
+
+    $("#ddlDivision").on("change", function () {
+        getstudents();
+    });
+
+
+    function getstudents() {
+        jQuery('#ddlStudent').empty();
+        jQuery("#txtMobile").val('');
+        jQuery("#txtoffice").val('');
+        jQuery("#txtaddress").val('');
+        jQuery('#ddlStudent').append(jQuery('<option></option>').val("").html("-- Select Student --"));
+        jQuery.post("/busstudent/GetStudentByStandardAndDivision",
+            {
+                Section: jQuery('#ddlSection').val(),
+                Standard: jQuery('#ddlStandard').val(),
+                Division: jQuery('#ddlDivision').val()
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#ddlStudent').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+
+    $("#ddlStudent").on("change", function () {
+        getstudentdetails();
+    });
+
+    function getstudentdetails() {
+        jQuery.post("/busstudent/GetStudentDetails",
+            {
+                Id: $('#ddlStudent').val(),
+            }, function (result) {
+                jQuery("#txtMobile").val(result.mobile);
+                jQuery("#txtoffice").val(result.contact2);
+                // jQuery("#txtaddress").val(result.address);
+                jQuery("#txtcardid").val(result.cardid);
+                //jQuery("#txtrfid").val(result.cardid);
+                jQuery("#hiddenStudentname").val(result.fullname);
+                jQuery("#hiddenGR").val(result.grno);
+            });
+    }
+
+</script>
+<style>
+    input[type="text"]:disabled {
+        background-color: lightgray !important;
+    }
+</style>

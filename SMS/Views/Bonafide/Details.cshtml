@@ -1,0 +1,263 @@
+﻿@model BonafideViewModel
+
+@{
+    ViewData["Title"] = "Bonafide Certificates";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>
+        Bonafide Certificates
+    </h3>
+    <ul>
+        <li>
+            <a href="/bonafide/all">Bonafide Certificates</a>
+        </li>
+        <li>
+            Generate Bonafide Certificate
+        </li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Generate Bonafide Certificate</h3>
+            </div>
+
+        </div>
+        @using (Html.BeginForm("details", "bonafide", FormMethod.Post, new { }))
+        {
+            @Html.HiddenFor(a => a.id)
+            @Html.HiddenFor(a => a.issuedate)
+            @Html.HiddenFor(a => a.createdon)
+            @Html.HiddenFor(a => a.createdby)
+            @Html.HiddenFor(a => a.lastupdatedon)
+            @Html.HiddenFor(a => a.lastupdatedby)
+
+            @Html.HiddenFor(a => a.serialno)
+            @Html.HiddenFor(a => a.cardid)
+            @Html.HiddenFor(a => a.schoolsection)
+
+            @Html.HiddenFor(a => a.grno)
+            @Html.HiddenFor(a => a.aadharcard)
+            @Html.HiddenFor(a => a.saralid)
+
+            @Html.HiddenFor(a => a.lname)
+            @Html.HiddenFor(a => a.fname)
+            @Html.HiddenFor(a => a.mname)
+            @Html.HiddenFor(a => a.fullname)
+            @Html.HiddenFor(a => a.mothername)
+
+            @Html.HiddenFor(a => a.caste)
+            @Html.HiddenFor(a => a.subcaste)
+            @Html.HiddenFor(a => a.category)
+            @Html.HiddenFor(a => a.nationality)
+
+            @Html.HiddenFor(a => a.dob)
+            @Html.HiddenFor(a => a.dobwords)
+            @Html.HiddenFor(a => a.placeofbirth)
+            @Html.HiddenFor(a => a.doa)
+
+            @Html.HiddenFor(a => a.accountname)
+            @Html.HiddenFor(a => a.shiftname)
+            @Html.HiddenFor(a => a.std)
+            @Html.HiddenFor(a => a.div)
+
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.serialno, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.serialno, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.serialno,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.cardid, new { @class="" })
+                            @Html.TextBoxFor(m => m.cardid, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.cardid,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.schoolsection, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.schoolsection, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.schoolsection,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.grno, new { @class="" })
+                            @Html.TextBoxFor(m => m.grno, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.grno,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.aadharcard, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.aadharcard, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.aadharcard,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.saralid, new { @class="" })
+                            @Html.TextBoxFor(m => m.saralid, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.saralid,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.lname, new { @class="" })
+                            @Html.TextBoxFor(m => m.lname, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.lname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.fname, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.fname, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.fname,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.mname, new { @class="" })
+                            @Html.TextBoxFor(m => m.mname, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.mname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.mothername, new { @class="" })
+                            @Html.TextBoxFor(m => m.mothername, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.mothername,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.caste, new { @class="" })
+                            @Html.TextBoxFor(m => m.caste, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.caste,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.subcaste, new { @class="" })
+                            @Html.TextBoxFor(m => m.subcaste, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.subcaste,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.category, new { @class="" })
+                            @Html.TextBoxFor(m => m.category, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.category,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.nationality, new { @class="" })
+                            @Html.TextBoxFor(m => m.nationality, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.nationality,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-3 col-lg-3 col-3 form-group">
+                            @Html.LabelFor(m => m.dob, new { @class="" })
+                            @Html.TextBoxFor(m => m.dob, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.dob,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-9 col-lg-9 col-9 form-group">
+                            @Html.LabelFor(m => m.dobwords, new { @class="" })
+                            @Html.TextBoxFor(m => m.dobwords, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.dobwords,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.placeofbirth, new { @class="" })
+                            @Html.TextBoxFor(m => m.placeofbirth, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.placeofbirth,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.doa, new { @class="" })
+                            @Html.TextBoxFor(m => m.doa, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.doa,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.accountname, new { @class="" })
+                            @Html.TextBoxFor(m => m.accountname, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.accountname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.shiftname, new { @class="" })
+                            @Html.TextBoxFor(m => m.shiftname, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.shiftname,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.std, new { @class="" })
+                            @Html.TextBoxFor(m => m.std, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.div, new { @class="" })
+                            @Html.TextBoxFor(m => m.div, new{ disabled="disabled", @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.remark, new { @class="" })
+                            @Html.TextBoxFor(m => m.remark, new{ @class="form-control", maxlength="500", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.remark,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 form-group mg-t-8">
+                    @* <button type="button" style="float:left !important;"
+                            class="btn-fill-lg bg-blue-dark btn-hover-yellow">
+                        Print Bonafide
+                    </button> *@
+                </div>
+                <div class="col-6 form-group mg-t-8">
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Generate Bonafide Certificate</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+
+    function PrintBonafide(id) {
+        jQuery("#loaderModelContent").html("Please wait ...")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/bonafide/print/" + id, { Options: "" }, function (result) {
+            if (result.status == "success") {
+                // alert(result.file);
+                // location.href = result.filename;
+                let a = document.createElement('a');
+                a.target = '_blank';
+                a.href = result.filename;
+                a.click();
+            }
+            else if (result.status == "nodata") {
+                jQuery("#searcherrormessage").html("Please generate bonafide certificate first from Certificate Details Option.");
+                jQuery("#search-error-modal").modal('show');
+            }
+            else {
+                jQuery("#searcherrormessage").html("Some error occured, please contact administrator.");
+                jQuery("#search-error-modal").modal('show');
+            }
+            jQuery("#loader-modal").modal('hide');
+        });
+    }
+
+</script>
+
+<style>
+    input[type="text"]:disabled {
+        background-color: lightgray !important;
+    }
+</style>

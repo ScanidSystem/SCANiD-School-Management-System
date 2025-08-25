@@ -1,0 +1,475 @@
+﻿@using SMS.Models.Lookups;
+@{
+    ViewData["Title"] = "Marksheet Reports";
+}
+
+<link href="~/css/pdfviewer.jquery.css" rel="stylesheet" />
+<script src="~/js/pdf.worker.js"></script>
+<script src="~/js/pdf.min.js"></script>
+<script src="~/js/pdfviewer.jquery.js"></script>
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Marksheet Reports</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Marksheet Reports</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Marksheet Reports</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Marksheet_Reports.TeacherReports,true,new{})
+                            &nbsp; Teacher Report
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Marksheet_Reports.EGradeReports,false,new{})
+                            &nbsp; E Grade Report
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Marksheet_Reports.SubjectReports,false,new{})
+                            &nbsp; Subject Report
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Marksheet_Reports.AverageReports,false,new{})
+                            &nbsp; Average Report
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Marksheet_Reports.ConsolidatedReports,false,new{})
+                            &nbsp; Consolidated Report
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Marksheet_Reports.MarksReport,false,new{})
+                            &nbsp; Marklist Report
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Marksheet_Reports.SummaryReports,false,new{})
+                            &nbsp; Summary Report
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id="divSearchView">
+            </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-4">
+            </div>
+            <div class="col-4">
+                <button id="btnReExam" type="button" class="fw-btn-fill bg-blue-dark btn-hover-yellow" onclick="validatereexam()">SHOW REEXAM REPORT</button>
+            </div>
+            <div class="col-4">
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="validate()">SHOW REPORT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="pdfviewer" style="margin-left:3px;"></div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $('input[type=radio][name="radioReports"]').change(function () {
+        $('#pdfviewer').html("");
+    });
+
+    var currentview = "";
+    function ShowReport(data) {
+        $('#pdfviewer').html("");
+        jQuery("#loaderModelContent").html("Please wait preparing report.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/marksheetreport/GetReport",
+            {
+                model: data
+            }, function (result) {
+                jQuery("#loader-modal").modal('hide');
+                if (result.status == "@ResponseMessages.success") {
+                    if (result.filename != "" && result.filename != undefined) {
+                        const options = {
+                        };
+                        $('#pdfviewer').pdfViewer(result.filename, options);
+                    }
+                }
+                else if (result.status == "@ResponseMessages.nodata") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else if (result.status == "@ResponseMessages.notavailable") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+            });
+    }
+
+    function ShowReexamReport(data) {
+        $('#pdfviewer').html("");
+        jQuery("#loaderModelContent").html("Please wait preparing report.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/marksheetreport/GetReExamReport",
+            {
+                model: data
+            }, function (result) {
+                jQuery("#loader-modal").modal('hide');
+                if (result.status == "@ResponseMessages.success") {
+                    if (result.filename != "" && result.filename != undefined) {
+                        const options = {
+                        };
+                        $('#pdfviewer').pdfViewer(result.filename, options);
+                    }
+                }
+                else if (result.status == "@ResponseMessages.nodata") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else if (result.status == "@ResponseMessages.notavailable") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+            });
+    }
+
+    function validatereexam() 
+    { 
+        var model = {};
+        model.ReportType = currentview;
+        var isvalid = true;
+        if (currentview == '@Lookup_Marksheet_Reports.TeacherReports') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtExams").val() == "" || $("#txtExams").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                ShowReexamReport(model)
+            }
+            else {
+                var message = "Please select Standard, Division, and Exam to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+    }
+
+    function validate() {
+        var model = {};
+        model.ReportType = currentview;
+        var isvalid = true;
+        if (currentview == '@Lookup_Marksheet_Reports.TeacherReports') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtExams").val() == "" || $("#txtExams").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                ShowReport(model)
+            }
+            else {
+                var message = "Please select Standard, Division, and Exam to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == '@Lookup_Marksheet_Reports.EGradeReports') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtExams").val() == "" || $("#txtExams").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                ShowReport(model)
+            }
+            else {
+                var message = "Please select Standard, Division, and Exam to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == '@Lookup_Marksheet_Reports.SubjectReports') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtExams").val() == "" || $("#txtExams").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtSubjects").val() == "" || $("#txtSubjects").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                model.Subject = $("#txtSubjects").val();
+                ShowReport(model)
+            }
+            else {
+                var message = "Please select Standard, Division, Exam and Subject to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == '@Lookup_Marksheet_Reports.AverageReports') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                model.Subject = $("#txtSubjects").val();
+                ShowReport(model)
+            }
+            else {
+                var message = "Please select Standard and Division to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == '@Lookup_Marksheet_Reports.ConsolidatedReports') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                model.Subject = $("#txtSubjects").val();
+                ShowReport(model)
+            }
+            else {
+                var message = "Please select Standard and Division to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == '@Lookup_Marksheet_Reports.MarksReport') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                model.Subject = $("#txtSubjects").val();
+                ShowReport(model)
+            }
+            else {
+                var message = "Please select Standard and Division to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == '@Lookup_Marksheet_Reports.SummaryReports') {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDynamicReports").val() == "" || $("#txtDynamicReports").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.Exam = $("#txtExams").val();
+                model.Subject = $("#txtSubjects").val();
+                model.DynamicReportType = $("#txtDynamicReports").val()
+                model.GeneratePercentage = $('#checkPercentage').is(':checked');
+                ShowReport(model)
+            }
+            else {
+                var message = "Please select Standard, Division and Report Type to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+    }
+
+    $('input[name="radioReports"]').on("click", function () {
+        var report = $('input[name = "radioReports"]:checked').val();
+        if (report == "@Lookup_Marksheet_Reports.TeacherReports") {
+            $("#btnReExam").css('display', 'block');
+
+        }
+        else 
+        {
+            $("#btnReExam").css('display', 'none');
+        }
+        changeearchview(report);
+    });
+
+    function changeearchview(view) {
+        currentview = view;
+        $('#divSearchView').html('');
+        var url = "/marksheetreport/" + view;
+        $.get(url, function (data) {
+            $('#divSearchView').html(data);
+            $("#txtStandards").select2();
+            $("#txtDivisions").select2();
+            $("#txtExams").select2();
+            $("#txtSubjects").select2();
+            $("#txtDynamicReports").select2();
+        });
+    }
+
+    $(document).ready(function () {
+        currentview = "@Lookup_Marksheet_Reports.TeacherReports";
+        changeearchview(currentview);
+    });
+</script>
+
+<style>
+    .pdf-viewer-body {
+        width: 100%;
+    }
+
+    .pdf-toolbar {
+        width: 100%;
+    }
+
+    #pdfviewer {
+        width: 100% !important;
+        height: 850px !important;
+    }
+
+    .pdf-toolbar-btn {
+        width: 30px !important;
+        height: 35px !important;
+    }
+
+    .pdf-toolbar-zoom {
+        height: 35px !important;
+    }
+
+    input[type="number"]#current-page {
+        width: 35px !important;
+        height: 35px !important;
+    }
+
+</style>

@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="monthlysmspunchds" targetNamespace="http://tempuri.org/monthlysmspunchds.xsd" xmlns:mstns="http://tempuri.org/monthlysmspunchds.xsd" xmlns="http://tempuri.org/monthlysmspunchds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="monthlysmspunchds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="monthlysmspunchds" msprop:Generator_UserDSName="monthlysmspunchds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="smspunch" msprop:Generator_TableClassName="smspunchDataTable" msprop:Generator_TableVarName="tablesmspunch" msprop:Generator_TablePropName="smspunch" msprop:Generator_RowDeletingName="smspunchRowDeleting" msprop:Generator_RowChangingName="smspunchRowChanging" msprop:Generator_RowEvHandlerName="smspunchRowChangeEventHandler" msprop:Generator_RowDeletedName="smspunchRowDeleted" msprop:Generator_UserTableName="smspunch" msprop:Generator_RowChangedName="smspunchRowChanged" msprop:Generator_RowEvArgName="smspunchRowChangeEvent" msprop:Generator_RowClassName="smspunchRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="month" msprop:Generator_ColumnVarNameInTable="columnmonth" msprop:Generator_ColumnPropNameInRow="month" msprop:Generator_ColumnPropNameInTable="monthColumn" msprop:Generator_UserColumnName="month" type="xs:string" minOccurs="0" />
+              <xs:element name="fromdate" msprop:Generator_ColumnVarNameInTable="columnfromdate" msprop:Generator_ColumnPropNameInRow="fromdate" msprop:Generator_ColumnPropNameInTable="fromdateColumn" msprop:Generator_UserColumnName="fromdate" type="xs:string" minOccurs="0" />
+              <xs:element name="todate" msprop:Generator_ColumnVarNameInTable="columntodate" msprop:Generator_ColumnPropNameInRow="todate" msprop:Generator_ColumnPropNameInTable="todateColumn" msprop:Generator_UserColumnName="todate" type="xs:string" minOccurs="0" />
+              <xs:element name="section" msprop:Generator_ColumnVarNameInTable="columnsection" msprop:Generator_ColumnPropNameInRow="section" msprop:Generator_ColumnPropNameInTable="sectionColumn" msprop:Generator_UserColumnName="section" type="xs:string" minOccurs="0" />
+              <xs:element name="std" msprop:Generator_ColumnVarNameInTable="columnstd" msprop:Generator_ColumnPropNameInRow="std" msprop:Generator_ColumnPropNameInTable="stdColumn" msprop:Generator_UserColumnName="std" type="xs:string" minOccurs="0" />
+              <xs:element name="div" msprop:Generator_ColumnVarNameInTable="columndiv" msprop:Generator_ColumnPropNameInRow="div" msprop:Generator_ColumnPropNameInTable="divColumn" msprop:Generator_UserColumnName="div" type="xs:string" minOccurs="0" />
+              <xs:element name="classstrength" msprop:Generator_ColumnVarNameInTable="columnclassstrength" msprop:Generator_ColumnPropNameInRow="classstrength" msprop:Generator_ColumnPropNameInTable="classstrengthColumn" msprop:Generator_UserColumnName="classstrength" type="xs:string" minOccurs="0" />
+              <xs:element name="totalinpunch" msprop:Generator_ColumnVarNameInTable="columntotalinpunch" msprop:Generator_ColumnPropNameInRow="totalinpunch" msprop:Generator_ColumnPropNameInTable="totalinpunchColumn" msprop:Generator_UserColumnName="totalinpunch" type="xs:string" minOccurs="0" />
+              <xs:element name="totaloutpunch" msprop:Generator_ColumnVarNameInTable="columntotaloutpunch" msprop:Generator_ColumnPropNameInRow="totaloutpunch" msprop:Generator_ColumnPropNameInTable="totaloutpunchColumn" msprop:Generator_UserColumnName="totaloutpunch" type="xs:string" minOccurs="0" />
+              <xs:element name="totalinsms" msprop:Generator_ColumnVarNameInTable="columntotalinsms" msprop:Generator_ColumnPropNameInRow="totalinsms" msprop:Generator_ColumnPropNameInTable="totalinsmsColumn" msprop:Generator_UserColumnName="totalinsms" type="xs:string" minOccurs="0" />
+              <xs:element name="totaloutsms" msprop:Generator_ColumnVarNameInTable="columntotaloutsms" msprop:Generator_ColumnPropNameInRow="totaloutsms" msprop:Generator_ColumnPropNameInTable="totaloutsmsColumn" msprop:Generator_UserColumnName="totaloutsms" type="xs:string" minOccurs="0" />
+              <xs:element name="schoolname" msprop:Generator_ColumnVarNameInTable="columnschoolname" msprop:Generator_ColumnPropNameInRow="schoolname" msprop:Generator_ColumnPropNameInTable="schoolnameColumn" msprop:Generator_UserColumnName="schoolname" type="xs:string" minOccurs="0" />
+              <xs:element name="address" msprop:Generator_ColumnVarNameInTable="columnaddress" msprop:Generator_ColumnPropNameInRow="address" msprop:Generator_ColumnPropNameInTable="addressColumn" msprop:Generator_UserColumnName="address" type="xs:string" minOccurs="0" />
+              <xs:element name="logo" msprop:Generator_ColumnVarNameInTable="columnlogo" msprop:Generator_ColumnPropNameInRow="logo" msprop:Generator_ColumnPropNameInTable="logoColumn" msprop:Generator_UserColumnName="logo" type="xs:string" minOccurs="0" />
+              <xs:element name="totalabsentsms" msprop:Generator_ColumnVarNameInTable="columntotalabsentsms" msprop:Generator_ColumnPropNameInRow="totalabsentsms" msprop:Generator_ColumnPropNameInTable="totalabsentsmsColumn" msprop:Generator_UserColumnName="totalabsentsms" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

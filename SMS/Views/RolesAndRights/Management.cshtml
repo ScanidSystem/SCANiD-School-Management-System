@@ -1,0 +1,180 @@
+﻿@{
+    ViewData["Title"] = "Access Management";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Access Management</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Access Management</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-5-xxxl col-xl-5 col-lg-5 col-5 form-group">
+                    <div class="heading-layout1">
+                        <div class="item-title">
+                            <h3>Roles</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-1-xxxl col-xl-1 col-lg-1 col-1 form-group">
+                </div>
+                <div class="col-6-xxxl col-xl-6 col-lg-6 col-6 form-group">
+                    <div class="heading-layout1">
+                        <div class="item-title">
+                            <h3>Rights</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row gutters-8">
+                <div class="col-5-xxxl col-xl-5 col-lg-5 col-5 form-group">
+                    @Html.DropDownList("txtRoles",new SelectList(ViewBag.Masters, "Value", "Name"),"-- SELECT ROLE --",new{  id="txtRoles", @class="select2" })
+                </div>
+                <div class="col-1-xxxl col-xl-1 col-lg-1 col-1 form-group">
+                </div>
+                <div class="col-6-xxxl col-xl-6 col-lg-6 col-6 form-group" id="divRights">
+                </div>
+            </div>
+            <div class="row gutters-8">
+                <div class="col-1-xxxl col-xl-2 col-lg-3 col-12 form-group">
+                    <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="SaveRights()">SAVE</button>
+                </div>
+                <div class="col-1-xxxl col-xl-1 col-lg-3 col-12 form-group">
+                    <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Student Table Area End Here -->
+<script>
+    $(document).ready(function () {
+        $("#txtRoles").val("1");
+        loadrights();
+        $("#txtRoles").on("change", function () {
+            loadrights();
+        });
+    })
+
+    function loadrights() {
+        if ($("#txtRoles").val() != "" && $("#txtRoles").val() != undefined) {
+            $('#divRights').load("/RolesAndRights/GetRights/" + $('#txtRoles').val());
+        }
+    }
+
+    function Reset() {
+        $("#txtRoles").val("1").change();
+        loadrights();
+    }
+
+    function SaveRights() {
+        if ($("#txtRoles").val() == "" || $("#txtRoles").val() == undefined) {
+            var message = "Please select Role.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+
+        var selectedRights = "";
+        jQuery.each(jQuery('.rightsbox'), function (i, p) {
+            if (this.checked) {
+                if (selectedRights == "" || selectedRights == undefined) {
+                    selectedRights = p.id;
+                }
+                else {
+                    selectedRights = selectedRights + "," + p.id;
+                }
+            }
+        });
+        if (selectedRights == "" || selectedRights == undefined) {
+            var message = "No rights selected to associate with role.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+
+        jQuery.post("/RolesAndRights/SaveRights",
+            {
+                role: $("#txtRoles").val(),
+                rights: selectedRights,
+            }, function (result) {
+            loadrights();
+            if (result == "success") {
+                jQuery("#promotion-success-message").html("Rights assigned to selected role successfully.");
+                jQuery("#promotion-success-modal").modal('show');
+            }
+            else {
+                jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                jQuery("#search-error-modal").modal('show');
+            }
+        });
+    }
+</script>

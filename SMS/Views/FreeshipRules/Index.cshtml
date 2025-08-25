@@ -1,0 +1,432 @@
+﻿@model FreeshipRuleViewModel
+
+@{
+    ViewData["Title"] = "New Freeship Rule";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Freeship Rule</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>New Freeship Rule</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Create Freeship Rule Record</h3>
+            </div>
+
+        </div>
+        
+        @using (Html.BeginForm("Create", "freeshiprules", FormMethod.Post, new { id ="freeshipruleform"}))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.rulename, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.rulename, new SelectList(Model.FreeshipRules, "Value", "Name"),"-- SELECT FREEESHIP RULE --" , new{ id="ddlrules", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.rulename,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.percent, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.percent, new{ @class="form-control numberonlybox", maxlength="2", autocomplete="off", id ="txtPercent" })
+                            @Html.ValidationMessageFor(m => m.percent,string.Empty,new{ @class="required" })
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.accountname, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.accountname, new SelectList(Model.FeesAccounts, "Value", "Name"),"-- SELECT FEES ACCOUNT --" , new{ id="ddlaccounts", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.accountname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.feecategory, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.feecategory, new SelectList(Model.FeesCategories, "Value", "Name"),"-- SELECT FEES CATEGORY --" , new{id="ddlcategories", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.feecategory,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            <div>
+                                @Html.LabelFor(m => m.feeheadername, new { @class="requiredlabel" })
+                                <label style="margin-left:10px;"><input type="checkbox" id="selectallchekbox" /> SELECT ALL HEADERS</label>
+                            </div>
+                            @Html.DropDownListFor(m => m.feeheadername, new SelectList(Model.FeesHeaders, "Value", "Name"),"" , new{id="ddlheaders", multiple="multiple", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.feeheadername,string.Empty,new{ @class="required" })
+                            @Html.HiddenFor(m => m.feeheadername, new{ id ="hiddenFeeHeader"})
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-8 col-lg-8 col-8 form-group">
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            <button style="display:none;" id="btnAddHeaders" onclick="AddHeaders()" type="button" class="fw-btn-fill gradient-pastel-green">Add Selected Fees Headers</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <div class="table-responsive" style="overflow:hidden;">
+                        <table id="tblHeaders" class="table display data-table text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th>FREESHIP RULE</th>
+                                    <th>FEES ACCOUNT</th>
+                                    <th>FEES CATEGORY</th>
+                                    <th>FEES HEADER</th>
+                                    <th>PERCENTAGE</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow" onclick="Reset()">Reset</button>
+                    <button type="button" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" onclick="SaveRule()" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    var oldata = [];
+
+    var griddata = [];
+
+    function SaveRule()
+    {
+        if (griddata.length == 0)
+        {
+            jQuery("#searcherrormessage").html("No Fees Header selected for freeship rule.");
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        jQuery.post("/freeshiprules/AddRules",
+            {
+                Rules: griddata
+            }, function (result) {
+                griddata = [];
+                oldata = [];
+                if (result == "success")
+                {
+                    jQuery("#promotion-success-message").html("Freeship Rules are added succesfully.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else {
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                Reset();
+                jQuery("#selectallchekbox").prop('checked', false);
+                jQuery('#ddlheaders').empty();
+            });
+    }
+
+    function Reset() {
+        griddata = [];
+        jQuery("#btnAddHeaders").css("display", "none");
+        jQuery("#ddlaccounts").prop("disabled", false);
+        jQuery("#ddlrules").prop("disabled", false);
+        jQuery("#txtPercent").val("");
+        jQuery("#tblHeaders").DataTable().draw();
+    }
+
+    function AddHeaders() {
+        // jQuery("#ddlrules").prop("disabled", true);
+        var isvalid = true;
+        if (jQuery('#ddlaccounts').val() == "" || jQuery('#ddlaccounts').val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery('#ddlcategories').val() == "" || jQuery('#ddlcategories').val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery('#txtPercent').val() == "" || jQuery('#txtPercent').val() == undefined) {
+            isvalid = false;
+        }
+        if (isvalid == true) {
+            var selectedheaders = $('#ddlheaders').select2('data');
+            // run validation
+            for (i = 0; i < selectedheaders.length; i++) {
+                var header = selectedheaders[i].text;
+                if (header != "" && header != undefined)
+                {
+                    if (griddata.find(r => r.account == jQuery('#ddlaccounts').val() && r.category == jQuery('#ddlcategories').val() && r.header == header && r.rule == jQuery("#ddlrules").val()) != undefined) 
+                    {
+                        jQuery("#searcherrormessage").html("There are few duplicate rule records selected with same freeship rule, fees account, fees category and fees header.");
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                    if (oldata.find(r => r.account == jQuery('#ddlaccounts').val() && r.category == jQuery('#ddlcategories').val() && r.header == header && r.rule == jQuery("#ddlrules").val()) != undefined) {
+                        jQuery("#searcherrormessage").html("There are few duplicate rule records selected with same freeship rule, fees account, fees category and fees header.");
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+            }
+            for (i = 0; i < selectedheaders.length; i++)
+            {
+                var header = selectedheaders[i].text;
+                console.log(selectedheaders[i]);
+                if (header != "" && header != undefined) {
+                    var gridrow = {};
+                    gridrow.header = header;
+                    gridrow.account = jQuery('#ddlaccounts').val();
+                    gridrow.category = jQuery('#ddlcategories').val();
+                    gridrow.percent = jQuery('#txtPercent').val();
+                    gridrow.rule = jQuery("#ddlrules").val();
+                    griddata.push(gridrow);
+                }
+            }
+
+            jQuery("#tblHeaders").DataTable().draw();
+        }
+        else 
+        {
+            jQuery("#searcherrormessage").html("Please provide fees account, fees category and freeship perecentage.");
+            jQuery("#search-error-modal").modal('show');
+        }
+        console.log(griddata);
+    }
+
+    $(document).ready(function () {
+        jQuery("#tblHeaders").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[0, "desc"]],
+            "ordering": false,
+            "lengthMenu": [[1000], [1000]],
+            "ajax": {
+                "url": "/freeshiprules/ReadAddedHeaders",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d,
+                        {
+                            "Data": JSON.stringify(griddata),
+                            "RuleId": jQuery("#hiddenRuleId").val(),
+                            "FeesAccount": jQuery("#ddlaccounts").val(),
+                            "FeesCategory": jQuery("#ddlcategories").val(),
+                            "Rule": jQuery("#ddlrules").val(),
+                        });
+                },
+                "type": "POST"
+            },
+            "createdRow": function (row, data, dataIndex)
+            {
+                console.log(data);
+                if (data.color == "gray")
+                {
+                    $(row).addClass('redClass');
+                }
+                else 
+                { 
+                    oldata.push(data);
+                }
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+               // { "orderable": false, "targets": [0, 1] }
+                ],
+            "columns": [
+                { "data": "rule", "name": "rule", "autoWidth": true },
+                { "data": "account", "name": "account", "autoWidth": true },
+                { "data": "category", "name": "category", "autoWidth": true },
+                { "data": "header", "name": "header", "autoWidth": true },
+                { "data": "percent", "name": "percent", "autoWidth": true }
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+        jQuery('#tblHeaders').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+    });
+
+    jQuery("#ddlheaders").change(function () {
+        oldata = [];
+        var headers = $("#ddlheaders").val();
+        if (headers != "" && headers != undefined) {
+            jQuery("#btnAddHeaders").css("display", "block");
+        }
+        else {
+            jQuery("#btnAddHeaders").css("display", "none");
+        }
+
+        jQuery("#ddlaccounts").prop("disabled", true);
+    });
+
+    jQuery("#ddlrules").change(function () {
+        oldata = [];
+        jQuery("#tblHeaders").DataTable().draw();
+    });
+
+    jQuery("#ddlaccounts").change(function () {
+        oldata = [];
+        jQuery("#btnAddHeaders").css("display", "none");
+        jQuery('#ddlcategories').empty();
+        jQuery('#ddlheaders').empty();
+        if (jQuery('#ddlaccounts').val() != "" && jQuery('#ddlaccounts').val() != undefined) {
+            jQuery('#ddlcategories').append(jQuery('<option></option>').val("").html("-- SELECT FEES CATEGORY --"));
+            jQuery.post("/freeshiprules/getcategoriesbyaccount", { Account: jQuery('#ddlaccounts').val() }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#ddlcategories').append(jQuery('<option></option>').val(p.name).html(p.value));
+                });
+            });
+        }
+        jQuery("#tblHeaders").DataTable().draw();
+    });
+
+    jQuery("#ddlcategories").change(function () {
+        oldata = [];
+        jQuery("#btnAddHeaders").css("display", "none");
+        jQuery("#selectallchekbox").prop('checked', false);
+        jQuery('#ddlheaders').empty();
+        if (jQuery('#ddlaccounts').val() != "" && jQuery('#ddlaccounts').val() != undefined && jQuery('#ddlcategories').val() != "" && jQuery('#ddlcategories').val() != undefined) {
+            jQuery.post("/freeshiprules/getheadersbyaccountandcategory", { Account: jQuery('#ddlaccounts').val(), Category: jQuery('#ddlcategories').val() }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#ddlheaders').append(jQuery('<option></option>').val(p.name).html(p.value));
+                });
+            });
+        }
+        jQuery("#tblHeaders").DataTable().draw();
+    });
+
+    jQuery('#selectallchekbox').click(function () {
+        if (jQuery("#ddlheaders > option").length > 1) {
+            if (jQuery(this).is(':checked')) {
+                jQuery("#ddlheaders > option").prop("selected", "selected");
+            }
+            else {
+                jQuery("#ddlheaders > option").prop("selected", "");
+            }
+            jQuery("#ddlheaders").change();
+        }
+        else {
+            jQuery("#searcherrormessage").html("There are no headers available to select.");
+            jQuery("#search-error-modal").modal('show');
+            jQuery(this).prop('checked', false);
+        }
+    });
+
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+
+</script>
+
+<style>
+    .redClass
+    {
+        background-color:red !important;
+        color:white;
+    }
+    .select2-selection__choice {
+        /*  display: none; */
+    }
+    .dataTables_filter {
+        display: none;
+    }
+
+    .dataTables_length {
+        display: none;
+    }
+
+    .dataTables_info {
+        display: none;
+    }
+
+    .paging_simple_numbers {
+        display: none;
+    }
+</style>

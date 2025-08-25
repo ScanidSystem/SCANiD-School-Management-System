@@ -1,0 +1,814 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5F21E232-4EE2-416C-86DB-D272E324180C}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SMS.Reports</RootNamespace>
+    <AssemblyName>SMS.Reports</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44321</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ClientDoc, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.ReportAppServer.1.0.0\lib\CrystalDecisions.ReportAppServer.ClientDoc.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CommLayer, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.CommLayer.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CommonControls, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.CommonControls.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CommonObjectModel, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.CommonObjectModel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.Controllers, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.ReportAppServer.1.0.0\lib\CrystalDecisions.ReportAppServer.Controllers.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.CubeDefModel, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.CubeDefModel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.DataDefModel, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.ReportAppServer.1.0.0\lib\CrystalDecisions.ReportAppServer.DataDefModel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.DataSetConversion, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.DataSetConversion.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ObjectFactory, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.ObjectFactory.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.Prompting, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.Prompting.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ReportDefModel, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.ReportDefModel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.XmlSerialize, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportAppServer.XmlSerialize.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.Web.1.0.1\lib\CrystalDecisions.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.15\lib\net45\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="SAPBusinessObjects.WPF.Viewer, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\SAPBusinessObjects.WPF.Viewer.dll</HintPath>
+    </Reference>
+    <Reference Include="SAPBusinessObjects.WPF.ViewerShared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\packages\CrystalDecisions.CrystalReports.13.0.25.3158\lib\SAPBusinessObjects.WPF.ViewerShared.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.1\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.9\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.9\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\HelpPage\ApiDescriptionExtensions.cs" />
+    <Compile Include="Areas\HelpPage\App_Start\HelpPageConfig.cs" />
+    <Compile Include="Areas\HelpPage\Controllers\HelpController.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageAreaRegistration.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageConfigurationExtensions.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\CollectionModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ComplexTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\DictionaryModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumValueDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\IModelDocumentationProvider.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\KeyValuePairModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescriptionGenerator.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameAttribute.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameHelper.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterAnnotation.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\SimpleTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\Models\HelpPageApiModel.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleKey.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ImageSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\InvalidSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ObjectGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
+    <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
+    <Compile Include="Controllers\CertificatesController.cs" />
+    <Compile Include="Controllers\FeesReportsController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\FeesReceiptsController.cs" />
+    <Compile Include="Controllers\MarksheetAverageReportController.cs" />
+    <Compile Include="Controllers\MarksheetConsolidatedReportController.cs" />
+    <Compile Include="Controllers\MarksheetController.cs" />
+    <Compile Include="Controllers\MarksheetGradeReportController.cs" />
+    <Compile Include="Controllers\MarksheetMarksReportController.cs" />
+    <Compile Include="Controllers\MarksheetReExamReportsController.cs" />
+    <Compile Include="Controllers\MarksheetSubjectReportController.cs" />
+    <Compile Include="Controllers\MarksheetSummaryReportController.cs" />
+    <Compile Include="Controllers\MarksheetTeacherReportsController.cs" />
+    <Compile Include="Controllers\StaffAttendanceReportsController.cs" />
+    <Compile Include="Controllers\StaffNotificationController.cs" />
+    <Compile Include="Controllers\StudentAttendanceReportsController.cs" />
+    <Compile Include="Controllers\StudentNotificationController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\PdfMerger.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reports\Certificates\BonafideRep.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Certificates\Lcregister.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Certificates\Leavingcertificate.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\CancellationReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\Cash_receipt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\Cheque_receipt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\ConscessionStudReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeeBalanceReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeeBalanceReportDatewise.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeesBookedregclg.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeesBookedreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\Feescollection.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeesCollection2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeesRegister.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeesRegisterclg.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeesSummaryReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FeesSummaryReport2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\FreeshipStudReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\LedgerFees.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\OriginalCash_receipt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\OriginalCheque_receipt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\OutstandingFeesreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\PrimaryReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\PrimaryReportpartial.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\FeesReports\ReceiptCancelreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\CastePercentage.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\CollegeSubjectSheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\ConsolidateList9ReportNew.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\EGradeReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\III_IV_SummeryReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\I_II_SummeryReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Learning_Outcomes_Annual11.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Learning_Outcomes_Annual11_College.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Learning_Outcomes_Annual_Std5.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Learning_Outcomes_Annual_Std8.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\MarklistXIComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\MarklistXIScience.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Performance_keysubject_mkes.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\STD1to8_ClassTeacher.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std1_2Teachersheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std1_2Teachersheet_final.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std3_4Teachersheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std3_4Teachersheet_final.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std5Teachersheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std5Teachersheet_final.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std5Teachersheet_final_new.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std6_7Teachersheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std6_7Teachersheet_final.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std8Teachersheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std8Teachersheet_final.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std8Teachersheet_final_new.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\StdIXAvgList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\StdIXAvgListNew.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\STDIX_subjsheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\STDI_VIII_SUBJjsheet.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\StdXICommAvgList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\StdXISciAvgList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\Std_Grade_Rep.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\VIII_SummeryReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MarksheetReports\VI_VII_SummeryReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\FinalMarksheetReport9.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReport1to7.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReport1to7Final.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReport1to7Final_NEW.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReport8.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReport8Final.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReport8Final_NEW.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReport9.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Marksheet\MarksheetReportXIComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StaffAttendance\Consolidatedstaffrep.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StaffAttendance\MonthlyInoutpunchstaff.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StaffAttendance\StaffMonthlyRegister.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StaffNotification\smsreportStaff.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\AbsentReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\Consolidatedstudrep.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\DayBookReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\educationreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\Inoutreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\LateInOut.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\MonthlyInoutpunch.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\PupilRegister.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\StudentEarly.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentAttendance\WeeklyReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StaffAttendance\LateStaffInOut.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StaffAttendance\StaffAbsentReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StaffAttendance\StaffPresentReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentNotification\Monthlysmspunchreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentNotification\PunchSmsCount.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentNotification\Smsnotsent.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StudentNotification\smsreport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\HelpPage\HelpPage.css" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Areas\HelpPage\Views\Web.config" />
+    <Content Include="Areas\HelpPage\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\ResourceModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Index.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\TextSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\SimpleTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Samples.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Parameters.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ModelDescriptionLink.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\KeyValuePairModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\InvalidSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ImageSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\HelpPageApiModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\EnumTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\DictionaryModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ComplexTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\CollectionModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ApiGroup.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Api.cshtml" />
+    <Content Include="Reports\FeesReports\Cash_receipt.rpt" />
+    <Content Include="Reports\FeesReports\Cheque_receipt.rpt" />
+    <Content Include="Reports\FeesReports\Feescollection.rpt" />
+    <Content Include="Reports\FeesReports\FeesBookedregclg.rpt" />
+    <Content Include="Reports\FeesReports\FeesBookedreport.rpt" />
+    <Content Include="Reports\FeesReports\FeesCollection2.rpt" />
+    <Content Include="Reports\FeesReports\FeesRegister.rpt" />
+    <Content Include="Reports\FeesReports\FeesRegisterclg.rpt" />
+    <Content Include="Reports\FeesReports\LedgerFees.rpt" />
+    <Content Include="Reports\FeesReports\OriginalCash_receipt.rpt" />
+    <Content Include="Reports\FeesReports\OriginalCheque_receipt.rpt" />
+    <Content Include="Reports\FeesReports\OutstandingFeesreport.rpt" />
+    <Content Include="Reports\FeesReports\ReceiptCancelreport.rpt" />
+    <Content Include="Reports\FeesReports\FeeBalanceReport.rpt" />
+    <Content Include="Reports\FeesReports\FeeBalanceReportDatewise.rpt" />
+    <Content Include="Reports\FeesReports\PrimaryReport.rpt" />
+    <Content Include="Reports\FeesReports\PrimaryReportpartial.rpt" />
+    <Content Include="Reports\FeesReports\FeesSummaryReport1.rpt" />
+    <Content Include="Reports\FeesReports\FeesSummaryReport2.rpt" />
+    <Content Include="Reports\FeesReports\CancellationReport.rpt" />
+    <Content Include="Reports\FeesReports\FreeshipStudReport.rpt" />
+    <Content Include="Reports\FeesReports\ConscessionStudReport.rpt" />
+    <Content Include="Reports\StudentAttendance\Inoutreport.rpt" />
+    <Content Include="Reports\StudentAttendance\DayBookReport.rpt" />
+    <Content Include="Reports\StudentAttendance\WeeklyReport.rpt" />
+    <Content Include="Reports\StudentAttendance\educationreport.rpt" />
+    <Content Include="Reports\StudentAttendance\AbsentReport.rpt" />
+    <Content Include="Reports\StudentAttendance\LateInOut.rpt" />
+    <Content Include="Reports\StudentAttendance\StudentEarly.rpt" />
+    <Content Include="Reports\StudentAttendance\Consolidatedstudrep.rpt" />
+    <Content Include="Reports\StudentAttendance\PupilRegister.rpt" />
+    <Content Include="Reports\StudentAttendance\MonthlyInoutpunch.rpt" />
+    <Content Include="Reports\StaffAttendance\StaffPresentReport.rpt" />
+    <Content Include="Reports\StaffAttendance\StaffAbsentReport.rpt" />
+    <Content Include="Reports\StaffAttendance\LateStaffInOut.rpt" />
+    <Content Include="Reports\StaffAttendance\StaffMonthlyRegister.rpt" />
+    <Content Include="Reports\StaffAttendance\Consolidatedstaffrep.rpt" />
+    <Content Include="Reports\StaffAttendance\MonthlyInoutpunchstaff.rpt" />
+    <Content Include="Reports\StudentNotification\Smsnotsent.rpt" />
+    <Content Include="Reports\StudentNotification\smsreport.rpt" />
+    <Content Include="Reports\StudentNotification\Monthlysmspunchreport.rpt" />
+    <Content Include="Reports\StudentNotification\PunchSmsCount.rpt" />
+    <Content Include="Reports\StaffNotification\smsreportStaff.rpt" />
+    <Content Include="Reports\Certificates\BonafideRep.rpt" />
+    <Content Include="Reports\Certificates\Leavingcertificate.rpt" />
+    <Content Include="Reports\Certificates\Lcregister.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReport1to7.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReport1to7Final.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReport1to7Final_NEW.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReport8.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReport8Final.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReport8Final_NEW.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReport9.rpt" />
+    <Content Include="Reports\Marksheet\FinalMarksheetReport9.rpt" />
+    <Content Include="Reports\Marksheet\MarksheetReportXIComm.rpt" />
+    <Content Include="Reports\MarksheetReports\Std8Teachersheet.rpt" />
+    <Content Include="Reports\MarksheetReports\Std8Teachersheet_final.rpt" />
+    <Content Include="Reports\MarksheetReports\Std8Teachersheet_final_new.rpt" />
+    <Content Include="Reports\MarksheetReports\Std6_7Teachersheet.rpt" />
+    <Content Include="Reports\MarksheetReports\Std6_7Teachersheet_final.rpt" />
+    <Content Include="Reports\MarksheetReports\Std3_4Teachersheet.rpt" />
+    <Content Include="Reports\MarksheetReports\Std3_4Teachersheet_final.rpt" />
+    <Content Include="Reports\MarksheetReports\Std5Teachersheet.rpt" />
+    <Content Include="Reports\MarksheetReports\Std5Teachersheet_final.rpt" />
+    <Content Include="Reports\MarksheetReports\Std5Teachersheet_final_new.rpt" />
+    <Content Include="Reports\MarksheetReports\Std1_2Teachersheet.rpt" />
+    <Content Include="Reports\MarksheetReports\Std1_2Teachersheet_final.rpt" />
+    <Content Include="Reports\MarksheetReports\StdXICommAvgList.rpt" />
+    <Content Include="Reports\MarksheetReports\StdXISciAvgList.rpt" />
+    <Content Include="Reports\MarksheetReports\EGradeReport.rpt" />
+    <Content Include="Reports\MarksheetReports\StdIXAvgList.rpt" />
+    <Content Include="Reports\MarksheetReports\StdIXAvgListNew.rpt" />
+    <Content Include="Reports\MarksheetReports\STDIX_subjsheet.rpt" />
+    <Content Include="Reports\MarksheetReports\STDI_VIII_SUBJjsheet.rpt" />
+    <Content Include="Reports\MarksheetReports\CollegeSubjectSheet.rpt" />
+    <Content Include="Reports\MarksheetReports\ConsolidateList9ReportNew.rpt" />
+    <Content Include="Reports\MarksheetReports\MarklistXIComm.rpt" />
+    <Content Include="Reports\MarksheetReports\MarklistXIScience.rpt" />
+    <Content Include="Reports\MarksheetReports\CastePercentage.rpt" />
+    <Content Include="Reports\MarksheetReports\Learning_Outcomes_Annual11_College.rpt" />
+    <Content Include="Reports\MarksheetReports\Performance_keysubject_mkes.rpt" />
+    <Content Include="Reports\MarksheetReports\STD1to8_ClassTeacher.rpt" />
+    <Content Include="Reports\MarksheetReports\Learning_Outcomes_Annual_Std8.rpt" />
+    <Content Include="Reports\MarksheetReports\VIII_SummeryReport.rpt" />
+    <Content Include="Reports\MarksheetReports\VI_VII_SummeryReport.rpt" />
+    <Content Include="Reports\MarksheetReports\Std_Grade_Rep.rpt" />
+    <Content Include="Reports\MarksheetReports\III_IV_SummeryReport.rpt" />
+    <Content Include="Reports\MarksheetReports\I_II_SummeryReport.rpt" />
+    <Content Include="Reports\MarksheetReports\Learning_Outcomes_Annual11.rpt" />
+    <Content Include="Reports\MarksheetReports\Learning_Outcomes_Annual_Std5.rpt" />
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Areas\HelpPage\Views\_ViewStart.cshtml" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Models\" />
+    <Folder Include="Properties\PublishProfiles\" />
+    <Folder Include="Reports_Files\Certificates\" />
+    <Folder Include="Reports_Files\FeesReports\" />
+    <Folder Include="Reports_Files\MarksheetReports\" />
+    <Folder Include="Reports_Files\Marksheet\" />
+    <Folder Include="Reports_Files\StaffAttendance\" />
+    <Folder Include="Reports_Files\StaffNotification\" />
+    <Folder Include="Reports_Files\StudentAttendance\" />
+    <Folder Include="Reports_Files\StudentNotification\" />
+    <Folder Include="Views\MarksheetGradeReport\" />
+    <Folder Include="Views\MarksheetReExamReports\" />
+    <Folder Include="Views\MarksheetReports\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\bootstrap.min.js.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\bootstrap.js.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-utilities.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-reboot.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SMS.DataTransfer.Models\SMS.DataTransfer.Models.csproj">
+      <Project>{c0aeff7e-3540-4e81-9e9c-8c2041517288}</Project>
+      <Name>SMS.DataTransfer.Models</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>62580</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44321/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

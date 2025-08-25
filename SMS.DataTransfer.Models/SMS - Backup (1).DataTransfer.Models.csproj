@@ -1,0 +1,206 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="DataSetXsds\CancellationReceiptds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CancellationReceiptds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\CollegeDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CollegeDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\ConcessionStudentds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ConcessionStudentds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeeBalanceds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeeBalanceds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeeCollect.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeeCollect.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Feecollection2ds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Feecollection2ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesBookedds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesBookedds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesBookeddsclg.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesBookeddsclg.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesRegisterds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesRegisterds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesSummaryDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesSummaryDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeeSummaryDs2.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeeSummaryDs2.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FreeshipStudds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FreeshipStudds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\LedgerDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>LedgerDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Outstandingfeesds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Outstandingfeesds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\PrimaryDataset.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PrimaryDataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Receiptcancelds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Receiptcancelds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\ReceiptDS.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ReceiptDS.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\edureport.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>edureport.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\Inoutds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Inoutds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\StudentDayBook.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StudentDayBook.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\WeeklyDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>WeeklyDs.xsd</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="DataSetXsds\CancellationReceiptds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>CancellationReceiptds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\CollegeDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>CollegeDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\ConcessionStudentds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ConcessionStudentds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeeBalanceds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeeBalanceds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeeCollect.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeeCollect.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Feecollection2ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Feecollection2ds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesBookedds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesBookedds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesBookeddsclg.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesBookeddsclg.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesRegisterds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesRegisterds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesSummaryDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesSummaryDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeeSummaryDs2.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeeSummaryDs2.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FreeshipStudds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FreeshipStudds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\LedgerDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>LedgerDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Outstandingfeesds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Outstandingfeesds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\PrimaryDataset.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>PrimaryDataset.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Receiptcancelds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Receiptcancelds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\ReceiptDS.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ReceiptDS.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\edureport.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>edureport.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\Inoutds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Inoutds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\StudentDayBook.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StudentDayBook.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\WeeklyDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>WeeklyDs.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>

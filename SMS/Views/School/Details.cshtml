@@ -1,0 +1,245 @@
+﻿@model SchoolMasterViewModel
+
+@{
+    ViewData["Title"] = "School Master";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>School Master</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>School Master</li>
+    </ul>
+</div>
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>School Master</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("details", "school", FormMethod.Post, new { @id = "editform", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(m => m.logopath,new { id ="hiddenPhotopath"})
+            @Html.HiddenFor(m => m.cardbackground,new { id ="hiddenCardBackground"})
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.schoolname, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.schoolname, new{ @class="form-control", maxlength="300", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.schoolname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.shortname, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.shortname, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.shortname,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.address, new { @class="requiredlabel" })
+                            @Html.TextAreaFor(t => t.address,new{ @class="textarea form-control", style="height:100px;", maxlength="300", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.address,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.city, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.city, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.city,string.Empty,new{ @class="required" })
+
+                            @Html.LabelFor(m => m.pin, new { @class="requiredlabel", style="margin-top:10px;" })
+                            @Html.TextBoxFor(m => m.pin, new{ @class="form-control", maxlength="7", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.pin,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.state, new { @class="requiredlabel" })
+                        @Html.DropDownListFor(m => m.state, new SelectList(Model.states, "Value", "Name"),"Select State" , new{ @class="select2", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.state,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-6 form-group">
+                        @Html.LabelFor(m => m.phone, new { @class="requiredlabel" })
+                        @Html.TextBoxFor(m => m.phone, new{ @class="form-control", maxlength="10", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.phone,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-6 form-group">
+                        @Html.LabelFor(m => m.mobile, new { @class="requiredlabel" })
+                        @Html.TextBoxFor(m => m.mobile, new{ @class="form-control", maxlength="10", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.mobile,string.Empty,new{ @class="required" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.email, new { @class="" })
+                        @Html.TextBoxFor(m => m.email, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.email,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.webaddress, new { @class="" })
+                        @Html.TextBoxFor(m => m.webaddress, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.webaddress,string.Empty,new{ @class="required" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.smslimit, new { @class="" })
+                        @Html.TextBoxFor(m => m.smslimit, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.smslimit,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.senderid, new { @class="" })
+                        @Html.TextBoxFor(m => m.senderid, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.senderid,string.Empty,new{ @class="required" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-3 col-lg-6 col-3 form-group">
+                        @Html.LabelFor(m => m.presentsms, new { @class="" })
+                        @Html.CheckBoxFor(m => m.presentsms, new{ @class="", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.presentsms,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-3 d-flex justify-content-end">
+                        @Html.LabelFor(m => m.autobirthsms, new { @class="" })
+                        @Html.CheckBoxFor(m => m.autobirthsms, new{ style="margin-left:5px;margin-top:-15px;", @class="", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.autobirthsms,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-3 form-group">
+                        @Html.LabelFor(m => m.enablewhatsapp, new { @class="" })
+                        @Html.CheckBoxFor(m => m.enablewhatsapp, new{ @class="", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.enablewhatsapp,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-3 d-flex justify-content-end">
+                        @Html.LabelFor(m => m.enableemail, new { @class="" })
+                        @Html.CheckBoxFor(m => m.enableemail, new{ style="margin-left:5px;margin-top:-15px;", @class="", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.enableemail,string.Empty,new{ @class="required" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.scanidcontact, new { @class="requiredlabel" })
+                        @Html.TextBoxFor(m => m.scanidcontact, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.scanidcontact,string.Empty,new{ @class="required" })
+                    </div>
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.inchargecontact, new { @class="" })
+                        @Html.TextBoxFor(m => m.inchargecontact, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.inchargecontact,string.Empty,new{ @class="required" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.logopath, new { @class="" })
+                        @Html.TextBoxFor(m => m.SchooLogoImage, new { id = "SchooLogoImage", type = "file", accept = "image/*", onchange = "loadSchoolLogo(event)", @class = "form-control btn btn-outline-primary", style = "display:inline-block;" })
+                        @if (string.IsNullOrEmpty(Model.logopath))
+                        {
+                            <div style="margin-top:15px;display:none;" id="SchoolImageDiv">
+                                <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeSchoolLogo()">Remove Logo</button>
+                                <img name="imgSchoolPhoto" id="imgSchoolPhoto" src="" height="100%" width="100%" alt="School Photo" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div style="margin-top:15px;" id="SchoolImageDiv">
+                                <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeSchoolLogo()">Remove Logo</button>
+                                <img name="imgSchoolPhoto" id="imgSchoolPhoto" src="@Model.weblogopath" height="100%" width="100%" alt="School Logo" />
+                            </div>
+                        }
+                    </div>
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.LabelFor(m => m.cardbackground, new { @class="" })
+                        @Html.TextBoxFor(m => m.IDCardBackgroundImage, new { id = "IDCardBackgroundImage", type = "file", accept = "image/*", onchange = "loadCardBackground(event)", @class = "form-control btn btn-outline-primary", style = "display:inline-block;" })
+                        @if (string.IsNullOrEmpty(Model.cardbackground))
+                        {
+                            <div style="margin-top:15px;display:none;" id="CardBackgroundImageDiv">
+                                <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeCardBackground()">Remove Card Background</button>
+                                <img name="imgCardBackground" id="imgCardBackground" src="" height="100%" width="100%" alt="Card Background" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div style="margin-top:15px;" id="CardBackgroundImageDiv">
+                                <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeCardBackground()">Remove Card Background</button>
+                                <img name="imgCardBackground" id="imgCardBackground" src="@Model.webcardbackgroundpath" height="100%" width="100%" alt="Card Background" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save Details</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+
+    function removeSchoolLogo() {
+        jQuery("#imgSchoolPhoto").src = "";
+        jQuery("#imgSchoolPhoto").val('');
+        jQuery("#SchoolImageDiv").css("display", "none");
+        jQuery("#hiddenPhotopath").val("");
+    }
+
+    var loadSchoolLogo = function (event) {
+        jQuery("#imgSchoolPhoto").each(function () {
+            debugger;
+            this.src = URL.createObjectURL(event.target.files[0]);
+            this.onload = function () {
+                URL.revokeObjectURL(this.src) // free memory
+                jQuery("#SchoolImageDiv").css("display", "block");
+            }
+        })
+    };
+
+    function removeCardBackground() {
+        jQuery("#imgCardBackground").src = "";
+        jQuery("#imgCardBackground").val('');
+        jQuery("#CardBackgroundImageDiv").css("display", "none");
+        jQuery("#hiddenCardBackground").val("");
+    }
+
+    var loadCardBackground = function (event) {
+        jQuery("#imgCardBackground").each(function () {
+            debugger;
+            this.src = URL.createObjectURL(event.target.files[0]);
+            this.onload = function () {
+                URL.revokeObjectURL(this.src) // free memory
+                jQuery("#CardBackgroundImageDiv").css("display", "block");
+            }
+        })
+    };
+</script>

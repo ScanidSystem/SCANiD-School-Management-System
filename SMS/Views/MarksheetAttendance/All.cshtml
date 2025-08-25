@@ -1,0 +1,484 @@
+﻿@{
+    ViewData["Title"] = "Marksheet Attendances";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Marksheet Attendances</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>All Marksheet Attendances</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Marksheet Attendances Data</h3>
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{  id="txtDivisions", @class="select2" })
+                </div>
+            </div>
+        </form>
+        <div class="table-responsive" id="tablediv">
+            <table id="tblStandards" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>ROLL</th>
+                        <th>STUDENT NAME</th>
+                        <th>GR NO</th>
+                        <th>JUN</th>
+                        <th>JUL</th>
+                        <th>AUG</th>
+                        <th>SEP</th>
+                        <th>OCT</th>
+                        <th>TOTAL-I</th>
+                        <th>NOV</th>
+                        <th>DEC</th>
+                        <th>JAN</th>
+                        <th>FEB</th>
+                        <th>MAR</th>
+                        <th>APR</th>
+                        <th>MAY</th>
+                        <th>TOTAL-II</th>
+                        <th>GRAND TOTAL</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    jQuery(document).ready(function () {
+        jQuery.noConflict();
+        jQuery("#tblStandards").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            // "order": [[0, "desc"]],
+            "ordering" : false,
+            "lengthMenu": [[1000], [1000]],
+            "ajax": {
+                "url": "/marksheetattendance/read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d, {
+                        "Standard": searchModel.standard,
+                        "Division": searchModel.division,
+                        "Exam": searchModel.exam,
+                        "Subject": searchModel.subject,
+                    });
+                },
+                "type": "POST"
+            },
+            rowCallback: function (row, data)
+            {
+                  jQuery(row).css("cursor", "pointer");
+                  jQuery(row).on("change", ".firstterm", function () 
+                  {
+                        totalICaluclation(this.id.split('_')[1]);
+                  });
+                  jQuery(row).on("change", ".secondterm", function () {
+                      totalIICaluclation(this.id.split('_')[1]);
+                  });
+                  jQuery(row).on("change", ".total", function () {
+                      totalCaluclation(this.id.split('_')[1]);
+                  });
+             },
+            "columnDefs":
+                [
+                    // { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                { "data": "rollno", "name": "rollno", "autoWidth": true },
+                { "data": "studentname", "name": "studentname", "autoWidth": true },
+                { "data": "grno", "name": "grno", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "june_" + data.student
+                        return '<input type="number" value="' + data.june + '" class="firstterm junebox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "july_" + data.student
+                        return '<input type="number" value="' + data.july + '" class="firstterm julybox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "aug_" + data.student
+                        return '<input type="number" value="' + data.august + '" class="firstterm augbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "sep_" + data.student
+                        return '<input type="number" value="' + data.september + '" class="firstterm sepbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "oct_" + data.student
+                        return '<input type="number" value="' + data.october + '" class="firstterm octbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "totali_" + data.student
+                        return '<input disabled type="number" value="' + data.midtotal + '" class="totali total numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "nov_" + data.student
+                        return '<input type="number" value="' + data.november + '" class="secondterm novbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "dec_" + data.student
+                        return '<input type="number" value="' + data.december + '" class="secondterm decbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "jan_" + data.student
+                        return '<input type="number" value="' + data.january + '" class="secondterm janbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "feb_" + data.student
+                        return '<input type="number" value="' + data.february + '" class="secondterm febbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "march_" + data.student
+                        return '<input type="number" value="' + data.march + '" class="secondterm marchbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "april_" + data.student
+                        return '<input type="number" value="' + data.april + '" class="secondterm aprilbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "may_" + data.student
+                        return '<input type="number" value="' + data.may + '" class="secondterm maybox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "totalii_" + data.student
+                        return '<input disabled type="number" value="' + data.endtotal + '" class="totalii total numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var controlid = "grandtotal_" + data.student
+                        return '<input disabled type="number" value="' + data.grandtotal + '" class="grandtotal numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblStandards').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+        jQuery("#tblStandards_length").append("<input onclick='saveAttendances()' style='margin-left:10px;width:180px;margin-bottom:5px;' class='fw-btn-fill bg-blue-dark' type='button' value='Save Attendances'></input>");
+    });
+
+
+    function totalICaluclation(id)
+    {
+        var marks = 0;
+
+        if(jQuery("#june_" + id).val() != "" && jQuery("#june_" + id).val() != undefined &&
+        parseInt(jQuery("#june_" + id).val()) > 0)
+        {
+           marks = marks + parseInt(jQuery("#june_" + id).val());
+        }
+
+        if(jQuery("#july_" + id).val() != "" && jQuery("#july_" + id).val() != undefined &&
+        parseInt(jQuery("#july_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#july_" + id).val());
+        }
+
+        if(jQuery("#aug_" + id).val() != "" && jQuery("#aug_" + id).val() != undefined &&
+        parseInt(jQuery("#aug_" + id).val()) > 0)
+        {
+            marks = marks + parseInt(jQuery("#aug_" + id).val());
+        }
+
+        if(jQuery("#sep_" + id).val() != "" && jQuery("#sep_" + id).val() != undefined &&
+        parseInt(jQuery("#sep_" + id).val()) > 0)
+        {
+            marks = marks + parseInt(jQuery("#sep_" + id).val());
+        }
+
+        if(jQuery("#oct_" + id).val() != "" && jQuery("#oct_" + id).val() != undefined &&
+        parseInt(jQuery("#oct_" + id).val()) > 0)
+        {
+            marks = marks + parseInt(jQuery("#oct_" + id).val());
+        }
+        jQuery("#totali_" + id).val(parseInt(marks));
+        totalCaluclation(id);
+    }
+
+     function totalIICaluclation(id)
+    {
+        var marks = 0;
+        if(jQuery("#nov_" + id).val() != "" && jQuery("#nov_" + id).val() != undefined &&
+        parseInt(jQuery("#nov_" + id).val()) > 0)
+        {
+            marks = marks + parseInt(jQuery("#nov_" + id).val());
+        }
+
+        if(jQuery("#dec_" + id).val() != "" && jQuery("#dec_" + id).val() != undefined &&
+        parseInt(jQuery("#dec_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#dec_" + id).val());
+        }
+
+        if(jQuery("#jan_" + id).val() != "" && jQuery("#jan_" + id).val() != undefined &&
+        parseInt(jQuery("#jan_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#jan_" + id).val());
+        }
+
+        if(jQuery("#feb_" + id).val() != "" && jQuery("#feb_" + id).val() != undefined &&
+        parseInt(jQuery("#feb_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#feb_" + id).val());
+        }
+
+        if(jQuery("#march_" + id).val() != "" && jQuery("#march_" + id).val() != undefined &&
+        parseInt(jQuery("#march_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#march_" + id).val());
+        }
+
+        if(jQuery("#april_" + id).val() != "" && jQuery("#april_" + id).val() != undefined &&
+        parseInt(jQuery("#april_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#april_" + id).val());
+        }
+
+        if(jQuery("#may_" + id).val() != "" && jQuery("#may_" + id).val() != undefined &&
+        parseInt(jQuery("#may_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#may_" + id).val());
+        }
+
+        jQuery("#totalii_" + id).val(parseInt(marks));
+        totalCaluclation(id);
+    }
+
+    function totalCaluclation(id)
+    {
+        var marks = 0;
+        if(jQuery("#totali_" + id).val() != "" && jQuery("#totali_" + id).val() != undefined &&
+        parseInt(jQuery("#totali_" + id).val()) > 0)
+        {
+            marks = marks + parseInt(jQuery("#totali_" + id).val());
+        }
+        if(jQuery("#totalii_" + id).val() != "" && jQuery("#totalii_" + id).val() != undefined &&
+        parseInt(jQuery("#totalii_" + id).val()) > 0)
+        {
+        marks = marks + parseInt(jQuery("#totalii_" + id).val());
+        }
+        jQuery("#grandtotal_" + id).val(parseInt(marks));
+    }
+    
+
+    function saveAttendances() {
+        var attendances = [];
+            jQuery.each(jQuery('.grandtotal'), function (i, p)
+        {
+            var model = {};
+            var studentid = this.id.split('_')[1];
+            if(studentid != "" && studentid != undefined && parseInt(studentid) > 0)
+            {
+                model.student = studentid;
+                model.june = jQuery("#june_" + studentid).val();
+                model.july = jQuery("#july_" + studentid).val();
+                model.august = jQuery("#aug_" + studentid).val();
+                    model.september = jQuery("#sep_" + studentid).val();
+                    model.october = jQuery("#oct_" + studentid).val();
+                    model.midtotal = jQuery("#totali_" + studentid).val();
+
+                    model.november = jQuery("#nov_" + studentid).val();
+                    model.december = jQuery("#dec_" + studentid).val();
+                    model.january = jQuery("#jan_" + studentid).val();
+                    model.february = jQuery("#feb_" + studentid).val();
+                    model.march = jQuery("#march_" + studentid).val();
+                    model.april = jQuery("#april_" + studentid).val();
+                    model.may = jQuery("#may_" + studentid).val();
+                    model.endtotal = jQuery("#totalii_" + studentid).val();
+                    model.grandtotal = jQuery("#grandtotal_" + studentid).val();
+                attendances.push(model);
+                console.log(model);
+            }
+        });
+
+        jQuery.post("/marksheetattendance/saveattendances",
+            {
+                model : attendances,
+                Standard : jQuery("#txtStandards").val(),
+                Division : jQuery("#txtDivisions").val(),
+            }, function (result)
+            {
+                if (result.status == "success")
+                {
+                    jQuery("#promotion-success-message").html("Marks updated successfully.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else if (result.status == "nodata") {
+                    jQuery("#searcherrormessage").html("No students for update.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                else if (result.status == "validation") {
+                    jQuery("#searcherrormessage").html("Some of the validation failed, please contact administrator.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                else {
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                Search();
+            });
+    }
+
+    var searchModel = {};
+
+    function InitSearchModel() {
+        searchModel.standard = jQuery("#txtStandards").val();
+        searchModel.division = jQuery("#txtDivisions").val();
+    }
+
+    function Search() 
+    {
+        InitSearchModel();
+        jQuery("#tblStandards").DataTable().draw();
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+    function Reset() 
+    {
+        jQuery("#txtStandards").prop('selectedIndex', 0);
+        jQuery("#txtStandards").trigger('change');
+        Search();
+    }
+
+    jQuery("#txtStandards").on("change", function () {
+        Search();
+    });
+
+    jQuery("#txtDivisions").on("change", function () {
+        Search();
+    });
+
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+
+    .numberonlybox {
+        width: 55px;
+        height: 25px !important;
+    }
+
+    .dataTables_wrapper .table thead tr th {
+        font-size: small;
+    }
+
+    .dataTables_wrapper .table tbody tr td {
+        font-size: small;
+    }
+</style>

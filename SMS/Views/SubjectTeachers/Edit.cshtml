@@ -1,0 +1,93 @@
+﻿@model SubjectTeacherDetailViewModel
+
+@{
+    ViewData["Title"] = "Edit Subject Teacher";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Subject Teachers</h3>
+    <ul>
+        <li>
+            <a href="/subjectteachers/all">All Subject Teachers</a>
+        </li>
+        <li>Edit Subject Teacher</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Edit Subject Teacher</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("edit", "subjectteachers", FormMethod.Post, new { @id = "editform" }))
+        {
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.isactive)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"),"Select Division" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.subjectname, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.subjectname, new SelectList(Model.subjectnames, "Value", "Name"),"Select Subject" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.subjectname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.teachername, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.teachername, new SelectList(Model.teachernames, "Value", "Name"),"Select Teacher" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.teachername,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    @Html.ActionLink("Cancel","all","subjectteachers",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+
+</script>

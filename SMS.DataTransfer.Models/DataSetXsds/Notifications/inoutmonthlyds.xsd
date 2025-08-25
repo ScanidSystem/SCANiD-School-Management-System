@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="inoutmonthlyds" targetNamespace="http://tempuri.org/inoutmonthlyds.xsd" xmlns:mstns="http://tempuri.org/inoutmonthlyds.xsd" xmlns="http://tempuri.org/inoutmonthlyds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="inoutmonthlyds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="inoutmonthlyds" msprop:Generator_UserDSName="inoutmonthlyds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="inoutmonthly" msprop:Generator_TableClassName="inoutmonthlyDataTable" msprop:Generator_TableVarName="tableinoutmonthly" msprop:Generator_TablePropName="inoutmonthly" msprop:Generator_RowDeletingName="inoutmonthlyRowDeleting" msprop:Generator_RowChangingName="inoutmonthlyRowChanging" msprop:Generator_RowEvHandlerName="inoutmonthlyRowChangeEventHandler" msprop:Generator_RowDeletedName="inoutmonthlyRowDeleted" msprop:Generator_UserTableName="inoutmonthly" msprop:Generator_RowChangedName="inoutmonthlyRowChanged" msprop:Generator_RowEvArgName="inoutmonthlyRowChangeEvent" msprop:Generator_RowClassName="inoutmonthlyRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="month" msprop:Generator_ColumnVarNameInTable="columnmonth" msprop:Generator_ColumnPropNameInRow="month" msprop:Generator_ColumnPropNameInTable="monthColumn" msprop:Generator_UserColumnName="month" type="xs:string" minOccurs="0" />
+              <xs:element name="shiftname" msprop:Generator_ColumnVarNameInTable="columnshiftname" msprop:Generator_ColumnPropNameInRow="shiftname" msprop:Generator_ColumnPropNameInTable="shiftnameColumn" msprop:Generator_UserColumnName="shiftname" type="xs:string" minOccurs="0" />
+              <xs:element name="insmscount" msprop:Generator_ColumnVarNameInTable="columninsmscount" msprop:Generator_ColumnPropNameInRow="insmscount" msprop:Generator_ColumnPropNameInTable="insmscountColumn" msprop:Generator_UserColumnName="insmscount" type="xs:string" minOccurs="0" />
+              <xs:element name="outsmscount" msprop:Generator_ColumnVarNameInTable="columnoutsmscount" msprop:Generator_ColumnPropNameInRow="outsmscount" msprop:Generator_ColumnPropNameInTable="outsmscountColumn" msprop:Generator_UserColumnName="outsmscount" type="xs:string" minOccurs="0" />
+              <xs:element name="schoolname" msprop:Generator_ColumnVarNameInTable="columnschoolname" msprop:Generator_ColumnPropNameInRow="schoolname" msprop:Generator_ColumnPropNameInTable="schoolnameColumn" msprop:Generator_UserColumnName="schoolname" type="xs:string" minOccurs="0" />
+              <xs:element name="address" msprop:Generator_ColumnVarNameInTable="columnaddress" msprop:Generator_ColumnPropNameInRow="address" msprop:Generator_ColumnPropNameInTable="addressColumn" msprop:Generator_UserColumnName="address" type="xs:string" minOccurs="0" />
+              <xs:element name="logo" msprop:Generator_ColumnVarNameInTable="columnlogo" msprop:Generator_ColumnPropNameInRow="logo" msprop:Generator_ColumnPropNameInTable="logoColumn" msprop:Generator_UserColumnName="logo" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

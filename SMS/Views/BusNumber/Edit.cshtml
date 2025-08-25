@@ -1,0 +1,68 @@
+﻿@model BusNumberViewModel
+
+@{
+    ViewData["Title"] = "Edit Bus Number";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Bus Group</h3>
+    <ul>
+        <li>
+            <a href="/busnumber/all">All Bus Numbers</a>
+        </li>
+        <li>Edit Bus Number</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Edit Bus Number Record</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("edit", "busnumber", FormMethod.Post, new { @id = "editform" }))
+        {
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.isactive)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.busnumber, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.busnumber, new{ @class="form-control", maxlength="10", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.busnumber,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.description, new { @class="" })
+                            @Html.TextBoxFor(m => m.description, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.description,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    @Html.ActionLink("Cancel","all","busnumber",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+</script>

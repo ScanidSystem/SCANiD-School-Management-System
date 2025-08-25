@@ -1,0 +1,193 @@
+﻿@model ShiftViewModel
+
+@{
+    ViewData["Title"] = "New Shift";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Shifts</h3>
+    <ul>
+        <li>
+            <a href="/shifts/all">All Shifts</a>
+        </li>
+        <li>New Shift</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Create Shift Record</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("Create", "Shifts", FormMethod.Post, new { }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.shiftname, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.shiftname, new{ @class="form-control", maxlength="40", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.shiftname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.starttime, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.starttime, new{ @class="form-control", maxlength="40", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.starttime,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.endtime, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.endtime, new{ @class="form-control", maxlength="40", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.endtime,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.graceintime, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.graceintime, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.graceintime,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.spanintime, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.spanintime, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.spanintime,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.lunchstart, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.lunchstart, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.lunchstart,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.lunchend, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.lunchend, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.lunchend,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.isoutpunch, new { @class="" })
+                            @Html.DropDownListFor(m => m.isoutpunch, new SelectList(Model.outpunchs, "Value", "Name"),"Select Out Punch" , new{ @class="form-control", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.isoutpunch,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.description, new { @class="" })
+                            @Html.TextBoxFor(m => m.description, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.description,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+       
+        $('#starttime').datetimepicker({
+            useCurrent: false,
+            format: "HH:mm", 
+            icons: {
+                time: "fa fa-clock-o",
+                date: "fa fa-calendar",
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down",
+                previous: "fa fa-chevron-left",
+                next: "fa fa-chevron-right",
+                today: "fa fa-clock-o",
+                clear: "fa fa-trash-o"
+            }
+        }).on('dp.show', function () {
+        });
+
+        $('#endtime').datetimepicker({
+            useCurrent: false,
+            format: "HH:mm",
+            icons: {
+                time: "fa fa-clock-o",
+                date: "fa fa-calendar",
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down",
+                previous: "fa fa-chevron-left",
+                next: "fa fa-chevron-right",
+                today: "fa fa-clock-o",
+                clear: "fa fa-trash-o"
+            }
+        }).on('dp.show', function () {
+        });
+
+        $('#graceintime').datetimepicker({
+            useCurrent: false,
+            format: "HH:mm",
+            icons: {
+                time: "fa fa-clock-o",
+                date: "fa fa-calendar",
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down",
+                previous: "fa fa-chevron-left",
+                next: "fa fa-chevron-right",
+                today: "fa fa-clock-o",
+                clear: "fa fa-trash-o"
+            }
+        }).on('dp.show', function () {
+        });
+
+        $('#spanintime').datetimepicker({
+            useCurrent: false,
+            format: "HH:mm",
+            icons: {
+                time: "fa fa-clock-o",
+                date: "fa fa-calendar",
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down",
+                previous: "fa fa-chevron-left",
+                next: "fa fa-chevron-right",
+                today: "fa fa-clock-o",
+                clear: "fa fa-trash-o"
+            }
+        }).on('dp.show', function () {
+        });
+
+        $('#lunchstart').datetimepicker({
+            useCurrent: false,
+            format: "HH:mm",
+            icons: {
+                time: "fa fa-clock-o",
+                date: "fa fa-calendar",
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down",
+                previous: "fa fa-chevron-left",
+                next: "fa fa-chevron-right",
+                today: "fa fa-clock-o",
+                clear: "fa fa-trash-o"
+            }
+        }).on('dp.show', function () {
+        });
+
+        $('#lunchend').datetimepicker({
+            useCurrent: false,
+            format: "HH:mm",
+            icons: {
+                time: "fa fa-clock-o",
+                date: "fa fa-calendar",
+                up: "fa fa-arrow-up",
+                down: "fa fa-arrow-down",
+                previous: "fa fa-chevron-left",
+                next: "fa fa-chevron-right",
+                today: "fa fa-clock-o",
+                clear: "fa fa-trash-o"
+            }
+        }).on('dp.show', function () {
+        });
+    });
+</script>

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="EGradeds" targetNamespace="http://tempuri.org/EGradeds.xsd" xmlns:mstns="http://tempuri.org/EGradeds.xsd" xmlns="http://tempuri.org/EGradeds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="EGradeds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="EGradeds" msprop:Generator_UserDSName="EGradeds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="egrade" msprop:Generator_TableClassName="egradeDataTable" msprop:Generator_TableVarName="tableegrade" msprop:Generator_TablePropName="egrade" msprop:Generator_RowDeletingName="egradeRowDeleting" msprop:Generator_RowChangingName="egradeRowChanging" msprop:Generator_RowEvHandlerName="egradeRowChangeEventHandler" msprop:Generator_RowDeletedName="egradeRowDeleted" msprop:Generator_UserTableName="egrade" msprop:Generator_RowChangedName="egradeRowChanged" msprop:Generator_RowEvArgName="egradeRowChangeEvent" msprop:Generator_RowClassName="egradeRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="rollno" msprop:Generator_ColumnVarNameInTable="columnrollno" msprop:Generator_ColumnPropNameInRow="rollno" msprop:Generator_ColumnPropNameInTable="rollnoColumn" msprop:Generator_UserColumnName="rollno" type="xs:string" minOccurs="0" />
+              <xs:element name="grno" msprop:Generator_ColumnVarNameInTable="columngrno" msprop:Generator_ColumnPropNameInRow="grno" msprop:Generator_ColumnPropNameInTable="grnoColumn" msprop:Generator_UserColumnName="grno" type="xs:string" minOccurs="0" />
+              <xs:element name="studentname" msprop:Generator_ColumnVarNameInTable="columnstudentname" msprop:Generator_ColumnPropNameInRow="studentname" msprop:Generator_ColumnPropNameInTable="studentnameColumn" msprop:Generator_UserColumnName="studentname" type="xs:string" minOccurs="0" />
+              <xs:element name="std" msprop:Generator_ColumnVarNameInTable="columnstd" msprop:Generator_ColumnPropNameInRow="std" msprop:Generator_ColumnPropNameInTable="stdColumn" msprop:Generator_UserColumnName="std" type="xs:string" minOccurs="0" />
+              <xs:element name="div" msprop:Generator_ColumnVarNameInTable="columndiv" msprop:Generator_ColumnPropNameInRow="div" msprop:Generator_ColumnPropNameInTable="divColumn" msprop:Generator_UserColumnName="div" type="xs:string" minOccurs="0" />
+              <xs:element name="examname" msprop:Generator_ColumnVarNameInTable="columnexamname" msprop:Generator_ColumnPropNameInRow="examname" msprop:Generator_ColumnPropNameInTable="examnameColumn" msprop:Generator_UserColumnName="examname" type="xs:string" minOccurs="0" />
+              <xs:element name="subject" msprop:Generator_ColumnVarNameInTable="columnsubject" msprop:Generator_ColumnPropNameInRow="subject" msprop:Generator_ColumnPropNameInTable="subjectColumn" msprop:Generator_UserColumnName="subject" type="xs:string" minOccurs="0" />
+              <xs:element name="formative" msprop:Generator_ColumnVarNameInTable="columnformative" msprop:Generator_ColumnPropNameInRow="formative" msprop:Generator_ColumnPropNameInTable="formativeColumn" msprop:Generator_UserColumnName="formative" type="xs:string" minOccurs="0" />
+              <xs:element name="summative" msprop:Generator_ColumnVarNameInTable="columnsummative" msprop:Generator_ColumnPropNameInRow="summative" msprop:Generator_ColumnPropNameInTable="summativeColumn" msprop:Generator_UserColumnName="summative" type="xs:string" minOccurs="0" />
+              <xs:element name="Totalmarks" msprop:Generator_ColumnVarNameInTable="columnTotalmarks" msprop:Generator_ColumnPropNameInRow="Totalmarks" msprop:Generator_ColumnPropNameInTable="TotalmarksColumn" msprop:Generator_UserColumnName="Totalmarks" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

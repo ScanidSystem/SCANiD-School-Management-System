@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="consolidatedstaff" targetNamespace="http://tempuri.org/consolidatedstaff.xsd" xmlns:mstns="http://tempuri.org/consolidatedstaff.xsd" xmlns="http://tempuri.org/consolidatedstaff.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="consolidatedstaff" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="consolidatedstaff" msprop:Generator_UserDSName="consolidatedstaff">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DataTable1" msprop:Generator_TableClassName="DataTable1DataTable" msprop:Generator_TableVarName="tableDataTable1" msprop:Generator_TablePropName="DataTable1" msprop:Generator_RowDeletingName="DataTable1RowDeleting" msprop:Generator_RowChangingName="DataTable1RowChanging" msprop:Generator_RowEvHandlerName="DataTable1RowChangeEventHandler" msprop:Generator_RowDeletedName="DataTable1RowDeleted" msprop:Generator_UserTableName="DataTable1" msprop:Generator_RowChangedName="DataTable1RowChanged" msprop:Generator_RowEvArgName="DataTable1RowChangeEvent" msprop:Generator_RowClassName="DataTable1Row">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Shiftname" msprop:Generator_ColumnVarNameInTable="columnShiftname" msprop:Generator_ColumnPropNameInRow="Shiftname" msprop:Generator_ColumnPropNameInTable="ShiftnameColumn" msprop:Generator_UserColumnName="Shiftname" type="xs:string" minOccurs="0" />
+              <xs:element name="Staffname" msprop:Generator_ColumnVarNameInTable="columnStaffname" msprop:Generator_ColumnPropNameInRow="Staffname" msprop:Generator_ColumnPropNameInTable="StaffnameColumn" msprop:Generator_UserColumnName="Staffname" type="xs:string" minOccurs="0" />
+              <xs:element name="Cardid" msprop:Generator_ColumnVarNameInTable="columnCardid" msprop:Generator_ColumnPropNameInRow="Cardid" msprop:Generator_ColumnPropNameInTable="CardidColumn" msprop:Generator_UserColumnName="Cardid" type="xs:string" minOccurs="0" />
+              <xs:element name="Month" msprop:Generator_ColumnVarNameInTable="columnMonth" msprop:Generator_ColumnPropNameInRow="Month" msprop:Generator_ColumnPropNameInTable="MonthColumn" msprop:Generator_UserColumnName="Month" type="xs:string" minOccurs="0" />
+              <xs:element name="Workingday" msprop:Generator_ColumnVarNameInTable="columnWorkingday" msprop:Generator_ColumnPropNameInRow="Workingday" msprop:Generator_ColumnPropNameInTable="WorkingdayColumn" msprop:Generator_UserColumnName="Workingday" type="xs:string" minOccurs="0" />
+              <xs:element name="absent" msprop:Generator_ColumnVarNameInTable="columnabsent" msprop:Generator_ColumnPropNameInRow="absent" msprop:Generator_ColumnPropNameInTable="absentColumn" msprop:Generator_UserColumnName="absent" type="xs:string" minOccurs="0" />
+              <xs:element name="latedays" msprop:Generator_ColumnVarNameInTable="columnlatedays" msprop:Generator_ColumnPropNameInRow="latedays" msprop:Generator_ColumnPropNameInTable="latedaysColumn" msprop:Generator_UserColumnName="latedays" type="xs:string" minOccurs="0" />
+              <xs:element name="calculatedabsent" msprop:Generator_ColumnVarNameInTable="columncalculatedabsent" msprop:Generator_ColumnPropNameInRow="calculatedabsent" msprop:Generator_ColumnPropNameInTable="calculatedabsentColumn" msprop:Generator_UserColumnName="calculatedabsent" type="xs:string" minOccurs="0" />
+              <xs:element name="earneddays" msprop:Generator_ColumnVarNameInTable="columnearneddays" msprop:Generator_ColumnPropNameInRow="earneddays" msprop:Generator_ColumnPropNameInTable="earneddaysColumn" msprop:Generator_UserColumnName="earneddays" type="xs:string" minOccurs="0" />
+              <xs:element name="schoolname" msprop:Generator_ColumnVarNameInTable="columnschoolname" msprop:Generator_ColumnPropNameInRow="schoolname" msprop:Generator_ColumnPropNameInTable="schoolnameColumn" msprop:Generator_UserColumnName="schoolname" type="xs:string" minOccurs="0" />
+              <xs:element name="address" msprop:Generator_ColumnVarNameInTable="columnaddress" msprop:Generator_ColumnPropNameInRow="address" msprop:Generator_ColumnPropNameInTable="addressColumn" msprop:Generator_UserColumnName="address" type="xs:string" minOccurs="0" />
+              <xs:element name="logopath" msprop:Generator_ColumnVarNameInTable="columnlogopath" msprop:Generator_ColumnPropNameInRow="logopath" msprop:Generator_ColumnPropNameInTable="logopathColumn" msprop:Generator_UserColumnName="logopath" type="xs:string" minOccurs="0" />
+              <xs:element name="fromdate" msprop:Generator_ColumnVarNameInTable="columnfromdate" msprop:Generator_ColumnPropNameInRow="fromdate" msprop:Generator_ColumnPropNameInTable="fromdateColumn" msprop:Generator_UserColumnName="fromdate" type="xs:string" minOccurs="0" />
+              <xs:element name="todate" msprop:Generator_ColumnVarNameInTable="columntodate" msprop:Generator_ColumnPropNameInRow="todate" msprop:Generator_ColumnPropNameInTable="todateColumn" msprop:Generator_UserColumnName="todate" type="xs:string" minOccurs="0" />
+              <xs:element name="present" msprop:Generator_ColumnVarNameInTable="columnpresent" msprop:Generator_ColumnPropNameInRow="present" msprop:Generator_ColumnPropNameInTable="presentColumn" msprop:Generator_UserColumnName="present" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,648 @@
+﻿@{
+    ViewData["Title"] = "Student Promotion";
+}
+
+ <!-- GR Confirmation Modal -->
+    <div class="modal fade" id="gr-confirmation-modal" tabindex="-1" role="dialog"
+         aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                        <div class="item-icon error">
+                            <i class="fas fa-exclamation"></i>
+                        </div>
+                        <h3 class="item-title">Do you want to Generate new Gr No. for students ?</h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin" onclick="GenerateGRRequest()">Yes</button>
+                    <button type="button" class="footer-btn bg-dark-low"
+                            data-dismiss="modal">
+                        No
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promote Confirmation Modal -->
+    <div class="modal fade" id="promote-confirmation-modal" tabindex="-1" role="dialog"
+         aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                        <div class="item-icon error">
+                            <i class="fas fa-exclamation"></i>
+                        </div>
+                        <h3 class="item-title">Do you want to promote all the selected students ?</h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin" onclick="SavePromotionRequest()">Yes</button>
+                    <button type="button" class="footer-btn bg-dark-low"
+                            data-dismiss="modal">
+                        No
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                        <div class="item-icon error">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="item-title" id="searcherrormessage"></h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin"
+                            data-dismiss="modal">
+                        Okay
+                    </button>
+                </div>
+            </div>
+        </div>
+  </div>
+
+  <div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                            <div class="item-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        <h3 class="item-title" id="promotion-success-message"></h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin"
+                            data-dismiss="modal">
+                        Okay
+                    </button>
+                </div>
+            </div>
+        </div>
+  </div>
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Student Promotion</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Student Promotion</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <form class="mg-b-20">
+            <div class="heading-layout1">
+                <div class="item-title">
+                    <h3 class="requiredlabel">Previous Academic Year</h3>
+                </div>
+            </div>
+            <div class="row gutters-8">
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @Html.DropDownList("txtAcademicYear",new SelectList(ViewBag.AcademicYears, "Value", "Name"),"-- ACADEMIC YEAR --",new{  id="txtAcademicYear", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @Html.DropDownList("txtSection",new SelectList(ViewBag.Sections, "Value", "Name"),"-- SCHOOL SECTION --",new{  id="txtSection", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @Html.DropDownList("txtStandard",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SCHOOL STANDARD --",new{  id="txtStandard", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @Html.DropDownList("txtDivision",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SCHOOL DIVISION --",new{  id="txtDivision", @class="select2" })
+                </div>
+            </div>
+            <div class="heading-layout1" style="margin-top:10px;">
+                    <div class="item-title">
+                        <h3 class="requiredlabel">New Academic Year</h3>
+                    </div>
+            </div>
+            <div class="row gutters-8">
+                <div class="col-4-xxxl col-xl-4 col-lg-4 col-12 form-group">
+                    @Html.DropDownList("txtPromotedAcademicYear",new SelectList(ViewBag.AcademicYears, "Value", "Name"),"-- PROMOTED YEAR --",new{  id="txtPromotedAcademicYear", @class="select2" })
+                </div>
+                <div class="col-4-xxxl col-xl-4 col-lg-4 col-12 form-group">
+                    @Html.DropDownList("txtPromotedSection",new SelectList(ViewBag.Sections, "Value", "Name"),"-- PROMOTED SECTION --",new{  id="txtPromotedSection", @class="select2" })
+                </div>
+                <div class="col-4-xxxl col-xl-4 col-lg-4 col-12 form-group">
+                    @Html.DropDownList("txtPromotedStd",new SelectList(ViewBag.PromotedStandards, "Value", "Name"),"-- PROMOTED STANDARD --",new{  id="txtPromotedStd", @class="select2" })
+                </div>
+                
+             </div>
+             <div class="row gutters-8" style="margin-top:10px;">
+                <div class="col-9-xxxl col-xl-18 col-lg-27 col-12 form-group">
+                    <div id="lockmessage" style="color:white;display:none;font-weight:bold;background-color:red;padding:7px;text-align:center;">
+                        All controls are locked with current search filters. To startover or change search filter reset the search.
+                    </div>
+                </div>
+                <div class="col-2-xxxl col-xl-4 col-lg-6 col-12 form-group">
+                    <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SHOW DATA</button>
+                </div>
+                <div class="col-1-xxxl col-xl-2 col-lg-6 col-12 form-group">
+                    <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+                </div>
+             </div>
+             <div class="heading-layout1" style="margin-top:10px;">
+                    <div class="item-title">
+                        <h3 class="requiredlabel">Promote Students</h3>
+                    </div>
+             </div>
+             <div class="row gutters-8">
+                    <div class="col-3-xxxl col-xl-6 col-lg-12 col-12 form-group">
+                        @Html.TextBox("txtRemark","",new{  id="txtRemark", @class="form-control", @placeholder="Message / Remark" })
+                    </div>
+                    <div class="col-3-xxxl col-xl-6 col-lg-12 col-12 form-group" style="margin-top:10px;text-align:center">
+                       <label style="">
+                           <input style="width:22px;height:22px;margin-top:3px;" type="checkbox" id="enablegrcheckbox" name="enablegrcheckbox" class="enablegrcheckbox"/>
+                           &nbsp;
+                           <span style="vertical-align:top;"><b>Enable Generate GR No.</b></span>
+                       </label>
+
+                    </div>
+                    <div class="col-3-xxxl col-xl-6 col-lg-12 col-12 form-group">
+                         <button disabled="disabled" id="btnGenerateGR" type="button" class="fw-btn-fill" onclick="GenerateGRS()">Genarate New GR NO</button>
+                    </div>
+                    <div class="col-3-xxxl col-xl-6 col-lg-12 col-12 form-group">
+                         <button id="btnPromotion" type="button" class="fw-btn-fill gradient-pastel-green" onclick="SavePromotion()">Save Promotion</button>
+                    </div>
+             </div>
+        </form>
+       
+        <div class="table-responsive">
+            <table id="tblPromotedStudents" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectallcheckbox" name="selectallcheckbox" class="promotionallcheckbox"/></th>
+                        <th>ROLL NO</th>
+                        <th>STANDARD</th>
+                        <th>DIV</th>
+                        <th>GR NO</th>
+                        <th>STUDENT NAME</th>
+                        <th>PR0MOTED STD</th>
+                        <th>PR0MOTED GR</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+ </div>
+<!-- Student Table Area End Here -->
+
+<script>
+
+    function GenerateGRS()
+    {
+        var table = jQuery('#tblPromotedStudents').DataTable();
+        if (!table.data().count())
+        {
+            jQuery("#searcherrormessage").html("There are no student records to generate grno.");
+            jQuery("#search-error-modal").modal('show');    
+        }
+        else 
+        {
+            jQuery("#gr-confirmation-modal").modal('show'); 
+        }
+    }
+
+    function GenerateGRRequest()
+    {
+            jQuery("#gr-confirmation-modal").modal('hide'); 
+            InitSearchModel(true);
+            jQuery("#tblPromotedStudents").DataTable().draw();
+            jQuery("#promotion-success-message").html("Gr No's generated successfully.");
+            jQuery("#promotion-success-modal").modal('show'); 
+    }
+
+    var selectedStudents = "";
+    function SavePromotion()
+    {
+        selectedStudents = "";
+        jQuery.each(jQuery('.promotioncheckbox'), function (i, p)
+            {
+                if(this.checked)
+                {
+                    if (selectedStudents == "" || selectedStudents == undefined)
+                    {
+                        selectedStudents = p.id;
+                    }
+                    else 
+                    {
+                        selectedStudents = selectedStudents + "," + p.id;
+                    }
+                }
+            });
+        if (selectedStudents == "" || selectedStudents == undefined)
+        {
+            jQuery("#searcherrormessage").html("No student records are selected to promote.");
+            jQuery("#search-error-modal").modal('show');    
+        }
+        else 
+        {
+            jQuery("#promote-confirmation-modal").modal('show'); 
+        }
+    }
+
+    function SavePromotionRequest()
+    {
+            jQuery("#promote-confirmation-modal").modal('hide');
+            // Save Promotion
+            jQuery("#loaderModelContent").html("Please wait while we are processing promotion requests for the selected students.")
+            jQuery("#loader-modal").modal('show');
+            var promotion = {};
+            promotion.academicyear  = jQuery('#txtAcademicYear').val();
+            promotion.section  = jQuery('#txtSection').val();
+            promotion.standard  = jQuery('#txtStandard').val();
+            promotion.division  = jQuery('#txtDivision').val();
+            promotion.promotedacademicyear  = jQuery('#txtPromotedAcademicYear').val();
+            promotion.promotedsection  = jQuery('#txtPromotedSection').val();
+            promotion.promotedstd  = jQuery('#txtPromotedStd').val();
+            promotion.students  = selectedStudents;
+
+            jQuery.post("/PromoteStudent/ProcessPromotion", { 
+                                                        model : promotion
+                                                     }, function (result) 
+                {
+                    jQuery("#loader-modal").modal('hide');
+                    if (result == "success")
+                    {
+                         jQuery("#promotion-success-message").html("All selected students are promoted successfully.");
+                         jQuery("#promotion-success-modal").modal('show');
+                         Reset();
+                    }
+                    else 
+                    {
+                         jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                         jQuery("#search-error-modal").modal('show');
+                    }
+                });
+    }
+
+    $(document).ready(function () 
+    {
+        $.noConflict();
+
+       jQuery('.promotionallcheckbox').on('click', function(){
+           
+          jQuery('.promotioncheckbox').prop('checked', this.checked);
+       });
+
+       jQuery('.enablegrcheckbox').on('click', function()
+       {
+          if(this.checked)
+          {
+              jQuery("#btnGenerateGR").prop("disabled",false);
+              jQuery("#btnGenerateGR").addClass("shadow-violet-blue bg-violet-blue");
+          }
+          else
+          {
+              InitSearchModel(false); 
+              jQuery("#tblPromotedStudents").DataTable().draw(); 
+              jQuery("#btnGenerateGR").prop("disabled",true);
+              jQuery("#btnGenerateGR").removeClass("shadow-violet-blue bg-violet-blue");
+          }
+       });
+
+         jQuery("#txtSection").change(function ()
+         {
+            GetStandardsBySection();
+        });
+
+        jQuery("#txtStandard").change(function () {
+            GetDivisionByStandards();
+        });
+
+        jQuery("#txtPromotedSection").change(function ()
+         {
+            GetPromotedStandardsBySection();
+        });
+
+        jQuery("#tblPromotedStudents").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[1, "asc"]],
+            "lengthMenu": [[100], [100]],
+            "ajax": {
+                "url": "/PromoteStudent/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d, {
+                        "AcademicYear": searchModel.AcademicYear,
+                        "Section": searchModel.Section,
+                        "Standard": searchModel.Standard,
+                        "Division": searchModel.Division,
+                        "PromotedAcademicYear": searchModel.PromotedAcademicYear,
+                        "PromotedSection": searchModel.PromotedSection,
+                        "PromotedStd": searchModel.PromotedStd,
+                        "GenerateGr" : searchModel.GenerateGr
+                    });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    "targets": 0,
+                    "orderable": false
+                },
+                { 
+                    //"orderable": true, "targets": [0, 1]
+                }
+                ],
+            "columns": [
+                {
+                    "render": function (data, type, data, meta)
+                    {
+                        var link = data.studentid + "|" + data.grno + "|" + data.promotedgrno;
+                        return '<input type="checkbox" name="' + link + '" id="' + link + '" class="promotioncheckbox">';
+                    }
+                },
+                { "data": "rollno", "name": "rollno", "autoWidth": true },
+                { "data": "std", "name": "std", "autoWidth": true },
+                { "data": "div", "name": "div", "autoWidth": true },
+                { "data": "grno", "name": "grno", "autoWidth": true },
+                { "data": "studentname", "name": "studentname", "autoWidth": true },
+                { "data": "newstd", "name": "newstd", "autoWidth": true },
+                { "data": "promotedgrno", "name": "promotedgrno", "autoWidth": true },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblPromotedStudents').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+    });
+
+    var searchModel = {};
+
+    function InitSearchModel(generategr)
+    {
+        searchModel.AcademicYear = jQuery("#txtAcademicYear").val();
+        searchModel.Section = jQuery("#txtSection").val();
+        searchModel.Standard = jQuery("#txtStandard").val();
+        searchModel.Division = jQuery("#txtDivision").val();
+        searchModel.PromotedAcademicYear = jQuery("#txtPromotedAcademicYear").val();
+        searchModel.PromotedSection = jQuery("#txtPromotedSection").val();
+        searchModel.PromotedStd = jQuery("#txtPromotedStd").val();
+        searchModel.GenerateGr = generategr;
+    }
+
+    function Reset() 
+    {
+        jQuery("#txtAcademicYear").prop('selectedIndex', 0);
+        jQuery("#txtAcademicYear").trigger('change');
+
+        jQuery("#txtSection").prop('selectedIndex', 0);
+        jQuery("#txtSection").trigger('change');
+
+        jQuery("#txtStandard").prop('selectedIndex', 0);
+        jQuery("#txtStandard").trigger('change');
+
+        jQuery("#txtDivision").prop('selectedIndex', 0);
+        jQuery("#txtDivision").trigger('change');
+
+        jQuery("#txtPromotedAcademicYear").prop('selectedIndex', 0);
+        jQuery("#txtPromotedAcademicYear").trigger('change');
+
+        jQuery("#txtPromotedSection").prop('selectedIndex', 0);
+        jQuery("#txtPromotedSection").trigger('change');
+
+        jQuery("#txtPromotedStd").prop('selectedIndex', 0);
+        jQuery("#txtPromotedStd").trigger('change');
+        
+        jQuery("#lockmessage").hide();
+        
+        InitSearchModel(false);
+        EnableControls();
+        jQuery("#tblPromotedStudents").DataTable().draw();
+
+        jQuery('.promotionallcheckbox').prop("checked",false);
+        jQuery('.enablegrcheckbox').prop("checked",false);
+        jQuery("#btnGenerateGR").prop("disabled",true);
+        jQuery("#btnGenerateGR").removeClass("shadow-violet-blue bg-violet-blue");
+        jQuery("#txtRemark").val('');
+    }
+
+    function Search() 
+    {
+        if(ValidateSearchCriteria())
+        {
+            if(ValidateAcademicYears())
+            {
+                 jQuery.post("/PromoteStudent/CheckStandardMapping", { Standard: jQuery('#txtStandard').val(), PromotedStandard: jQuery('#txtPromotedStd').val() }, function (result) 
+                {
+                    if (result == "success")
+                    {
+                        jQuery("#lockmessage").show();
+                        DisbaleControls();
+                        InitSearchModel(false);
+                        jQuery("#tblPromotedStudents").DataTable().draw();
+                    }
+                    else 
+                    {
+                         jQuery("#searcherrormessage").html("Standard and Promoted Standard are not mapped. Please go to Student Promotion -> Standard Mappings and set the mapping for Standard and Promoted Standard.");
+                         jQuery("#search-error-modal").modal('show');
+                    }
+                });
+            }
+            else
+            {
+                jQuery("#lockmessage").hide();
+                jQuery(document).ready(function () 
+                 {
+                    jQuery("#searcherrormessage").html("Previous academic year and new academic year can't be same.");
+                    jQuery("#search-error-modal").modal('show');
+                });
+            }
+        }
+        else
+        {
+            jQuery("#lockmessage").hide();
+            jQuery(document).ready(function () 
+             {
+                jQuery("#searcherrormessage").html("All the fields in Previous Academic Year and New Academic Year sections are mandatory.");
+                jQuery("#search-error-modal").modal('show');
+            });
+        }
+    }
+     
+    function ValidateStandard()
+    {
+        jQuery.post("/PromoteStudent/CheckStandardMapping", { Standard: jQuery('#txtStandard').val(), PromotedStandard: jQuery('#txtPromotedStd').val() }, function (result) 
+        {
+            if (result.status == "success")
+            {
+                return true;
+            }
+            else 
+            {
+                return false;
+            }
+        });
+    }
+
+    function GetPromotedStandardsBySection()
+    {
+        jQuery('#txtPromotedStd').empty();
+        jQuery('#txtPromotedStd').append(jQuery('<option></option>').val("").html("-- PROMOTED STANDARD --"));
+        jQuery.post("/PromoteStudent/GetStandardsByPromotedSection", { PromotedSection : jQuery('#txtPromotedSection').val() }, function (result) 
+        {
+            jQuery.each(result, function (i, p)
+            {
+                jQuery('#txtPromotedStd').append(jQuery('<option></option>').val(p.name).html(p.value));
+            });
+        });
+    }
+
+    function GetStandardsBySection()
+    {
+        jQuery('#txtStandard').empty();
+        jQuery('#txtDivision').empty();
+        jQuery('#txtDivision').append(jQuery('<option></option>').val("").html("-- SCHOOL DIVISION --"));
+        jQuery('#txtStandard').append(jQuery('<option></option>').val("").html("-- SCHOOL STANDARD --"));
+        jQuery.post("/PromoteStudent/GetStandardsBySection", { Section : jQuery('#txtSection').val() }, function (result) 
+        {
+            jQuery.each(result, function (i, p)
+            {
+                jQuery('#txtStandard').append(jQuery('<option></option>').val(p.name).html(p.value));
+            });
+        });
+    }
+
+    function GetDivisionByStandards()
+    {
+        jQuery('#txtDivision').empty();
+        jQuery('#txtDivision').append(jQuery('<option></option>').val("").html("-- SCHOOL DIVISION --"));
+        jQuery.post("/PromoteStudent/GetDivisionByStandards", { Standard: jQuery('#txtStandard').val() }, function (result) 
+        {
+            jQuery.each(result, function (i, p)
+            {
+                jQuery('#txtDivision').append(jQuery('<option></option>').val(p.name).html(p.value));
+            });
+        });
+    }
+
+    function ValidateAcademicYears()
+    {
+        var isvalid = true;
+        if(jQuery("#txtAcademicYear").val() == jQuery("#txtPromotedAcademicYear").val())
+        {
+            isvalid = false;
+        }
+        return isvalid;
+    }
+
+    function DisbaleControls()
+    {
+        jQuery('#txtAcademicYear').prop("disabled", true);
+        jQuery('#txtSection').prop("disabled", true);
+        jQuery('#txtStandard').prop("disabled", true);
+        jQuery('#txtDivision').prop("disabled", true);
+        jQuery('#txtPromotedAcademicYear').prop("disabled", true);
+        jQuery('#txtPromotedSection').prop("disabled", true);
+        jQuery('#txtPromotedStd').prop("disabled", true);
+        // #eee
+    }
+
+    function EnableControls()
+    {
+        jQuery('#txtAcademicYear').prop("disabled", false);
+        jQuery('#txtAcademicYear').css("background-color", "black");
+        jQuery('#txtSection').prop("disabled", false);
+        jQuery('#txtStandard').prop("disabled", false);
+        jQuery('#txtDivision').prop("disabled", false);
+        jQuery('#txtPromotedAcademicYear').prop("disabled", false);
+        jQuery('#txtPromotedSection').prop("disabled", false);
+        jQuery('#txtPromotedStd').prop("disabled", false);
+    }
+
+    function ValidateSearchCriteria()
+    {
+        var isvalid = true;
+        if(jQuery("#txtAcademicYear").val() == "" || jQuery("#txtAcademicYear").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtSection").val() == "" || jQuery("#txtSection").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtStandard").val() == "" || jQuery("#txtStandard").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtDivision").val() == "" || jQuery("#txtDivision").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtPromotedAcademicYear").val() == "" || jQuery("#txtPromotedAcademicYear").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtPromotedSection").val() == "" || jQuery("#txtPromotedSection").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtPromotedStd").val() == "" || jQuery("#txtPromotedStd").val() == undefined)
+        {
+            isvalid = false;
+        }
+        return isvalid;
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>

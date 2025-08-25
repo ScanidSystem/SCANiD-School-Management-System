@@ -1,0 +1,100 @@
+﻿@model StudentGroupPresentViewModel
+@{
+    ViewData["Title"] = "Presentism Notification";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>
+        Presentism Notification
+    </h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>
+            Presentism Notification
+        </li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Presentism Notification</h3>
+            </div>
+        </div>
+
+        @using (Html.BeginForm("studentpresentism", "notification", FormMethod.Post, new { id = "PresentNotificationForm" }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @* @Html.LabelFor(m => m.shift, new { @class="requiredlabel" }) *@
+                            @Html.DropDownListFor(m => m.shift, new SelectList(Model.shifts, "Value", "Name"),"-- SELECT SHIFT --" , new{id="txtShift", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.shift,string.Empty,new{ @class="required" })
+                        </div>
+                        @* <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            <label>
+                                SMS Not Sent
+                                @Html.CheckBoxFor(m => m.smsnotsent,new{ style="width:30px !important", @class="form-control", autocomplete="off" })
+                            </label>
+                        </div> *@
+                    @* </div>
+                    <div class="row"> *@
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            <label style="display:flex">
+                                @Html.RadioButtonFor(m => m.punch, true,new{ style="margin-right:3px;height:20px;width:25px !important", @class="", autocomplete="off" })
+                                In Punch
+                            </label>
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            <label style="display:flex">
+                                @Html.RadioButtonFor(m => m.punch,false,new{ style="margin-right:3px;height:20px;width:25px !important", @class="", autocomplete="off" })
+                                Out Punch
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2 form-group mg-t-8">
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark">Send</button>
+                </div>
+                <div class="col-8 form-group mg-t-8">
+                </div>
+                <div class="col-2 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+<style>
+    input[type="text"]:disabled {
+        background-color: lightgray !important;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+
+
+    $("#txtTemplate").on("change", function () {
+        $("#txtMessage").text($("#txtTemplate option:selected").text());
+    });
+
+    $("#PresentNotificationForm").on("submit", function (e) {
+        if ($("#PresentNotificationForm").valid()) {
+            $("#loaderModelContent").html("Please wait sending notification(s).")
+            $("#loader-modal").modal('show');
+        }
+    });
+</script>

@@ -1,0 +1,63 @@
+﻿@model GradeViewModel
+
+@{
+    ViewData["Title"] = "New Grade";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Grades</h3>
+    <ul>
+        <li>
+            <a href="/grade/all">All Grades</a>
+        </li>
+        <li>New Grade</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Create Grade Record</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("create", "grade", FormMethod.Post, new { }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.grade, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.grade, new{ @class="form-control", maxlength="40", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.grade,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.description, new { @class="" })
+                            @Html.TextBoxFor(m => m.description, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.description,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+</script>

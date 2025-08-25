@@ -1,0 +1,176 @@
+﻿@{
+    ViewData["Title"] = "Fees Accounts All";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Fees Accounts</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Fees Accounts</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Fees Accounts Data</h3>
+            </div>
+            <div class="dropdown">
+                <div>
+                    <a href="/feesaccounts/create" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
+                </div>
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @Html.DropDownList("txtAccount",new SelectList(ViewBag.Masters, "Value", "Name"),"-- SELECT FEES ACCOUNT --",new{  id="txtAccount", @class="select2" })
+                </div>
+                <div class="col-1-xxxl col-xl-2 col-lg-3 col-12 form-group">
+                    <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
+                </div>
+                <div class="col-1-xxxl col-xl-1 col-lg-3 col-12 form-group">
+                    <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+                </div>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table id="tblAccounts" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>FEES ACCOUNT</th>
+                        <th>RECEIPT NAME</th>
+                        <th></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        $.noConflict();
+
+        jQuery("#tblAccounts").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[0, "desc"]],
+            "lengthMenu": [[10, 20, 50, 100], [10, 20, 50, 100]],
+            "ajax": {
+                "url": "/feesaccounts/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d, {
+                        "Account": searchModel.Account,
+                    });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                { "data": "accountname", "name": "accountname", "autoWidth": true },
+                { "data": "receiptname", "name": "receiptname", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        var links = "<div style='text-align:right'>";
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/feesaccounts/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + "</div>"
+                        return links
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblDivisions').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+    });
+
+    var deleteRow;
+    function ConfirmDelete(id) {
+        deleteRow = id;
+        jQuery("#delete-modal").modal('show');
+    }
+
+    function DeleteRecord() {
+        jQuery("#delete-modal").modal('hide');
+        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.FeesAccounts' }, function (result) {
+            console.log(result);
+            if (result == "success") {
+                jQuery("#delete-success-modal").modal('show');
+                Reset();
+            }
+            else {
+                jQuery("#delete-error-modal").modal('show');
+            }
+        });
+    }
+
+
+    function downloadExcel() {
+        jQuery("#loaderModelContent").html("Please wait downloading file.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/feesaccounts/ExportToExcel", { Options: "" }, function (result) {
+            console.log(result);
+            if (result.status == "success") {
+                location.href = '/feesaccounts/DownloadExcel?FileName=' + result.file;
+            }
+            else {
+                jQuery("#messageModel").modal('show');
+            }
+            jQuery("#loader-modal").modal('hide');
+        });
+    }
+
+    var searchModel = {};
+
+    function InitSearchModel() {
+        searchModel.Account = jQuery("#txtAccount").val();
+    }
+
+    function Search() {
+        InitSearchModel();
+        jQuery("#tblAccounts").DataTable().draw();
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+    function Reset() {
+        jQuery("#txtAccount").prop('selectedIndex', 0);
+        jQuery("#txtAccount").trigger('change');
+        Search();
+    }
+
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>

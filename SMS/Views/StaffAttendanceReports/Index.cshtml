@@ -1,0 +1,497 @@
+﻿@using SMS.Models.Lookups;
+@{
+    ViewData["Title"] = "Staff Attendance Reports";
+}
+
+<link href="~/css/pdfviewer.jquery.css" rel="stylesheet" />
+<script src="~/js/pdf.worker.js"></script>
+<script src="~/js/pdf.min.js"></script>
+<script src="~/js/pdfviewer.jquery.js"></script>
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Staff Attendance Reports</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Staff Attendance Reports</li>
+    </ul>
+</div>
+
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Staff Attendance Reports</h3>
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8" style="margin-top:20px;">
+                <div class="col-xl-3 col-lg-3 col-3 form-group">
+                    <label>
+                        @Html.RadioButton("radioReportType",Lookup_Attendance_ReportsTypes.Presentiesm,true,new{})
+                        &nbsp; Presentiesm
+                    </label>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-3 form-group">
+                    <label>
+                        @Html.RadioButton("radioReportType",Lookup_Attendance_ReportsTypes.Absentiesm,false,new{})
+                        &nbsp; Absentiesm
+                    </label>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-3 form-group">
+                    <label>
+                        @Html.RadioButton("radioReportType",Lookup_Attendance_ReportsTypes.Late_Comers,false,new{})
+                        &nbsp; Late Comers
+                    </label>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-3 form-group">
+                    <label>
+                        @Html.RadioButton("radioReportType",Lookup_Attendance_ReportsTypes.Early_Goers,false,new{})
+                        &nbsp; Early Goers
+                    </label>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-3 form-group">
+                    <label>
+                        @Html.RadioButton("radioReportType",Lookup_Attendance_ReportsTypes.Consolidated_Report,false,new{})
+                        &nbsp; Consolidated Report
+                    </label>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-3 form-group">
+                    <label>
+                        @Html.RadioButton("radioReportType",Lookup_Attendance_ReportsTypes.Monthly_Report,false,new{})
+                        &nbsp; Monthly Report
+                    </label>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-3 form-group">
+                    <label>
+                        @Html.RadioButton("radioReportType",Lookup_Attendance_ReportsTypes.Monthly_InOut_Punch,false,new{})
+                        &nbsp; Monthly In/Out Punch
+                    </label>
+                </div>
+            </div>
+            <div id="divSearchView"></div>
+            <div class="row gutters-8">
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                </div>
+                <div class="col-7-xxxl col-xl-7 col-lg-7 col-7 form-group">
+                </div>
+                <div class="col-2-xxxl col-xl-2 col-lg-2 col-2 form-group">
+                    <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="validate()">SHOW REPORT</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row" id="pdfviewer" style="margin-left:3px;"></div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var currentview = "";
+    function ShowReport(data) {
+        $('#pdfviewer').html("");
+        jQuery("#loaderModelContent").html("Please wait preparing report.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/StaffAttendanceReports/GetReport",
+            {
+                model: data
+            }, function (result) {
+                jQuery("#loader-modal").modal('hide');
+                if (result.status == "@ResponseMessages.success") {
+                    if (result.filename != "" && result.filename != undefined) {
+                        // window.open(result.filename, '_blank');
+                        const options = {
+                            // width: 960,
+                            // height: 650,
+                        };
+                        $('#pdfviewer').pdfViewer(result.filename, options);
+                    }
+                }
+                else if (result.status == "@ResponseMessages.nodata") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+            });
+    }
+
+    $('input[type=radio][name="radioReportType"]').change(function () {
+        $('#pdfviewer').html("");
+        var report = $('input[name = "radioReportType"]:checked').val();
+        if (report == '@Lookup_Attendance_ReportsTypes.Presentiesm') {
+            $("#divStudentSubReports").show();
+        }
+        else {
+            $("#divStudentSubReports").hide();
+        }
+        changeearchview(report);
+    });
+
+    $('input[type=radio][name="radioReports"]').change(function () {
+        $('#pdfviewer').html("");
+        var report = $('input[name = "radioReportType"]:checked').val();
+        changeearchview(report);
+    });
+
+    function validate() {
+        var model = {};
+        model.ReportType = currentview;
+        var isvalid = true;
+        if (currentview == '@Lookup_Attendance_ReportsTypes.Presentiesm') {
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true)
+            {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (fromdate >= todate) {
+                        var message = "From Date can not be equal or greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.Shift = $("#txtShifts").val();
+                model.Staff = $("#txtStaffs").val();
+                model.FromDate = fromdate;
+                model.ToDate = todate;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide From Date and To Date to load (Staff Presentiesm) reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if (currentview == '@Lookup_Attendance_ReportsTypes.Absentiesm') 
+        {
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (fromdate >= todate) {
+                        var message = "From Date can not be equal or greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                model.Shift = $("#txtShifts").val();
+                model.Staff = $("#txtStaffs").val();
+                model.FromDate = fromdate;
+                model.ToDate = todate;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide From Date and To Date to load (Staff Absentiesm) reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if (currentview == '@Lookup_Attendance_ReportsTypes.Late_Comers') {
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (fromdate >= todate) {
+                        var message = "From Date can not be equal or greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.Shift = $("#txtShifts").val();
+                model.Staff = $("#txtStaffs").val();
+                model.FromDate = fromdate;
+                model.ToDate = todate;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide From Date and To Date to load (Staff Late Comers) reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if (currentview == '@Lookup_Attendance_ReportsTypes.Early_Goers') {
+            if ($("#txtShifts").val() == "" || $("#txtShifts").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) 
+            {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate)
+                {
+                    if (fromdate >= todate) {
+                        var message = "From Date can not be equal or greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.Shift = $("#txtShifts").val();
+                model.Staff = $("#txtStaffs").val();
+                model.FromDate = fromdate;
+                model.ToDate = todate;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Shift, From Date and To Date to load (Staff Early Goers) reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if (currentview == '@Lookup_Attendance_ReportsTypes.Monthly_Report')
+        {
+            if ($("#txtShifts").val() == "" || $("#txtShifts").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtMonths").val() == "" || $("#txtMonths").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (fromdate >= todate) {
+                        var message = "From Date can not be equal or greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.Shift = $("#txtShifts").val();
+                model.Month = $("#txtMonths").val();
+                model.FromDate = fromdate;
+                model.ToDate = todate;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Shift, Month, From Date and To Date to load (Staff Monthly) reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if (currentview == '@Lookup_Attendance_ReportsTypes.Monthly_InOut_Punch')
+        {
+            if ($("#txtShifts").val() == "" || $("#txtShifts").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtMonths").val() == "" || $("#txtMonths").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (fromdate >= todate) {
+                        var message = "From Date can not be equal or greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.Shift = $("#txtShifts").val();
+                model.Month = $("#txtMonths").val();
+                model.FromDate = fromdate;
+                model.ToDate = todate;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Shift, Month, From Date and To Date to load (Staff Monthly In/Out Punch) reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if (currentview == '@Lookup_Attendance_ReportsTypes.Consolidated_Report') {
+            if ($("#txtShifts").val() == "" || $("#txtShifts").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDays").val() == "" || $("#txtDays").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (fromdate >= todate) {
+                        var message = "From Date can not be equal or greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.Shift = $("#txtShifts").val();
+                model.days = $("#txtDays").val();
+                model.Month = $("#txtMonths").val();
+                model.FromDate = fromdate;
+                model.ToDate = todate;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Shift, Days, From Date and To Date to load (Staff Consolidated) reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+    }
+
+    function changeearchview(view) {
+        currentview = view;
+        var subreport = $("input[name='radioReports']:checked").val();
+        var url = "/StaffAttendanceReports/" + view + "/" + subreport;
+        $.get(url, function (data) {
+            $('#divSearchView').html(data);
+            $("#txtShifts").select2();
+            $("#txtStaffs").select2();
+            $("#txtMonths").select2();
+            $('.air-datepicker').datepicker({
+                language: {
+                    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                    daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                    daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+                    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                    monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    today: 'Today',
+                    clear: 'Clear',
+                    dateFormat: '@DateFormat_Lookup.JqueryIST',
+                    firstDay: 0
+                }
+            });
+        });
+    }
+
+    $(document).ready(function () {
+        currentview = "@Lookup_Attendance_ReportsTypes.Presentiesm";
+        changeearchview(currentview);
+    });
+</script>
+
+
+<style>
+    .pdf-viewer-body {
+        width: 100%;
+    }
+
+    .pdf-toolbar {
+        width: 100%;
+    }
+
+    #pdfviewer {
+        width: 100% !important;
+        height: 900px !important;
+    }
+
+    .pdf-toolbar-btn {
+        width: 30px !important;
+        height: 35px !important;
+    }
+
+    .pdf-toolbar-zoom {
+        height: 35px !important;
+    }
+
+    input[type="number"]#current-page {
+        width: 35px !important;
+        height: 35px !important;
+    }
+
+    .dashboard-content-one {
+        overflow: hidden;
+    }
+</style>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Outstandingfeesds" targetNamespace="http://tempuri.org/Outstandingfeesds.xsd" xmlns:mstns="http://tempuri.org/Outstandingfeesds.xsd" xmlns="http://tempuri.org/Outstandingfeesds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Outstandingfeesds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="Outstandingfeesds" msprop:Generator_UserDSName="Outstandingfeesds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="outstandingfees" msprop:Generator_TableClassName="outstandingfeesDataTable" msprop:Generator_TableVarName="tableoutstandingfees" msprop:Generator_RowChangedName="outstandingfeesRowChanged" msprop:Generator_TablePropName="outstandingfees" msprop:Generator_RowDeletingName="outstandingfeesRowDeleting" msprop:Generator_RowChangingName="outstandingfeesRowChanging" msprop:Generator_RowEvHandlerName="outstandingfeesRowChangeEventHandler" msprop:Generator_RowDeletedName="outstandingfeesRowDeleted" msprop:Generator_RowClassName="outstandingfeesRow" msprop:Generator_UserTableName="outstandingfees" msprop:Generator_RowEvArgName="outstandingfeesRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="accountname" msprop:Generator_ColumnVarNameInTable="columnaccountname" msprop:Generator_ColumnPropNameInRow="accountname" msprop:Generator_ColumnPropNameInTable="accountnameColumn" msprop:Generator_UserColumnName="accountname" type="xs:string" minOccurs="0" />
+              <xs:element name="std" msprop:Generator_ColumnVarNameInTable="columnstd" msprop:Generator_ColumnPropNameInRow="std" msprop:Generator_ColumnPropNameInTable="stdColumn" msprop:Generator_UserColumnName="std" type="xs:string" minOccurs="0" />
+              <xs:element name="div" msprop:Generator_ColumnVarNameInTable="columndiv" msprop:Generator_ColumnPropNameInRow="div" msprop:Generator_ColumnPropNameInTable="divColumn" msprop:Generator_UserColumnName="div" type="xs:string" minOccurs="0" />
+              <xs:element name="grno" msprop:Generator_ColumnVarNameInTable="columngrno" msprop:Generator_ColumnPropNameInRow="grno" msprop:Generator_ColumnPropNameInTable="grnoColumn" msprop:Generator_UserColumnName="grno" type="xs:string" minOccurs="0" />
+              <xs:element name="studentname" msprop:Generator_ColumnVarNameInTable="columnstudentname" msprop:Generator_ColumnPropNameInRow="studentname" msprop:Generator_ColumnPropNameInTable="studentnameColumn" msprop:Generator_UserColumnName="studentname" type="xs:string" minOccurs="0" />
+              <xs:element name="bookedfees" msprop:Generator_ColumnVarNameInTable="columnbookedfees" msprop:Generator_ColumnPropNameInRow="bookedfees" msprop:Generator_ColumnPropNameInTable="bookedfeesColumn" msprop:Generator_UserColumnName="bookedfees" type="xs:long" minOccurs="0" />
+              <xs:element name="paidfees" msprop:Generator_ColumnVarNameInTable="columnpaidfees" msprop:Generator_ColumnPropNameInRow="paidfees" msprop:Generator_ColumnPropNameInTable="paidfeesColumn" msprop:Generator_UserColumnName="paidfees" type="xs:long" minOccurs="0" />
+              <xs:element name="outstandingfees" msprop:Generator_ColumnVarNameInTable="columnoutstandingfees" msprop:Generator_ColumnPropNameInRow="outstandingfees" msprop:Generator_ColumnPropNameInTable="outstandingfeesColumn" msprop:Generator_UserColumnName="outstandingfees" type="xs:long" minOccurs="0" />
+              <xs:element name="subjects" msprop:Generator_ColumnVarNameInTable="columnsubjects" msprop:Generator_ColumnPropNameInRow="subjects" msprop:Generator_ColumnPropNameInTable="subjectsColumn" msprop:Generator_UserColumnName="subjects" type="xs:string" minOccurs="0" />
+              <xs:element name="schoolsection" msprop:Generator_ColumnVarNameInTable="columnschoolsection" msprop:Generator_ColumnPropNameInRow="schoolsection" msprop:Generator_ColumnPropNameInTable="schoolsectionColumn" msprop:Generator_UserColumnName="schoolsection" type="xs:string" minOccurs="0" />
+              <xs:element name="admissiontype" msprop:Generator_ColumnVarNameInTable="columnadmissiontype" msprop:Generator_ColumnPropNameInRow="admissiontype" msprop:Generator_ColumnPropNameInTable="admissiontypeColumn" msprop:Generator_UserColumnName="admissiontype" type="xs:string" minOccurs="0" />
+              <xs:element name="rollno" msprop:Generator_ColumnVarNameInTable="columnrollno" msprop:Generator_ColumnPropNameInRow="rollno" msprop:Generator_ColumnPropNameInTable="rollnoColumn" msprop:Generator_UserColumnName="rollno" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

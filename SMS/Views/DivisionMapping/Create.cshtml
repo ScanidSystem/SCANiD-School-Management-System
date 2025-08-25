@@ -1,0 +1,68 @@
+﻿@model StandardDivisionMappingViewModel
+
+@{
+    ViewData["Title"] = "New Division Mapping";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Division Mapping</h3>
+    <ul>
+        <li>
+            <a href="/divisionmapping/all">All Division Mappings</a>
+        </li>
+        <li>New Division Mapping</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Create Division Mapping Record</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("Create", "divisionmapping", FormMethod.Post, new { }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.shiftname, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.shiftname, new SelectList(Model.sections, "Value", "Name"),"Select Section" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.shiftname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.standards, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divisions, "Value", "Name"),"Select Division" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+</script>

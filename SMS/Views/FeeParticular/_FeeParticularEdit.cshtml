@@ -1,0 +1,74 @@
+﻿@model System.Data.DataTable
+
+@if (Model != null && Model.Rows.Count > 0)
+{
+    <div class="table-responsive" style="margin-top:10px;">
+        <table id="tblParticulars" class="table display data-table text-nowrap" style="font-size:small;">
+            <tbody>
+                <tr>
+                    @foreach (System.Data.DataColumn column in Model.Columns)
+                    {
+                        <th class="sorting_asc">@column.ColumnName.ToUpper()</th>
+                    }
+                </tr>
+                @{
+                    int rowcount = 0;
+                }
+                @foreach (System.Data.DataRow row in Model.Rows)
+                {
+                    <tr>
+                        @{
+                            int col = 0;
+                        }
+
+                        @foreach (var column in row.ItemArray)
+                        {
+                            string id = Model.Columns[0].ColumnName + "|" + row.ItemArray[0].ToString() + "|" + Model.Columns[col].ColumnName;
+                            string totallableid = "lbltotal_" + row.ItemArray[0].ToString();
+                            if (rowcount != 0)
+                            {
+                                @if (col == 0)
+                                {
+                                    <td>
+                                        @column.ToString().ToUpper()
+                                    </td>
+                                }
+                                else if (col == row.ItemArray.Length - 1)
+                                {
+                                    <td>
+                                        <label id="@totallableid">@column.ToString().ToUpper()</label>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        <input class="particularbox" id="@id" type="number" maxlength="6" value="@column.ToString()">
+                                    </td>
+                                }
+                            }
+                            else
+                            {
+                                <td>
+                                    @column.ToString().ToUpper()
+                                </td>
+                            }
+                            col++;
+                        }
+                    </tr>
+                    rowcount++;
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <table id="tblParticulars" class="table display data-table text-nowrap" style="font-size:small;">
+        <tbody>
+            <tr>
+                <td style="font-size:medium;text-align:center;margin-top:10px;background-color:slategray;color:black;">No Particulars, Please select right fees account to display particulars.</td>
+            </tr>
+        </tbody>
+    </table>
+}
+

@@ -1,0 +1,151 @@
+﻿@{
+    ViewData["Title"] = "Whatsapp Settings All";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Whatsapp Settings</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>All Whatsapp Settings</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Whatsapp Settings Data</h3>
+            </div>
+            <div class="dropdown">
+                <div>
+                    <a href="/whatsappsettings/create" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table id="tblCastes" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>PROVIDER</th>
+                        <th>AUTHORIZATION CODE</th>
+                        <th>NAMESPACE CODE</th>
+                        <th>DEFAULT</th>
+                        <th></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        $.noConflict();
+
+        jQuery("#tblCastes").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[0, "desc"]],
+            "lengthMenu": [[10, 20, 50, 100], [10, 20, 50, 100]],
+            "ajax": {
+                "url": "/whatsappsettings/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d, {
+                       // "Caste": searchModel.Caste,
+                    });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                { "data": "provider", "name": "provider", "autoWidth": true },
+                { "data": "authrization", "name": "authrization", "autoWidth": true },
+                { "data": "namespacecode", "name": "namespacecode", "autoWidth": true },
+                { "data": "defaultsender", "name": "defaultsender", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        var links = "<div style='text-align:right'>";
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/whatsappsettings/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + "</div>"
+                        return links
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblCastes').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+    });
+
+    var deleteRow;
+    function ConfirmDelete(id) {
+        deleteRow = id;
+        jQuery("#delete-modal").modal('show');
+    }
+
+    function DeleteRecord() {
+        jQuery("#delete-modal").modal('hide');
+        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.WhatsappSettings' }, function (result) {
+            console.log(result);
+            if (result == "success") {
+                jQuery("#delete-success-modal").modal('show');
+                Reset();
+            }
+            else {
+                jQuery("#delete-error-modal").modal('show');
+            }
+        });
+    }
+
+    var searchModel = {};
+
+    function InitSearchModel() {
+        // searchModel.Caste = jQuery("#txtCaste").val();
+    }
+
+    function Search() {
+        InitSearchModel();
+        jQuery("#tblCastes").DataTable().draw();
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+    function Reset() {
+        // jQuery("#txtCaste").prop('selectedIndex', 0);
+        // jQuery("#txtCaste").trigger('change');
+        Search();
+    }
+
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>

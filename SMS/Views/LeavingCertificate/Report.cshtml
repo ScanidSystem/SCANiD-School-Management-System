@@ -1,0 +1,240 @@
+﻿@model LeavingCertificateReportModel
+
+@{
+    ViewData["Title"] = "Leaving Certificate Report";
+}
+
+<link href="~/css/pdfviewer.jquery.css" rel="stylesheet" />
+<script src="~/js/pdf.worker.js"></script>
+<script src="~/js/pdf.min.js"></script>
+<script src="~/js/pdfviewer.jquery.js"></script>
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Leaving Certificate Report</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Leaving Certificate Report</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Leaving Certificate Report</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-4 col-lg-12 col-4 form-group">
+                <label>Standard</label>
+                <br />
+                @Html.DropDownList("ddlStds", new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{id="ddlStds", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group">
+                <label>Division</label>
+                <br />
+                @Html.DropDownList("ddlDivs", new SelectList(Model.divs, "Value", "Name"),"Select Division" , new{id="ddlDivs", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group">
+                <label>Student Name</label>
+                <br />
+                @Html.DropDownList("ddlNames", new SelectList(Model.names, "Value", "Name"),"Select Student Name" , new{id="ddlNames", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group">
+                <label>Gr No</label>
+                <br />
+                @Html.DropDownList("ddlGrs", new SelectList(Model.grnos, "Value", "Name"),"Select Gr No" , new{id="ddlGrs", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group">
+                <label>Aadhar Card No</label>
+                <br />
+                @Html.DropDownList("ddlAadhars", new SelectList(Model.aadharcardnos, "Value", "Name"),"Select Aadhar Card" , new{id="ddlAadhars", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group">
+                <label>Saral Id</label>
+                <br />
+                @Html.DropDownList("ddlSaralIds", new SelectList(Model.saralids, "Value", "Name"),"Select Saral Id" , new{id="ddlSaralIds", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group">
+                <label>Lc No</label>
+                <br />
+                @Html.DropDownList("ddlLcNos", new SelectList(Model.lcnos, "Value", "Name"),"Select LC No" , new{id="ddlLcNos", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-8 col-4 form-group">
+                <label>From Date</label>
+                <br />
+                @Html.TextBox("txtFromDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtFromDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder="dd/MM/yyyy", maxlength="10", autocomplete="off"})
+            </div>
+            <div class="col-xl-4 col-lg-8 col-4 form-group">
+                <label>To Date</label>
+                <br />
+                @Html.TextBox("txtToDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtToDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder="dd/MM/yyyy", maxlength="10", autocomplete="off"})
+            </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-10">
+            </div>
+            <div class="col-2">
+                <label></label>
+                <br />
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="validate()">SHOW REPORT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="pdfviewer" style="margin-left:3px;"></div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    var currentview = "";
+    function ShowReport(data) {
+        $('#pdfviewer').html("");
+        jQuery("#loaderModelContent").html("Please wait preparing report.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/LeavingCertificate/Report",
+            {
+                model: data
+            }, function (result) {
+                jQuery("#loader-modal").modal('hide');
+                if (result.status == "@ResponseMessages.success") {
+                    if (result.filename != "" && result.filename != undefined) {
+                        const options = {
+                        };
+                        $('#pdfviewer').pdfViewer(result.filename, options);
+                    }
+                }
+                else if (result.status == "@ResponseMessages.nodata") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+            });
+    }
+
+    function GetFromDate() {
+        var originaldate = $("#txtFromDate").val();
+        var splidate = originaldate.split("/");
+        newdate = splidate[2] + "/" + splidate[1] + "/" + splidate[0];
+        return newdate;
+    }
+
+    function GetToDate() {
+        var originaldate = $("#txtToDate").val();
+        var splidate = originaldate.split("/");
+        newdate = splidate[2] + "/" + splidate[1] + "/" + splidate[0];
+        return newdate;
+    }
+
+    function validate() {
+        var model = {};
+        model.ReportType = currentview;
+        var isvalid = true;
+
+        if (isvalid == true) {
+            var fromdate = jQuery("#txtFromDate").val();
+            var todate = jQuery("#txtToDate").val();
+            if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                if (new Date(fromdate) > new Date(todate)) {
+                    var message = "From Date can not be greater than To Date.";
+                    jQuery("#searcherrormessage").html(message);
+                    jQuery("#search-error-modal").modal('show');
+                    return;
+                }
+            }
+            model.lcno = $("#ddlLcNos").val();
+            model.saralid = $("#ddlSaralIds").val();
+            model.aadharcardno = $("#ddlAadhars").val();
+            model.cardid = $("#ddlMonths").val();
+            model.std = $("#ddlStds").val();
+            model.div = $("#ddlDivs").val();
+            model.name = $("#ddlNames").val();
+            model.grno = $("#ddlGrs").val();
+            model.fromdate = GetFromDate();
+            model.todate = GetToDate();
+            ShowReport(model)
+        }
+        else {
+            var message = "Please provide From Date, To Date, Shift, Standard, Division and Student to load reopot.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+    }
+
+    $(document).ready(function () {
+        // currentview = "@Lookup_SMS_Reports.Preview";
+    });
+
+</script>
+
+<style>
+    .pdf-viewer-body {
+        width: 100%;
+    }
+
+    .pdf-toolbar {
+        width: 100%;
+    }
+
+    #pdfviewer {
+        width: 100% !important;
+        height: 850px !important;
+    }
+
+    .pdf-toolbar-btn {
+        width: 30px !important;
+        height: 35px !important;
+    }
+
+    .pdf-toolbar-zoom {
+        height: 35px !important;
+    }
+
+    input[type="number"]#current-page {
+        width: 35px !important;
+        height: 35px !important;
+    }
+
+</style>

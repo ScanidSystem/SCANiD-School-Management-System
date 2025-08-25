@@ -1,0 +1,97 @@
+﻿@model BusNotificationViewModel
+@{
+    ViewData["Title"] = "Bus Notification";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>
+        Bus Notification
+    </h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>
+            Bus Notification
+        </li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Bus Notification</h3>
+            </div>
+        </div>
+
+        @using (Html.BeginForm("busnotification", "notification", FormMethod.Post, new { }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.section, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.section, new SelectList(Model.sections, "Value", "Name"),"-- SELECT SHIFT --" , new{id="txtShift", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.section,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.busgroup, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.busgroup, new SelectList(Model.busgroups, "Value", "Name"),"-- SELECT BUS GROUP --" , new{id="txtBusgroups", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.busgroup,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.messagetemplate, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.messagetemplate, new SelectList(Model.messagetemplates, "Value", "Name"),"-- SELECT TEMPLATE --" , new{id="txtTemplate", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.messagetemplate,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.message, new { @class="requiredlabel" })
+                            @Html.TextAreaFor(m => m.message, new{ id="txtMessage", @class="form-control", style="height:150px !important;", maxlength="140", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.message,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2 form-group mg-t-8">
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark">Send</button>
+                </div>
+                <div class="col-8 form-group mg-t-8">
+                </div>
+                <div class="col-2 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+<style>
+    input[type="text"]:disabled {
+        background-color: lightgray !important;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+
+
+    $("#txtTemplate").on("change", function () {
+        $("#txtMessage").text($("#txtTemplate option:selected").text());
+    });
+
+</script>

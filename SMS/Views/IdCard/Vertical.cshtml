@@ -1,0 +1,132 @@
+﻿@model IdCardViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Students ID Cards";
+}
+
+
+@if (Model != null && Model.Students != null && Model.Students.Count > 0)
+{
+    int row = 0;
+    int columns = 0;
+    var right = false;
+    @foreach (var student in Model.Students)
+    {
+        if (columns == 10)
+        {
+            columns = 0;
+            <br />
+            <div style="page-break-after: always;margin-left:10px;height:2px;"></div>
+        }
+        if (columns == 0)
+        {
+            <div style="margin-top:10px;font-size:small;text-align:center">Job Name - @Model.JobName</div>
+        }
+        var photopath = student.webphotopath;
+
+        var cardfont = Model.Font;
+        var cardcolor = Model.Color;
+        var fontsize = Model.FontSize;
+
+        if (string.IsNullOrEmpty(@fontsize))
+        {
+            fontsize = "8px";
+        }
+        else
+        {
+            fontsize = @fontsize + "px";
+        }
+
+        if (string.IsNullOrEmpty(@cardfont))
+        {
+            cardfont = "Courier New";
+        }
+
+        if (string.IsNullOrEmpty(@cardcolor))
+        {
+            cardcolor = "black;";
+        }
+
+        if (string.IsNullOrEmpty(@photopath))
+        {
+            photopath = "~/img/default-photo.jpeg";
+        }
+        var schoolphotopath = Model.Logo;
+        if (string.IsNullOrEmpty(@schoolphotopath))
+        {
+            schoolphotopath = "~/img/SCANIDlogo.png";
+        }
+        var principalsign = Model.Sign;
+        var cardbackground = Model.Card;
+        var rightmargin = "0px";
+        if (right == false)
+        {
+            right = true;
+            rightmargin = "0px";
+        }
+        else
+        {
+            right = false;
+            rightmargin = "0px";
+        }
+
+        <font face="@cardfont">
+            <table style="margin-top:20px;margin-right:@rightmargin;float:left;width:215;min-width:215;height:336;min-height:336;background-size:215 336px;background-repeat: no-repeat;" background="@cardbackground" class="table">
+                <tr>
+                    <td style="text-align:center;vertical-align:top;">
+                        <div style="margin-top:105px;text-align:left;margin-left:0px;">
+                            <table>
+                                <tr>
+                                    <td style="text-align:center;vertical-align:top;width:70%">
+                                        <img class="photocirclestyle" style="text-align:center;height:77px;width:77px;margin-left:42px;" src="@photopath" />
+                                    </td>
+                                    <td style="text-align:center;vertical-align:top;width:21%">
+                                        <div style="margin-top:27px;text-align:left;margin-left:22px;">
+                                            <b style="text-align:center;color:@cardcolor;margin-left:0px;font-size:@fontsize;">@student.grno</b>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="display:flex; height:100%; align-items:center; justify-content:center;height:30px;">
+                            <b style="color:@cardcolor;font-size:@fontsize;display:flex; height:100%; align-items:center; justify-content:center;">
+                                @student.fname.ToUpper().Trim() @student.mname.ToUpper().Trim() @student.lname.ToUpper().Trim()
+                            </b>
+                        </div>
+                        <div style="margin-top:0px;">
+                            <b style="color:@cardcolor;margin-left:20px;font-size:@fontsize;">&nbsp;&nbsp;@student.std - @student.div </b>
+                            <b style="color:@cardcolor;margin-left:70px;font-size:@fontsize;">@student.dob</b>
+                        </div>
+                        <div style="margin-top:8px;text-align:left;">
+                            <b style="color:@cardcolor;margin-left:40px;font-size:@fontsize;">@student.mobile</b>
+                        </div>
+                        <div style="margin-top:5px;text-align:left;">
+                            <div style="color:@cardcolor;margin-left:40px;font-size:@fontsize;width:170px;max-width:175px;height:100px;vertical-align:central;">
+                                <div>
+                                    <b>  @student.address </b>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </font>
+        columns++;
+    }
+}
+else
+{
+    <script>
+    </script>
+}
+
+<style>
+    td {
+        word-wrap: break-word;
+    }
+
+    .breakhere {
+        page-break-after: always
+    }
+</style>

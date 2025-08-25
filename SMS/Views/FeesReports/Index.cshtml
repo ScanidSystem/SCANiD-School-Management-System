@@ -1,0 +1,621 @@
+﻿@using SMS.Models.Lookups;
+@{
+    ViewData["Title"] = "Fees Reports";
+}
+
+<link href="~/css/pdfviewer.jquery.css" rel="stylesheet" />
+<script src="~/js/pdf.worker.js"></script>
+<script src="~/js/pdf.min.js"></script>
+<script src="~/js/pdfviewer.jquery.js"></script>
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Fees Reports</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Fees Reports</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Fees Reports</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Fees_Reports._FeesCollection,true,new{})
+                            &nbsp; Fees Collection
+                        </label>
+                    </div>
+                    @* <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Fees_Reports._FeesDailyRegister,false,new{})
+                            &nbsp; Fees Daily Register
+                        </label>
+                    </div> *@
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Fees_Reports._FeesOutstanding,false,new{})
+                            &nbsp; Fees Outstanding
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Fees_Reports._FeesSummary,false,new{})
+                            &nbsp; Fees Summary
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Fees_Reports._RecieptCancellation,false,new{})
+                            &nbsp; Receipt Cancellation
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Fees_Reports._StudentFreeship,false,new{})
+                            &nbsp; Student Freeship
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_Fees_Reports._FeesConcession,false,new{})
+                            &nbsp; Fees Concession
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id="divSearchView">
+            </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-8">
+            </div>
+            <div class="col-2">
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="downloadExcel()">EXCEL REPORT</button>
+            </div>
+            <div class="col-2">
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="validate()">SHOW REPORT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="pdfviewer" style="margin-left:3px;"></div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function downloadExcel() {
+        var model = {};
+        var isvalid = true;
+        model.ReportType = currentview;
+        if (currentview == "@Lookup_Fees_Reports._FeesSummary") 
+        {
+            if ($("#txtAccountName").val() == "" || $("#txtAccountName").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) 
+            {
+                jQuery("#loaderModelContent").html("Please wait downloading file.")
+                jQuery("#loader-modal").modal('show');
+                model.AccountName = $("#txtAccountName").val();
+                model.FromDate = $("#txtFromDate").val();
+                model.ToDate = $("#txtToDate").val();
+                jQuery.post("/FeesReports/ExportToExcel", { model: model }, function (result) {
+                    
+                    model.Detailed = $('#checkDetailedReport').is(':checked');
+                    if (result.status == "success") {
+                        location.href = '/FeesReports/DownloadExcel?FileType=Excel&FileName=' + result.file;
+                    }
+                    else {
+                        jQuery("#messageModel").modal('show');
+                    }
+                    jQuery("#loader-modal").modal('hide');
+                });
+            }
+            else
+            {
+                var message = "Please provide Fees Account, From Date and To Date to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == "@Lookup_Fees_Reports._FeesCollection") 
+        {
+            jQuery("#loaderModelContent").html("Please wait downloading file.")
+            jQuery("#loader-modal").modal('show');
+            var report = $('input[name = "radioReports"]:checked').val();
+            jQuery.post("/FeesReports/ExportToExcel", { model: model }, function (result) {
+                console.log(result);
+                if (result.status == "success") {
+                    location.href = '/FeesReports/DownloadExcel?FileType=Excel&FileName=' + result.file;
+                }
+                else {
+                    jQuery("#messageModel").modal('show');
+                }
+                jQuery("#loader-modal").modal('hide');
+            });
+        }
+        else if (currentview == "@Lookup_Fees_Reports._FeesOutstanding") {
+            if ($("#txtAccountName").val() == "" || $("#txtAccountName").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtMonths").val() == "" || $("#txtMonths").val() == undefined) {
+                var isvalid = false;
+            }
+            var subtype = $("input[name='subReportType']:checked").val();
+            if (subtype == "FilterByMonthAndDates") {
+
+                if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                    var isvalid = false;
+                }
+                if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                    var isvalid = false;
+                }
+            }
+            if (isvalid == true) 
+            {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.AccountName = $("#txtAccountName").val();
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.FromDate = $("#txtFromDate").val();
+                model.ToDate = $("#txtToDate").val();
+                model.Month = $("#txtMonths").val();
+                model.SubType = subtype;
+                jQuery.post("/FeesReports/ExportToExcel", { model: model }, function (result) {
+
+                    model.Detailed = $('#checkDetailedReport').is(':checked');
+                    if (result.status == "success") {
+                        location.href = '/FeesReports/DownloadExcel?FileType=Excel&FileName=' + result.file;
+                    }
+                    else {
+                        jQuery("#messageModel").modal('show');
+                    }
+                    jQuery("#loader-modal").modal('hide');
+                });
+            }
+            else {
+                var message = "";
+                if (subtype == "FilterByMonth") {
+                    var message = "Please provide Fees Account, Standard, Division, Month to load reopot.";
+                }
+                else {
+                    var message = "Please provide Fees Account, Standard, Division, Month, From Date and To Date to load reopot.";
+                }
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+    }
+
+    $('input[type=radio][name="radioReports"]').change(function () {
+        $('#pdfviewer').html("");
+    });
+
+    var currentview = "";
+    function ShowReport(data) {
+        $('#pdfviewer').html("");
+        jQuery("#loaderModelContent").html("Please wait preparing report.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/FeesReports/GetReport",
+            {
+                model: data
+            }, function (result) {
+                jQuery("#loader-modal").modal('hide');
+                if (result.status == "@ResponseMessages.success") {
+                    if (result.filename != "" && result.filename != undefined) {
+                        // window.open(result.filename, '_blank');
+                        const options = {
+                            // width: 960,
+                            // height: 650,
+                        };
+                        $('#pdfviewer').pdfViewer(result.filename, options);
+                    }
+                }
+                else if (result.status == "@ResponseMessages.nodata") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+            });
+    }
+
+    function GetFromDate()
+    {
+        // var originaldate = $("#txtFromDate").val();
+        // var splidate = originaldate.split("/");
+        // newdate = splidate[2] + "/" + splidate[1] + "/" + splidate[0];
+        // return newdate;
+        return $("#txtFromDate").val();
+    }
+
+    function GetToDate()
+    {
+        // var originaldate = $("#txtToDate").val();
+        // var splidate = originaldate.split("/");
+        // newdate = splidate[2] + "/" + splidate[1] + "/" + splidate[0];
+        // return newdate;
+        return $("#txtToDate").val();
+    }
+
+    function validate() {
+        var model = {};
+        model.ReportType = currentview;
+        var isvalid = true;
+        if (currentview == '@Lookup_Fees_Reports._FeesDailyRegister') {
+            if ($("#txtAccountName").val() == "" || $("#txtAccountName").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.AccountName = $("#txtAccountName").val();
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.FromDate = GetFromDate();
+                model.ToDate = GetToDate();
+                model.SubType = $("input[name='subReportType']:checked").val();
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Fees Account, Standard, Division, From Date and To Date to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == "@Lookup_Fees_Reports._FeesCollection") {
+            if ($("#txtAccountName").val() == "" || $("#txtAccountName").val() == undefined) {
+                var isvalid = false;
+            }
+            var subtype = $("input[name='subReportType']:checked").val();
+            if (subtype == "ChequeCash") {
+                if ($("#txtpaymentMode").val() == "" || $("#txtpaymentMode").val() == undefined) {
+                    var isvalid = false;
+                }
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.AccountName = $("#txtAccountName").val();
+                model.PaymentMode = $("#txtpaymentMode").val();
+                model.FromDate = GetFromDate();
+                model.ToDate = GetToDate();
+                model.SubType = subtype;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "";
+                if (subtype == "ChequeCash") {
+                    message = "Please provide Fees Account, Pay Mode, From Date and To Date to load reopot.";
+                }
+                else {
+                    message = "Please provide Fees Account, From Date and To Date to load reopot.";
+                }
+
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == "@Lookup_Fees_Reports._FeesOutstanding") {
+            if ($("#txtAccountName").val() == "" || $("#txtAccountName").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtDivisions").val() == "" || $("#txtDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtMonths").val() == "" || $("#txtMonths").val() == undefined) {
+                var isvalid = false;
+            }
+            var subtype = $("input[name='subReportType']:checked").val();
+            if (subtype == "FilterByMonthAndDates") {
+
+                if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                    var isvalid = false;
+                }
+                if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                    var isvalid = false;
+                }
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.AccountName = $("#txtAccountName").val();
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                model.FromDate = GetFromDate();
+                model.ToDate = GetToDate();
+                model.Month = $("#txtMonths").val();
+                model.SubType = subtype;
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "";
+                if (subtype == "FilterByMonth") {
+                    var message = "Please provide Fees Account, Standard, Division, Month to load reopot.";
+                }
+                else {
+                    var message = "Please provide Fees Account, Standard, Division, Month, From Date and To Date to load reopot.";
+                }
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == "@Lookup_Fees_Reports._FeesSummary") {
+            if ($("#txtAccountName").val() == "" || $("#txtAccountName").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.AccountName = $("#txtAccountName").val();
+                model.FromDate = GetFromDate();
+                model.ToDate = GetToDate();
+                model.Detailed = $('#checkDetailedReport').is(':checked');
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Fees Account, From Date and To Date to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == "@Lookup_Fees_Reports._RecieptCancellation") {
+            if ($("#txtAccountName").val() == "" || $("#txtAccountName").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.AccountName = $("#txtAccountName").val();
+                model.FromDate = GetFromDate();
+                model.ToDate = GetToDate();
+                //console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Fees Account, From Date and To Date to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == "@Lookup_Fees_Reports._StudentFreeship") {
+            if ($("#txtFreeship").val() == "" || $("#txtFreeship").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Freeship = $("#txtFreeship").val();
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Freeship to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == "@Lookup_Fees_Reports._FeesConcession") {
+            if ($("#txtStandards").val() == "" || $("#txtStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                model.Standard = $("#txtStandards").val();
+                model.Division = $("#txtDivisions").val();
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide Standard to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+    }
+
+    $('input[name="radioReports"]').on("click", function () {
+        var report = $('input[name = "radioReports"]:checked').val();
+        changeearchview(report);
+    });
+
+    function changeearchview(view) {
+        currentview = view;
+        var url = "/FeesReports/" + view;
+        $.get(url, function (data) {
+            $('#divSearchView').html(data);
+        });
+    }
+
+    $(document).ready(function () {
+        currentview = "@Lookup_Fees_Reports._FeesCollection";
+        changeearchview(currentview);
+    });
+</script>
+
+<style>
+    .pdf-viewer-body {
+        width: 100%;
+    }
+
+    .pdf-toolbar {
+        width: 100%;
+    }
+
+    #pdfviewer {
+        width: 100% !important;
+        height: 850px !important;
+    }
+
+    .pdf-toolbar-btn {
+        width: 30px !important;
+        height: 35px !important;
+    }
+
+    .pdf-toolbar-zoom {
+        height: 35px !important;
+    }
+
+    input[type="number"]#current-page {
+        width: 35px !important;
+        height: 35px !important;
+    }
+
+</style>

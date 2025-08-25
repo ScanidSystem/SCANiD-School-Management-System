@@ -1,0 +1,44 @@
+﻿<div class="row">
+    <div class="col-xl-6 col-lg-12 col-12 form-group">
+        <label>Freeship Rule</label>
+        <br />
+        @Html.DropDownList("txtFreeship",new SelectList(ViewBag.Freeships, "Value", "Name"),"-- SELECT FREESHIP --",new{  id="txtFreeship", @class="select2" })
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-6 col-lg-12 col-6 form-group">
+        <label>Standard</label>
+        <br />
+        @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+    </div>
+    <div class="col-xl-6 col-lg-12 col-6 form-group">
+        <label>Division</label>
+        <br />
+        @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{  id="txtDivisions", @class="select2" })
+    </div>
+</div>
+
+<script>
+    $("#txtFreeship").select2();
+    $("#txtStandards").select2();
+    $("#txtDivisions").select2();
+    $('.air-datepicker').datepicker({
+        language: {
+            days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+            months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+            monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            today: 'Today',
+            clear: 'Clear',
+            dateFormat: '@DateFormat_Lookup.JqueryIST',
+            firstDay: 0
+        }
+    });
+</script>
+
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>

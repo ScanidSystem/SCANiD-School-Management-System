@@ -1,0 +1,44 @@
+﻿<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label>Standard</label>
+        <br />
+        @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{ id="txtStandards", @class="select2" })
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label>Division</label>
+        <br />
+        @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{ id="txtDivisions", @class="select2" })
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label>Exam</label>
+        <br />
+        @Html.DropDownList("txtExams",new SelectList(ViewBag.Exams, "Value", "Name"),"-- SELECT EXAM --",new{ id="txtExams", @class="select2" })
+    </div>
+</div>
+
+
+<script>
+
+    jQuery("#txtStandards").on("change", function () {
+        getExams();
+    });
+
+    function getExams() {
+        jQuery('#txtExams').empty();
+        jQuery('#txtExams').append(jQuery('<option></option>').val("").html("-- Select Exam --"));
+        jQuery.post("/marksheetremarks/GetExams",
+            {
+                std: jQuery('#txtStandards').val(),
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#txtExams').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+</script>
+
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>

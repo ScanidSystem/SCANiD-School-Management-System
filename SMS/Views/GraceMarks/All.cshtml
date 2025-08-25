@@ -1,0 +1,297 @@
+﻿@{
+    ViewData["Title"] = "Grace Marks All";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Grace Marks</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>All Grace Marks</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Grace Marks Data</h3>
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{  id="txtDivisions", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtExams",new SelectList(ViewBag.Exams, "Value", "Name"),"-- SELECT EXAM --",new{  id="txtExams", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtSubjects",new SelectList(ViewBag.Subjects, "Value", "Name"),"-- SELECT SUBJECT --",new{  id="txtSubjects", @class="select2" })
+                </div>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table id="tblStandards" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>ROLL</th>
+                        <th>STUDENT NAME</th>
+                        <th>GR NO</th>
+                        <th>GRACE MARKS</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        $.noConflict();
+
+        jQuery("#tblStandards").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            // "order": [[0, "desc"]],
+            "ordering" : false,
+            "lengthMenu": [[1000], [1000]],
+            "ajax": {
+                "url": "/gracemarks/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d, {
+                        "Standard": searchModel.standard,
+                        "Division": searchModel.division,
+                        "Exam": searchModel.exam,
+                        "Subject": searchModel.subject,
+                    });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                { "data": "rollno", "name": "rollno", "autoWidth": true },
+                { "data": "studentname", "name": "studentname", "autoWidth": true },
+                { "data": "grno", "name": "grno", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) 
+                    {
+                        var controlid = data.rollno + "_" + data.grno + "_" + data.studentname + "_" + data.student;
+                        return '<input type="number" value="' + data.gracemrk + '" pattern="\d*" required max="31" class="marksbox numberonlybox" maxlength="3" id="' + controlid + '"/>';
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblStandards').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+        jQuery("#tblStandards_length").append("<input onclick='saveWorkingDays()' style='margin-left:10px;width:180px;margin-bottom:5px;' class='fw-btn-fill bg-blue-dark' type='button' value='Save Grace Marks'></input>");
+    });
+
+    function saveWorkingDays() {
+        var workingDays = [];
+        jQuery.each(jQuery('.marksbox'), function (i, p)
+        {
+            var model = {};
+            model.rollno = this.id.split('_')[0];
+            model.grno = this.id.split('_')[1];
+            model.studentname = this.id.split('_')[2];
+            model.student = this.id.split('_')[3];
+            model.std = jQuery('#txtStandards').val();
+            model.div = jQuery('#txtDivisions').val();
+            model.subjectname = jQuery('#txtSubjects').val();
+            model.examname = jQuery('#txtExams').val();
+            model.gracemrk = this.value;
+            workingDays.push(model);
+        });
+
+        jQuery.post("/GraceMarks/SaveGraceMarks",
+            {
+                model: workingDays
+            }, function (result) {
+                if (result.status == "success") {
+                    jQuery("#promotion-success-message").html("Grace Marks updated successfully.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else if (result.status == "nodata") {
+                    jQuery("#searcherrormessage").html("No students for update.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                else {
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                Search();
+            });
+    }
+
+    var searchModel = {};
+
+    function InitSearchModel() {
+        searchModel.standard = jQuery("#txtStandards").val();
+        searchModel.division = jQuery("#txtDivisions").val();
+        searchModel.exam = jQuery("#txtExams").val();
+        searchModel.subject = jQuery("#txtSubjects").val();
+    }
+
+    function Search() {
+        InitSearchModel();
+        jQuery("#tblStandards").DataTable().draw();
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+    function Reset() {
+        jQuery("#txtStandards").prop('selectedIndex', 0);
+        jQuery("#txtStandards").trigger('change');
+        Search();
+    }
+
+    jQuery("#txtStandards").on("change", function () {
+        Search();
+        getExams();
+        getSubjects();
+    });
+
+    jQuery("#txtDivisions").on("change", function () {
+        // getExams();
+        Search();
+    });
+
+    jQuery("#txtExams").on("change", function () {
+        Search();
+        getSubjects();
+    });
+
+    jQuery("#txtSubjects").on("change", function () {
+        Search();
+    });
+
+    function getExams() {
+        jQuery('#txtExams').empty();
+        jQuery('#txtExams').append(jQuery('<option></option>').val("").html("-- Select Exam --"));
+        jQuery.post("/gracemarks/GetExams",
+            {
+                std: jQuery('#txtStandards').val(),
+            }, function (result) {
+            jQuery.each(result, function (i, p) {
+                jQuery('#txtExams').append(jQuery('<option></option>').val(p.value).html(p.name));
+            });
+        });
+    }
+
+    function getSubjects() {
+        jQuery('#txtSubjects').empty();
+        jQuery('#txtSubjects').append(jQuery('<option></option>').val("").html("-- Select Subject --"));
+        jQuery.post("/gracemarks/GetSubjects",
+            {
+                exam: jQuery('#txtExams').val(),
+                standard: jQuery('#txtStandards').val(),
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#txtSubjects').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>

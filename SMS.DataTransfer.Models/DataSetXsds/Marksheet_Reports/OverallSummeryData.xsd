@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="OverallSummeryData" targetNamespace="http://tempuri.org/OverallSummeryData.xsd" xmlns:mstns="http://tempuri.org/OverallSummeryData.xsd" xmlns="http://tempuri.org/OverallSummeryData.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="OverallSummeryData" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="OverallSummeryData" msprop:Generator_UserDSName="OverallSummeryData">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="sumry" msprop:Generator_TableClassName="sumryDataTable" msprop:Generator_TableVarName="tablesumry" msprop:Generator_TablePropName="sumry" msprop:Generator_RowDeletingName="sumryRowDeleting" msprop:Generator_RowChangingName="sumryRowChanging" msprop:Generator_RowEvHandlerName="sumryRowChangeEventHandler" msprop:Generator_RowDeletedName="sumryRowDeleted" msprop:Generator_UserTableName="sumry" msprop:Generator_RowChangedName="sumryRowChanged" msprop:Generator_RowEvArgName="sumryRowChangeEvent" msprop:Generator_RowClassName="sumryRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Grade" msprop:Generator_ColumnVarNameInTable="columnGrade" msprop:Generator_ColumnPropNameInRow="Grade" msprop:Generator_ColumnPropNameInTable="GradeColumn" msprop:Generator_UserColumnName="Grade" type="xs:string" minOccurs="0" />
+              <xs:element name="eng1" msprop:Generator_ColumnVarNameInTable="columneng1" msprop:Generator_ColumnPropNameInRow="eng1" msprop:Generator_ColumnPropNameInTable="eng1Column" msprop:Generator_UserColumnName="eng1" type="xs:int" minOccurs="0" />
+              <xs:element name="eng2" msprop:Generator_ColumnVarNameInTable="columneng2" msprop:Generator_ColumnPropNameInRow="eng2" msprop:Generator_ColumnPropNameInTable="eng2Column" msprop:Generator_UserColumnName="eng2" type="xs:int" minOccurs="0" />
+              <xs:element name="mar1" msdata:Caption="urd1" msprop:Generator_ColumnVarNameInTable="columnmar1" msprop:Generator_ColumnPropNameInRow="mar1" msprop:Generator_ColumnPropNameInTable="mar1Column" msprop:Generator_UserColumnName="mar1" type="xs:int" minOccurs="0" />
+              <xs:element name="mar2" msdata:Caption="urd2" msprop:Generator_ColumnVarNameInTable="columnmar2" msprop:Generator_ColumnPropNameInRow="mar2" msprop:Generator_ColumnPropNameInTable="mar2Column" msprop:Generator_UserColumnName="mar2" type="xs:int" minOccurs="0" />
+              <xs:element name="hin1" msprop:Generator_ColumnVarNameInTable="columnhin1" msprop:Generator_ColumnPropNameInRow="hin1" msprop:Generator_ColumnPropNameInTable="hin1Column" msprop:Generator_UserColumnName="hin1" type="xs:int" minOccurs="0" />
+              <xs:element name="hin2" msprop:Generator_ColumnVarNameInTable="columnhin2" msprop:Generator_ColumnPropNameInRow="hin2" msprop:Generator_ColumnPropNameInTable="hin2Column" msprop:Generator_UserColumnName="hin2" type="xs:int" minOccurs="0" />
+              <xs:element name="math1" msprop:Generator_ColumnVarNameInTable="columnmath1" msprop:Generator_ColumnPropNameInRow="math1" msprop:Generator_ColumnPropNameInTable="math1Column" msprop:Generator_UserColumnName="math1" type="xs:int" minOccurs="0" />
+              <xs:element name="math2" msprop:Generator_ColumnVarNameInTable="columnmath2" msprop:Generator_ColumnPropNameInRow="math2" msprop:Generator_ColumnPropNameInTable="math2Column" msprop:Generator_UserColumnName="math2" type="xs:int" minOccurs="0" />
+              <xs:element name="evs1" msdata:Caption="evs11" msprop:Generator_ColumnVarNameInTable="columnevs1" msprop:Generator_ColumnPropNameInRow="evs1" msprop:Generator_ColumnPropNameInTable="evs1Column" msprop:Generator_UserColumnName="evs1" type="xs:int" minOccurs="0" />
+              <xs:element name="evs2" msdata:Caption="evs12" msprop:Generator_ColumnVarNameInTable="columnevs2" msprop:Generator_ColumnPropNameInRow="evs2" msprop:Generator_ColumnPropNameInTable="evs2Column" msprop:Generator_UserColumnName="evs2" type="xs:int" minOccurs="0" />
+              <xs:element name="sci1" msdata:Caption="evs21" msprop:Generator_ColumnVarNameInTable="columnsci1" msprop:Generator_ColumnPropNameInRow="sci1" msprop:Generator_ColumnPropNameInTable="sci1Column" msprop:Generator_UserColumnName="sci1" type="xs:int" minOccurs="0" />
+              <xs:element name="sci2" msdata:Caption="evs22" msprop:Generator_ColumnVarNameInTable="columnsci2" msprop:Generator_ColumnPropNameInRow="sci2" msprop:Generator_ColumnPropNameInTable="sci2Column" msprop:Generator_UserColumnName="sci2" type="xs:int" minOccurs="0" />
+              <xs:element name="ss1" msdata:Caption="draw1" msprop:Generator_ColumnVarNameInTable="columnss1" msprop:Generator_ColumnPropNameInRow="ss1" msprop:Generator_ColumnPropNameInTable="ss1Column" msprop:Generator_UserColumnName="ss1" type="xs:int" minOccurs="0" />
+              <xs:element name="ss2" msdata:Caption="draw2" msprop:Generator_ColumnVarNameInTable="columnss2" msprop:Generator_ColumnPropNameInRow="ss2" msprop:Generator_ColumnPropNameInTable="ss2Column" msprop:Generator_UserColumnName="ss2" type="xs:int" minOccurs="0" />
+              <xs:element name="wrk1" msprop:Generator_ColumnVarNameInTable="columnwrk1" msprop:Generator_ColumnPropNameInRow="wrk1" msprop:Generator_ColumnPropNameInTable="wrk1Column" msprop:Generator_UserColumnName="wrk1" type="xs:int" minOccurs="0" />
+              <xs:element name="wrk2" msprop:Generator_ColumnVarNameInTable="columnwrk2" msprop:Generator_ColumnPropNameInRow="wrk2" msprop:Generator_ColumnPropNameInTable="wrk2Column" msprop:Generator_UserColumnName="wrk2" type="xs:int" minOccurs="0" />
+              <xs:element name="art1" msdata:Caption="hpe1" msprop:Generator_ColumnVarNameInTable="columnart1" msprop:Generator_ColumnPropNameInRow="art1" msprop:Generator_ColumnPropNameInTable="art1Column" msprop:Generator_UserColumnName="art1" type="xs:int" minOccurs="0" />
+              <xs:element name="art2" msdata:Caption="hpe2" msprop:Generator_ColumnVarNameInTable="columnart2" msprop:Generator_ColumnPropNameInRow="art2" msprop:Generator_ColumnPropNameInTable="art2Column" msprop:Generator_UserColumnName="art2" type="xs:int" minOccurs="0" />
+              <xs:element name="pt1" msdata:Caption="sg1" msprop:Generator_ColumnVarNameInTable="columnpt1" msprop:Generator_ColumnPropNameInRow="pt1" msprop:Generator_ColumnPropNameInTable="pt1Column" msprop:Generator_UserColumnName="pt1" type="xs:int" minOccurs="0" />
+              <xs:element name="pt2" msdata:Caption="sg2" msprop:Generator_ColumnVarNameInTable="columnpt2" msprop:Generator_ColumnPropNameInRow="pt2" msprop:Generator_ColumnPropNameInTable="pt2Column" msprop:Generator_UserColumnName="pt2" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

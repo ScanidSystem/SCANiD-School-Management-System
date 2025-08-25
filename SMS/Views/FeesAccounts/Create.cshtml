@@ -1,0 +1,63 @@
+﻿@model FeesAccountViewModel
+
+@{
+    ViewData["Title"] = "New Fees Account";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Standard Fees</h3>
+    <ul>
+        <li>
+            <a href="/feesaccounts/all">All Fees Accounts</a>
+        </li>
+        <li>New Fees Accounts</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Create Fees Accounts Record</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("Create", "FeesAccounts", FormMethod.Post, new { }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.accountname, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.accountname, new{ @class="form-control", maxlength="500", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.accountname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.receiptname, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.receiptname, new{ @class="form-control", maxlength="500", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.receiptname,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+</script>

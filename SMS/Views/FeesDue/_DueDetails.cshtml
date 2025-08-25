@@ -1,0 +1,61 @@
+﻿@model FeesDueDetailsScreenModel
+
+
+<div class="row" style="width:100%">
+    <div class="col-2">
+        <label>Gr No :</label>
+    </div>
+    <div class="col-2">
+        @Model.gr
+    </div>
+    <div class="col-2">
+        <label>Standard :</label>
+    </div>
+    <div class="col-2">
+        @Model.std
+    </div>
+    <div class="col-2">
+        <label>Division :</label>
+    </div>
+    <div class="col-2">
+        @Model.div
+    </div>
+</div>
+
+<div class="row" style="width:100%">
+    <div class="col-3">
+        <label>Student Name :</label>
+    </div>
+    <div class="col-0">
+        @Model.studentname
+    </div>
+</div>
+
+@if (Model.Details.Any())
+{
+    <div class="table-responsive" style="margin-top:20px;">
+        <table id="tblDues" class="table display data-table text-nowrap" style="font-size:small;">
+            <thead>
+                <tr>
+                    <th>RECEIPT NO</th>
+                    <th>RECEIPT DATE</th>
+                    <th>AMOUNT PAID</th>
+                </tr>
+            </thead>
+            @foreach (var detail in Model.Details)
+            {
+                <tr>
+                    <th>
+                        <label style="font-weight:lighter">@detail.recipetno</label>
+                    </th>
+                    <th>
+                        <label style="font-weight:lighter">@detail.recipetdate</label>
+                    </th>
+                    <th>
+                        <label style="font-weight:lighter">@detail.amountpaid</label>
+                    </th>
+                </tr>
+            }
+        </table>
+    </div>
+}

@@ -1,0 +1,42 @@
+﻿
+<div class="row gutters-8" style="margin-top:20px;">
+    <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+        @Html.DropDownList("txtShifts",new SelectList(ViewBag.Shifts, "Value", "Name"),"-- SELECT SHIFT --",new{  id="txtShifts", @class="select2" })
+    </div>
+    <div class="col-1-xxxl col-xl-1 col-lg-1 col-1 form-group">
+        <label style="float:right;">Days</label>
+    </div>
+    <div class="col-2-xxxl col-xl-2 col-lg-2 col-2 form-group">
+        @Html.TextBox("txtDays","",new{ id="txtDays", placeholder="days", maxlength="3", @class="form-control numberonlybox", autocomplete="off" })
+    </div>
+    <div class="col-1-xxxl col-xl-1 col-lg-1 col-1 form-group">
+        <label style="float:right;">From Date</label>
+    </div>
+    <div class="col-2-xxxl col-xl-2 col-lg-2 col-2 form-group">
+        @Html.TextBox("txtFromDate","",new{  @class="form-control air-datepicker", placeholder="yyyy/mm/dd", autocomplete="off", id ="txtFromDate" })
+    </div>
+    <div class="col-1-xxxl col-xl-1 col-lg-1 col-1 form-group">
+        <label style="float:right;">To Date</label>
+    </div>
+    <div class="col-2-xxxl col-xl-2 col-lg-2 col-2 form-group">
+        @Html.TextBox("txtToDate","",new{  @class="form-control air-datepicker", placeholder="yyyy/mm/dd", autocomplete="off", id ="txtToDate" })
+    </div>
+</div>
+<script>
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+</script>
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>

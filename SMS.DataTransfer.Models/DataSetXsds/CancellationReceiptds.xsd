@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="CancellationReceiptds" targetNamespace="http://tempuri.org/CancellationReceiptds.xsd" xmlns:mstns="http://tempuri.org/CancellationReceiptds.xsd" xmlns="http://tempuri.org/CancellationReceiptds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="CancellationReceiptds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="CancellationReceiptds" msprop:Generator_UserDSName="CancellationReceiptds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="cancellation" msprop:Generator_TableClassName="cancellationDataTable" msprop:Generator_TableVarName="tablecancellation" msprop:Generator_TablePropName="cancellation" msprop:Generator_RowDeletingName="cancellationRowDeleting" msprop:Generator_RowChangingName="cancellationRowChanging" msprop:Generator_RowEvHandlerName="cancellationRowChangeEventHandler" msprop:Generator_RowDeletedName="cancellationRowDeleted" msprop:Generator_UserTableName="cancellation" msprop:Generator_RowChangedName="cancellationRowChanged" msprop:Generator_RowEvArgName="cancellationRowChangeEvent" msprop:Generator_RowClassName="cancellationRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="section" msprop:Generator_ColumnVarNameInTable="columnsection" msprop:Generator_ColumnPropNameInRow="section" msprop:Generator_ColumnPropNameInTable="sectionColumn" msprop:Generator_UserColumnName="section" type="xs:string" minOccurs="0" />
+              <xs:element name="std" msprop:Generator_ColumnVarNameInTable="columnstd" msprop:Generator_ColumnPropNameInRow="std" msprop:Generator_ColumnPropNameInTable="stdColumn" msprop:Generator_UserColumnName="std" type="xs:string" minOccurs="0" />
+              <xs:element name="div" msprop:Generator_ColumnVarNameInTable="columndiv" msprop:Generator_ColumnPropNameInRow="div" msprop:Generator_ColumnPropNameInTable="divColumn" msprop:Generator_UserColumnName="div" type="xs:string" minOccurs="0" />
+              <xs:element name="grno" msprop:Generator_ColumnVarNameInTable="columngrno" msprop:Generator_ColumnPropNameInRow="grno" msprop:Generator_ColumnPropNameInTable="grnoColumn" msprop:Generator_UserColumnName="grno" type="xs:string" minOccurs="0" />
+              <xs:element name="rollno" msprop:Generator_ColumnVarNameInTable="columnrollno" msprop:Generator_ColumnPropNameInRow="rollno" msprop:Generator_ColumnPropNameInTable="rollnoColumn" msprop:Generator_UserColumnName="rollno" type="xs:string" minOccurs="0" />
+              <xs:element name="studentname" msprop:Generator_ColumnVarNameInTable="columnstudentname" msprop:Generator_ColumnPropNameInRow="studentname" msprop:Generator_ColumnPropNameInTable="studentnameColumn" msprop:Generator_UserColumnName="studentname" type="xs:string" minOccurs="0" />
+              <xs:element name="receiptno" msprop:Generator_ColumnVarNameInTable="columnreceiptno" msprop:Generator_ColumnPropNameInRow="receiptno" msprop:Generator_ColumnPropNameInTable="receiptnoColumn" msprop:Generator_UserColumnName="receiptno" type="xs:string" minOccurs="0" />
+              <xs:element name="receiptdate" msprop:Generator_ColumnVarNameInTable="columnreceiptdate" msprop:Generator_ColumnPropNameInRow="receiptdate" msprop:Generator_ColumnPropNameInTable="receiptdateColumn" msprop:Generator_UserColumnName="receiptdate" type="xs:string" minOccurs="0" />
+              <xs:element name="canceldate" msprop:Generator_ColumnVarNameInTable="columncanceldate" msprop:Generator_ColumnPropNameInRow="canceldate" msprop:Generator_ColumnPropNameInTable="canceldateColumn" msprop:Generator_UserColumnName="canceldate" type="xs:string" minOccurs="0" />
+              <xs:element name="amount" msprop:Generator_ColumnVarNameInTable="columnamount" msprop:Generator_ColumnPropNameInRow="amount" msprop:Generator_ColumnPropNameInTable="amountColumn" msprop:Generator_UserColumnName="amount" type="xs:string" minOccurs="0" />
+              <xs:element name="reason" msprop:Generator_ColumnVarNameInTable="columnreason" msprop:Generator_ColumnPropNameInRow="reason" msprop:Generator_ColumnPropNameInTable="reasonColumn" msprop:Generator_UserColumnName="reason" type="xs:string" minOccurs="0" />
+              <xs:element name="accountname" msprop:Generator_ColumnVarNameInTable="columnaccountname" msprop:Generator_ColumnPropNameInRow="accountname" msprop:Generator_ColumnPropNameInTable="accountnameColumn" msprop:Generator_UserColumnName="accountname" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

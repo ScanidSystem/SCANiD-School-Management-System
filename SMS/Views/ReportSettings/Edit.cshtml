@@ -1,0 +1,68 @@
+﻿@model ReportSettingsViewModel
+
+@{
+    ViewData["Title"] = "Edit Report Setting";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Report Settings</h3>
+    <ul>
+        <li>
+            <a href="/reportsettings/all">All Report Settings</a>
+        </li>
+        <li>Edit Report Setting</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Edit Report Setting Record</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("edit", "reportsettings", FormMethod.Post, new { @id = "editform" }))
+        {
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.isactive)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.report, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.report, new{ @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.report,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.reporttype, new { @class="" })
+                            @Html.DropDownListFor(m => m.reporttype, new SelectList(Model.reporttypes, "Value", "Name"),"Select Report Type" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.reporttype,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    @Html.ActionLink("Cancel","all","reportsettings",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+</script>

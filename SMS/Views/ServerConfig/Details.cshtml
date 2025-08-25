@@ -1,0 +1,69 @@
+﻿@model ServerConfigViewModel
+
+@{
+    ViewData["Title"] = "Server Configuration";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>
+        Server Configuration
+    </h3>
+    <ul>
+        <li>
+
+        </li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Server Configuration</h3>
+            </div>
+        </div>
+
+        @using (Html.BeginForm("Details", "ServerConfig", FormMethod.Post, new { }))
+        {
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.createdby)
+            @Html.HiddenFor(m => m.createdon)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.databasepath, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.databasepath, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.databasepath,string.Empty,new{ @class="required" })
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.iodatapath, new { @class="" })
+                            @Html.TextBoxFor(m => m.iodatapath, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.iodatapath,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save Details</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+</script>

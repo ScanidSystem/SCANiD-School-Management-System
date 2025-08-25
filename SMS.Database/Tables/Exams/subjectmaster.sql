@@ -1,0 +1,21 @@
+﻿CREATE TABLE [dbo].[subjectmaster]
+(
+	[id] INT NOT NULL IDENTITY ,
+	[srno] [nvarchar](500) NULL,
+	[subject] INT,
+	[std] INT,
+	[examname] INT,
+	[minmarks] [nvarchar](500) NULL,
+	[maxmarks] [nvarchar](500) NULL,
+	[check] [int] NULL,
+	[grade] [int] NULL,
+	[scholastic_academic] [int] NULL,
+	[scholastic_nonacademic] [int] NULL, 
+	[academicyear] NVARCHAR(100),
+	[isactive] bit,
+	[createdon] DATETIME,
+	[createdby] VARCHAR(50),
+	[lastupdatedon] DATETIME,
+	[lastupdatedby] VARCHAR(50), 
+    CONSTRAINT [PK_subjectmaster] PRIMARY KEY ([id]),
+)

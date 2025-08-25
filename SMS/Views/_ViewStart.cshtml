@@ -1,0 +1,18 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+@*@{
+    string CurrentName = Context.Request.RouteValues["controller"].ToString();
+    dynamic Layout;
+    switch (CurrentName)
+    {
+        case "Account":
+            Layout = "~/Views/Shared/_StaticLayout.cshtml";
+            break;
+        default:
+            //Admin layout
+            Layout = "~/Views/Shared/_Layout.cshtml";
+            break;
+    }
+}   *@

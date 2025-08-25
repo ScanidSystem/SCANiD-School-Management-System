@@ -1,0 +1,232 @@
+﻿@{
+    ViewData["Title"] = "Marksheet Export";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Marksheet Export</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Marksheet Export</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Marksheet Export</h3>
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-4-xxxl col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+                </div>
+                <div class="col-4-xxxl col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{  id="txtDivisions", @class="select2" })
+                </div>
+                <div class="col-4-xxxl col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.DropDownList("txtExams",new SelectList(ViewBag.Exams, "Value", "Name"),"-- SELECT EXAM --",new{  id="txtExams", @class="select2" })
+                </div>
+                <div class="col-12-xxxl col-xl-12 col-lg-12 col-12 form-group" style="margin-top:10px;">
+                    <label>Select Subject (you can select multiple subject to export in excel file.)</label>
+                    @Html.DropDownList("txtSubjects",new SelectList(ViewBag.Subjects, "Value", "Name"),"-- SELECT SUBJECT --",new{multiple="multiple",  id="txtSubjects", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group" style="margin-top:5px;">
+                    <label>
+                    @Html.CheckBox("chkAttendance",false,new{  id="chkAttendance", @class="select2" })
+                    &nbsp; Include Attendace
+                    </label>
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group" style="margin-top:5px;">
+                    <label>
+                    @Html.CheckBox("chkRemarks",false,new{  id="chkRemarks", @class="select2" })
+                    &nbsp; Include Remarks
+                    </label>
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group" style="margin-top:5px;">
+                    <label>
+                    @Html.CheckBox("chkPromotions",false,new{  id="chkPromotions", @class="select2" })
+                    &nbsp; Include Promotions
+                    </label>
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group" style="margin-top:5px;">
+                    <button type="button" onclick="downloadExcel()" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="width:100%;">Download Excel</button>
+                </div>
+            </div>
+        </form>
+        <div class="table-responsive" id="tablediv">
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function downloadExcel()
+    {
+        var isvalid = true;
+        if(jQuery("#txtStandards").val() == "" || jQuery("#txtStandards").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtDivisions").val() == "" || jQuery("#txtDivisions").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtExams").val() == "" || jQuery("#txtExams").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(jQuery("#txtSubjects").val() == "" || jQuery("#txtSubjects").val() == undefined)
+        {
+            isvalid = false;
+        }
+        if(isvalid == true)
+        {
+            jQuery("#loaderModelContent").html("Please wait downloading file.")
+            jQuery("#loader-modal").modal('show');
+            jQuery.post("/marksheet/export",
+            {
+                Standard : jQuery('#txtStandards').val(),
+                Div : jQuery('#txtDivisions').val(),
+                Exam : jQuery('#txtExams').val(),
+                Subjects : jQuery('#txtSubjects').val(),
+                Attendance : jQuery("#chkAttendance").is(":checked"),
+                Remarks : jQuery("#chkRemarks").is(":checked"),
+                Promotion : jQuery("#chkPromotions").is(":checked"),
+            }, function (result) 
+            {
+                jQuery("#loader-modal").modal('hide');
+                if (result.status == "success")
+                {
+                    location.href = '/marksheet/DownloadExcel?FileName=' + result.filename;
+                    jQuery("#promotion-success-message").html("File is download successfully, please check download folder for the file.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else if (result.status == "nodata")
+                {
+                    jQuery("#searcherrormessage").html("No students found for selected standard and division.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                else if (result.status == "validation")
+                {
+                    jQuery("#searcherrormessage").html("Please provide all fields.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                else
+                {
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+            });
+        }
+        else 
+        {
+            jQuery("#searcherrormessage").html("Please select Standard, Division, Exam and Subject to download file.");
+            jQuery("#search-error-modal").modal('show');
+        }
+    }
+
+    jQuery("#txtStandards").on("change", function () {
+        getExams();
+        getSubjects();
+    });
+
+    jQuery("#txtDivisions").on("change", function () {
+    });
+
+    jQuery("#txtExams").on("change", function () {
+        getSubjects();
+    });
+
+    jQuery("#txtSubjects").on("change", function () {
+    });
+
+    function getExams() {
+        jQuery('#txtExams').empty();
+        jQuery('#txtExams').append(jQuery('<option></option>').val("").html("-- Select Exam --"));
+        jQuery.post("/marksheet/GetExams",
+            {
+                std: jQuery('#txtStandards').val(),
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#txtExams').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+
+    function getSubjects() {
+        jQuery('#txtSubjects').empty();
+        jQuery('#txtSubjects').append(jQuery('<option></option>').val("").html("-- Select Subject --"));
+        jQuery.post("/marksheet/GetSubjects",
+            {
+                exam: jQuery('#txtExams').val(),
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#txtSubjects').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+</script>
+

@@ -1,0 +1,202 @@
+﻿@model StudentViewModel
+
+@{
+    ViewData["Title"] = "View Student";
+}
+
+<script src="~/js/printjs.js"></script>
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Students</h3>
+    <ul>
+        <li>
+            <a href="/students/all">All Students</a>
+        </li>
+        <li>View Student</li>
+    </ul>
+</div>
+
+<!-- Student Profile -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header bg-transparent text-center">
+                        @if (!string.IsNullOrEmpty(Model.photopath))
+                        {
+                            <img class="photocirclestyle" src="@Model.photopath" alt="photo" style="width:200px;height:200px;">
+                        }
+                        else
+                        {
+                            <img class="photocirclestyle" src="/img/default-photo.jpeg" alt="photo" style="width:200px;height:200px;">
+                        }
+                        <h3>@Model.fullname</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0"><strong class="pr-1">Gr No :</strong>@Model.grno</p>
+                        <p class="mb-0"><strong class="pr-1">Section :</strong>@Model.schoolsection</p>
+                        <p class="mb-0"><strong class="pr-1">Shift :</strong>@Model.shiftname</p>
+                        <p class="mb-0"><strong class="pr-1">Standard :</strong>@Model.std</p>
+                        <p class="mb-0"><strong class="pr-1">Division :</strong>@Model.div</p>
+                        <p class="mb-0"><strong class="pr-1">Roll No :</strong>@Model.rollno</p>
+                        <p class="mb-0"><strong class="pr-1">Card Id :</strong>@Model.cardid</p>
+                        <p class="mb-0"><strong class="pr-1">Uniform Id :</strong>@Model.uniformid</p>
+                        <p class="mb-0"><strong class="pr-1">Birth Date :</strong>@Model.dob</p>
+                        <p class="mb-0"><strong class="pr-1">Gender :</strong>@Model.gender</p>
+                        <p class="mb-0"><strong class="pr-1">Freeship :</strong>@Model.freeshiptype</p>
+                        <p class="mb-0"><strong class="pr-1">Aadhar No :</strong>@Model.aadharcard</p>
+                        <p class="mb-0"><strong class="pr-1">Saral Id :</strong>@Model.saralid</p>
+                        <p class="mb-0">
+                            <strong class="pr-1">SMS :</strong>
+                            @if (Model.sms)
+                            {
+                                <label>Yes</label>
+                            }
+                            else
+                            {
+                                <label>No</label>
+                            }
+                        </p>
+                        <p class="mb-0">
+                            <strong class="pr-1">Whatsapp :</strong>
+                            @if (Model.whatsapp)
+                            {
+                                <label>Yes</label>
+                            }
+                            else
+                            {
+                                <label>No</label>
+                            }
+                        </p>
+                        <p class="mb-0">
+                            <strong class="pr-1">Promoted :</strong>@Model.ispromoted
+                        </p>
+                        <p class="mb-0">
+                            <strong class="pr-1">Admission Std :</strong>@Model.admissionstd
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-transparent border-0">
+                        <h3 class="mb-0"><i class="far fa-clone" style="margin-left:20px;"></i>&nbsp;&nbsp;General Information</h3>
+                    </div>
+                    <div class="card-body pt-0">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th width="30%">Academic Year</th>
+                                <td width="2%">:</td>
+                                <td>@Model.academicyear</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Account Name</th>
+                                <td width="2%">:</td>
+                                <td>@Model.accountname</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Admission Date</th>
+                                <td width="2%">:</td>
+                                <td>@Model.doa</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Admission Type</th>
+                                <td width="2%">:</td>
+                                <td>@Model.admissiontype</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Mobile</th>
+                                <td width="2%">:</td>
+                                <td>@Model.mobile</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Alt. Mobile</th>
+                                <td width="2%">:</td>
+                                <td>@Model.contact2</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Email</th>
+                                <td width="2%">:</td>
+                                <td>@Model.email</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Mother Name</th>
+                                <td width="2%">:</td>
+                                <td>@Model.mothername</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Middle Name</th>
+                                <td width="2%">:</td>
+                                <td>@Model.mname</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Blood Group</th>
+                                <td width="2%">:</td>
+                                <td>@Model.bloodgroup</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Mother Tounge</th>
+                                <td width="2%">:</td>
+                                <td>@Model.mothertongue</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Religion</th>
+                                <td width="2%">:</td>
+                                <td>@Model.religion</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Caste</th>
+                                <td width="2%">:</td>
+                                <td>@Model.caste</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Sub Caste</th>
+                                <td width="2%">:</td>
+                                <td>@Model.subcaste</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Category</th>
+                                <td width="2%">:</td>
+                                <td>@Model.category</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Address</th>
+                                <td width="2%">:</td>
+                                <td>@Model.address</td>
+                            </tr>
+                            <tr>
+                                <th width="30%">Birth Place</th>
+                                <td width="2%">:</td>
+                                <td>@Model.placeofbirth @Model.birthtaluka @Model.birthdistrict @Model.birthcountry</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function print() {
+        //var divToPrint = $("#studentdetails");
+        //newWin = window.open("");
+        //newWin.document.write($("#studentdetails")[0].innerHTML);
+        //newWin.print();
+        //newWin.close();
+        $('#studentdetails').printElement({ title: 'Loading link css', css: 'link' });
+    }
+</script>
+<style>
+    .mb-0 {
+        display: flex;
+    }
+
+    .pr-1 {
+        min-width: 120px;
+        width: 120px;
+        display: block;
+    }
+</style>

@@ -1,0 +1,197 @@
+﻿@{
+    ViewData["Title"] = "Marksheet All";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Marksheet</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>All Marksheet</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Marksheet Data</h3>
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{  id="txtDivisions", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtExams",new SelectList(ViewBag.Exams, "Value", "Name"),"-- SELECT EXAM --",new{  id="txtExams", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                    @Html.DropDownList("txtSubjects",new SelectList(ViewBag.Subjects, "Value", "Name"),"-- SELECT SUBJECT --",new{  id="txtSubjects", @class="select2" })
+                </div>
+            </div>
+        </form>
+        <div class="table-responsive" id="tablediv">
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    var searchModel = {};
+
+    function InitSearchModel() {
+        searchModel.standard = jQuery("#txtStandards").val();
+        searchModel.division = jQuery("#txtDivisions").val();
+        searchModel.exam = jQuery("#txtExams").val();
+        searchModel.subject = jQuery("#txtSubjects").val();
+    }
+
+    function Search() 
+    {
+        InitSearchModel();
+        if (searchModel.standard != "" && searchModel.standard != undefined
+            && searchModel.division != "" && searchModel.division != undefined
+            && searchModel.exam != "" && searchModel.exam != undefined
+            && searchModel.subject != "" && searchModel.subject != undefined) {
+            jQuery("#tablediv").load("/marksheet/_marks/" + jQuery("#txtExams").val());
+        }
+        jQuery("#tblStandards").DataTable().draw();
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+    function Reset() {
+        jQuery("#txtStandards").prop('selectedIndex', 0);
+        jQuery("#txtStandards").trigger('change');
+        Search();
+    }
+
+    jQuery("#txtStandards").on("change", function () {
+        getExams();
+        getSubjects();
+        Search();
+    });
+
+    jQuery("#txtDivisions").on("change", function () {
+        // getExams();
+        Search();
+    });
+
+    jQuery("#txtExams").on("change", function () {
+        getSubjects();
+        Search();
+    });
+
+    jQuery("#txtSubjects").on("change", function () {
+        Search();
+    });
+
+    function getExams() {
+        jQuery('#txtExams').empty();
+        jQuery('#txtExams').append(jQuery('<option></option>').val("").html("-- Select Exam --"));
+        jQuery.post("/marksheet/GetExams",
+            {
+                std: jQuery('#txtStandards').val(),
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#txtExams').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+
+    function getSubjects() {
+        jQuery('#txtSubjects').empty();
+        jQuery('#txtSubjects').append(jQuery('<option></option>').val("").html("-- Select Subject --"));
+        jQuery.post("/marksheet/GetSubjects",
+            {
+                exam: jQuery('#txtExams').val(),
+                standard: jQuery('#txtStandards').val(),
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#txtSubjects').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+</script>
+

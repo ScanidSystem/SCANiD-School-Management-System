@@ -1,0 +1,615 @@
+﻿@model StudentSearchModel
+
+@{
+    ViewData["Title"] = "Id Card Data Correction";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Id Card Data Correction</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Id Card Data Correction</li>
+    </ul>
+</div>
+
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Id Card Data Correction</h3>
+            </div>
+            <div class="dropdown">
+                <div class="header-elements">
+                    <a class="tablealinks" href="/idcarddata/datacorrectionimport">
+                        <i class="fas fa-file-import"></i>&nbsp;<b>Import</b>
+                    </a>
+                    &nbsp;&nbsp;
+                    <a class="tablealinks" href="javascript:void()" onclick="downloadExcel()">
+                        <i class="fas fa-file-export"></i>&nbsp;<b>Export</b>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="row gutters-8">
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.Class, new SelectList(Model.Classes, "Value", "Name"),"SELECT STANDARD" , new{ @class="select2", autocomplete="off", @id="txtClass" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.Division, new SelectList(Model.Divisions, "Value", "Name"),"SELECT DIVISION" , new{ @class="select2", autocomplete="off", @id="txtDivision" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.GrNo, new SelectList(Model.GrNos, "Value", "Name"),"SELECT GR" , new{ @class="select2", autocomplete="off", @id="txtGrNo" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.StudentName, new SelectList(Model.FullNames, "Value", "Name"),"SELECT NAME" , new{ @class="select2", autocomplete="off", @id="txtStudentName" })
+            </div>
+        </div>
+        <div class="row gutters-8" style="margin-top:5px;">
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.JobId, new SelectList(Model.Jobs, "Value", "Name"),"SELECT JOB" , new{ @class="select2", autocomplete="off", @id="txtJob" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group" style="padding-top:10px;text-align:center">
+                <label>
+                    <input type="checkbox" name="chckPhotos" id="chckPhotos" class=""> No Photo Added
+                </label>
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group" style="padding-top:10px;text-align:center">
+                <label>
+                    <input type="checkbox" name="chckCards" id="chckCards" class=""> No Card Assigned
+                </label>
+            </div>
+            <div class="col-2-xxxl col-xl-2 col-lg-3 col-12 form-group">
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
+            </div>
+            <div class="col-1-xxxl col-xl-1 col-lg-3 col-12 form-group">
+                <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+            </div>
+        </div>
+        <div class="row gutters-8">
+            <div class="col-12-xxxl col-xl-12 col-lg-12 col-12 form-group">
+                <div class="table-responsive">
+                    <table id="tblStudents" class="table display data-table text-nowrap">
+                        <thead>
+                            <tr>
+                                <th>GR NO</th>
+                                <th>STD</th>
+                                <th>DIV</th>
+                                <th>ROLL</th>
+                                <th>FNAME</th>
+                                <th>MNAME</th>
+                                <th>LNAME</th>
+                                <th>CONTACT</th>
+                                <th>ALT. CONTACT</th>
+                                <th>PHOTO</th>
+                                <th>CARD ID</th>
+                                <th>DOB</th>
+                                <th>ADDRESS</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="row gutters-8" style="margin-top:10px;">
+            <div class="col-9-xxxl col-xl-9 col-lg-9 col-9 form-group">
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                <button type="button" class="btn-fill-lg bg-blue-dark btn-hover-yellow" style="float:right;" onclick="SaveData()">SAVE DATA</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function downloadExcel() {
+        InitSearchModel();
+        jQuery("#loaderModelContent").html("Please wait downloading file.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/IdCardData/ExportDataCorrectionExcel", { searchModel: studentSearchModel }, function (result) {
+            console.log(result);
+            if (result.status == "success") {
+                location.href = '/IdCardData/DownloadDataCorrectionExcel?FileName=' + result.file;
+            }
+            else {
+                jQuery("#messageModel").modal('show');
+            }
+            jQuery("#loader-modal").modal('hide');
+        });
+    }
+
+    var students = [];
+
+    function isValidDate(dateString) {
+        utc = moment(dateString, "YYYY/MM/DD", true)
+        return utc.isValid();
+    }
+
+    function SaveData() {
+        students = [];
+        var datevalidation = "";
+        var photovalidation = "";
+        var cardidvalidation = "";
+        jQuery.each(jQuery('.grnobox'), function (i, p) {
+            var student = {};
+            student.id = p.id.split('_')[1];
+            var grnoid = "grno_" + student.id;
+            student.grno = jQuery("#" + grnoid).val();
+            var stdid = "std_" + student.id;
+            student.std = jQuery("#" + stdid).val();
+            var divid = "div_" + student.id;
+            student.div = jQuery("#" + divid).val();
+            var rollid = "rollno_" + student.id;
+            student.rollno = jQuery("#" + rollid).val();
+            var fnameid = "fname_" + student.id;
+            student.fname = jQuery("#" + fnameid).val();
+            var mnameid = "mname_" + student.id;
+            student.mname = jQuery("#" + mnameid).val();
+            var lnameid = "lname_" + student.id;
+            student.lname = jQuery("#" + lnameid).val();
+            var mobileid = "mobile_" + student.id;
+            student.mobile = jQuery("#" + mobileid).val();
+            var altmobileid = "contact2_" + student.id;
+            student.contact2 = jQuery("#" + altmobileid).val();
+            var photopathid = "photopath_" + student.id;
+            student.photopath = jQuery("#" + photopathid).val();
+            if (student.photopath != undefined && student.photopath != "") {
+                var photopathresult = students.filter(function (item) {
+                    return (
+                        item.photopath == student.photopath
+                    );
+                });
+                if (photopathresult != undefined && photopathresult.length > 0) {
+                    if (photovalidation == "" || photovalidation == undefined) {
+                        photovalidation = student.grno;
+                    }
+                    else {
+                        photovalidation = photovalidation + ", " + student.grno;
+                    }
+                }
+            }
+            var cardid = "cardid_" + student.id;
+            student.cardid = jQuery("#" + cardid).val();
+            if (student.cardid != undefined && student.cardid != "") {
+                var cardidresult = students.filter(function (item) {
+                    return (
+                        item.cardid == student.cardid
+                    );
+                });
+                if (cardidresult != undefined && cardidresult.length > 0) {
+                    if (cardidvalidation == "" || cardidvalidation == undefined) {
+                        cardidvalidation = student.grno;
+                    }
+                    else {
+                        cardidvalidation = cardidvalidation + ", " + student.grno;
+                    }
+                }
+            }
+            var dobid = "dob_" + student.id;
+            student.dob = jQuery("#" + dobid).val();
+            if (student.dob != undefined && student.dob != "") {
+                var dobresult = isValidDate(student.dob);
+                if (dobresult == false) {
+                    if (datevalidation == "" || datevalidation == undefined) {
+                        datevalidation = student.grno;
+                    }
+                    else {
+                        datevalidation = datevalidation + ", " + student.grno;
+                    }
+                }
+            }
+            var addressid = "address_" + student.id;
+            student.address = jQuery("#" + addressid).val();
+            // var cityid = "city_" + student.id;
+            // student.city = jQuery("#" + cityid).val();
+            // var pinid = "pin_" + student.id;
+            // student.pin = jQuery("#" + pinid).val();
+            // var stateid = "state_" + student.id;
+            // student.state = jQuery("#" + stateid).val();
+            students.push(student);
+        });
+
+        // photo name validation
+        if (cardidvalidation != undefined && cardidvalidation != "") {
+            jQuery("#searcherrormessage").html("Card Ids are duplicate for this gr nos - " + cardidvalidation);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+
+        // photo name validation
+        if (photovalidation != undefined && photovalidation != "") {
+            jQuery("#searcherrormessage").html("Photo names are duplicate for this gr nos - " + photovalidation);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+
+        // date validation
+        if (datevalidation != undefined && datevalidation != "") {
+            jQuery("#searcherrormessage").html("DOB is not valid for this gr nos - " + datevalidation);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+
+        if (students.length > 0) {
+            Correction();
+        }
+        else {
+            jQuery("#searcherrormessage").html("No data available for correction.");
+            jQuery("#search-error-modal").modal('show');
+        }
+    }
+
+    function Correction() {
+        jQuery.post("/IdCardData/DataCorrection",
+            {
+                Students: students,
+            }, function (result) {
+                if (result == "@ResponseMessages.success") {
+                    Search();
+                    // jQuery("#loader-modal").modal('toggle');
+                    jQuery("#promotion-success-message").html("Data correction done successfully.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else {
+                    // jQuery("#loader-modal").modal('hide');
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+            });
+    }
+
+    $(document).ready(function () {
+
+        $.noConflict();
+
+        jQuery("#tblStudents").DataTable({
+            "processing": true, // for show progress bar
+            oLanguage: { sProcessing: "<div id='loader'></div>" },
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[1, "desc"]],
+            "ordering": false,
+            "lengthMenu": [[10000], [10000]],
+            "ajax": {
+                "url": "/IdCardData/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d,
+                        {
+                            "GrNo": studentSearchModel.GrNo,
+                            "RFID": studentSearchModel.RFID,
+                            "Class": studentSearchModel.Class,
+                            "Division": studentSearchModel.Division,
+                            "FName": studentSearchModel.FName,
+                            "MName": studentSearchModel.MName,
+                            "LName": studentSearchModel.LName,
+                            "CheckPhotos": studentSearchModel.CheckPhotos,
+                            "CheckCards": studentSearchModel.CheckCards,
+                            "StudentName": studentSearchModel.StudentName,
+                            "JobId": studentSearchModel.JobId,
+                        });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    "visible": false,
+                    "searchable": false
+                },
+                    //{ "orderable": false, "targets": [1, 2] }
+                ],
+            "columns": [
+                {
+                    "render": function (data, type, data, meta) {
+                        // console.log(data);
+                        var link = "grno_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:100px;" maxlength="10" value="' + data.grno + '" type="text" name="' + link + '" id="' + link + '" class="grnobox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        // console.log(data);
+                        var link = "std_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:100px;" maxlength="10" value="' + data.std + '" type="text" name="' + link + '" id="' + link + '" class="stdbox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        // console.log(data);
+                        var link = "div_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:100px;" maxlength="10" value="' + data.div + '" type="text" name="' + link + '" id="' + link + '" class="divbox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        // console.log(data);
+                        var link = "rollno_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:100px;" maxlength="10" value="' + data.rollno + '" type="text" name="' + link + '" id="' + link + '" class="rollbox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "fname_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input  style="width:150px;" maxlength="20" value="' + data.fname + '" type="text" name="' + link + '" id="' + link + '" class="fnamebox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "mname_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:150px;" maxlength="20" value="' + data.mname + '" type="text" name="' + link + '" id="' + link + '" class="mnamebox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "lname_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:150px;" maxlength="20" value="' + data.lname + '" type="text" name="' + link + '" id="' + link + '" class="lnamebox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "mobile_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:100px;" maxlength="10" value="' + data.mobile + '" type="text" name="' + link + '" id="' + link + '" class="mobilebox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "contact2_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input style="width:100px;" maxlength="10" value="' + data.contact2 + '" type="text" name="' + link + '" id="' + link + '" class="altmobilebox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "photopath_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input maxlength="20" value="' + data.photopath + '" type="text" name="' + link + '" id="' + link + '" class="photopathbox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "cardid_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input maxlength="50" style="width:120px;" value="' + data.cardid + '" type="text" name="' + link + '" id="' + link + '" class="cardidbox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        // console.log(data);
+                        var link = "dob_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input maxlength="10" style="width:120px;" pattern="\d{4}-\d{2}-\d{2}" placeholder="yyyy/mm/dd" value="' + data.dob + '" type="text" name="' + link + '" id="' + link + '" class="monthdatebox air-datepicker">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "address_" + data.id;
+                        var links = "<div style=''>";
+                        links = links + '<input maxlength="200" style="width:500px;" value="' + data.address + '" type="text" name="' + link + '" id="' + link + '" class="addressbox">';
+                        links = links + "</div>";
+                        return links;
+                    }
+                },
+                // {
+                //     "render": function (data, type, data, meta) {
+                //         var link = "city_" + data.id;
+                //         var links = "<div style=''>";
+                //         links = links + '<input maxlength="20" value="' + data.city + '" type="text" name="' + link + '" id="' + link + '" class="citybox">';
+                //         links = links + "</div>";
+                //         return links;
+                //     }
+                // },
+                // {
+                //     "render": function (data, type, data, meta) {
+                //         var link = "state_" + data.id;
+                //         var links = "<div style=''>";
+                //         links = links + '<input maxlength="20" value="' + data.state + '" type="text" name="' + link + '" id="' + link + '" class="pinbox">';
+                //         links = links + "</div>";
+                //         return links;
+                //     }
+                // },
+                // {
+                //     "render": function (data, type, data, meta) {
+                //         var link = "pin_" + data.id;
+                //         var links = "<div style=''>";
+                //         links = links + '<input maxlength="7" value="' + data.pin + '" type="text" name="' + link + '" id="' + link + '" class="statebox">';
+                //         links = links + "</div>";
+                //         return links;
+                //     }
+                // },
+
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblStudents').on('error.dt', function (e, settings, techNote, message) {
+            // console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+        jQuery('#tblStudents').on('error.dt', function (e, settings, techNote, message) {
+            // console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+    });
+
+    var studentSearchModel = {};
+
+    function InitSearchModel() {
+        studentSearchModel.GrNo = jQuery("#txtGrNo").val();
+        studentSearchModel.RFID = jQuery("#txtRFID").val()
+        studentSearchModel.Class = jQuery("#txtClass").val();
+        studentSearchModel.Division = jQuery("#txtDivision").val();
+        studentSearchModel.FName = jQuery("#txtFName").val();
+        studentSearchModel.MName = jQuery("#txtMName").val();
+        studentSearchModel.LName = jQuery("#txtLName").val();
+        studentSearchModel.CheckPhotos = jQuery("#chckPhotos").is(":checked");
+        studentSearchModel.CheckCards = jQuery("#chckCards").is(":checked");
+        studentSearchModel.StudentName = jQuery("#txtStudentName").val();
+        studentSearchModel.JobId = jQuery("#txtJob").val();
+    }
+
+    function Search() {
+        jQuery("#loader-modal").modal('hide');
+        InitSearchModel();
+        jQuery("#tblStudents").DataTable().draw();
+    }
+
+    function Reset() {
+        jQuery("#txtGrNo").prop('selectedIndex', 0);
+        jQuery("#txtGrNo").trigger('change');
+        jQuery("#txtRFID").prop('selectedIndex', 0);
+        jQuery("#txtRFID").trigger('change');
+        jQuery("#txtClass").prop('selectedIndex', 0);
+        jQuery("#txtClass").trigger('change');
+        jQuery("#txtDivision").prop('selectedIndex', 0);
+        jQuery("#txtDivision").trigger('change');
+        jQuery("#txtFName").prop('selectedIndex', 0);
+        jQuery("#txtFName").trigger('change');
+        jQuery("#txtMName").prop('selectedIndex', 0);
+        jQuery("#txtMName").trigger('change');
+        jQuery("#txtLName").prop('selectedIndex', 0);
+        jQuery("#txtLName").trigger('change');
+        jQuery("#chckPhotos").prop('checked', false);
+        jQuery("#chckCards").prop('checked', false);
+        jQuery("#txtStudentName").prop('selectedIndex', 0);
+        jQuery("#txtStudentName").trigger('change');
+        jQuery("#txtJob").prop('selectedIndex', 0);
+        jQuery("#txtJob").trigger('change');
+        Search();
+    }
+
+    jQuery("#txtJob").change(function () {
+        if (jQuery("#txtJob").val() != undefined && jQuery("#txtJob").val() != "") {
+            jQuery("#txtGrNo").prop('selectedIndex', 0);
+            jQuery("#txtGrNo").trigger('change');
+            jQuery("#txtRFID").prop('selectedIndex', 0);
+            jQuery("#txtRFID").trigger('change');
+            jQuery("#txtClass").prop('selectedIndex', 0);
+            jQuery("#txtClass").trigger('change');
+            jQuery("#txtDivision").prop('selectedIndex', 0);
+            jQuery("#txtDivision").trigger('change');
+            jQuery("#txtFName").prop('selectedIndex', 0);
+            jQuery("#txtFName").trigger('change');
+            jQuery("#txtMName").prop('selectedIndex', 0);
+            jQuery("#txtMName").trigger('change');
+            jQuery("#txtLName").prop('selectedIndex', 0);
+            jQuery("#txtLName").trigger('change');
+            jQuery("#txtStudentName").prop('selectedIndex', 0);
+            jQuery("#txtStudentName").trigger('change');
+            jQuery("#searcherrormessage").html("Job search will not work with fields STANDARD, DIVISION, GRNO and NAME. it will only show Student Records which were part of selected job.");
+            jQuery("#search-error-modal").modal('show');
+        }
+    });
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+</script>
+
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>

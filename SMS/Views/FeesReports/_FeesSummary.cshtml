@@ -1,0 +1,50 @@
+﻿<div class="row">
+    <div class="col-xl-6 col-lg-12 col-12 form-group">
+        <label>Fees Account</label>
+        <br />
+        @* @Html.DropDownList("txtAccountName",new SelectList(ViewBag.FeesAccounts, "Value", "Name"),"-- SELECT FEES ACCOUNT --",new{  id="txtAccountName", @class="select2" }) *@
+        <input type="text" disabled value="@ViewBag.FeesAccounts" class="form-control" id="txtAccountName" style="background-color:lightgray !important" />
+    </div>
+    <div class="col-xl-6 col-lg-12 col-12 form-group" style="display:flex;align-items:flex-end;">
+        <label></label><br />
+        <label style="display:flex;">
+            @Html.CheckBox("checkDetailedReport",false,new{  id="checkDetailedReport", @class="",style="width:40px;height:25px;" })
+            &nbsp; Get Detailed Report
+        </label>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-6 col-lg-12 col-12 form-group">
+        <label>From Date</label>
+        <br />
+        @Html.TextBox("txtFromDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtFromDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, maxlength="10", autocomplete="off"})
+    </div>
+    <div class="col-xl-6 col-lg-12 col-12 form-group">
+        <label>To Date</label>
+        <br />
+        @Html.TextBox("txtToDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtToDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, maxlength="10", autocomplete="off"})
+    </div>
+</div>
+
+<script>
+    // $("#txtAccountName").select2();
+    $('.air-datepicker').datepicker({
+        language: {
+            days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+            months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+            monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            today: 'Today',
+            clear: 'Clear',
+            dateFormat: '@DateFormat_Lookup.JqueryIST',
+            firstDay: 0
+        }
+    });
+</script>
+
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>

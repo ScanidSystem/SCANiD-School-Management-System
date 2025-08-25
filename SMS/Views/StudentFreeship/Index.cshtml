@@ -1,0 +1,453 @@
+﻿@{
+    ViewData["Title"] = "Student Freeship";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Student Freeship</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Student Freeship</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Student Freeship</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            Stadnard
+                        </label>
+                        @* @Html.TextBox("txtStandard","",new{ disabled="disabled", @class="form-control", autocomplete="off", id ="txtStandard" }) *@
+                        @Html.DropDownList("txtStandard", new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --" , new{id="txtStandard", @class="select2", autocomplete="off" })
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            Division
+                        </label>
+                       @*  @Html.TextBox("txtDivision","",new{ disabled="disabled", @class="form-control", autocomplete="off", id ="txtDivision" }) *@
+                        @Html.DropDownList("txtDivision", new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --" , new{  disabled="disabled", id="txtDivision", @class="select2", autocomplete="off" })
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            Gr No.
+                        </label>
+                        @Html.TextBox("txtGr","",new{ disabled="disabled", @class="form-control", autocomplete="off", id ="txtGr" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <label>
+                            Studet Name
+                        </label>
+                        @Html.TextBox("txtStudent","",new{ disabled="disabled", @class="form-control", autocomplete="off", id ="txtStudent" })
+                    </div>
+                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <label>
+                            Fees Account
+                        </label>
+                        @Html.TextBox("txtFeesAccount","",new{ disabled="disabled", @class="form-control", autocomplete="off", id ="txtFeesAccount" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12 col-12 form-group">
+                        <label>
+                            Freeship Type
+                        </label>
+                        @Html.DropDownList("ddlFreeships", new SelectList(ViewBag.FreeshipTypes, "Value", "Name"),"-- SELECT FREESHIP TYPE --" , new{id="ddlFreeships", @class="select2", autocomplete="off" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Search Stdents</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-6 col-lg-12 col-12 form-group">
+                <label>
+                    Search GR No
+                </label>
+                @Html.TextBox("txtSearchGR","",new{ id ="txtSearchGR", @class="form-control", autocomplete="off", maxlength="20" })
+            </div>
+            <div class="col-xl-6 col-lg-12 col-12 form-group">
+                <label>
+                    Search Student Name
+                </label>
+                @Html.TextBox("txtSearchName","",new{ id ="txtSearchName", maxlength="80", @class="form-control", autocomplete="off" })
+            </div>
+        </div>
+        <div class="table-responsive" style="margin-top:20px;">
+            <table id="tblStudents" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>STD</th>
+                        <th>DIV</th>
+                        <th>GR NO</th>
+                        <th>STUDENT NAME</th>
+                        <th>FREESHIP TYPE</th>
+                        <th>FEES ACCOUNT</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <div class="row" style="margin-top:20px;">
+            <div class="col-4">
+                <button id="btnSaveFreeship" type="button" class="fw-btn-fill gradient-pastel-green" onclick="SaveFreeship()">Save Freeship</button>
+            </div>
+            <div class="col-4">
+                <button id="btnCancelFreeship" type="button" class="fw-btn-fill gradient-orange-peel" onclick="CancelFreeship()">Cancel Freeship</button>
+            </div>
+            <div class="col-4">
+                <button id="btnApplyFreeshipStd" type="button" class="fw-btn-fill gradient-dodger-blue" onclick="ApplyFreeshipStd()">Apply Freeship To Std</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promote-confirmation-modal" tabindex="-1" role="dialog"
+     aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation"></i>
+                    </div>
+                    <h3 class="item-title">Do you really want to apply the selected freeship to the selected standard?</h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin" onclick="SaveFreeshipForStandanrd()">Yes</button>
+                <button type="button" class="footer-btn bg-dark-low"
+                        data-dismiss="modal">
+                    No
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function reset() {
+        // jQuery('#txtSearchGR').val("");
+        // jQuery('#txtSearchName').val("");
+        jQuery("#txtStandard").val("");
+        jQuery("#txtDivision").val("");
+        jQuery("#txtGr").val("");
+        jQuery("#txtStudent").val("");
+        jQuery("#txtFeesAccount").val("");
+        jQuery("#tblStudents").DataTable().draw();
+    }
+
+    function SaveFreeship() {
+        var isvalid = true;
+
+        if (jQuery("#txtStandard").val() == "" || jQuery("#txtStandard").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#txtDivision").val() == "" || jQuery("#txtDivision").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#txtGr").val() == "" || jQuery("#txtGr").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#txtStudent").val() == "" || jQuery("#txtStudent").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#ddlFreeships").val() == "" || jQuery("#ddlFreeships").val() == undefined) {
+            isvalid = false;
+        }
+
+        if (isvalid == false) {
+            jQuery("#searcherrormessage").html("Please select the student and freeshup type to add freeship for student.");
+            jQuery("#search-error-modal").modal('show');
+        }
+        else {
+            jQuery.post("/StudentFreeship/SaveFreeship",
+                {
+                    Std: jQuery("#txtStandard").val(),
+                    Gr: jQuery("#txtGr").val(),
+                    FreeshipType: jQuery("#ddlFreeships").val(),
+                }, function (result) {
+                reset();
+                if (result == "success") {
+                    jQuery("#promotion-success-message").html("Freeship Added successfully to the student.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else {
+                    jQuery("#loader-modal").modal('hide');
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+
+            });
+        }
+    }
+
+    function CancelFreeship() {
+        var isvalid = true;
+
+        if (jQuery("#txtStandard").val() == "" || jQuery("#txtStandard").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#txtDivision").val() == "" || jQuery("#txtDivision").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#txtGr").val() == "" || jQuery("#txtGr").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#txtStudent").val() == "" || jQuery("#txtStudent").val() == undefined) {
+            isvalid = false;
+        }
+
+        if (isvalid == false) {
+            jQuery("#searcherrormessage").html("Please select the student to cancel freeship.");
+            jQuery("#search-error-modal").modal('show');
+        }
+        else {
+            jQuery.post("/StudentFreeship/CancelFreeship",
+                {
+                    Std: jQuery("#txtStandard").val(),
+                    Gr: jQuery("#txtGr").val(),
+                }, function (result) {
+                    reset();
+                    if (result == "success") {
+                        jQuery("#promotion-success-message").html("Freeship Canceled successfully for the selected student.");
+                        jQuery("#promotion-success-modal").modal('show');
+                    }
+                    else {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                        jQuery("#search-error-modal").modal('show');
+                    }
+
+                });
+        }
+    }
+
+    function ApplyFreeshipStd() {
+        var isvalid = true;
+
+        if (jQuery("#txtStandard").val() == "" || jQuery("#txtStandard").val() == undefined) {
+            isvalid = false;
+        }
+        if (jQuery("#ddlFreeships").val() == "" || jQuery("#ddlFreeships").val() == undefined) {
+            isvalid = false;
+        }
+
+        if (isvalid == false) {
+            jQuery("#searcherrormessage").html("Please select the standard and freeship type to apply freeship.");
+            jQuery("#search-error-modal").modal('show');
+        }
+        else {
+            jQuery("#promote-confirmation-modal").modal('show');
+        }
+    }
+
+    function SaveFreeshipForStandanrd() 
+    {
+        jQuery("#promote-confirmation-modal").modal('hide');
+        jQuery.post("/StudentFreeship/ApplyFreeshipToStandard",
+            {
+                Std: jQuery("#txtStandard").val(),
+                FreeshipType: jQuery("#ddlFreeships").val(),
+            }, function (result) {
+                reset();
+                if (result == "success") {
+                    jQuery("#promotion-success-message").html("Freeship Applied successfully to the selected Standard.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else {
+                    jQuery("#loader-modal").modal('hide');
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+
+            });
+    }
+
+    jQuery('#txtSearchGR').keyup(function () {
+        // console.log(this.val());
+        jQuery("#tblStudents").DataTable().draw();
+    });
+
+    jQuery('#txtSearchName').keyup(function () {
+        // console.log(this.val());
+        jQuery("#tblStudents").DataTable().draw();
+    });
+
+
+    $(document).ready(function () {
+        $.noConflict();
+
+        var table = jQuery("#tblStudents").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[0, "desc"]],
+            "lengthMenu": [[500], [500]],
+            "ajax": {
+                "url": "/StudentFreeship/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d, {
+                        "GrNo": jQuery("#txtSearchGR").val(),
+                        "Name": jQuery("#txtSearchName").val(),
+                    });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                { "data": "std", "name": "std", "autoWidth": true },
+                { "data": "div", "name": "div", "autoWidth": true },
+                { "data": "grno", "name": "grno", "autoWidth": true },
+                { "data": "fullname", "name": "fullname", "autoWidth": true },
+                { "data": "freeshiptype", "name": "freeshiptype", "autoWidth": true },
+                { "data": "accountname", "name": "accountname", "autoWidth": true },
+            ]
+        });
+
+        table.on('click', 'tbody tr', (e) => {
+            if (e.currentTarget.cells[0].innerHTML != "" && e.currentTarget.cells[0].innerHTML != undefined) {
+                jQuery("#txtStandard").val(e.currentTarget.cells[0].innerHTML).change();
+                jQuery("#txtDivision").val(e.currentTarget.cells[1].innerHTML).change();
+                jQuery("#txtGr").val(e.currentTarget.cells[2].innerHTML);
+                jQuery("#txtStudent").val(e.currentTarget.cells[3].innerHTML);
+                jQuery("#txtFeesAccount").val(e.currentTarget.cells[5].innerHTML);
+            }
+
+            let classList = e.currentTarget.classList;
+
+            if (classList.contains('selected')) {
+                classList.remove('selected');
+            }
+            else {
+                table.rows('.selected').nodes().each((row) => row.classList.remove('selected'));
+                classList.add('selected');
+            }
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblStudents').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+    });
+</script>
+
+<style>
+    .redClass {
+        background-color: red !important;
+        color: white;
+    }
+
+    .select2-selection__choice {
+        /*  display: none; */
+    }
+
+    .dataTables_filter {
+        display: none;
+    }
+
+    .dataTables_length {
+        display: none;
+    }
+
+    .dataTables_info {
+        display: none;
+    }
+
+    .paging_simple_numbers {
+        display: none;
+    }
+</style>

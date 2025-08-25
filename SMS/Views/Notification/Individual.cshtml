@@ -1,0 +1,227 @@
+﻿@model IndividualNotificationViewModel
+@{
+    ViewData["Title"] = "Student Notification";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>
+        Student Notification
+    </h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>
+            Student Notification
+        </li>
+    </ul>
+</div>
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Student Notification</h3>
+            </div>
+        </div>
+
+        @using (Html.BeginForm("individual", "notification", FormMethod.Post, new { id = "StudentNotificationForm" }))
+        {
+            @Html.HiddenFor(m => m.mobile,new { id= "hiddenMobile"})
+            @Html.HiddenFor(m => m.alternatemobile,new { id= "hiddenAlternameMobile"})
+            @Html.HiddenFor(m => m.email,new { id= "hiddenEmail"})
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"-- SELECT STANDARD --" , new{id="txtStandard", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"),"-- SELECT DIVISION --" , new{id="txtDivision", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.name, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.name, new SelectList(Model.names, "Name", "Value"),"-- SELECT STUDENT --" , new{id="txtName", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.name,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.cardid, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.cardid, new{id="txtcardid", disabled="disabled", @class="form-control", maxlength="10", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.cardid,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-3 col-lg-5 col-5 form-group">
+                            @Html.LabelFor(m => m.mobile, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.mobile, new{id="txtMobile1", disabled="disabled", @class="form-control", maxlength="10", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.mobile,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-1 col-lg-1 col-1 form-group">
+                            @Html.CheckBoxFor(m => m.contact1selected, new { id="chkMobile1", @class="form-control", style="margin-top:28px;height:30px;" })
+                        </div>
+                        <div class="col-xl-3 col-lg-5 col-5 form-group">
+                            @Html.LabelFor(m => m.alternatemobile, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.alternatemobile, new{ id="txtMobile2", disabled="disabled", @class="form-control", maxlength="10", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.alternatemobile,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-1 col-lg-1 col-1 form-group">
+                            @Html.CheckBoxFor( m => m.contact2selected, new {id="chkMobile2", @class="form-control", style="margin-top:28px;height:30px;" })
+                        </div>
+                        <div class="col-xl-3 col-lg-5 col-5 form-group">
+                            @Html.LabelFor(m => m.email, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.email, new{ id="txtEmail", disabled="disabled", @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.email,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-1 col-lg-1 col-1 form-group">
+                            @Html.CheckBoxFor( m => m.emailselected, new {id="chkEmail", @class="form-control", style="margin-top:28px;height:30px;" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.messagetemplate, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.messagetemplate, new SelectList(Model.messagetemplates, "Value", "Name"),"-- SELECT TEMPLATE --" , new{id="txtTemplate", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.messagetemplate,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.message, new { @class="requiredlabel" })
+                            @Html.TextAreaFor(m => m.message, new{ id="txtMessage", @class="form-control", style="height:150px !important;", maxlength="140", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.message,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2 form-group mg-t-8">
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark">Send</button>
+                </div>
+                <div class="col-8 form-group mg-t-8">
+                </div>
+                <div class="col-2 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+<style>
+    input[type="text"]:disabled {
+        background-color: lightgray !important;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+
+    // function onsubmitclick() {
+    //     $("#loaderModelContent").html("Please wait sending notification(s).")
+    //     $("#loader-modal").modal('show');
+    // }
+
+    $("#StudentNotificationForm").on("submit", function (e) {
+        if ($("#StudentNotificationForm").valid())
+        {
+            $("#hiddenMobile").val($("#txtMobile1").val());
+            $("#hiddenAlternameMobile").val($("#txtMobile2").val());
+            $("#hiddenEmail").val($("#txtEmail").val());
+            $("#loaderModelContent").html("Please wait sending notification(s).")
+            $("#loader-modal").modal('show');
+        }
+    });
+
+    $('#chkMobile1').change(function () {
+        if (this.checked) {
+            jQuery("#txtMobile1").prop("disabled", false);
+        }
+        else {
+            getstudentdetails();
+            jQuery("#txtMobile1").prop("disabled", true);
+        }
+    });
+
+    $('#chkMobile2').change(function () {
+        if (this.checked) {
+            jQuery("#txtMobile2").prop("disabled", false);
+        }
+        else {
+            jQuery("#txtMobile2").prop("disabled", true);
+            getstudentdetails();
+        }
+    });
+
+    $('#chkEmail').change(function () {
+        if (this.checked) {
+            jQuery("#txtEmail").prop("disabled", false);
+        }
+        else {
+            jQuery("#txtEmail").prop("disabled", true);
+            getstudentdetails();
+        }
+    });
+
+    $("#txtStandard").on("change", function () {
+        getstudents();
+    });
+
+    $("#txtDivision").on("change", function () {
+        getstudents();
+    });
+
+    $("#txtName").on("change", function () {
+        getstudentdetails();
+    });
+
+    $("#txtTemplate").on("change", function () {
+        $("#txtMessage").text($("#txtTemplate option:selected").text());
+    });
+
+    function getstudentdetails() {
+        jQuery.post("/Notification/GetStudentDetails",
+            {
+                Id: $('#txtName').val(),
+            }, function (result) {
+                jQuery("#txtMobile1").val(result.mobile);
+                jQuery("#txtMobile2").val(result.contact2);
+                jQuery("#txtcardid").val(result.cardid);
+                jQuery("#txtEmail").val(result.email);
+                jQuery("#hiddenMobile").val(result.mobile);
+                jQuery("#hiddenAlternameMobile").val(result.contact2);
+                jQuery("#hiddenEmail").val(result.email);
+            });
+    }
+
+    function getstudents() {
+        jQuery('#txtName').empty();
+        jQuery("#txtMobile1").val('');
+        jQuery("#txtMobile2").val('');
+        jQuery('#txtName').append(jQuery('<option></option>').val("").html("-- SELECT STUDENT --"));
+        jQuery.post("/Notification/GetStudentByStandardAndDivision",
+            {
+                Standard: jQuery('#txtStandard').val(),
+                Division: jQuery('#txtDivision').val()
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#txtName').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+</script>

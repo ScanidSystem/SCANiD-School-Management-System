@@ -1,0 +1,760 @@
+﻿using AutoMapper;
+using DocumentFormat.OpenXml.InkML;
+using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using SMS.EF;
+using SMS.Models.Database.IdCards;
+using SMS.Models.Database.Student;
+using SMS.Models.Lookups;
+using SMS.Models.SearchModels;
+using SMS.Models.ViewModels.Generic;
+using SMS.Models.ViewModels.Helpers;
+using SMS.Models.ViewModels.Student;
+using System.Data;
+using System.Globalization;
+
+namespace SMS.Controllers
+{
+
+    public class StudentsController : BaseController
+    {
+        readonly IConfiguration _configuration;
+        readonly IMapper _mapper;
+
+        public StudentsController(IConfiguration configuration, IMapper mapper)
+        {
+            _configuration = configuration;
+            _mapper = mapper;
+        }
+
+        public IActionResult All()
+        {
+            if (TempData["SuccessMessage"] != null)
+            {
+                ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
+            }
+            var model = getSearchMasters(new StudentSearchModel());
+            return View(model);
+        }
+
+        public IActionResult Read(string draw, string start, int length)
+        {
+            // Sort Column Name  
+            var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
+            // Sort Column Direction ( asc ,desc)  
+            var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
+            // Search Value from (Search box)  
+            var searchValue = Request.Form["search[value]"].FirstOrDefault();
+
+            int skip = start != null ? Convert.ToInt32(start) : 0;
+            int recordsTotal = 0;
+
+            var searchModel = new StudentSearchModel
+            {
+                GrNo = (!string.IsNullOrEmpty(Request.Form["GrNo"])) ? Convert.ToString(Request.Form["GrNo"]).Trim() : string.Empty,
+                RFID = (!string.IsNullOrEmpty(Request.Form["RFID"])) ? Convert.ToString(Request.Form["RFID"]).Trim() : string.Empty,
+                Class = (!string.IsNullOrEmpty(Request.Form["Class"])) ? Convert.ToString(Request.Form["Class"]).Trim() : string.Empty,
+                Division = (!string.IsNullOrEmpty(Request.Form["Division"])) ? Convert.ToString(Request.Form["Division"]).Trim() : string.Empty,
+                FName = (!string.IsNullOrEmpty(Request.Form["FName"])) ? Convert.ToString(Request.Form["FName"]).Trim() : string.Empty,
+                MName = (!string.IsNullOrEmpty(Request.Form["MName"])) ? Convert.ToString(Request.Form["MName"]).Trim() : string.Empty,
+                LName = (!string.IsNullOrEmpty(Request.Form["LName"])) ? Convert.ToString(Request.Form["LName"]).Trim() : string.Empty,
+            };
+
+            var entities = GetStudents(searchModel);
+            if (entities != null && entities.Count > 0)
+            {
+                entities.ForEach(e => e.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + e.photopath);
+            }
+
+            //Sorting  
+            if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
+            {
+                var sortValue = typeof(StudentModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
+                    | System.Reflection.BindingFlags.Public);
+                if (sortValue != null)
+                {
+                    if (sortColumnDirection == "asc")
+                        entities = entities.OrderBy(c => sortValue.GetValue(c, null)).ToList();
+                    else
+                        entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
+                }
+            }
+
+
+
+            //total number of rows count 
+            recordsTotal = entities.Count();
+            //Paging   
+            var data = entities.Skip(skip).Take(length).ToList();
+
+            //Returning Json Data  
+            return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
+        }
+
+        private List<StudentModel> GetStudents(StudentSearchModel searchModel)
+        {
+            var _context = GetContext();
+            if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
+                || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
+            {
+                return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
+                                                    && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
+                                                    && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
+                                                    && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
+                                                    && (!string.IsNullOrEmpty(searchModel.FName) ? x.fname == searchModel.FName : x.fname == x.fname)
+                                                    && (!string.IsNullOrEmpty(searchModel.MName) ? x.mname == searchModel.MName : x.mname == x.mname)
+                                                    && (!string.IsNullOrEmpty(searchModel.LName) ? x.lname == searchModel.LName : x.lname == x.lname)
+                                                    ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList();
+            }
+            else
+            {
+                return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
+            }
+        }
+
+        public IActionResult ExportToExcel(string div, string std)
+        {
+            var _context = GetContext();
+            var students = _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.std == std && x.div == div).ToList();
+            if (students != null && students.Count > 0)
+            {
+                foreach (var student in students)
+                {
+                    student.fullname = student.lname + " " + student.fname + " " + student.mname;
+                }
+            }
+            var dtTable = ToDataTable(students);
+            if (dtTable != null && dtTable.Rows.Count > 0)
+            {
+                if (dtTable.Columns.Contains("ID"))
+                    dtTable.Columns.Remove("ID");
+                if (dtTable.Columns.Contains("STUDENTID"))
+                    dtTable.Columns.Remove("STUDENTID");
+                if (dtTable.Columns.Contains("ISACTIVE"))
+                    dtTable.Columns.Remove("ISACTIVE");
+                if (dtTable.Columns.Contains("CREATEDON"))
+                    dtTable.Columns.Remove("CREATEDON");
+                if (dtTable.Columns.Contains("CREATEDBY"))
+                    dtTable.Columns.Remove("CREATEDBY");
+                if (dtTable.Columns.Contains("LASTUPDATEDON"))
+                    dtTable.Columns.Remove("LASTUPDATEDON");
+                if (dtTable.Columns.Contains("LASTUPDATEDBY"))
+                    dtTable.Columns.Remove("LASTUPDATEDBY");
+
+                // 
+                if (dtTable.Columns.Contains("Photopath"))
+                    dtTable.Columns.Remove("Photopath");
+                if (dtTable.Columns.Contains("ValidFrom"))
+                    dtTable.Columns.Remove("ValidFrom");
+                if (dtTable.Columns.Contains("Validto"))
+                    dtTable.Columns.Remove("Validto");
+                if (dtTable.Columns.Contains("sms"))
+                    dtTable.Columns.Remove("sms");
+                if (dtTable.Columns.Contains("whatsapp"))
+                    dtTable.Columns.Remove("whatsapp");
+                if (dtTable.Columns.Contains("photo"))
+                    dtTable.Columns.Remove("photo");
+                if (dtTable.Columns.Contains("otp"))
+                    dtTable.Columns.Remove("otp");
+
+                //
+                if (dtTable.Columns.Contains("subjects"))
+                    dtTable.Columns.Remove("subjects");
+                if (dtTable.Columns.Contains("progress"))
+                    dtTable.Columns.Remove("progress");
+                if (dtTable.Columns.Contains("counduct"))
+                    dtTable.Columns.Remove("counduct");
+                if (dtTable.Columns.Contains("remark"))
+                    dtTable.Columns.Remove("remark");
+                if (dtTable.Columns.Contains("DIGITALNOTEBOOK"))
+                    dtTable.Columns.Remove("DIGITALNOTEBOOK");
+                if (dtTable.Columns.Contains("childtracker"))
+                    dtTable.Columns.Remove("childtracker");
+                if (dtTable.Columns.Contains("entrydate"))
+                    dtTable.Columns.Remove("entrydate");
+                if (dtTable.Columns.Contains("webphotopath"))
+                    dtTable.Columns.Remove("webphotopath");
+            }
+            var fileBytes = ExportToCSVFileOpenXML(dtTable);
+            string fileName = "StudentMaster_Data_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
+            string path = Path.Combine(_configuration.GetSection("ExportAttachments").Value, fileName);
+            System.IO.File.WriteAllBytes(path, fileBytes);
+            return Json(new ExportFileRespoonse { status = "success", file = fileName });
+        }
+
+        public IActionResult DownloadExcel(string FileName)
+        {
+            return File(System.IO.File.ReadAllBytes(Path.Combine(_configuration.GetSection("ExportAttachments").Value, FileName)), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", FileName);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            var model = getStudentMasters(new StudentViewModel() { whatsapp = true, sms = true });
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult Create(StudentViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var _context = GetContext();
+                if (_context.Students.Where(s => s.grno.ToLower() == model.grno.ToLower() && s.schoolsection == model.schoolsection
+                    && s.std == model.std && s.academicyear == model.academicyear).FirstOrDefault() != null)
+                {
+                    ViewBag.ErrorMessage = "Same GR NO is already belongs to different student";
+                    model = getStudentMasters(model);
+                    return View(model);
+                }
+
+                if (_context.Students.Where(s => s.Id != model.Id && s.std == model.std && s.div == model.div
+                    && s.rollno == model.rollno && s.academicyear == model.academicyear).FirstOrDefault() != null)
+                {
+                    ViewBag.ErrorMessage = "Same Roll No is already belongs to different student in same std and division";
+                    model = getStudentMasters(model);
+                    return View(model);
+                }
+
+
+                string photo = string.Empty;
+                if (model.StudentImage != null && model.StudentImage.Length > 0)
+                {
+                    photo = AddStudentPhoto(model.StudentImage);
+                    model.photopath = (!string.IsNullOrEmpty(photo)) ? photo : string.Empty;
+                    model.webphotopath = (!string.IsNullOrEmpty(photo)) ? Path.Combine(_configuration["StudentsPhotoPath"].ToString() + GetSchoolName() + "//", photo) : string.Empty;
+                }
+                else
+                {
+                    model.photopath = string.Empty;
+                    model.webphotopath = string.Empty;
+                }
+                model.fullname = model.lname + " " + model.fname + " " + model.mname;
+                model.isactive = true;
+                model.createdby = GetUsername();
+                model.createdon = DateTime.Now;
+                _context.Students.Add(_mapper.Map<StudentModel>(model));
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "New Student created successfully";
+                return RedirectToAction("all");
+            }
+            model = getStudentMasters(model);
+            return View(model);
+        }
+
+        private string AddStudentPhoto(IFormFile StudentImage)
+        {
+            var studentimage = Guid.NewGuid().ToString();
+            var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["StudentsPhotoFolder"].ToString() + "\\" + GetSchoolName());
+            if (!System.IO.Directory.Exists(FolderPath)) System.IO.Directory.CreateDirectory(FolderPath);
+            studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
+            var storepath = Path.Combine(FolderPath, studentimage);
+            using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
+            {
+                StudentImage.CopyTo(fileStream);
+            }
+            return studentimage;
+        }
+
+        [HttpGet]
+        [Route("students/edit/{id}")]
+        public IActionResult Edit(int id)
+        {
+            var _context = GetContext();
+            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+            if (model != null)
+            {
+                if (!string.IsNullOrEmpty(model.photopath))
+                    model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+                model = getStudentMasters(model);
+            }
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(StudentViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var _context = GetContext();
+                if (_context.Students.Where(s => s.Id != model.Id && s.grno.ToLower() == model.grno.ToLower() && s.schoolsection == model.schoolsection
+                   && s.std == model.std && s.academicyear == model.academicyear).FirstOrDefault() != null)
+                {
+                    ViewBag.ErrorMessage = "Same GR NO is already belongs to different student";
+                    model = getStudentMasters(model);
+                    return View(model);
+                }
+
+                if (_context.Students.Where(s => s.Id != model.Id && s.std == model.std && s.div == model.div
+                    && s.rollno == model.rollno && s.academicyear == model.academicyear).FirstOrDefault() != null)
+                {
+                    ViewBag.ErrorMessage = "Same Roll No is already belongs to different student in same std and division";
+                    model = getStudentMasters(model);
+                    return View(model);
+                }
+
+                model.fullname = model.lname + " " + model.fname + " " + model.mname;
+                var student = _context.Students.Where(m => m.Id == model.Id).FirstOrDefault();
+                if (student != null)
+                {
+                    string photo = string.Empty;
+                    if (model.StudentImage != null && model.StudentImage.Length > 0)
+                    {
+                        photo = AddStudentPhoto(model.StudentImage);
+                        student.photopath = (!string.IsNullOrEmpty(photo)) ? photo : string.Empty;
+                        student.webphotopath = (!string.IsNullOrEmpty(photo)) ? Path.Combine(_configuration["StudentsPhotoPath"].ToString() + GetSchoolName() + "//", photo) : string.Empty;
+                    }
+
+                    student.isfourthchild = model.isfourthchild;
+                    student.lname = model.lname;
+                    student.fname = model.fname;
+                    student.mname = model.mname;
+                    student.fullname= model.fullname;
+                    student.mothername = model.mothername;
+                    student.std = model.std;
+                    student.div = model.div;
+                    student.rollno = model.rollno;
+                    student.grno = model.grno;
+                    student.shiftname = model.shiftname;
+                    student.schoolsection = model.schoolsection;
+                    student.gender = model.gender;
+                    student.dob = model.dob;
+                    student.bloodgroup = model.bloodgroup;
+                    student.religion = model.religion;
+                    student.entrydate = model.entrydate;
+                    student.admissiontype = model.admissiontype;
+                    student.caste = model.caste;
+                    student.subcaste = model.subcaste;
+                    student.category = model.category;
+                    student.mobile = model.mobile;
+                    student.contact2 = model.contact2;
+                    student.email = model.email;
+                    student.cardid = model.cardid;
+                    student.uniformid = model.uniformid;
+                    student.address = model.address;
+                    student.city = model.city;
+                    student.state = model.state;
+                    student.cardid = model.cardid;
+                    student.placeofbirth = model.placeofbirth;
+                    student.birthtaluka = model.birthtaluka;
+                    student.birthdistrict = model.birthdistrict;
+                    student.birthstate = model.birthstate;
+                    student.birthcountry = model.birthcountry;
+                    student.mothertongue = model.mothertongue;
+                    student.nationality = model.nationality;
+                    student.saralid = model.saralid;
+                    student.aadharcard = model.aadharcard;
+                    student.studentid = model.studentid;
+                    student.subjects = model.subjects;
+                    student.freeshiptype = model.freeshiptype;
+                    student.feesinstallment = model.feesinstallment;
+                    student.ispromoted = model.ispromoted;
+                    student.admissionstd = model.admissionstd;
+                    student.lastschool = model.lastschool;
+                    student.house = model.house;
+                    student.accountname = model.accountname;
+                    student.whatsapp = model.whatsapp;
+                    student.sms = model.sms;
+                    student.academicyear = model.academicyear;
+                    student.lastupdatedby = GetUsername();
+                    student.lastupdatedon = DateTime.Now;
+                    _context.Students.Update(student);
+                    _context.SaveChanges();
+                    TempData["SuccessMessage"] = "Student record updated successfully";
+                    return RedirectToAction("all");
+                }
+            }
+            model = getStudentMasters(model);
+            return View(model);
+        }
+
+        [HttpGet]
+        [Route("students/view/{id}")]
+        public IActionResult View(int id)
+        {
+            var _context = GetContext();
+            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+            if (model != null && !string.IsNullOrEmpty(model.photopath))
+                model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+            return View(model);
+        }
+        private StudentSearchModel getSearchMasters(StudentSearchModel model)
+        {
+            var _context = GetContext();
+            var students = _context.Students.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
+
+            model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
+            new ValuePairModel
+            {
+                Name = s.cardid,
+                Value = s.cardid,
+            }).OrderBy(a => a.Name).Distinct().ToList();
+
+            model.GrNos = students.Where(s => !string.IsNullOrEmpty(s.grno)).Select(s =>
+            new ValuePairModel
+            {
+                Name = s.grno,
+                Value = s.grno,
+            }).OrderBy(a => a.Name).Distinct().ToList();
+
+            model.FNames = students.Where(s => !string.IsNullOrEmpty(s.fname)).Select(s =>
+           new ValuePairModel
+           {
+               Name = s.fname,
+               Value = s.fname,
+           }).OrderBy(a => a.Name).Distinct().ToList();
+
+
+            model.MNames = students.Where(s => !string.IsNullOrEmpty(s.mname)).Select(s =>
+           new ValuePairModel
+           {
+               Name = s.mname,
+               Value = s.mname,
+           }).OrderBy(a => a.Name).Distinct().ToList();
+
+            model.LNames = students.Where(s => !string.IsNullOrEmpty(s.lname)).Select(s =>
+           new ValuePairModel
+           {
+               Name = s.lname,
+               Value = s.lname,
+           }).OrderBy(a => a.Name).Distinct().ToList();
+
+            model.Classes = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.std,
+                Value = s.std,
+            }).OrderBy(a => a.Name).ToList();
+
+            model.Divisions = _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.div,
+                Value = s.div,
+            }).OrderBy(a => a.Name).ToList();
+
+            return model;
+        }
+
+        private StudentViewModel getStudentMasters(StudentViewModel model)
+        {
+            var _context = GetContext();
+            model.academicyears = _context.AcademicYears.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.year,
+                Value = s.year,
+            }).OrderBy(a => a.Name).ToList();
+            model.stds = _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.std,
+                Value = s.std,
+            }).OrderBy(a => a.Name).ToList();
+            model.divs = _context.Divisions.Select(s => new ValuePairModel
+            {
+                Name = s.div,
+                Value = s.div,
+            }).OrderBy(a => a.Name).ToList();
+            model.shifts = _context.Shifts.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.shiftname,
+                Value = s.shiftname,
+            }).OrderBy(a => a.Name).ToList();
+            model.sections = _context.Sections.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.sectionname,
+                Value = s.sectionname,
+            }).OrderBy(a => a.Name).ToList();
+            model.genders = new List<ValuePairModel>
+                {
+                    new ValuePairModel{ Name = Gender_Lookup.Female, Value = Gender_Code_Lookup.Female },
+                    new ValuePairModel{ Name = Gender_Lookup.Male, Value = Gender_Code_Lookup.Male },
+                };
+            model.bloodgroups = _context.BloodGroups.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.bloodgrp,
+                Value = s.bloodgrp,
+            }).OrderBy(a => a.Name).ToList();
+            model.religions = _context.Religions.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.religion,
+                Value = s.religion,
+            }).OrderBy(a => a.Name).ToList();
+            model.admissiontypes = _context.AdmissionTypes.Where(s => s.isactive == true).Select(s =>
+            new ValuePairModel
+            {
+                Name = s.admissiontype,
+                Value = s.admissiontype,
+            }).OrderBy(a => a.Name).ToList();
+            model.castes = _context.Castes.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.caste,
+                Value = s.caste,
+            }).OrderBy(a => a.Name).ToList();
+            model.subcastes = _context.SubCastes.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.subcaste,
+                Value = s.subcaste,
+            }).OrderBy(a => a.Name).ToList();
+            model.categories = _context.Categories.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.category,
+                Value = s.category,
+            }).OrderBy(a => a.Name).ToList();
+            model.states = _context.States.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.state,
+                Value = s.state,
+            }).OrderBy(a => a.Name).ToList();
+            model.subjectslist = new List<ValuePairModel>();
+            model.freeshiptypes = _context.FreeshipTypes.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.freeshiptype,
+                Value = s.freeshiptype,
+            }).OrderBy(a => a.Name).ToList();
+            model.feeinstallments = new List<ValuePairModel>();
+            model.ispromotedlist = new List<ValuePairModel>();
+            model.admissionstds = _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.std,
+                Value = s.std,
+            }).OrderBy(a => a.Name).ToList();
+            model.nationalitylist = _context.Students.Where(s => !string.IsNullOrEmpty(s.nationality)).Select(s =>
+            new ValuePairModel
+            {
+                Name = s.nationality,
+                Value = s.nationality,
+            }).OrderBy(a => a.Name).Distinct().ToList();
+            model.houselist = _context.Houses.Where(s => s.isactive == true).Select(s =>
+            new ValuePairModel
+            {
+                Name = s.house,
+                Value = s.house,
+            }).OrderBy(a => a.Name).Distinct().ToList();
+            model.accountnamelist = _context.FeesStandards.Where(s => s.isactive == true).Select(s =>
+            new ValuePairModel
+            {
+                Name = s.accountname,
+                Value = s.accountname,
+            }).OrderBy(a => a.Name).Distinct().ToList();
+            return model;
+        }
+
+        public IActionResult Import()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Import(ExcelImportModel model)
+        {
+            var _context = GetContext();
+            var fileId = Guid.NewGuid();
+            string FileExtension = Path.GetExtension(model.Attachment.FileName);
+
+            string fileName = "Student_Master_Data_Import_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
+            string filePath = Path.Combine(_configuration.GetSection("ExportAttachments").Value, fileName);
+            using (var fstream = new FileStream(filePath, FileMode.Create))
+            {
+                model.Attachment.CopyTo(fstream);
+                fstream.Flush();
+            }
+            List<string> ErrorMessage = new List<string>();
+            try
+            {
+                var dataTable = ReadExcelFile(filePath, out ErrorMessage);
+                int Updates = 0;
+                int Inserts = 0;
+                if (dataTable.Rows.Count > 0)
+                {
+                    //
+                    if (!dataTable.Columns.Contains("FNAME"))
+                        ErrorMessage.Add("Excel file is missing FNAME column");
+                    if (!dataTable.Columns.Contains("MNAME"))
+                        ErrorMessage.Add("Excel file is missing MNAME column");
+                    if (!dataTable.Columns.Contains("LNAME"))
+                        ErrorMessage.Add("Excel file is missing LNAME column");
+                    if (!dataTable.Columns.Contains("STD"))
+                        ErrorMessage.Add("Excel file is missing STD column");
+                    if (!dataTable.Columns.Contains("DIV"))
+                        ErrorMessage.Add("Excel file is missing DIV column");
+                    if (!dataTable.Columns.Contains("ROLLNO"))
+                        ErrorMessage.Add("Excel file is missing ROLLNO column");
+                    if (!dataTable.Columns.Contains("MOBILE"))
+                        ErrorMessage.Add("Excel file is missing MOBILE column");
+
+                    //
+                    if (!dataTable.Columns.Contains("ADDRESS"))
+                        ErrorMessage.Add("Excel file is missing ADDRESS column");
+                    if (!dataTable.Columns.Contains("CITY"))
+                        ErrorMessage.Add("Excel file is missing CITY column");
+                    if (!dataTable.Columns.Contains("PIN"))
+                        ErrorMessage.Add("Excel file is missing PIN column");
+                    if (!dataTable.Columns.Contains("STATE"))
+                        ErrorMessage.Add("Excel file is missing STATE column");
+                    if (!dataTable.Columns.Contains("fullname"))
+                        ErrorMessage.Add("Excel file is missing fullname column");
+                    if (!dataTable.Columns.Contains("DOB"))
+                        ErrorMessage.Add("Excel file is missing DOB column");
+
+                    dataTable = dataTable.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(field => field is DBNull ||
+                                                     string.IsNullOrWhiteSpace(field as string)))
+                    .CopyToDataTable();
+
+                    var items = ConvertToList<StudentModel>(dataTable);
+
+                    if (items.Count > 0)
+                    {
+                        if (ErrorMessage.Count == 0)
+                        {
+                            foreach (var item in items)
+                            {
+
+                                var existingEntry = _context.Students.Where(i => i.std == item.std && i.grno == item.grno && i.academicyear == item.academicyear).FirstOrDefault();
+                                if (existingEntry == null)
+                                {
+                                    item.fname = (!string.IsNullOrEmpty(item.fname)) ? char.ToUpper(item.fname[0]) + item.fname.Substring(1).ToLower() : string.Empty;
+                                    item.mname = (!string.IsNullOrEmpty(item.mname)) ? char.ToUpper(item.mname[0]) + item.mname.Substring(1).ToLower() : string.Empty;
+                                    item.lname = (!string.IsNullOrEmpty(item.lname)) ? char.ToUpper(item.lname[0]) + item.lname.Substring(1).ToLower() : string.Empty;
+                                    item.fullname = item.fname + " " + item.mname + " " + item.lname;
+                                    item.mobile = (!string.IsNullOrEmpty(item.mobile)) ? item.mobile : string.Empty;
+                                    item.photopath = (!string.IsNullOrEmpty(item.photopath)) ? item.photopath : string.Empty;
+                                    item.cardid = (!string.IsNullOrEmpty(item.cardid)) ? item.cardid : string.Empty;
+                                    item.dob = (!string.IsNullOrEmpty(item.dob)) ? item.dob : string.Empty;
+                                    item.address = (!string.IsNullOrEmpty(item.address)) ? item.address : string.Empty;
+                                    item.city = (!string.IsNullOrEmpty(item.city)) ? item.city : string.Empty;
+                                    item.pin = (!string.IsNullOrEmpty(item.pin)) ? item.pin : string.Empty;
+                                    item.state = (!string.IsNullOrEmpty(item.state)) ? item.state : string.Empty;
+
+                                    item.isactive = true;
+                                    item.createdon = DateTime.Now;
+                                    item.createdby = GetUsername();
+                                    item.lastupdatedon = DateTime.Now;
+                                    item.lastupdatedby = GetUsername();
+                                    _context.Students.Add(item);
+                                }
+                                else
+                                {
+                                    existingEntry.studentid = item.studentid;
+                                    existingEntry.rollno = item.rollno;
+                                    existingEntry.gender = item.gender;
+                                    existingEntry.bloodgroup = item.bloodgroup;
+                                    existingEntry.caste = item.caste;
+                                    existingEntry.religion = item.religion;
+                                    existingEntry.category = item.category;
+                                    existingEntry.address = item.address;
+                                    existingEntry.city = item.city;
+                                    existingEntry.state = item.state;
+                                    existingEntry.pin = item.pin;
+                                    existingEntry.fathername = item.fathername;
+                                    existingEntry.mothername = item.mothername;
+                                    existingEntry.email = item.email;
+                                    existingEntry.shiftname = item.shiftname;
+                                    existingEntry.doa = item.doa;
+                                    // existingEntry.cardid = item.cardid;
+                                    existingEntry.validfrom = item.validfrom;
+                                    existingEntry.validto = item.validto;
+                                    existingEntry.sms = item.sms;
+                                    existingEntry.subcaste = item.subcaste;
+                                    existingEntry.contact2 = item.contact2;
+                                    existingEntry.ispromoted = item.ispromoted;
+                                    existingEntry.saralid = item.saralid;
+
+                                    existingEntry.aadharcard = item.aadharcard;
+                                    existingEntry.bankacc = item.bankacc;
+                                    existingEntry.bankname = item.bankname;
+                                    existingEntry.cid = item.cid;
+                                    existingEntry.fingerid = item.fingerid;
+                                    existingEntry.freeshiptype = item.freeshiptype;
+                                    existingEntry.status = item.status;
+                                    existingEntry.otp = item.otp;
+                                    existingEntry.admissiontype = item.admissiontype;
+                                    existingEntry.subjects = item.subjects;
+                                    existingEntry.placeofbirth = item.placeofbirth;
+                                    existingEntry.birthtaluka = item.birthtaluka;
+                                    existingEntry.birthdistrict = item.birthdistrict;
+                                    existingEntry.birthstate = item.birthstate;
+                                    existingEntry.birthcountry = item.birthcountry;
+                                    existingEntry.mothertongue = item.mothertongue;
+                                    existingEntry.nationality = item.nationality;
+                                    existingEntry.lastschool = item.lastschool;
+                                    existingEntry.progress = item.progress;
+                                    existingEntry.dateofleaving = item.dateofleaving;
+                                    existingEntry.reasonforleaving = item.reasonforleaving;
+                                    existingEntry.lcno = item.lcno;
+                                    existingEntry.conduct = item.conduct;
+                                    existingEntry.remark = item.remark;
+
+                                    existingEntry.dobwords = item.dobwords;
+                                    existingEntry.admissionstd = item.admissionstd;
+                                    existingEntry.accountname = item.accountname;
+                                    existingEntry.iqld = item.iqld;
+                                    existingEntry.schoolsection = item.schoolsection;
+                                    existingEntry.leftstatus = item.leftstatus;
+                                    existingEntry.academicyear = item.academicyear;
+                                    existingEntry.stdstudying = item.stdstudying;
+                                    existingEntry.house = item.house;
+                                    existingEntry.feesinstallment = item.feesinstallment;
+                                    existingEntry.uniformid = item.uniformid;
+                                    existingEntry.stdstudyinginwords = item.stdstudyinginwords;
+                                    existingEntry.entrydate = item.entrydate;
+                                    existingEntry.childtracker = item.childtracker;
+                                    existingEntry.digitalnotebook = item.digitalnotebook;
+                                    existingEntry.digitaluniform = item.digitaluniform;
+                                    existingEntry.libraryid = item.libraryid;
+                                    existingEntry.whatsapp = item.whatsapp;
+
+                                    existingEntry.fname = (!string.IsNullOrEmpty(item.fname)) ? char.ToUpper(item.fname[0]) + item.fname.Substring(1).ToLower() : string.Empty;
+                                    existingEntry.mname = (!string.IsNullOrEmpty(item.mname)) ? char.ToUpper(item.mname[0]) + item.mname.Substring(1).ToLower() : string.Empty;
+                                    existingEntry.lname = (!string.IsNullOrEmpty(item.lname)) ? char.ToUpper(item.lname[0]) + item.lname.Substring(1).ToLower() : string.Empty;
+                                    existingEntry.fullname = item.fname + " " + item.mname + " " + item.lname;
+                                    existingEntry.mobile = (!string.IsNullOrEmpty(item.mobile)) ? item.mobile : string.Empty;
+                                    existingEntry.photopath = (!string.IsNullOrEmpty(item.photopath)) ? item.photopath : string.Empty;
+                                    existingEntry.cardid = (!string.IsNullOrEmpty(item.cardid)) ? item.cardid : string.Empty;
+                                    existingEntry.dob = (!string.IsNullOrEmpty(item.dob)) ? item.dob : string.Empty;
+                                    existingEntry.address = (!string.IsNullOrEmpty(item.address)) ? item.address : string.Empty;
+                                    existingEntry.city = (!string.IsNullOrEmpty(item.city)) ? item.city : string.Empty;
+                                    existingEntry.pin = (!string.IsNullOrEmpty(item.pin)) ? item.pin : string.Empty;
+                                    existingEntry.state = (!string.IsNullOrEmpty(item.state)) ? item.state : string.Empty;
+                                    existingEntry.isactive = true;
+                                    existingEntry.lastupdatedon = DateTime.Now;
+                                    existingEntry.lastupdatedby = GetUsername();
+                                    _context.Students.Update(existingEntry);
+                                }
+                            }
+                            _context.SaveChanges();
+                            string message = "Total records affected with File Import = " + items.Count;
+                            TempData["SuccessMessage"] = message;
+                            return RedirectToAction("all", "students");
+                        }
+                        else
+                        {
+                            ViewBag.Message = ErrorMessage;
+                        }
+                    }
+                    else
+                    {
+                        ErrorMessage.Add("Excel File does not have any rows to insert data");
+                        ViewBag.Message = ErrorMessage;
+                    }
+                }
+                else
+                {
+                    ErrorMessage.Add("Excel File does not have any rows to insert data");
+                    ViewBag.Message = ErrorMessage;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage.Add(ex.Message);
+                ViewBag.Message = ErrorMessage;
+            }
+
+            return View();
+        }
+
+    }
+}

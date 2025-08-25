@@ -1,0 +1,96 @@
+﻿@model MessageTemplateViewModel
+
+@{
+    ViewData["Title"] = "Edit Message Template";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Message Templates</h3>
+    <ul>
+        <li>
+            <a href="/messagetemplates/all">Message Templates</a>
+        </li>
+        <li>Edit Message Template</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Message Template</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("edit", "messagetemplates", FormMethod.Post, new { @id = "editform" }))
+        {
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.isactive)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.smstext, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.smstext, new{ @class="form-control", maxlength="140", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.smstext,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.dlttempid, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.dlttempid, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.dlttempid,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.isstudent, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.isstudent, new SelectList(Model.SmsTypes, "Value", "Name"),"Select Message For" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.isstudent,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-3 col-lg-6 col-3 form-group form-group">
+                            @Html.LabelFor(m => m.isinsms, new { @class="" })
+                            @Html.CheckBoxFor(m => m.isinsms, new{ @class="", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.isinsms,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-3 col-lg-6 col-3 form-group col-3 d-flex justify-content-end">
+                            @Html.LabelFor(m => m.isoutsms, new { @class="" })
+                            @Html.CheckBoxFor(m => m.isoutsms, new{ style="margin-left:5px;margin-top:-15px;", @class="", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.isoutsms,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-3 col-lg-6 col-3 form-group">
+                            @Html.LabelFor(m => m.isgenerasms, new { @class="" })
+                            @Html.CheckBoxFor(m => m.isgenerasms, new{ @class="", maxlength="100", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.isgenerasms,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    @Html.ActionLink("Cancel","all","messagetemplates",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+</script>

@@ -1,0 +1,32 @@
+﻿<div class="row gutters-8" style="margin-top:20px;">
+    <div class="col-4-xxxl col-xl-4 col-lg-4 col-4 form-group">
+        @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+    </div>
+    <div class="col-4-xxxl col-xl-4 col-lg-4 col-4 form-group">
+        @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{  id="txtDivisions", @class="select2" })
+    </div>
+    <div class="col-4-xxxl col-xl-4 col-lg-4 col-4 form-group">
+        @Html.DropDownList("txtMonths",new SelectList(ViewBag.Months, "Value", "Name"),"-- SELECT MONTH --",new{  id="txtMonths", @class="select2" })
+    </div>
+</div>
+<div class="row gutters-8">
+    <div class="col-1-xxxl col-xl-1 col-lg-1 col-1 form-group" style="display:flex;flex-direction:column;justify-content:center;">
+        <label>From Date</label>
+    </div>
+    <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+        @Html.TextBox("txtFromDate","",new{  @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, autocomplete="off", id ="txtFromDate" })
+    </div>
+    <div class="col-1-xxxl col-xl-1 col-lg-1 col-1 form-group" style="display:flex;flex-direction:column;justify-content:center;">
+        <label>To Date</label>
+    </div>
+    <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+        @Html.TextBox("txtToDate","",new{  @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, autocomplete="off", id ="txtToDate" })
+    </div>
+</div>
+
+
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>

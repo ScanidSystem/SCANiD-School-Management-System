@@ -1,0 +1,71 @@
+﻿@model FeesAccountHeaderViewModel
+
+@{
+    ViewData["Title"] = "Edit  Fees Account Header";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Fees Account Headers</h3>
+    <ul>
+        <li>
+            <a href="/feesaccountsheaders/all">All Fees Categories</a>
+        </li>
+        <li>Edit Fees Account Header</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Edit Fees Account Header</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("edit", "feesaccountsheaders", FormMethod.Post, new { }))
+        {
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.isactive)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-6 col-lg-12 col-12 form-group">
+                    @Html.LabelFor(m => m.accountname, new { @class="requiredlabel" })
+                    @Html.DropDownListFor(m => m.accountname, new SelectList(Model.FeesAccounts, "Value", "Name"),"Select Fee Account" , new{ @class="select2", autocomplete="off" })
+                    @Html.ValidationMessageFor(m => m.accountname,string.Empty,new{ @class="required" })
+                </div>
+                <div class="col-xl-6 col-lg-12 col-12 form-group">
+                    @Html.LabelFor(m => m.feeheader, new { @class="requiredlabel" })
+                    @Html.TextBoxFor(m => m.feeheader, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                    @Html.ValidationMessageFor(m => m.feeheader,string.Empty,new{ @class="required" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-12 col-12 form-group">
+                    @Html.LabelFor(m => m.srno, new { @class="requiredlabel" })
+                    @Html.TextBoxFor(m => m.srno, new{ @class="form-control", maxlength="3", autocomplete="off" })
+                    @Html.ValidationMessageFor(m => m.srno,string.Empty,new{ @class="required" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    @Html.ActionLink("Cancel","all","feesaccountsheaders",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+</script>

@@ -1,0 +1,391 @@
+﻿@using SMS.Models.Lookups;
+@model NotificationReportModel
+
+@{
+    ViewData["Title"] = "Student Manual Notification Reports";
+}
+
+<link href="~/css/pdfviewer.jquery.css" rel="stylesheet" />
+<script src="~/js/pdf.worker.js"></script>
+<script src="~/js/pdf.min.js"></script>
+<script src="~/js/pdfviewer.jquery.js"></script>
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Student Manual Notification Reports</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Student Manual Notification Reports</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Student Manual Notification Reports</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="row">
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_SMS_Reports.AutoPreview,true,new{})
+                            &nbsp; Preview
+                        </label>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_SMS_Reports.AutoInOut,false,new{})
+                            &nbsp; In and Out
+                        </label>
+                    </div>
+                    @* <div class="col-xl-4 col-lg-12 col-4 form-group">
+                        <label>
+                            @Html.RadioButton("radioReports",Lookup_SMS_Reports.AutoSMSNotSent,false,new{})
+                            &nbsp; SMS Not Sent
+                        </label>
+                    </div> *@
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-4 col-lg-12 col-4 form-group" id="divMonth" style="display:none;">
+                <label>Month</label>
+                <br />
+                @Html.DropDownList("ddlMonths", new SelectList(Model.months, "Value", "Name"),"Select Month" , new{id="ddlMonths", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-8 col-4 form-group" id="divFromDate">
+                <label>From Date</label>
+                <br />
+                @Html.TextBox("txtFromDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtFromDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, maxlength="10", autocomplete="off"})
+            </div>
+            <div class="col-xl-4 col-lg-8 col-4 form-group" id="divToDate">
+                <label>To Date</label>
+                <br />
+                @Html.TextBox("txtToDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtToDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, maxlength="10", autocomplete="off"})
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group" id="divShift">
+                <label>Shift</label>
+                <br />
+                @Html.DropDownList("ddlShifts", new SelectList(Model.shifts, "Value", "Name"),"Select Shift" , new{id="ddlShifts", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-12 col-4 form-group" id="divStandard">
+                <label>Standard</label>
+                <br />
+                @Html.DropDownList("ddlStandards", new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{id="ddlStandards", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-8 col-4 form-group" id="divDivision">
+                <label>Division</label>
+                <br />
+                @Html.DropDownList("ddlDivisions", new SelectList(Model.divs, "Value", "Name"),"Select Division" , new{id="ddlDivisions", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-xl-4 col-lg-8 col-4 form-group" id="divStudent">
+                <label>Student</label>
+                <br />
+                @Html.DropDownList("ddlStudents", new SelectList(Model.students, "Value", "Name"),"Select Student" , new{id="ddlStudents", @class="select2", autocomplete="off" })
+            </div>
+            <div class="col-4" id="divSMS">
+                <label>SMS Type</label>
+                <br />
+                @Html.RadioButton("radioSMSType","InSMS",true,new{})
+                In SMS
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                @Html.RadioButton("radioSMSType","OutSMS",true,new{})
+                Out SMS
+            </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-10">
+            </div>
+            <div class="col-2">
+                <label></label>
+                <br />
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="validate()">SHOW REPORT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="pdfviewer" style="margin-left:3px;"></div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $('input[type=radio][name="radioReports"]').change(function () {
+        $('#pdfviewer').html("");
+    });
+
+    var currentview = "";
+    function ShowReport(data) {
+        $('#pdfviewer').html("");
+        jQuery("#loaderModelContent").html("Please wait preparing report.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/StudentNotificationReports/GetReport",
+            {
+                model: data
+            }, function (result) {
+                jQuery("#loader-modal").modal('hide');
+                if (result.status == "@ResponseMessages.success") {
+                    if (result.filename != "" && result.filename != undefined) {
+                        const options = {
+                        };
+                        $('#pdfviewer').pdfViewer(result.filename, options);
+                    }
+                }
+                else if (result.status == "@ResponseMessages.nodata") {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html(result.filename);
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+                else {
+                    setTimeout(function () {
+                        jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                        jQuery("#search-error-modal").modal('show');
+                    }, 1000);
+                }
+            });
+    }
+
+    function GetFromDate() {
+        var originaldate = $("#txtFromDate").val();
+        var splidate = originaldate.split("/");
+        newdate = splidate[2] + "/" + splidate[1] + "/" + splidate[0];
+        return newdate;
+    }
+
+    function GetToDate() {
+        var originaldate = $("#txtToDate").val();
+        var splidate = originaldate.split("/");
+        newdate = splidate[2] + "/" + splidate[1] + "/" + splidate[0];
+        return newdate;
+    }
+
+    function validate() {
+        var model = {};
+        model.ReportType = currentview;
+        var isvalid = true;
+        if (currentview == '@Lookup_SMS_Reports.AutoPreview') {
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#ddlStandards").val() == "" || $("#ddlStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#ddlDivisions").val() == "" || $("#ddlDivisions").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#ddlStudents").val() == "" || $("#ddlStudents").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.ReportType = $("input[name='radioReports']:checked").val();
+                model.Month = $("#ddlMonths").val();
+                model.FromDate = GetFromDate();
+                model.ToDate = GetToDate();
+                model.Shift = $("#ddlShifts").val();
+                model.Standard = $("#ddlStandards").val();
+                model.Division = $("#ddlDivisions").val();
+                model.StudentId = $("#ddlStudents").val();
+                model.SMSType = $("input[name='radioSMSType']:checked").val();
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide From Date, To Date, Standard, Division and Student to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        else if (currentview == '@Lookup_SMS_Reports.AutoInOut') {
+            if ($("#txtToDate").val() == "" || $("#txtToDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#txtFromDate").val() == "" || $("#txtFromDate").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#ddlShifts").val() == "" || $("#ddlShifts").val() == undefined) {
+                var isvalid = false;
+            }
+            if ($("#ddlStandards").val() == "" || $("#ddlStandards").val() == undefined) {
+                var isvalid = false;
+            }
+            if (isvalid == true) {
+                var fromdate = jQuery("#txtFromDate").val();
+                var todate = jQuery("#txtToDate").val();
+                if (fromdate != "" && fromdate != undefined && todate != "" && todate) {
+                    if (new Date(fromdate) > new Date(todate)) {
+                        var message = "From Date can not be greater than To Date.";
+                        jQuery("#searcherrormessage").html(message);
+                        jQuery("#search-error-modal").modal('show');
+                        return;
+                    }
+                }
+                model.ReportType = $("input[name='radioReports']:checked").val();
+                model.Month = $("#ddlMonths").val();
+                model.FromDate = GetFromDate();
+                model.ToDate = GetToDate();
+                model.Shift = $("#ddlShifts").val();
+                model.Standard = $("#ddlStandards").val();
+                model.Division = $("#ddlDivisions").val();
+                model.StudentId = $("#ddlStudents").val();
+                model.SMSType = $("input[name='radioSMSType']:checked").val();
+                console.log(model);
+                ShowReport(model)
+            }
+            else {
+                var message = "Please provide From Date, To Date, Shift and Standard to load reopot.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+    }
+
+    $('input[name="radioReports"]').on("click", function () {
+        currentview = $('input[name = "radioReports"]:checked').val();
+        $("#divShift").show();
+        $("#divStandard").show();
+        $("#divDivision").show();
+        $("#divStudent").show();
+        $("#divSMS").show();
+        $("#divFromDate").show();
+        $("#divToDate").show();
+        if (currentview == "@Lookup_SMS_Reports.InOut") {
+            $("#divDivision").hide();
+            $("#divStudent").hide();
+            $("#divSMS").hide();
+        }
+        else if (currentview == "@Lookup_SMS_Reports.Punch") {
+            $("#divStandard").hide();
+            $("#divDivision").hide();
+            $("#divStudent").hide();
+            $("#divSMS").hide();
+        }
+        else if (currentview == "@Lookup_SMS_Reports.Total") {
+            $("#divFromDate").hide();
+            $("#divToDate").hide();
+            $("#divStandard").hide();
+            $("#divDivision").hide();
+            $("#divStudent").hide();
+            $("#divSMS").hide();
+        }
+        else if (currentview == "@Lookup_SMS_Reports.AutoPreview") {
+            $("#divShift").hide();
+            $("#divSMS").hide();
+        }
+        else if (currentview == "@Lookup_SMS_Reports.AutoInOut") 
+        {
+            $("#divDivision").hide();
+            $("#divStudent").hide();
+            $("#divSMS").hide();
+        }
+    });
+
+    $(document).ready(function () {
+        $("#divShift").hide();
+        $("#divSMS").hide();
+        currentview = "@Lookup_SMS_Reports.AutoPreview";
+    });
+
+
+    $("#ddlStandards").on("change", function () {
+        getstudents();
+    });
+
+    $("#ddlDivisions").on("change", function () {
+        getstudents();
+    });
+
+    function getstudents() {
+        jQuery('#ddlStudents').empty();
+        jQuery('#ddlStudents').append(jQuery('<option></option>').val("").html("Select Student"));
+        jQuery.post("/StudentNotificationReports/GetStudentByStandardAndDivision",
+            {
+                Standard: jQuery('#ddlStandards').val(),
+                Division: jQuery('#ddlDivisions').val()
+            }, function (result) {
+                jQuery.each(result, function (i, p) {
+                    jQuery('#ddlStudents').append(jQuery('<option></option>').val(p.value).html(p.name));
+                });
+            });
+    }
+</script>
+
+<style>
+    .pdf-viewer-body {
+        width: 100%;
+    }
+
+    .pdf-toolbar {
+        width: 100%;
+    }
+
+    #pdfviewer {
+        width: 100% !important;
+        height: 850px !important;
+    }
+
+    .pdf-toolbar-btn {
+        width: 30px !important;
+        height: 35px !important;
+    }
+
+    .pdf-toolbar-zoom {
+        height: 35px !important;
+    }
+
+    input[type="number"]#current-page {
+        width: 35px !important;
+        height: 35px !important;
+    }
+
+</style>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="WeeklyDs" targetNamespace="http://tempuri.org/WeeklyDs.xsd" xmlns:mstns="http://tempuri.org/WeeklyDs.xsd" xmlns="http://tempuri.org/WeeklyDs.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="WeeklyDs" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="WeeklyDs" msprop:Generator_UserDSName="WeeklyDs">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="table1" msprop:Generator_TableClassName="table1DataTable" msprop:Generator_TableVarName="tabletable1" msprop:Generator_RowChangedName="table1RowChanged" msprop:Generator_TablePropName="table1" msprop:Generator_RowDeletingName="table1RowDeleting" msprop:Generator_RowChangingName="table1RowChanging" msprop:Generator_RowEvHandlerName="table1RowChangeEventHandler" msprop:Generator_RowDeletedName="table1RowDeleted" msprop:Generator_RowClassName="table1Row" msprop:Generator_UserTableName="table1" msprop:Generator_RowEvArgName="table1RowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="std-div" msprop:Generator_ColumnVarNameInTable="_columnstd_div" msprop:Generator_ColumnPropNameInRow="_std_div" msprop:Generator_ColumnPropNameInTable="_std_divColumn" msprop:Generator_UserColumnName="std-div" type="xs:string" minOccurs="0" />
+              <xs:element name="day1" msprop:Generator_ColumnVarNameInTable="columnday1" msprop:Generator_ColumnPropNameInRow="day1" msprop:Generator_ColumnPropNameInTable="day1Column" msprop:Generator_UserColumnName="day1" type="xs:string" minOccurs="0" />
+              <xs:element name="day2" msprop:Generator_ColumnVarNameInTable="columnday2" msprop:Generator_ColumnPropNameInRow="day2" msprop:Generator_ColumnPropNameInTable="day2Column" msprop:Generator_UserColumnName="day2" type="xs:string" minOccurs="0" />
+              <xs:element name="day3" msprop:Generator_ColumnVarNameInTable="columnday3" msprop:Generator_ColumnPropNameInRow="day3" msprop:Generator_ColumnPropNameInTable="day3Column" msprop:Generator_UserColumnName="day3" type="xs:string" minOccurs="0" />
+              <xs:element name="day4" msprop:Generator_ColumnVarNameInTable="columnday4" msprop:Generator_ColumnPropNameInRow="day4" msprop:Generator_ColumnPropNameInTable="day4Column" msprop:Generator_UserColumnName="day4" type="xs:string" minOccurs="0" />
+              <xs:element name="day5" msprop:Generator_ColumnVarNameInTable="columnday5" msprop:Generator_ColumnPropNameInRow="day5" msprop:Generator_ColumnPropNameInTable="day5Column" msprop:Generator_UserColumnName="day5" type="xs:string" minOccurs="0" />
+              <xs:element name="day6" msprop:Generator_ColumnVarNameInTable="columnday6" msprop:Generator_ColumnPropNameInRow="day6" msprop:Generator_ColumnPropNameInTable="day6Column" msprop:Generator_UserColumnName="day6" type="xs:string" minOccurs="0" />
+              <xs:element name="day7" msprop:Generator_ColumnVarNameInTable="columnday7" msprop:Generator_ColumnPropNameInRow="day7" msprop:Generator_ColumnPropNameInTable="day7Column" msprop:Generator_UserColumnName="day7" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

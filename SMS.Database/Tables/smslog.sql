@@ -1,0 +1,28 @@
+﻿CREATE TABLE [dbo].[smsLog]
+(
+	[cardid] [nvarchar](255) NULL,
+	[sms_date] [nvarchar](200) NULL,
+	[message] [nvarchar](255) NULL,
+	[StudentName] [nvarchar](255) NULL,
+	[std] [nvarchar](255) NULL,
+	[div] [nvarchar](255) NULL,
+	[smstime] [nvarchar](200) NULL,
+	[mob] [nvarchar](255) NULL,
+	[totsms] [nvarchar](255) NULL,
+	[insms] [nvarchar](10) NULL,
+	[outsms] [nvarchar](10) NULL,
+	[absentee] [nvarchar](10) NULL,
+	[systemerror] [nvarchar](10) NULL,
+	[inpunch] [nvarchar](10) NULL,
+	[outpunch] [nvarchar](10) NULL,
+	[smsresponse] [nvarchar](500) NULL,
+	[othersms] [nvarchar](500) NULL,
+	[birthdaysms] [nvarchar](500) NULL,
+	[grno] [nvarchar](500) NULL,
+	[studentid] [nvarchar](500) NULL,
+	[smsprovider] [nvarchar](500) NULL,
+	[feessms] [nvarchar](10) NULL,
+	sentby VARCHAR(100),
+	notificationtype VARCHAR(100),
+	messagesent BIT
+)

@@ -1,0 +1,72 @@
+﻿<div class="row">
+    <div class="col-xl-6 col-lg-12 col-12 form-group">
+        <label>Fees Account</label>
+        <br />
+        @* @Html.DropDownList("txtAccountName",new SelectList(ViewBag.FeesAccounts, "Value", "Name"),"-- SELECT FEES ACCOUNT --",new{  id="txtAccountName", @class="select2" }) *@
+        <input type="text" disabled value="@ViewBag.FeesAccounts" class="form-control" id="txtAccountName" style="background-color:lightgray !important" />
+    </div>
+    <div class="col-xl-6 col-lg-12 col-12 form-group" id="txtpaymentModeDiv" style="display:none;">
+        <label>Pay Modes</label>
+        <br />
+        @Html.DropDownList("txtpaymentMode",new SelectList(ViewBag.PaymentModes, "Value", "Name"),"-- SELECT PAY MODE --",new{ id="txtpaymentMode", @class="select2" })
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-6 col-lg-12 col-12 form-group">
+        <label>From Date</label>
+        <br />
+        @Html.TextBox("txtFromDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtFromDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, maxlength="10", autocomplete="off"})
+    </div>
+    <div class="col-xl-6 col-lg-12 col-12 form-group">
+        <label>To Date</label>
+        <br />
+        @Html.TextBox("txtToDate",DateTime.Now.ToString(@DateFormat_Lookup.IST),new{ id="txtToDate", style = "border:black 1px solid;", @class="form-control air-datepicker", placeholder=@DateFormat_Lookup.IST, maxlength="10", autocomplete="off"})
+    </div>
+</div>
+<div class="row" style="margin-top:10px;">
+    <div class="col-xl-2 col-lg-12 col-2 form-group">
+        <label>
+            @Html.RadioButton("subReportType","DailyCollection",true,new{})
+            &nbsp;Daily Collection
+        </label>
+    </div>
+    <div class="col-xl-4 col-lg-12 col-4 form-group">
+        <label>
+            @Html.RadioButton("subReportType","ChequeCash",false,new{})
+            &nbsp;By Payment Mode
+        </label>
+    </div>
+</div>
+
+<script>
+    $('input[type=radio][name="subReportType"]').change(function () {
+        if ((this).value == "DailyCollection") {
+            $("#txtpaymentMode").val("").change();
+            $("#txtpaymentModeDiv").css("display", "none");
+        }
+        else {
+            $("#txtpaymentModeDiv").css("display", "block");
+        }
+    });
+    // $("#txtAccountName").select2();
+    $("#txtpaymentMode").select2();
+    $('.air-datepicker').datepicker({
+        language: {
+            days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+            months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+            monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            today: 'Today',
+            clear: 'Clear',
+            dateFormat: '@DateFormat_Lookup.JqueryIST',
+            firstDay: 0
+        }
+    });
+</script>
+
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>

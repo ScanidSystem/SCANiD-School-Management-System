@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>SMS.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{c84a2afe-abe8-4f2a-bbab-ae7d8e2d4edb}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>SMS.Database</RootNamespace>
+    <AssemblyName>SMS.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="Alter-Scripts" />
+    <Folder Include="Tables" />
+    <Folder Include="Alter-Scripts\Masters" />
+    <Folder Include="Alter-Scripts\students" />
+    <Folder Include="Alter-Scripts\student-promotion" />
+    <Folder Include="Alter-Scripts\Fees" />
+    <Folder Include="Views" />
+    <Folder Include="Alter-Scripts\attendance" />
+    <Folder Include="Alter-Scripts\staffmaster" />
+    <Folder Include="Indexes" />
+    <Folder Include="Alter-Scripts\sms" />
+    <Folder Include="Data" />
+    <Folder Include="Alter-Scripts\bus" />
+    <Folder Include="Procedures" />
+    <Folder Include="Alter-Scripts\certificates" />
+    <Folder Include="Tables\Exams" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Tables\admissiontypes.sql" />
+    <Build Include="Tables\freshiptypes.sql" />
+    <Build Include="Tables\states.sql" />
+    <Build Include="Tables\errorlogs.sql" />
+    <Build Include="Tables\accounts.sql" />
+    <Build Include="Tables\houses.sql" />
+    <None Include="Alter-Scripts\Masters\academicyear-alter.sql" />
+    <None Include="Alter-Scripts\Masters\bloodgroup-alter.sql" />
+    <None Include="Alter-Scripts\Masters\caste-alter.sql" />
+    <None Include="Alter-Scripts\Masters\category-alter.sql" />
+    <None Include="Alter-Scripts\Masters\div-alter.sql" />
+    <None Include="Alter-Scripts\Masters\religion-master.sql" />
+    <None Include="Alter-Scripts\Masters\schoolsectionmaster-alter.sql" />
+    <None Include="Alter-Scripts\Masters\shiftmaster-alter.sql" />
+    <None Include="Alter-Scripts\Masters\std-alter.sql" />
+    <None Include="Alter-Scripts\Masters\subcaste-alter.sql" />
+    <None Include="Alter-Scripts\students\studentmaster-alter.sql" />
+    <Build Include="Tables\applicationsettings.sql" />
+    <Build Include="Tables\idcardsettings.sql" />
+    <Build Include="Alter-Scripts\Fees\feecategory-alter.sql" />
+    <Build Include="Alter-Scripts\Fees\finecategory-alter.sql" />
+    <Build Include="Alter-Scripts\feesaccounts_headers-alter.sql" />
+    <Build Include="Views\View_Freeship_FeeHeader.sql" />
+    <Build Include="Tables\studentfees.sql" />
+    <Build Include="Tables\feeparticular.sql" />
+    <Build Include="Tables\idcarddata.sql" />
+    <Build Include="Tables\idcardimagesettings.sql" />
+    <Build Include="Tables\idcardjobdetails.sql" />
+    <Build Include="Tables\AttendanceEntry.sql" />
+    <Build Include="Tables\temp_AttendanceEntry.sql" />
+    <Build Include="Views\View_Studentmaster_attendanceentry.sql" />
+    <Build Include="Tables\EmailSettings.sql" />
+    <Build Include="Tables\fourthchild.sql" />
+    <Build Include="Tables\roles.sql" />
+    <Build Include="Tables\rights.sql" />
+    <Build Include="Tables\role_rights.sql" />
+    <Build Include="Views\View_FeesAccount_FeeHeader.sql" />
+    <Build Include="Views\View_Studentfees_Receiptreport.sql" />
+    <Build Include="Views\View_FeeAccStd_View_FeeAccFeeHeader.sql" />
+    <Build Include="Tables\whatsappsettings.sql" />
+    <Build Include="Tables\smslog.sql" />
+    <Build Include="Procedures\SMSreport1.sql" />
+    <Build Include="Procedures\SP_SMSNotSent.sql" />
+    <Build Include="Views\View_stud_attendEntry.sql" />
+    <Build Include="Procedures\SP_SMSreport_Staff.sql" />
+    <Build Include="Views\View_Staff_SMSLog.sql" />
+    <Build Include="Tables\reportsettings.sql" />
+    <Build Include="Tables\Exams\subjects.sql" />
+    <Build Include="Tables\Exams\exammaster.sql" />
+    <Build Include="Tables\Exams\subjectmaster.sql" />
+    <Build Include="Tables\Exams\teachersdetails.sql" />
+    <Build Include="Tables\Exams\subjectteachersdetails.sql" />
+    <Build Include="Tables\Exams\workingdays.sql" />
+    <Build Include="Tables\Exams\gracemarks.sql" />
+    <Build Include="Tables\Exams\grades.sql" />
+    <Build Include="Tables\Exams\standardgrades.sql" />
+    <Build Include="Tables\Exams\studentmarksheets.sql" />
+    <Build Include="Tables\Exams\attendance.sql" />
+    <Build Include="Tables\Exams\remarks.sql" />
+    <Build Include="Tables\Exams\marksheetpromotion.sql" />
+    <Build Include="Tables\Exams\schooludidetails.sql" />
+    <Build Include="Procedures\SP_Caste_Percentage_Report_College.sql" />
+    <Build Include="Procedures\SP_Caste_Percentage_Report.sql" />
+    <Build Include="Tables\Exams\marksheetperformanace.sql" />
+    <Build Include="Procedures\SP_STD_GRADE_REPORT.sql" />
+    <Build Include="Tables\Exams\studentreexammarksheets.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Alter-Scripts\student-promotion\stdpromotion-alter.sql" />
+    <None Include="Alter-Scripts\student-promotion\stddivmapping-alter.sql" />
+    <None Include="Alter-Scripts\Masters\feesaccounts_std-alter.sql" />
+    <None Include="Alter-Scripts\Masters\studentpromotion-alter.sql" />
+    <None Include="Alter-Scripts\Masters\feesaccounts-alter.sql" />
+    <None Include="Alter-Scripts\Masters\schoolmaster-alter.sql" />
+    <None Include="Alter-Scripts\Fees\feeheader-alter.sql" />
+    <None Include="Alter-Scripts\Fees\feeheader-alter_1.sql" />
+    <None Include="Alter-Scripts\Fees\freeshiprules-alter.sql" />
+    <None Include="Alter-Scripts\Fees\freshiptypes-insert.sql" />
+    <None Include="Alter-Scripts\attendance\attendanceentry.sql" />
+    <None Include="Alter-Scripts\attendance\serverconfig-aler.sql" />
+    <None Include="Alter-Scripts\staffmaster\staffmaster-alter.sql" />
+    <None Include="indexes\index.sql" />
+    <None Include="Alter-Scripts\staffmaster\designation-alter.sql" />
+    <None Include="Alter-Scripts\sms\smstemp-alter.sql" />
+    <None Include="Alter-Scripts\sms\smssettings-alter.sql" />
+    <None Include="Alter-Scripts\Fees\studentfees-alter.sql" />
+    <None Include="Alter-Scripts\certificates\bonafide-alter.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="Alter-Scripts\Fees\feeparticular-alter.sql" />
+    <None Include="Data\role-master-data.sql" />
+    <None Include="Data\rights-master-data.sql" />
+    <None Include="Data\staff-master-data.sql" />
+    <None Include="Alter-Scripts\sms\smslog-alter.sql" />
+    <None Include="Alter-Scripts\Masters\ptamaster-alter.sql" />
+    <None Include="Alter-Scripts\bus\busgroupmaster-alter.sql" />
+    <None Include="Alter-Scripts\bus\busnumber-alter.sql" />
+    <None Include="Alter-Scripts\bus\busstudentmaster-alter.sql" />
+    <None Include="Alter-Scripts\certificates\leavingcertificate-alter.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PreDeploy Include="Data\role-rights-master-data.sql" />
+  </ItemGroup>
+</Project>

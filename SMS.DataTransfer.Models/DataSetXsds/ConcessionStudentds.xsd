@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ConcessionStudentds" targetNamespace="http://tempuri.org/ConcessionStudentds.xsd" xmlns:mstns="http://tempuri.org/ConcessionStudentds.xsd" xmlns="http://tempuri.org/ConcessionStudentds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ConcessionStudentds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="ConcessionStudentds" msprop:Generator_UserDSName="ConcessionStudentds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="concession" msprop:Generator_TableClassName="concessionDataTable" msprop:Generator_TableVarName="tableconcession" msprop:Generator_TablePropName="concession" msprop:Generator_RowDeletingName="concessionRowDeleting" msprop:Generator_RowChangingName="concessionRowChanging" msprop:Generator_RowEvHandlerName="concessionRowChangeEventHandler" msprop:Generator_RowDeletedName="concessionRowDeleted" msprop:Generator_UserTableName="concession" msprop:Generator_RowChangedName="concessionRowChanged" msprop:Generator_RowEvArgName="concessionRowChangeEvent" msprop:Generator_RowClassName="concessionRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="std" msprop:Generator_ColumnVarNameInTable="columnstd" msprop:Generator_ColumnPropNameInRow="std" msprop:Generator_ColumnPropNameInTable="stdColumn" msprop:Generator_UserColumnName="std" type="xs:string" minOccurs="0" />
+              <xs:element name="div" msprop:Generator_ColumnVarNameInTable="columndiv" msprop:Generator_ColumnPropNameInRow="div" msprop:Generator_ColumnPropNameInTable="divColumn" msprop:Generator_UserColumnName="div" type="xs:string" minOccurs="0" />
+              <xs:element name="grno" msprop:Generator_ColumnVarNameInTable="columngrno" msprop:Generator_ColumnPropNameInRow="grno" msprop:Generator_ColumnPropNameInTable="grnoColumn" msprop:Generator_UserColumnName="grno" type="xs:string" minOccurs="0" />
+              <xs:element name="fullname" msprop:Generator_ColumnVarNameInTable="columnfullname" msprop:Generator_ColumnPropNameInRow="fullname" msprop:Generator_ColumnPropNameInTable="fullnameColumn" msprop:Generator_UserColumnName="fullname" type="xs:string" minOccurs="0" />
+              <xs:element name="concessionamt" msdata:Caption="freeshipamt" msprop:Generator_ColumnVarNameInTable="columnconcessionamt" msprop:Generator_ColumnPropNameInRow="concessionamt" msprop:Generator_ColumnPropNameInTable="concessionamtColumn" msprop:Generator_UserColumnName="concessionamt" type="xs:string" minOccurs="0" />
+              <xs:element name="receiptno" msprop:Generator_ColumnVarNameInTable="columnreceiptno" msprop:Generator_ColumnPropNameInRow="receiptno" msprop:Generator_ColumnPropNameInTable="receiptnoColumn" msprop:Generator_UserColumnName="receiptno" type="xs:string" minOccurs="0" />
+              <xs:element name="receiptdate" msprop:Generator_ColumnVarNameInTable="columnreceiptdate" msprop:Generator_ColumnPropNameInRow="receiptdate" msprop:Generator_ColumnPropNameInTable="receiptdateColumn" msprop:Generator_UserColumnName="receiptdate" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

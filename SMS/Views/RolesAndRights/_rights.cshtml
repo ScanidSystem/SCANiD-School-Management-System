@@ -1,0 +1,16 @@
+﻿@model List<RightViewModel>
+
+@foreach (var item in Model)
+{
+    <label style="display:flex;">
+        @if(item.isselected)
+        {
+            <input type="checkbox" id="@item.id" checked="checked" class="rightsbox" style="margin-right:5px;" />
+        }
+        else
+        {
+            <input type="checkbox" id="@item.id" class="rightsbox" style="margin-right:5px;" />
+        }
+        @item.right
+    </label>
+}

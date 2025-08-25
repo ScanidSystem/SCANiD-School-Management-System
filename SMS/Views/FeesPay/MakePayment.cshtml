@@ -1,0 +1,738 @@
+﻿@model FeesPaymentModel
+
+@{
+    ViewData["Title"] = "Fees Payments";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Fees Payments</h3>
+    <ul>
+        <li>
+            <a href="/feescollection">Back</a>
+        </li>
+        <li>Fees Payments</li>
+    </ul>
+</div>
+
+
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        @Html.HiddenFor(m => m.Student.Id,new{ id="hiddenStudentId" })
+        @Html.HiddenFor(m => m.Student.std,new{ id="hiddenStandard" })
+        @Html.HiddenFor(m => m.Student.accountname,new{ id="hiddenAccountName" })
+        @Html.HiddenFor(m => m.Student.grno,new{ id="hiddenGrNo" })
+        <form class="mg-b-20">
+            <div class="heading-layout1">
+                <div class="item-title">
+                    <h3>Student Information</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-9">
+                    <div class="row">
+                        <div class="col-12">
+                            Name : <b style="color:brown;font-size:16px;"> &nbsp; @Model.Student.fullname</b>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-12">
+                            Std : <b>&nbsp;  @Model.Student.std</b>
+                            &nbsp;&nbsp;
+                            Div : <b>&nbsp; @Model.Student.div</b>
+                            &nbsp;&nbsp;
+                            Freeship : <b>&nbsp;@Model.Student.freeshiptype</b>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-12">
+                            Gr No : <b>&nbsp;@Model.Student.grno</b>
+                            &nbsp; &nbsp;
+                            Card : <b>&nbsp; @Model.Student.cardid</b>
+                            &nbsp; &nbsp;
+                            @if (Model.Student.admissiontype == AdmissionTypes.newadmission)
+                            {
+                                <label><input type="checkbox" checked disabled="disabled" id="chkNewAdmission" /> New Admission</label>
+                            }
+                            else
+                            {
+                                <label><input type="checkbox" disabled="disabled" id="chkNewAdmission" /> New Admission</label>
+                            }
+                            &nbsp; &nbsp;
+                            @if (Model.Student.isfourthchild == true)
+                            {
+                                <label><input type="checkbox" checked disabled="disabled" id="chkFourthChild" />Is Fourth Child</label>
+                            }
+                            else
+                            {
+                                <label><input type="checkbox" disabled="disabled" id="chkFourthChild" />  Is Fourth Child</label>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <img alt="Student Image" src="@Model.Student.photopath" style="width:100px;height:100px;" />
+                </div>
+            </div>
+            <div class="heading-layout1" style="margin-top:10px;">
+                <div class="item-title">
+                    <h3>Pay The Fees</h3>
+                </div>
+            </div>
+            <div class="row" style="margin-top:0px;">
+                <div class="col-2" style="display: flex;;align-items: center">
+                    Mode Of Payment :
+                </div>
+                <div class="col-4 form-group">
+                    @Html.DropDownList("txtPaymentMode",new SelectList(Model.PaymentModes, "Value", "Name"),"-- SELECT PAYMENT MODE --",new{  id="txtPaymentMode", @class="select2" })
+                </div>
+                <div class="col-2" style="display: flex;align-items: center">
+                    Cheque / Ref No :
+                </div>
+                <div class="col-4 form-group" style="display: flex;align-items: center">
+                    @Html.TextBox("txtCheque","",new{ id="txtCheque", style = "border:black 1px solid;", placeholder="", @class="form-control", maxlength="15", autocomplete="off"})
+                </div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+                <div class="col-2" style="display: flex;;align-items: center">
+                    Bank Name :
+                </div>
+                <div class="col-4 form-group">
+                    @Html.TextBox("txtBankName","",new{ id="txtBankName", style = "border:black 1px solid;", placeholder="", @class="form-control", maxlength="40", autocomplete="off"})
+                </div>
+                <div class="col-2" style="display: flex;align-items: center">
+                    Branch Name :
+                </div>
+                <div class="col-4 form-group" style="display: flex;align-items: center">
+                    @Html.TextBox("txtBranch","",new{ id="txtBranch", style = "border:black 1px solid;", placeholder="", @class="form-control", maxlength="60", autocomplete="off"})
+                </div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+                <div class="col-1" style="display:flex;align-items: center">
+                    Amount :
+                </div>
+                <div class="col-3 form-group">
+                    @Html.TextBox("txtFeesAmount","",new{ id="txtFeesAmount", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off"})
+                </div>
+                <div class="col-1" style="display: flex;align-items: center">
+                    Fine :
+                </div>
+                <div class="col-3 form-group" style="display: flex;align-items: center">
+                    @Html.TextBox("txtFine","",new{ id="txtFine", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off", disabled="disabled"})
+                    <input type="checkbox" id="checkFine" style="margin-left:5px;" />
+                </div>
+                <div class="col-1 form-group" style="display: flex;align-items: center">
+                    Concession
+                </div>
+                <div class="col-3 form-group" style="display:flex;">
+                    @Html.TextBox("txtConcession","",new{ id="txtConcession", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off", disabled="disabled"})
+                    <input type="checkbox" id="checkConcession" style="margin-left:3px;" />
+
+                </div>
+            </div>
+            <div class="row" style="margin-top:10px">
+                <div class="col-8">
+                    <div class="table-responsive" style="overflow:hidden;">
+                        <table id="tblHeaders" class="table table-sm display data-table text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th>MONTH</th>
+                                    <th>PARTICULAR</th>
+                                    <th>AMOUNT</th>
+                                    <th>RECEIPT</th>
+                                    <th>DATE</th>
+                                    <th>TICK</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+               @*  <div class="col-1"></div> *@
+                <div class="col-4">
+                    <div class="row" style="margin-top:10px">
+                        <div class="col-3" style="display: flex;align-items: center">
+                            Total
+                        </div>
+                        <div class="col-9 form-group">
+                            @Html.TextBox("txtGrossTotal","",new{ id="txtGrossTotal", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off" , disabled="disabled"})
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px">
+                        <div class="col-3" style="display: flex;align-items: center">
+                            Freeship
+                        </div>
+                        <div class="col-9 form-group">
+                            @Html.TextBox("txtFreeship","",new{ id="txtFreeship", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off", disabled="disabled"})
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px">
+                        <div class="col-3" style="display: flex;align-items: center">
+                            Sub Total
+                        </div>
+                        <div class="col-9 form-group" style="display:flex;">
+                            @Html.TextBox("txtTotal","",new{ id="txtTotal", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off", disabled="disabled" })
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px">
+                        <div class="col-3" style="display: flex;align-items: center">
+                            Amt Paid
+                        </div>
+                        <div class="col-9 form-group">
+                            @Html.TextBox("txtAmountPaid","",new{ id="txtAmountPaid", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off", disabled="disabled" })
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px">
+                        <div class="col-3" style="display: flex;align-items: center">
+                            Balance
+                        </div>
+                        <div class="col-9 form-group">
+                            @Html.TextBox("txtBalance","",new{ id="txtBalance", style = "border:black 1px solid;", placeholder="", @class="form-control numberonlybox", maxlength="6", autocomplete="off", disabled="disabled" })
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px">
+                        <div class="col-12">
+                            <label style="color:red;font-weight:bold;" id="txtfeesstatus"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin-top:10px">
+                <div class="col-2">
+                    <label for="" class="form-label">Select No. of Copies</label>
+                    <select id="cmbCopy" class="form-select w-25 text-center" aria-label="Select here..">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div class="col-4">
+                    <button id="btnSaveHeader" type="button" class="btn-fill-lg bg-blue-dark btn-hover-yellow" onclick="Save()">Save</button>
+                    <button id="btnResetHeader" style="margin-left:10px;" type="button" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" onclick="Reset()">Reset</button>
+                </div>
+                <div class="col-4">
+                </div>
+                <div class="col-4">
+                    
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    function resetpaymentmodeboxes() {
+        $("#txtCheque").val("");
+        $("#txtBankName").val("");
+        $("#txtBranch").val("");
+        if ($("#txtPaymentMode").val() == "Cash") 
+        {
+            jQuery("#txtCheque").prop("disabled", true);
+            jQuery("#txtBankName").prop("disabled", true);
+            jQuery("#txtBranch").prop("disabled", true);
+        }
+        else if ($("#txtPaymentMode").val() == "Cheque") 
+        {
+            jQuery("#txtCheque").prop("disabled", false);
+            jQuery("#txtBankName").prop("disabled", false);
+            jQuery("#txtBranch").prop("disabled", false);
+        }
+        else if ($("#txtPaymentMode").val() == "UPI" || $("#txtPaymentMode").val() == "NetBanking") 
+        {
+            jQuery("#txtCheque").prop("disabled", false);
+            jQuery("#txtBankName").prop("disabled", true);
+            jQuery("#txtBranch").prop("disabled", true);
+        }
+        else 
+        {
+            jQuery("#txtCheque").prop("disabled", true);
+            jQuery("#txtBankName").prop("disabled", true);
+            jQuery("#txtBranch").prop("disabled", true);
+        }
+    }
+
+    function Reset() {
+        //$("#txtReceiptNumber").val("");
+        $("#txtReceiptDate").val("");
+        resetpaymentmodeboxes();
+        $("#txtFeesAmount").val("");
+        $("#txtFeesAmount").prop("disabled", false);
+        $("#txtFine").val("");
+        jQuery("#txtFine").prop("disabled", true);
+        jQuery("#checkFine").prop("checked", false);
+        $("#txtConcession").val("");
+        jQuery("#txtConcession").prop("disabled", true);
+        jQuery("#checkConcession").prop("checked", false);
+        $("#txtTotal").val("");
+        $("#txtFreeship").val("");
+        $("#txtAmountPaid").val("");
+        $("#txtBalance").val("");
+        setrecipetdata();
+        jQuery("#tblHeaders").DataTable().draw();
+    }
+
+    function amountchanged() {
+        if ($("#txtFeesAmount").val() == "" || $("#txtFeesAmount").val() == undefined) {
+            var message = "Pleaase enter amount";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        if (parseInt($("#txtFeesAmount").val()) == 0) {
+            var message = "Pleaase enter valid Amount you are paying for fees.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        if (parseInt($("#txtFeesAmount").val()) > parseInt($("#txtBalance").val())) {
+            var message = "You have entered amount more than pending balance fees, kindly check the amount entered.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            jQuery("#txtFeesAmount").val("");
+            return;
+        }
+        jQuery.each(jQuery('.disabledbox'), function (i, p) {
+            $(this).prop("checked", false)
+        });
+        jQuery("#tblHeaders").DataTable().draw();
+        // $("#txtAmountPaid").val($("#txtFeesAmount").val());
+        // $("#txtFeesAmount").prop("disabled", true);
+    }
+
+    function conssessionchanged(checked) {
+        if (checked == false) {
+            if ($("#txtFeesAmount").val() == "" || $("#txtFeesAmount").val() == undefined || $("#txtConcession").val() == "" || $("#txtConcession").val() == undefined) {
+                var message = "Pleaase enter amount and concession";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+            if (parseInt($("#txtConcession").val()) > parseInt($("#txtBalance").val())) {
+                var message = "You have entered concession amount more than pending balance fees, kindly check the amount entered.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        jQuery.each(jQuery('.disabledbox'), function (i, p) {
+            $(this).prop("checked", false)
+        });
+        jQuery("#tblHeaders").DataTable().draw();
+    }
+
+    function finechanged(checked) {
+        if (checked == false) {
+            if ($("#txtFeesAmount").val() == "" || $("#txtFeesAmount").val() == undefined || $("#txtFine").val() == "" || $("#txtFine").val() == undefined) {
+                var message = "Pleaase enter amount and fine";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        jQuery.each(jQuery('.disabledbox'), function (i, p) {
+            $(this).prop("checked", false)
+        });
+        jQuery("#tblHeaders").DataTable().draw();
+        $("#txtFeesAmount").prop("disabled", true);
+    }
+
+    function getdata() {
+        var model = {};
+        model.receiptdate = $("#txtReceiptDate").val();
+        model.paymentmode = $("#txtPaymentMode").val();
+        model.cheque = $("#txtCheque").val();
+        model.bankname = $("#txtBankName").val();
+        model.branch = $("#txtBranch").val();
+        model.feesamount = $("#txtFeesAmount").val();
+        model.fine = $("#txtFine").val();
+        model.concession = $("#txtConcession").val();
+        model.total = $("#txtTotal").val();
+        model.amountpaid = $("#txtAmountPaid").val();
+        model.balance = $("#txtBalance").val();
+        model.freeship = $("#txtFreeship").val();
+        model.feesaccount = jQuery("#hiddenAccountName").val();
+        model.studentid = jQuery("#hiddenStudentId").val()
+        // grid data
+        feesboxes = "";
+        jQuery.each(jQuery('.paidcheckbox'), function (i, p) {
+            if (this.checked) {
+                if (feesboxes == "" || feesboxes == undefined) {
+                    feesboxes = this.checked + "|" + this.id;
+                }
+                else {
+                    feesboxes = feesboxes + "," + this.checked + "|" + this.id;
+                }
+            }
+        });
+        model.gridrowdata = feesboxes;
+        return model;
+    }
+
+    function Save() {
+        if ($("#txtPaymentMode").val() == "" || $("#txtPaymentMode").val() == undefined) {
+            var message = "Pleaase select Payment Mode.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        var isvalid = true;
+        if ($("#txtPaymentMode").val() == "Cheque") {
+            if ($("#txtCheque").val() == "" || $("#txtCheque").val() == undefined) {
+                isvalid = false;
+            }
+            if ($("#txtBranch").val() == "" || $("#txtBranch").val() == undefined) {
+                isvalid = false;
+            }
+            if ($("#txtBankName").val() == "" || $("#txtBankName").val() == undefined) {
+                isvalid = false;
+            }
+            if (isvalid == false) {
+                var message = "Pleaase enter cheque number, bank name and branch for cheque details.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if ($("#txtPaymentMode").val() == "NetBanking" || $("#txtPaymentMode").val() == "UPI") {
+            if ($("#txtCheque").val() == "" || $("#txtCheque").val() == undefined) {
+                isvalid = false;
+            }
+            if (isvalid == false) {
+                var message = "Pleaase enter transaction id / reference number for payment details.";
+                jQuery("#searcherrormessage").html(message);
+                jQuery("#search-error-modal").modal('show');
+                return;
+            }
+        }
+        if ($("#txtFeesAmount").val() == "" || $("#txtFeesAmount").val() == undefined) {
+            var message = "Pleaase enter Amount you are paying for fees.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        if (parseInt($("#txtFeesAmount").val()) == 0) {
+            var message = "Pleaase enter valid Amount you are paying for fees.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        if ($("#checkFine").is(':checked') && ($("#txtFine").val() == "" || $("#txtFine").val() == undefined)) {
+            var message = "Pleaase enter fine amount or set fine to false.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        if ($("#checkConcession").is(':checked') && ($("#txtConcession").val() == "" || $("#txtConcession").val() == undefined)) {
+            var message = "Pleaase enter fine amount or set fine to false.";
+            jQuery("#searcherrormessage").html(message);
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+
+        console.log(getdata());
+        jQuery("#loaderModelContent").html("Please wait while processing your request, don't close this window.")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/FeesPay/SaveFeesDetails",
+            {
+                model: getdata()
+            }, function (result) 
+            {
+            jQuery(".modal").modal('hide');
+                debugger;
+                if (result.status == "success") {
+                    if (result.filename != "" && result.filename != undefined) {
+                        // window.open(result.filename, '_blank');
+                        AddCopy(result.filename);
+                    }
+                    jQuery("#promotion-success-message").html("Fees payment entry saved successfully.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else if (result.status == "receipt") {
+                    jQuery("#searcherrormessage").html("Receipt number not generated fees cannot be saved.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                else {
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, please contact administrator.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+                Reset();
+            });
+        // jQuery("#promotion-success-message").html("Fees Data Saved Successfully.");
+        // jQuery("#promotion-success-modal").modal('show');
+    }
+
+    function setrecipetdata() {
+        var fullDate = new Date()
+        // var twoDigitMonth = ((fullDate.getMonth().length + 1) === 1) ? (fullDate.getMonth() + 1) : '0' + (fullDate.getMonth() + 1);
+        var twoDigitMonth = String(fullDate.getMonth() + 1).padStart(2, '0');
+        var currentDate = + fullDate.getFullYear() + "/" + twoDigitMonth + "/" + fullDate.getDate();
+        $("#txtReceiptDate").val(currentDate);
+        $("#txtReceiptDate").prop("disabled", true);
+    }
+
+    $(document).ready(function () {
+        $("#txtPaymentMode").val("Cash");
+        setrecipetdata();
+        resetpaymentmodeboxes();
+        $("#txtPaymentMode").on("change", function () {
+            resetpaymentmodeboxes();
+        });
+
+        $("#txtConcession").on("change", function () {
+            conssessionchanged();
+        });
+
+        $("#txtFine").on("change", function () {
+            // finechanged();
+        });
+
+        $("#txtFeesAmount").on("change", function () {
+            amountchanged();
+        });
+
+        $('#checkFine').change(function () {
+            if (this.checked) {
+                jQuery("#txtFine").val("");
+                jQuery("#txtFine").prop("disabled", false);
+                jQuery("#txtConcession").val("");
+                jQuery("#txtConcession").prop("disabled", true);
+                jQuery("#checkConcession").prop("checked", false);
+            }
+            else {
+                jQuery("#txtFine").val("");
+                jQuery("#txtFine").prop("disabled", true);
+            }
+            // finechanged(true);
+        });
+
+        $('#checkConcession').change(function () {
+
+            if (this.checked) {
+                jQuery("#txtConcession").val("");
+                jQuery("#txtConcession").prop("disabled", false);
+                jQuery("#txtFine").val("");
+                jQuery("#txtFine").prop("disabled", true);
+                jQuery("#checkFine").prop("checked", false);
+            }
+            else {
+                jQuery("#txtConcession").val("");
+                jQuery("#txtConcession").prop("disabled", true);
+            }
+            conssessionchanged(true);
+        });
+
+        jQuery("#tblHeaders").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[0, "desc"]],
+            "lengthMenu": [[1000], [1000]],
+            "ajax": {
+                "url": "/FeesPay/ReadFeesHeaders",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d,
+                        {
+                            "StudentId": jQuery("#hiddenStudentId").val(),
+                            "Standard": jQuery("#hiddenStandard").val(),
+                            "FeesAccount": jQuery("#hiddenAccountName").val(),
+                            "GrNo": jQuery("#hiddenGrNo").val(),
+                            "NewAdmission": jQuery("#chkNewAdmission").is(":checked"),
+                            "FeesAmount": $("#txtFeesAmount").val(),
+                            "Concession": $("#txtConcession").val(),
+                            "Fine": $("#txtFine").val(),
+                        });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [0, 1] },
+                ],
+            "columns": [
+                { "data": "month", "name": "month", "autoWidth": true },
+                { "data": "particular", "name": "particular", "autoWidth": true },
+                { "data": "amount", "name": "amount", "autoWidth": true },
+                { "data": "receiptno", "name": "receiptno", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) 
+                    {
+                        if (data.receiptdate != "" && data.receiptdate != undefined) 
+                        {
+                            if (data.receiptdate.indexOf("/") != -1) 
+                            {
+                                var feesdate = data.receiptdate.split("/");
+                                var rdate = feesdate[0] + "/" + feesdate[1] + "/" + feesdate[2];
+                                return rdate;
+                            }
+                            else if (data.receiptdate.indexOf("-") != -1)
+                            {
+                                var feesdate = data.receiptdate.split("-");
+                                var rdate = feesdate[0] + "/" + feesdate[1] + "/" + feesdate[2];
+                                return rdate;
+                            }
+                        }
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        console.log(data);
+                        jQuery("#txtTotal").val(data.total);
+                        jQuery("#txtAmountPaid").val(data.amountpaid);
+                        jQuery("#txtBalance").val(data.balance);
+                        jQuery("#txtfeesstatus").text(data.feesstatus);
+                        jQuery("#txtGrossTotal").val(data.grandtotal);
+                        jQuery("#txtFreeship").val(data.freeshipamount);
+                        console.log(data.freeshipamount);
+                        var links = "<div style=''>";
+                        var link = data.amount + "|" + data.feeheadmount + "|" + data.particular + "|" + data.alreadypaid;
+                        if (data.tick == true) {
+                            links = links + '<input checked class="disabledbox paidcheckbox"  type = "checkbox" disabled = "disabled" name = "' + link + '" id = "' + link + '" class="monthcheckbox" > ';
+                        }
+                        else {
+                            links = links + '<input type="checkbox" disabled="disabled" name="' + link + '" id="' + link + '" class="paidcheckbox">';
+                        }
+                        links = links + "</div>";
+                        return links
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblHeaders').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+    });
+
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+
+    async function AddCopy(pdfUrl) {
+        let duplicateCount = $('#cmbCopy').val();
+        try {
+            const response = await fetch(pdfUrl);
+            const pdfData = await response.arrayBuffer();
+            const pdfDoc = await PDFLib.PDFDocument.load(pdfData);
+
+            const [firstPage] = await pdfDoc.copyPages(pdfDoc, [0]);
+            for (let i = 1; i < duplicateCount; i++) {
+                pdfDoc.addPage(firstPage);
+            }
+
+            const pdfBytes = await pdfDoc.save();
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+
+            window.open(url, '_blank');
+        } catch (error) {
+            console.error('Error duplicating page:', error);
+        }
+    }
+
+</script>
+
+<style>
+    input[type="text"]:disabled {
+        background-color:lightgray !important;
+    }
+
+    .disabledbox {
+        filter: invert(100%) hue-rotate(18deg) brightness(5);
+    }
+
+    .dataTables_filter {
+        display: none;
+    }
+
+    .dataTables_length {
+        display: none;
+    }
+
+    .dataTables_info {
+        display: none;
+    }
+
+    .paging_simple_numbers {
+        display: none;
+    }
+</style>

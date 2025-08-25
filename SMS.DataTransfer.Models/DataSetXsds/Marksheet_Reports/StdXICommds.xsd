@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="StdXICommds" targetNamespace="http://tempuri.org/StdXICommds.xsd" xmlns:mstns="http://tempuri.org/StdXICommds.xsd" xmlns="http://tempuri.org/StdXICommds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="StdXICommds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="StdXICommds" msprop:Generator_UserDSName="StdXICommds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="teachertable" msprop:Generator_TableClassName="teachertableDataTable" msprop:Generator_TableVarName="tableteachertable" msprop:Generator_TablePropName="teachertable" msprop:Generator_RowDeletingName="teachertableRowDeleting" msprop:Generator_RowChangingName="teachertableRowChanging" msprop:Generator_RowEvHandlerName="teachertableRowChangeEventHandler" msprop:Generator_RowDeletedName="teachertableRowDeleted" msprop:Generator_UserTableName="teachertable" msprop:Generator_RowChangedName="teachertableRowChanged" msprop:Generator_RowEvArgName="teachertableRowChangeEvent" msprop:Generator_RowClassName="teachertableRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="rollno" msprop:Generator_ColumnVarNameInTable="columnrollno" msprop:Generator_ColumnPropNameInRow="rollno" msprop:Generator_ColumnPropNameInTable="rollnoColumn" msprop:Generator_UserColumnName="rollno" type="xs:string" minOccurs="0" />
+              <xs:element name="grno" msprop:Generator_ColumnVarNameInTable="columngrno" msprop:Generator_ColumnPropNameInRow="grno" msprop:Generator_ColumnPropNameInTable="grnoColumn" msprop:Generator_UserColumnName="grno" type="xs:string" minOccurs="0" />
+              <xs:element name="studentname" msprop:Generator_ColumnVarNameInTable="columnstudentname" msprop:Generator_ColumnPropNameInRow="studentname" msprop:Generator_ColumnPropNameInTable="studentnameColumn" msprop:Generator_UserColumnName="studentname" type="xs:string" minOccurs="0" />
+              <xs:element name="std" msprop:Generator_ColumnVarNameInTable="columnstd" msprop:Generator_ColumnPropNameInRow="std" msprop:Generator_ColumnPropNameInTable="stdColumn" msprop:Generator_UserColumnName="std" type="xs:string" minOccurs="0" />
+              <xs:element name="div" msprop:Generator_ColumnVarNameInTable="columndiv" msprop:Generator_ColumnPropNameInRow="div" msprop:Generator_ColumnPropNameInTable="divColumn" msprop:Generator_UserColumnName="div" type="xs:string" minOccurs="0" />
+              <xs:element name="examname" msprop:Generator_ColumnVarNameInTable="columnexamname" msprop:Generator_ColumnPropNameInRow="examname" msprop:Generator_ColumnPropNameInTable="examnameColumn" msprop:Generator_UserColumnName="examname" type="xs:string" minOccurs="0" />
+              <xs:element name="eng" msdata:Caption="engwrit" msprop:Generator_ColumnVarNameInTable="columneng" msprop:Generator_ColumnPropNameInRow="eng" msprop:Generator_ColumnPropNameInTable="engColumn" msprop:Generator_UserColumnName="eng" type="xs:string" minOccurs="0" />
+              <xs:element name="hindi" msdata:Caption="engoral" msprop:Generator_ColumnVarNameInTable="columnhindi" msprop:Generator_ColumnPropNameInRow="hindi" msprop:Generator_ColumnPropNameInTable="hindiColumn" msprop:Generator_UserColumnName="hindi" type="xs:string" minOccurs="0" />
+              <xs:element name="marathi" msdata:Caption="marwrit" msprop:Generator_ColumnVarNameInTable="columnmarathi" msprop:Generator_ColumnPropNameInRow="marathi" msprop:Generator_ColumnPropNameInTable="marathiColumn" msprop:Generator_UserColumnName="marathi" type="xs:string" minOccurs="0" />
+              <xs:element name="IT" msdata:Caption="maroral" msprop:Generator_ColumnVarNameInTable="columnIT" msprop:Generator_ColumnPropNameInRow="IT" msprop:Generator_ColumnPropNameInTable="ITColumn" msprop:Generator_UserColumnName="IT" type="xs:string" minOccurs="0" />
+              <xs:element name="economics" msdata:Caption="hindiwrit" msprop:Generator_ColumnVarNameInTable="columneconomics" msprop:Generator_ColumnPropNameInRow="economics" msprop:Generator_ColumnPropNameInTable="economicsColumn" msprop:Generator_UserColumnName="economics" type="xs:string" minOccurs="0" />
+              <xs:element name="bk" msdata:Caption="hindioral" msprop:Generator_ColumnVarNameInTable="columnbk" msprop:Generator_ColumnPropNameInRow="bk" msprop:Generator_ColumnPropNameInTable="bkColumn" msprop:Generator_UserColumnName="bk" type="xs:string" minOccurs="0" />
+              <xs:element name="oc" msdata:Caption="sankritwrit" msprop:Generator_ColumnVarNameInTable="columnoc" msprop:Generator_ColumnPropNameInRow="oc" msprop:Generator_ColumnPropNameInTable="ocColumn" msprop:Generator_UserColumnName="oc" type="xs:string" minOccurs="0" />
+              <xs:element name="sp" msdata:Caption="sankritoral" msprop:Generator_ColumnVarNameInTable="columnsp" msprop:Generator_ColumnPropNameInRow="sp" msprop:Generator_ColumnPropNameInTable="spColumn" msprop:Generator_UserColumnName="sp" type="xs:string" minOccurs="0" />
+              <xs:element name="maths" msdata:Caption="mathswrit" msprop:Generator_ColumnVarNameInTable="columnmaths" msprop:Generator_ColumnPropNameInRow="maths" msprop:Generator_ColumnPropNameInTable="mathsColumn" msprop:Generator_UserColumnName="maths" type="xs:string" minOccurs="0" />
+              <xs:element name="evs" msdata:Caption="mathsoral" msprop:Generator_ColumnVarNameInTable="columnevs" msprop:Generator_ColumnPropNameInRow="evs" msprop:Generator_ColumnPropNameInTable="evsColumn" msprop:Generator_UserColumnName="evs" type="xs:string" minOccurs="0" />
+              <xs:element name="pt" msdata:Caption="sciencewrit" msprop:Generator_ColumnVarNameInTable="columnpt" msprop:Generator_ColumnPropNameInRow="pt" msprop:Generator_ColumnPropNameInTable="ptColumn" msprop:Generator_UserColumnName="pt" type="xs:string" minOccurs="0" />
+              <xs:element name="total" msprop:Generator_ColumnVarNameInTable="columntotal" msprop:Generator_ColumnPropNameInRow="total" msprop:Generator_ColumnPropNameInTable="totalColumn" msprop:Generator_UserColumnName="total" type="xs:string" minOccurs="0" />
+              <xs:element name="percentage" msprop:Generator_ColumnVarNameInTable="columnpercentage" msprop:Generator_ColumnPropNameInRow="percentage" msprop:Generator_ColumnPropNameInTable="percentageColumn" msprop:Generator_UserColumnName="percentage" type="xs:string" minOccurs="0" />
+              <xs:element name="grade" msprop:Generator_ColumnVarNameInTable="columngrade" msprop:Generator_ColumnPropNameInRow="grade" msprop:Generator_ColumnPropNameInTable="gradeColumn" msprop:Generator_UserColumnName="grade" type="xs:string" minOccurs="0" />
+              <xs:element name="remark" msprop:Generator_ColumnVarNameInTable="columnremark" msprop:Generator_ColumnPropNameInRow="remark" msprop:Generator_ColumnPropNameInTable="remarkColumn" msprop:Generator_UserColumnName="remark" type="xs:string" minOccurs="0" />
+              <xs:element name="attendance" msprop:Generator_ColumnVarNameInTable="columnattendance" msprop:Generator_ColumnPropNameInRow="attendance" msprop:Generator_ColumnPropNameInTable="attendanceColumn" msprop:Generator_UserColumnName="attendance" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

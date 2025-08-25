@@ -1,0 +1,156 @@
+﻿@model IdCardViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Students ID Cards";
+}
+
+
+@if(Model != null && Model.Students != null && Model.Students.Count > 0)
+{
+    int row = 0;
+    int columns = 0;
+    
+    @foreach(var student in Model.Students)
+    {
+                      var photopath = student.photopath;
+                       if(string.IsNullOrEmpty(@photopath))
+                       {
+                           photopath = "~/img/default-photo.jpeg";
+                       }
+                       var schoolphotopath = Model.Logo;
+                       if(string.IsNullOrEmpty(@schoolphotopath))
+                       {
+                           photopath = "~/img/SCANIDlogo.png";
+                       }
+                       var principalsign = Model.Sign;
+                       var cardbackground = Model.Card;
+         <table style="float:left;height:380px;" width="50%;" class="table" cellpadding="0" cellspacing="0">
+            <tr> 
+                   <td cellpadding="1" class="row border" style="border:1px solid #e1e1e2">
+                        <table>
+                            <tr>
+                                <td>
+                                      <table>
+                                            <tr>
+                                                <td width="25%" style="text-align:center;font-size:13px;">
+                                                    <img class="photocirclestyle" style="height:45px;width:90px;" src="@schoolphotopath" />
+                                                </td>
+                                                <td>
+                                                     <table>
+                                                            <tr>
+                                                                <td style="font-size:16px;text-align:center;">
+                                                                    @Model.SchoolDetails.schoolname
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="text-align:center;">
+                                                                    @Model.SchoolDetails.address, &nbsp;@Model.SchoolDetails.city, &nbsp;@Model.SchoolDetails.pin, &nbsp;@Model.SchoolDetails.state
+                                                                </td>
+                                                            </tr>
+                                                             <tr>
+                                                                   <td>
+                                                                         <table style="text-align:center;font-size:13px;">
+                                                                               <tr>
+                                                                                   <td>
+                                                                                       Tel No : @Model.SchoolDetails.phone
+                                                                                   </td>
+                                                                                    <td>
+                                                                                        Mob No : @Model.SchoolDetails.mobile
+                                                                                   </td>
+                                                                               </tr>
+                                                                          </table>
+                                                                   </td>
+                                                            </tr>
+                                                      </table>
+                                                 </td>
+                                             </tr>
+                                    </table>
+                                </td>
+                             </tr>
+                             <tr>
+                                    <td>
+                                         <table>
+                                               <tr>
+                                                   <td width="25%" style="text-align:center;font-size:15px;">
+                                                       <img class="photocirclestyle" style="height:90px;width:90px;" src="@photopath" />
+                                                       <br/>
+                                                       <b style="text-align:center;color:orangered">GR NO. : @student.grno</b>
+                                                       <br/>
+                                                       <b style="text-align:center;color:blue">@student.academicyear</b>
+                                                   </td>
+                                                    <td style="text-align:center;height:90px;">
+                                                        <table cellpadding="0">
+                                                            <tr>
+                                                                   <td colspan="3">
+                                                                        <b>  @student.fname.ToUpper() @student.mname.ToUpper() @student.lname.ToUpper() </b>
+                                                                   </td>
+                                                            </tr>
+                                                             <tr>
+                                                                 <td width="30%">
+                                                                     STD : @student.std
+                                                                 </td>
+                                                                 <td width="30%">
+                                                                     DIV : @student.div
+                                                                 </td>
+                                                                 <td width="30%">
+                                                                     @student.dob
+                                                                 </td>
+                                                            </tr>
+                                                             <tr>
+                                                                   <td colspan="3" style="font-size:13px;">
+                                                                       <i class="fas fa-file-export"></i> @student.address
+                                                                   </td>
+                                                            </tr>
+                                                            <tr>
+                                                                   <td colspan="3">
+                                                                       <b style="color:green;">  <i class="fas fa-file-export" style="text-align:center;"></i> @student.mobile </b>
+                                                                   </td>
+                                                            </tr>
+                                                        </table>
+                                                   </td>
+                                               </tr>
+                                          </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <hr/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style='text-align:right;'>
+                                       <img class="photocirclestyle" style="height:30px;width:200px;margin-right:25px;" src="@principalsign" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style='text-align:right'>
+                                       <label style='text-align:right;margin-right:50px;'> <b>Principals</b> </label>
+                                    </td>
+                                </tr>
+                        </table>
+                    </td>
+                </tr>
+             </table>
+        columns ++;
+    }
+}
+else 
+{
+    <script>
+    </script>
+}
+
+<style>
+    table {
+      /*  width: 100% !important;*/
+    }
+
+    tr {
+       /* margin-top: 25px !important;*/
+    }
+
+    td {
+        word-wrap: break-word;
+    }
+</style>

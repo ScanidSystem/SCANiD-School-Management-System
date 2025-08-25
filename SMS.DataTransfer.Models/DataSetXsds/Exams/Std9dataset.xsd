@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Std9dataset" targetNamespace="http://tempuri.org/Std9dataset.xsd" xmlns:mstns="http://tempuri.org/Std9dataset.xsd" xmlns="http://tempuri.org/Std9dataset.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Std9dataset" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="Std9dataset" msprop:Generator_UserDSName="Std9dataset">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtMarksheet" msprop:Generator_TableClassName="dtMarksheetDataTable" msprop:Generator_TableVarName="tabledtMarksheet" msprop:Generator_RowChangedName="dtMarksheetRowChanged" msprop:Generator_TablePropName="dtMarksheet" msprop:Generator_RowDeletingName="dtMarksheetRowDeleting" msprop:Generator_RowChangingName="dtMarksheetRowChanging" msprop:Generator_RowEvHandlerName="dtMarksheetRowChangeEventHandler" msprop:Generator_RowDeletedName="dtMarksheetRowDeleted" msprop:Generator_RowClassName="dtMarksheetRow" msprop:Generator_UserTableName="dtMarksheet" msprop:Generator_RowEvArgName="dtMarksheetRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="StudentName" msprop:Generator_ColumnVarNameInTable="columnStudentName" msprop:Generator_ColumnPropNameInRow="StudentName" msprop:Generator_ColumnPropNameInTable="StudentNameColumn" msprop:Generator_UserColumnName="StudentName" type="xs:string" minOccurs="0" />
+              <xs:element name="Std" msprop:Generator_ColumnVarNameInTable="columnStd" msprop:Generator_ColumnPropNameInRow="Std" msprop:Generator_ColumnPropNameInTable="StdColumn" msprop:Generator_UserColumnName="Std" type="xs:string" minOccurs="0" />
+              <xs:element name="Div" msprop:Generator_ColumnVarNameInTable="columnDiv" msprop:Generator_ColumnPropNameInRow="Div" msprop:Generator_ColumnPropNameInTable="DivColumn" msprop:Generator_UserColumnName="Div" type="xs:string" minOccurs="0" />
+              <xs:element name="GRNo" msprop:Generator_ColumnVarNameInTable="columnGRNo" msprop:Generator_ColumnPropNameInRow="GRNo" msprop:Generator_ColumnPropNameInTable="GRNoColumn" msprop:Generator_UserColumnName="GRNo" type="xs:string" minOccurs="0" />
+              <xs:element name="RollNo" msprop:Generator_ColumnVarNameInTable="columnRollNo" msprop:Generator_ColumnPropNameInRow="RollNo" msprop:Generator_ColumnPropNameInTable="RollNoColumn" msprop:Generator_UserColumnName="RollNo" type="xs:string" minOccurs="0" />
+              <xs:element name="Subject" msprop:Generator_ColumnVarNameInTable="columnSubject" msprop:Generator_ColumnPropNameInRow="Subject" msprop:Generator_ColumnPropNameInTable="SubjectColumn" msprop:Generator_UserColumnName="Subject" type="xs:string" minOccurs="0" />
+              <xs:element name="maxmarks" msprop:Generator_ColumnVarNameInTable="columnmaxmarks" msprop:Generator_ColumnPropNameInRow="maxmarks" msprop:Generator_ColumnPropNameInTable="maxmarksColumn" msprop:Generator_UserColumnName="maxmarks" type="xs:string" minOccurs="0" />
+              <xs:element name="Obtained" msprop:Generator_ColumnVarNameInTable="columnObtained" msprop:Generator_ColumnPropNameInRow="Obtained" msprop:Generator_ColumnPropNameInTable="ObtainedColumn" msprop:Generator_UserColumnName="Obtained" type="xs:string" minOccurs="0" />
+              <xs:element name="Remark" msprop:Generator_ColumnVarNameInTable="columnRemark" msprop:Generator_ColumnPropNameInRow="Remark" msprop:Generator_ColumnPropNameInTable="RemarkColumn" msprop:Generator_UserColumnName="Remark" type="xs:string" minOccurs="0" />
+              <xs:element name="Average" msprop:Generator_ColumnVarNameInTable="columnAverage" msprop:Generator_ColumnPropNameInRow="Average" msprop:Generator_ColumnPropNameInTable="AverageColumn" msprop:Generator_UserColumnName="Average" type="xs:string" minOccurs="0" />
+              <xs:element name="ExamName" msprop:Generator_ColumnVarNameInTable="columnExamName" msprop:Generator_ColumnPropNameInRow="ExamName" msprop:Generator_ColumnPropNameInTable="ExamNameColumn" msprop:Generator_UserColumnName="ExamName" type="xs:string" minOccurs="0" />
+              <xs:element name="Grade" msprop:Generator_ColumnVarNameInTable="columnGrade" msprop:Generator_ColumnPropNameInRow="Grade" msprop:Generator_ColumnPropNameInTable="GradeColumn" msprop:Generator_UserColumnName="Grade" type="xs:string" minOccurs="0" />
+              <xs:element name="minmarks" msprop:Generator_ColumnVarNameInTable="columnminmarks" msprop:Generator_ColumnPropNameInRow="minmarks" msprop:Generator_ColumnPropNameInTable="minmarksColumn" msprop:Generator_UserColumnName="minmarks" type="xs:string" minOccurs="0" />
+              <xs:element name="saralid" msprop:Generator_ColumnVarNameInTable="columnsaralid" msprop:Generator_ColumnPropNameInRow="saralid" msprop:Generator_ColumnPropNameInTable="saralidColumn" msprop:Generator_UserColumnName="saralid" type="xs:string" minOccurs="0" />
+              <xs:element name="dob" msprop:Generator_ColumnVarNameInTable="columndob" msprop:Generator_ColumnPropNameInRow="dob" msprop:Generator_ColumnPropNameInTable="dobColumn" msprop:Generator_UserColumnName="dob" type="xs:string" minOccurs="0" />
+              <xs:element name="aadharno" msprop:Generator_ColumnVarNameInTable="columnaadharno" msprop:Generator_ColumnPropNameInRow="aadharno" msprop:Generator_ColumnPropNameInTable="aadharnoColumn" msprop:Generator_UserColumnName="aadharno" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

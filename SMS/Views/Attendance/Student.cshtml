@@ -1,0 +1,431 @@
+﻿@model StudentSearchModel
+
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Attendance</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Attendance</li>
+    </ul>
+</div>
+
+
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Attendance</h3>
+            </div>
+        </div>
+        <div class="row gutters-8">
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.SearchShift, new SelectList(Model.Shifts, "Value", "Name"),"-- SELECT SHIFT --" , new{ @class="select2", autocomplete="off", @id="txtShift" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.Class, new SelectList(Model.Classes, "Value", "Name"),"-- SELECT STANDARD --" , new{ @class="select2", autocomplete="off", @id="txtClass" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.Division, new SelectList(Model.Divisions, "Value", "Name"),"-- SELECT DIVISION --" , new{ @class="select2", autocomplete="off", @id="txtDivision" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.GrNo, new SelectList(Model.GrNos, "Value", "Name"),"-- SELECT GR --" , new{ @class="select2", autocomplete="off", @id="txtGrNo" })
+            </div>
+
+        </div>
+        <div class="row gutters-8" style="margin-top:5px;">
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.StudentName, new SelectList(Model.FullNames, "Value", "Name"),"-- SELECT NAME --" , new{ @class="select2", autocomplete="off", @id="txtStudentName" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.DropDownListFor(m => m.Filter, new SelectList(Model.Filters, "Value", "Name"),"-- ATTENDANCE STATUS --" , new{ @class="select2", autocomplete="off", @id="txtAttendanceStatus" })
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                @Html.TextBox("txtAttendanceDate",DateTime.Now.ToString(@DateFormat_Lookup.IST), new{ @id="txtAttendanceDate", @class="form-control air-datepicker", maxlength="10", autocomplete="off", placeholder=@DateFormat_Lookup.IST,  })
+            </div>
+            <div class="col-2-xxxl col-xl-2 col-lg-3 col-12 form-group">
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
+            </div>
+            <div class="col-1-xxxl col-xl-1 col-lg-3 col-12 form-group">
+                <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+            </div>
+        </div>
+        <div class="row gutters-8" style="margin-top:5px;">
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                <button type="button" class="fw-btn-fill gradient-pastel-green" onclick="ManualAttendanceValidation()">Manual Attendance</button>
+            </div>
+        </div>
+        <div class="row gutters-8">
+            <div class="col-12-xxxl col-xl-12 col-lg-12 col-12 form-group">
+                <div class="table-responsive">
+                    <table id="tblStudents" class="table display data-table text-nowrap">
+                        <thead>
+                            <tr>
+                                <th><input checked type="checkbox" name="selectallchekbox" id="selectallchekbox" class=""></th>
+                                <th>GR NO</th>
+                                <th>STUDENT NAME</th>
+                                <th>SHIFT</th>
+                                <th>STD</th>
+                                <th>DIV</th>
+                                <th>IN TIME</th>
+                                <th>OUT TIME</th>
+                                <th>PRESENT</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="attendance-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                Job Details
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="">
+                    <label>Attendance Date</label>
+                    <p>
+                        @Html.TextBox("txtDate", "" , new{disabled="disabled", style="height:30px;font-size:medium", @class="form-control", autocomplete="off", @id="txtDate", maxlength="5" })
+                    </p>
+                    <label>In Time</label>
+                    <p>
+                        @Html.TextBox("txtInTime", "" , new{disabled="disabled", style="height:30px;font-size:medium", @class="form-control numberonlybox", autocomplete="off", @id="txtInTime", maxlength="5" })
+                        @* <label>format : 07:30</label> *@
+                    </p>
+                    <label style="margin-top:10px;">Out Time</label>
+                    <p>
+                        @Html.TextBox("txtOutTime", "" , new{disabled="disabled", style="height:30px;font-size:medium",@class="form-control numberonlybox", autocomplete="off", @id="txtOutTime", maxlength="5" })
+                        @* <label>format : 12:30</label> *@
+                    </p>
+                    <label style="margin-top:10px;">Reason</label>
+                    <p>
+                        @Html.TextArea("txtReason","", new{ style="font-size:medium;height:100px;", @id="txtReason", @class="form-control", maxlength="100", autocomplete="off" })
+                    </p>
+                    <label id="lblAttendanceError" style="display:none;margin-top:10px;color:white;background-color:red;width:100%;padding:4px;text-align:center;">Please enter intime, outtime and reason.</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="SaveAttendance()" type="button" class="footer-btn bg-linkedin">
+                    Save Attendance
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function SaveAttendance() {
+        jQuery("#lblAttendanceError").hide();
+        if (jQuery("#txtInTime").val() == undefined || jQuery("#txtInTime").val() == ""
+            || jQuery("#txtOutTime").val() == undefined || jQuery("#txtOutTime").val() == ""
+            || jQuery("#txtReason").val() == undefined || jQuery("#txtReason").val() == "") {
+            jQuery("#lblAttendanceError").show();
+        }
+        else {
+            jQuery("#attendance-modal").modal('hide');
+            jQuery.post("/Attendance/UpdateAttendance",
+                {
+                    Students: studentids,
+                    InTime: jQuery("#txtInTime").val(),
+                    OutTime: jQuery("#txtOutTime").val(),
+                    Reason: jQuery("#txtReason").val(),
+                    AttendanceDate: jQuery("#txtAttendanceDate").val(),
+                }, function (result) {
+                    console.log(result);
+                    if (result == 'success') {
+                        jQuery("#promotion-success-message").html("Attendance updated successfully for the selected students.");
+                        jQuery("#promotion-success-modal").modal('show');
+                    }
+                    else {
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                        jQuery("#search-error-modal").modal('show');
+                    }
+                    jQuery("#tblStudents").DataTable().draw();
+
+                });
+        }
+    }
+
+    var studentids = "";
+
+    function ManualAttendanceValidation() {
+        studentids = "";
+        jQuery.each(jQuery('.standardcheckbox'), function (i, p) {
+            if (this.checked) {
+                if (studentids == "") {
+                    studentids = this.id;
+                }
+                else {
+                    studentids = studentids + "," + this.id;
+                }
+            }
+        });
+
+        // validation
+        if (studentids == "" || jQuery("#txtShift").val() == undefined || jQuery("#txtShift").val() == ""
+            || jQuery("#txtAttendanceDate").val() == undefined || jQuery("#txtAttendanceDate").val() == "") {
+            jQuery("#searcherrormessage").html("Please select shift, students and attendance date to mark manual attendance");
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        else {
+            jQuery("#txtInTime").val("");
+            jQuery("#txtOutTime").val("");
+            jQuery("#txtReason").val("");
+            jQuery("#lblAttendanceError").hide();
+            jQuery("#txtDate").val(jQuery("#txtAttendanceDate").val());
+            if (jQuery("#txtShift").val() != undefined && jQuery("#txtShift").val() != "") {
+                jQuery.post("/Attendance/GetShiftDetails",
+                    {
+                        Shift: jQuery("#txtShift").val()
+                    }, function (result) {
+                        console.log(result);
+                        if (result == 'error') {
+                        }
+                        else {
+                            jQuery("#txtInTime").val(result.starttime);
+                            jQuery("#txtOutTime").val(result.endtime);
+                        }
+                        jQuery("#attendance-modal").modal('show');
+                    });
+            }
+            else {
+                jQuery("#attendance-modal").modal('show');
+            }
+        }
+    }
+
+    jQuery('#selectallchekbox').click(function () {
+        if (jQuery("#selectallchekbox").is(":checked")) {
+            jQuery(".standardcheckbox").prop('checked', true);
+        }
+        else {
+            jQuery(".standardcheckbox").prop('checked', false);
+        }
+    });
+
+    $(document).ready(function () {
+        $.noConflict();
+        jQuery('#txtAttendanceStatus').val('@AttendanceStatuses_Lookup.Absent');
+        jQuery('#txtAttendanceStatus').trigger('change'); // Notify any JS components that the value changed
+        jQuery("#tblStudents").DataTable({
+            "processing": true, // for show progress bar
+            oLanguage: { sProcessing: "<div id='loader'></div>" },
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[1, "desc"]],
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ],
+            "ordering": false,
+            "lengthMenu": [[10000], [10000]],
+            "ajax": {
+                "url": "/Attendance/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d,
+                        {
+                            "GrNo": studentSearchModel.GrNo,
+                            "Class": studentSearchModel.Class,
+                            "Division": studentSearchModel.Division,
+                            "StudentName": studentSearchModel.StudentName,
+                            "AttendanceDate": studentSearchModel.AttendanceDate,
+                            "SearchShift": studentSearchModel.SearchShift,
+                            "Filter": studentSearchModel.Filter,
+                        });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    "visible": false,
+                    "searchable": false
+                },
+                    //{ "orderable": false, "targets": [1, 2] }
+                ],
+            "columns": [
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = data.id;
+                        var links = "";
+                        links = links + '<input checked type="checkbox" name="' + link + '" id="' + link + '" class="standardcheckbox"> &nbsp;';
+                        return links
+                    }
+                },
+                { "data": "grno", "name": "grno", "autoWidth": true },
+                { "data": "fullname", "name": "fullname", "autoWidth": true },
+                { "data": "shiftname", "name": "shiftname", "autoWidth": true },
+                { "data": "std", "name": "std", "autoWidth": true },
+                { "data": "div", "name": "div", "autoWidth": true },
+                { "data": "intime", "name": "intime", "autoWidth": true },
+                { "data": "outtime", "name": "outtime", "autoWidth": true },
+                { "data": "ispresent", "name": "ispresent", "autoWidth": true },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblStudents').on('error.dt', function (e, settings, techNote, message) {
+            // console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+        jQuery('#tblStudents').on('error.dt', function (e, settings, techNote, message) {
+            // console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+    });
+
+    var studentSearchModel = {};
+
+    function InitSearchModel() {
+        studentSearchModel.GrNo = jQuery("#txtGrNo").val();
+        studentSearchModel.Class = jQuery("#txtClass").val();
+        studentSearchModel.Division = jQuery("#txtDivision").val();
+        studentSearchModel.StudentName = jQuery("#txtStudentName").val();
+        studentSearchModel.SearchShift = jQuery("#txtShift").val();
+        studentSearchModel.Filter = jQuery("#txtAttendanceStatus").val();
+        if (jQuery("#txtAttendanceDate").val() == undefined || jQuery("#txtAttendanceDate").val() == "") {
+            studentSearchModel.AttendanceDate = '@DateTime.Now.ToString(@DateFormat_Lookup.IST)';
+        }
+        else {
+            studentSearchModel.AttendanceDate = jQuery("#txtAttendanceDate").val();
+        }
+    }
+
+    function Search() {
+        if (jQuery("#txtShift").val() == undefined || jQuery("#txtShift").val() == "") {
+            jQuery("#searcherrormessage").html("Please select shift to search students for marking attendance.");
+            jQuery("#search-error-modal").modal('show');
+            return;
+        }
+        jQuery("#loader-modal").modal('hide');
+        InitSearchModel();
+        jQuery("#tblStudents").DataTable().draw();
+    }
+
+    function Reset() {
+        jQuery("#txtGrNo").prop('selectedIndex', 0);
+        jQuery("#txtGrNo").trigger('change');
+        jQuery("#txtRFID").prop('selectedIndex', 0);
+        jQuery("#txtRFID").trigger('change');
+        jQuery("#txtClass").prop('selectedIndex', 0);
+        jQuery("#txtClass").trigger('change');
+        jQuery("#txtDivision").prop('selectedIndex', 0);
+        jQuery("#txtDivision").trigger('change');
+        jQuery("#txtFName").prop('selectedIndex', 0);
+        jQuery("#txtFName").trigger('change');
+        jQuery("#txtMName").prop('selectedIndex', 0);
+        jQuery("#txtMName").trigger('change');
+        jQuery("#txtLName").prop('selectedIndex', 0);
+        jQuery("#txtLName").trigger('change');
+        jQuery("#chckPhotos").prop('checked', false);
+        jQuery("#chckCards").prop('checked', false);
+        jQuery("#txtStudentName").prop('selectedIndex', 0);
+        jQuery("#txtStudentName").trigger('change');
+        jQuery("#txtShift").prop('selectedIndex', 0);
+        jQuery("#txtShift").trigger('change');
+        jQuery("#txtAttendanceStatus").prop('selectedIndex', 0);
+        jQuery("#txtAttendanceStatus").trigger('change');
+        Search();
+    }
+
+    jQuery(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+</script>
+
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+
+    .dataTables_length {
+        display: none;
+    }
+</style>

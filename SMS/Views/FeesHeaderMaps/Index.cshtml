@@ -1,0 +1,472 @@
+﻿@{
+    ViewData["Title"] = "Fees Header Associaion";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Fees Header Associaion</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Fees Header Associaion</li>
+    </ul>
+</div>
+
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Fees Header Associaion Data</h3>
+            </div>
+            <div class="dropdown">
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-6">
+                    <div class="row">
+                        <div class="col-12 form-group">
+                            @Html.DropDownList("txtAccountName",new SelectList(ViewBag.FeesAccounts, "Value", "Name"),"-- SELECT FEES ACCOUNT --",new{  id="txtAccountName", @class="select2" })
+                        </div>
+                    </div>
+                    <div class="row" style="margin-bottom:10px;">
+                        <div class="col-12" style="float:right;">
+                            <button id="btnAddHeader" type="button" class="fw-btn-fill gradient-pastel-green" onclick="MapFees()">Map Fees Heads To Fees Account</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="table-responsive" style="overflow:hidden;">
+                                <table id="tblHeaders" class="table display data-table text-nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th>SR NO</th>
+                                            <th>FEE HEADER</th>
+                                            <th>TICK</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="row" style="margin-bottom:10px;">
+                        <div class="col-12">
+                            <button id="btnDeleteHeader" type="button" class="fw-btn-fill gradient-orange-peel" onclick="MapStandard()">Map Standards To Fees Account</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12" style="margin-bottom:10px;">
+                            <button id="btnResetHeader" type="button" class="fw-btn-fill gradient-dodger-blue" onclick="MapStudents()">Apply Fees Account To All Students With Selected Standanrds</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="overflow:hidden;">
+                        <table id="tblStandards" class="table display data-table text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th>STANDARD</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    jQuery("#txtAccountName").change(function () {
+        jQuery("#tblStandards").DataTable().draw();
+        jQuery("#tblHeaders").DataTable().draw();
+    });
+
+    function MapStudents() {
+        var isvalid = true;
+        if (jQuery("#txtAccountName").val() == "" || jQuery("#txtAccountName").val() == undefined) {
+            isvalid = false;
+        }
+
+        selectedStandards = "";
+        jQuery.each(jQuery('.standardcheckbox'), function (i, p) {
+            if (this.checked) {
+                if (selectedStandards == "" || selectedStandards == undefined) {
+                    selectedStandards = p.id;
+                }
+                else {
+                    selectedStandards = selectedStandards + "," + p.id;
+                }
+            }
+        });
+        if (selectedStandards == "" || selectedStandards == undefined) {
+            isvalid = false;
+        }
+
+        if (isvalid == false) {
+            jQuery("#searcherrormessage").html("Please select Account and Standard for Association");
+            jQuery("#search-error-modal").modal('show');
+        }
+        else {
+            // jQuery("#loaderModelContent").html("Please wait while we are processing your request.")
+            // jQuery("#loader-modal").modal('show');
+            jQuery.post("/FeesHeaderMaps/MapStudents",
+                {
+                    AccountName: jQuery("#txtAccountName").val(),
+                    Standards: selectedStandards,
+                }, function (result) {
+                    jQuery("#tblStandards").DataTable().draw();
+                    jQuery("#tblHeaders").DataTable().draw();
+                    if (result == "success") {
+                        // jQuery("#loader-modal").modal('hide');
+                        jQuery("#promotion-success-message").html("Std Successfully Mapped with Fees Account.");
+                        jQuery("#promotion-success-modal").modal('show');
+                    }
+                    else if (result == "notfound") {
+                        // jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Std Mapping not found for selected Account.");
+                        jQuery("#search-error-modal").modal('show');
+                    }
+                    else {
+                        // jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                        jQuery("#search-error-modal").modal('show');
+                    }
+
+                });
+        }
+    }
+
+    function MapStandard() {
+        var isvalid = true;
+        if (jQuery("#txtAccountName").val() == "" || jQuery("#txtAccountName").val() == undefined) {
+            isvalid = false;
+        }
+
+        selectedStandards = "";
+        jQuery.each(jQuery('.standardcheckbox'), function (i, p) {
+            if (this.checked) {
+                if (selectedStandards == "" || selectedStandards == undefined) {
+                    selectedStandards = p.id;
+                }
+                else {
+                    selectedStandards = selectedStandards + "," + p.id;
+                }
+            }
+        });
+        if (selectedStandards == "" || selectedStandards == undefined) {
+            isvalid = false;
+        }
+
+        if (isvalid == false) {
+            jQuery("#searcherrormessage").html("Please select Account and Standard for Association");
+            jQuery("#search-error-modal").modal('show');
+        }
+        else {
+            // jQuery("#loaderModelContent").html("Please wait while we are processing your request.")
+            // jQuery("#loader-modal").modal('show');
+            jQuery.post("/FeesHeaderMaps/MapStandards",
+                {
+                    AccountName: jQuery("#txtAccountName").val(),
+                    Standards: selectedStandards,
+                }, function (result) {
+                    jQuery("#tblStandards").DataTable().draw();
+                    jQuery("#tblHeaders").DataTable().draw();
+                    if (result == "success") {
+                        // jQuery("#loader-modal").modal('hide');
+                        jQuery("#promotion-success-message").html("Std Successfully Mapped with Fees Account.");
+                        jQuery("#promotion-success-modal").modal('show');
+                    }
+                    else {
+                        // jQuery("#loader-modal").modal('hide');
+                        jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                        jQuery("#search-error-modal").modal('show');
+                    }
+
+                });
+        }
+    }
+
+    function MapFees() {
+        var isvalid = true;
+        if (jQuery("#txtAccountName").val() == "" || jQuery("#txtAccountName").val() == undefined) {
+            isvalid = false;
+        }
+
+        var srduplicated = false;
+        selectedHeaders = "";
+        var selectedsrnos = [];
+        jQuery.each(jQuery('.monthcheckbox'), function (i, p) 
+        {
+            if (this.checked) {
+                if (selectedHeaders == "" || selectedHeaders == undefined) 
+                {
+                    var srno = "";
+                    srnoid = "txt_" + p.id; 
+                    srno = jQuery("#" + srnoid).val();
+                    selectedHeaders = p.id + "|" + srno;
+                    if (selectedsrnos.filter(x => { return x == srno; }).length > 0) 
+                    {
+                        srduplicated = true;
+                    }
+                    selectedsrnos.push(srno);
+                }
+                else 
+                {
+                    var srno = "";
+                    srnoid = "txt_" + p.id;
+                    srno = jQuery("#" + srnoid).val();
+                    selectedHeaders = selectedHeaders + "," + p.id + "|" + srno;
+                    if (selectedsrnos.filter(x => { return x == srno; }).length > 0) 
+                    {
+                        srduplicated = true;
+                    }
+                    selectedsrnos.push(srno);
+                }
+            }
+        });
+        if (selectedHeaders == "" || selectedHeaders == undefined) {
+            isvalid = false;
+        }
+
+        if (isvalid == false || srduplicated == true) {
+            jQuery("#searcherrormessage").html("Please select Account and Headers for Association, also make sure there are no duplicate SR NO assigned.");
+            jQuery("#search-error-modal").modal('show');
+        }
+        else {
+            // jQuery("#loaderModelContent").html("Please wait while we are processing your request.")
+            // jQuery("#loader-modal").modal('show');
+            jQuery.post("/FeesHeaderMaps/MapFeesHeaders",
+                {
+                    AccountName: jQuery("#txtAccountName").val(),
+                    Headers: selectedHeaders,
+                }, function (result) {
+                jQuery("#tblStandards").DataTable().draw();
+                jQuery("#tblHeaders").DataTable().draw();
+                if (result == "success") {
+                    // jQuery("#loader-modal").modal('hide');
+                    jQuery("#promotion-success-message").html("Fees Header Successfully Mapped with Fees Account.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else {
+                    // jQuery("#loader-modal").modal('hide');
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+
+            });
+        }
+    }
+
+    $(document).ready(function () {
+        $.noConflict();
+
+        jQuery("#tblHeaders").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "ordering": false,
+            "lengthMenu": [[1000], [1000]],
+            "ajax": {
+                "url": "/FeesHeaderMaps/ReadAccountHeaders",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d,
+                        {
+                            "AccountName": jQuery("#txtAccountName").val(),
+                        });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                // { "data": "srno", "name": "srno", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        console.log(data);
+                        var link = "txt_" + data.fee_header;
+                        var links = "<div style=''>";
+                        if (data.srno != "" && data.srno != undefined) 
+                        { 
+                            links = links + '<input min="0" value="' + data.srno + '" max="100" type="number" name="' + link + '" id="' + link + '" class="numberonlybox" style="width:50px" maxlength="3">';
+                        }
+                        else
+                        {
+                            links = links + '<input min="0" max="100" type="number" name="' + link + '" id="' + link + '" class="numberonlybox" style="width:50px" maxlength="3">';
+                        }
+                        links = links + "</div>";
+                        return links
+                    }
+                },
+                { "data": "fee_header", "name": "fee_header", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = data.fee_header;
+                        var links = "<div style=''>";
+                        if (data.selected == true) {
+                            links = links + '<input checked type="checkbox" name="' + link + '" id="' + link + '" class="monthcheckbox">';
+                        }
+                        else {
+                            links = links + '<input type="checkbox" name="' + link + '" id="' + link + '" class="monthcheckbox" autocomplete="off">';
+                        }
+                        links = links + "</div>";
+                        return links
+                    }
+                },
+            ]
+        });
+
+        
+
+        jQuery("#tblStandards").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "ordering": false,
+            "lengthMenu": [[1000], [1000]],
+            "ajax": {
+                "url": "/FeesHeaderMaps/ReadStandards",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d,
+                        {
+                            "AccountName": jQuery("#txtAccountName").val(),
+                        });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                    // { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                // { "data": "month", "name": "month", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = data.std;
+                        var links = "<label style='display:flex'>";
+                        // console.log(data);
+                        if (data.tick == true) {
+                            links = links + '<input checked type="checkbox" name="' + link + '" id="' + link + '" class="standardcheckbox"> &nbsp;&nbsp; ' + data.std;
+                        }
+                        else {
+                            links = links + '<input type="checkbox" name="' + link + '" id="' + link + '" class="standardcheckbox"> &nbsp;&nbsp; ' + data.std;
+                        }
+                        links = links + "</label>";
+                        return links
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblHeaders').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+        
+    });
+
+    jQuery('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    jQuery(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+
+    .dataTables_length {
+        display: none;
+    }
+
+    .dataTables_info {
+        display: none;
+    }
+
+    .paging_simple_numbers {
+        display: none;
+    }
+</style>

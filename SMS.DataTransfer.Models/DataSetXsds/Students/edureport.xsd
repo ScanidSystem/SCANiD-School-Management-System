@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="edureport" targetNamespace="http://tempuri.org/edureport.xsd" xmlns:mstns="http://tempuri.org/edureport.xsd" xmlns="http://tempuri.org/edureport.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="edureport" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="edureport" msprop:Generator_UserDSName="edureport">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="edureport" msprop:Generator_TableClassName="edureportDataTable" msprop:Generator_TableVarName="tableedureport" msprop:Generator_TablePropName="_edureport" msprop:Generator_RowDeletingName="edureportRowDeleting" msprop:Generator_UserTableName="edureport" msprop:Generator_RowChangingName="edureportRowChanging" msprop:Generator_RowEvHandlerName="edureportRowChangeEventHandler" msprop:Generator_RowDeletedName="edureportRowDeleted" msprop:Generator_RowEvArgName="edureportRowChangeEvent" msprop:Generator_RowChangedName="edureportRowChanged" msprop:Generator_RowClassName="edureportRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="stddiv" msprop:Generator_ColumnVarNameInTable="columnstddiv" msprop:Generator_ColumnPropNameInRow="stddiv" msprop:Generator_ColumnPropNameInTable="stddivColumn" msprop:Generator_UserColumnName="stddiv" type="xs:string" minOccurs="0" />
+              <xs:element name="regismale" msprop:Generator_ColumnVarNameInTable="columnregismale" msprop:Generator_ColumnPropNameInRow="regismale" msprop:Generator_ColumnPropNameInTable="regismaleColumn" msprop:Generator_UserColumnName="regismale" type="xs:string" minOccurs="0" />
+              <xs:element name="regisfemale" msprop:Generator_ColumnVarNameInTable="columnregisfemale" msprop:Generator_ColumnPropNameInRow="regisfemale" msprop:Generator_ColumnPropNameInTable="regisfemaleColumn" msprop:Generator_UserColumnName="regisfemale" type="xs:string" minOccurs="0" />
+              <xs:element name="presentmale" msprop:Generator_ColumnVarNameInTable="columnpresentmale" msprop:Generator_ColumnPropNameInRow="presentmale" msprop:Generator_ColumnPropNameInTable="presentmaleColumn" msprop:Generator_UserColumnName="presentmale" type="xs:string" minOccurs="0" />
+              <xs:element name="presentfemale" msprop:Generator_ColumnVarNameInTable="columnpresentfemale" msprop:Generator_ColumnPropNameInRow="presentfemale" msprop:Generator_ColumnPropNameInTable="presentfemaleColumn" msprop:Generator_UserColumnName="presentfemale" type="xs:string" minOccurs="0" />
+              <xs:element name="absentmale" msprop:Generator_ColumnVarNameInTable="columnabsentmale" msprop:Generator_ColumnPropNameInRow="absentmale" msprop:Generator_ColumnPropNameInTable="absentmaleColumn" msprop:Generator_UserColumnName="absentmale" type="xs:string" minOccurs="0" />
+              <xs:element name="absentfemale" msprop:Generator_ColumnVarNameInTable="columnabsentfemale" msprop:Generator_ColumnPropNameInRow="absentfemale" msprop:Generator_ColumnPropNameInTable="absentfemaleColumn" msprop:Generator_UserColumnName="absentfemale" type="xs:string" minOccurs="0" />
+              <xs:element name="dateval" msprop:Generator_ColumnVarNameInTable="columndateval" msprop:Generator_ColumnPropNameInRow="dateval" msprop:Generator_ColumnPropNameInTable="datevalColumn" msprop:Generator_UserColumnName="dateval" type="xs:string" minOccurs="0" />
+              <xs:element name="schoolname" msprop:Generator_ColumnVarNameInTable="columnschoolname" msprop:Generator_ColumnPropNameInRow="schoolname" msprop:Generator_ColumnPropNameInTable="schoolnameColumn" msprop:Generator_UserColumnName="schoolname" type="xs:string" minOccurs="0" />
+              <xs:element name="address" msprop:Generator_ColumnVarNameInTable="columnaddress" msprop:Generator_ColumnPropNameInRow="address" msprop:Generator_ColumnPropNameInTable="addressColumn" msprop:Generator_UserColumnName="address" type="xs:string" minOccurs="0" />
+              <xs:element name="logopath" msprop:Generator_ColumnVarNameInTable="columnlogopath" msprop:Generator_ColumnPropNameInRow="logopath" msprop:Generator_ColumnPropNameInTable="logopathColumn" msprop:Generator_UserColumnName="logopath" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

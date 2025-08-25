@@ -1,0 +1,113 @@
+﻿@model StudentGroupNotificationViewModel
+@{
+    ViewData["Title"] = "Student Group Notification";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>
+        Student Group Notification
+    </h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>
+            Student Group Notification
+        </li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Student Group Notification</h3>
+            </div>
+        </div>
+
+        @using (Html.BeginForm("studentgroup", "notification", FormMethod.Post, new { id = "StudentGroupNotificationForm" }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.shift, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.shift, new SelectList(Model.shifts, "Value", "Name"),"-- SELECT SHIFT --" , new{id="txtShift", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.shift,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"-- SELECT STANDARD --" , new{id="txtStandard", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"),"-- SELECT DIVISION --" , new{id="txtDivision", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.messagetemplate, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.messagetemplate, new SelectList(Model.messagetemplates, "Value", "Name"),"-- SELECT TEMPLATE --" , new{id="txtTemplate", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.messagetemplate,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.message, new { @class="requiredlabel" })
+                            @Html.TextAreaFor(m => m.message, new{ id="txtMessage", @class="form-control", style="height:150px !important;", maxlength="140", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.message,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2 form-group mg-t-8">
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark">Send</button>
+                </div>
+                <div class="col-8 form-group mg-t-8">
+                </div>
+                <div class="col-2 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+<style>
+    input[type="text"]:disabled {
+        background-color: lightgray !important;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+
+    $("#StudentGroupNotificationForm").on("submit", function (e) {
+        if ($("#StudentGroupNotificationForm").valid()) 
+        {
+            $("#loaderModelContent").html("Please wait sending notification(s).")
+            $("#loader-modal").modal('show');
+        }
+    });
+
+    $("#txtTemplate").on("change", function () {
+        $("#txtMessage").text($("#txtTemplate option:selected").text());
+    });
+
+</script>

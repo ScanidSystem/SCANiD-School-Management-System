@@ -1,0 +1,292 @@
+﻿@model FeesParticularScreenViewModel
+
+@{
+    ViewData["Title"] = "Fee Particular";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Fee Particular</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>All Fee Particulars</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Fee Particulars Data</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-4 form-group">
+                @Html.DropDownList("txtAccountName",new SelectList(Model.FeesAccounts, "Value", "Name"),"-- SELECT FEES ACCOUNT --",new{  id="txtAccountName", @class="select2" })
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-12" id="divPartilaParticularView">
+            </div>
+        </div>
+        <div class="row" style="margin-top:20px">
+            <div class="col-4">
+                <button id="btnEdit" type="button" class="fw-btn-fill gradient-pastel-green" onclick="EditParticular()">Edit</button>
+                <button style="display:none;" id="btnSave" type="button" class="fw-btn-fill gradient-orange-peel" onclick="SaveParticular()">Save</button>
+            </div>
+            <div class="col-4">
+            </div>
+            <div class="col-4">
+                <button id="btnImport" type="button" class="fw-btn-fill gradient-dodger-blue" onclick="ImportParticular()">Import Fee Particular</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="importparticularmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <div class="row" id="divValidation" style="display:none;">
+                        <div class="col-12" style="background-color:red;text-align:center">
+                            <label style="color:white;padding:3px;">Please select academic year</label>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-12" style="text-align:center">
+                            <label>Select the Academic Year from which to import Fees Particular</label>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:20px;margin-bottom:20px;">
+                        <div class="col-12">
+                            @Html.DropDownList("txtAcademicYear",new SelectList(Model.AcademicYears, "Value", "Name"),"-- SELECT ACADEMIC YEAR --",new{  id="txtAcademicYear", @class="select2" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn gradient-pastel-green" onclick="Import()">
+                    Import Fees Particular
+                </button>
+                <button type="button" class="footer-btn bg-twitter"
+                        data-dismiss="modal" style="margin-left:20px;">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function Import() {
+        jQuery("#divValidation").css("display", "none");
+        if (jQuery("#txtAcademicYear").val() == "" || jQuery("#txtAcademicYear").val() == undefined) {
+            jQuery("#divValidation").css("display", "block");
+            return;
+        }
+        jQuery("#importparticularmodal").modal('hide');
+        // import
+        // jQuery("#loader-modal").modal('show');
+        jQuery.post("/FeeParticular/ImportParticular",
+            {
+                AccountName: jQuery("#txtAccountName").val(),
+                AcademicYear: jQuery("#AcademicYear").val(),
+            }, function (result) 
+            {
+                reset();
+                if (result == "success")
+                {
+                    jQuery("#loader-modal").modal('hide');
+                    jQuery("#promotion-success-message").html("Data Imported Successfully From Selected Academic Year.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else 
+                {
+                    jQuery("#loader-modal").modal('hide');
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+            });
+    }
+
+    function ImportParticular() {
+        jQuery("#importparticularmodal").modal('show');
+    }
+
+    function SaveParticular() 
+    {
+        var particularsfesssdetails = "";
+        jQuery.each(jQuery('.particularbox'), function (i, p) 
+        {
+            if (particularsfesssdetails == "" || particularsfesssdetails == undefined)
+            {
+                particularsfesssdetails = p.id + "|" + p.value;
+            }
+                else 
+                {
+                particularsfesssdetails = particularsfesssdetails + "," + p.id + "|" + p.value;
+                }
+        });
+        if (particularsfesssdetails == "" || particularsfesssdetails == undefined)
+        {
+            jQuery("#loader-modal").modal('hide');
+            jQuery("#searcherrormessage").html("No udpated entries found for Fees Particular.");
+            jQuery("#search-error-modal").modal('show');
+        }
+        else 
+        {
+            // jQuery("#loader-modal").modal('show');
+            jQuery.post("/FeeParticular/SaveFeesParticulars",
+                {
+                    Data: particularsfesssdetails,
+                }, function (result) {
+                reset();
+                if (result == "success")
+                {
+                    jQuery("#loader-modal").modal('hide');
+                    jQuery("#promotion-success-message").html("Fees Particulars saved successfully.");
+                    jQuery("#promotion-success-modal").modal('show');
+                }
+                else
+                {
+                    jQuery("#loader-modal").modal('hide');
+                    jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+                    jQuery("#search-error-modal").modal('show');
+                }
+            });
+        }
+    }
+
+    function EditParticular() {
+        jQuery("#btnEdit").css("display", "none");
+        jQuery("#btnSave").css("display", "block");
+        var url = "/FeeParticular/_FeeParticularEdit/" + encodeURIComponent(jQuery("#txtAccountName").val());
+        jQuery.get(url, function (data) {
+            jQuery('#divPartilaParticularView').html(data);
+        });
+    }
+
+    $(document).ready(function () {
+        $.noConflict();
+
+        var url = "/FeeParticular/_FeeParticularView/Account";
+        jQuery.get(url, function (data) {
+            jQuery('#divPartilaParticularView').html(data);
+        });
+
+        jQuery("#txtAccountName").change(function () {
+            reset();
+        });
+
+    });
+
+    function reset() {
+        jQuery("#btnEdit").css("display", "block");
+        jQuery("#btnSave").css("display", "none");
+        var feesaccount = encodeURIComponent(jQuery("#txtAccountName").val());
+        if (feesaccount == "" || feesaccount == undefined) { 
+            feesaccount = "account";
+        }
+        var url = "/FeeParticular/_FeeParticularView/" + feesaccount;
+        jQuery.get(url, function (data) {
+            jQuery('#divPartilaParticularView').html(data);
+        });
+    }
+</script>
+<style>
+    .sorting_asc {
+        position: inherit !important;
+        background-color: gray;
+        color: white;
+    }
+
+    .sorting {
+        position: inherit !important;
+        background-color: gray;
+    }
+
+    .sorting_disabled {
+        position: inherit !important;
+        background-color: gray;
+    }
+
+    td:first-child {
+        background-color: whitesmoke !important;
+        color: black;
+    }
+
+    .paging_simple_numbers {
+        display: none;
+    }
+
+    .modal .modal-dialog .modal-content {
+        width: 600px;
+    }
+</style>

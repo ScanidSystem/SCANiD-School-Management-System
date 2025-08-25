@@ -1,0 +1,505 @@
+﻿@model StudentSearchModel
+
+@{
+    ViewData["Title"] = "Bulk Leaving Certificates";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Bulk Leaving Certificates</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Bulk Leaving Certificates</li>
+    </ul>
+</div>
+
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Bulk Leaving Certificates Data</h3>
+            </div>
+        </div>
+        <form class="mg-b-20" style="margin-top:20px;">
+            <div class="row gutters-8">
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @Html.DropDownList("txtGrNo",new SelectList(Model.GrNos, "Value", "Name"),"-- SELECT GR --",new{  id="txtGrNo", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @*<input id="txtRFID" type="text" placeholder="Search by RFID ..." class="form-control" autocomplete="off">*@
+                    @Html.DropDownList("txtRFID",new SelectList(Model.RFIDs, "Value", "Name"),"-- SELECT CARD ID --",new{  id="txtRFID", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @*<input id="txtClass" type="text" placeholder="Search by STANDARD ..." class="form-control" autocomplete="off">*@
+                    @Html.DropDownList("txtClass",new SelectList(Model.Classes, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtClass", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @* <input id="txtDivision" type="text" placeholder="Search by DIVISION ..." class="form-control" autocomplete="off">*@
+                    @Html.DropDownList("txtDivision",new SelectList(Model.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{  id="txtDivision", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @*<input id="txtLName" type="text" placeholder="Search by LNAME ..." class="form-control" autocomplete="off">*@
+                    @Html.DropDownList("txtLName",new SelectList(Model.LNames, "Value", "Name"),"-- SELECT LNAME --",new{  id="txtLName", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @*<input id="txtFName" type="text" placeholder="Search by FNAME ..." class="form-control" autocomplete="off">*@
+                    @Html.DropDownList("txtFName",new SelectList(Model.FNames, "Value", "Name"),"-- SELECT FNAME --",new{  id="txtFName", @class="select2" })
+                </div>
+                <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
+                    @*<input id="txtMName" type="text" placeholder="Search by MNAME ..." class="form-control" autocomplete="off">*@
+                    @Html.DropDownList("txtMName",new SelectList(Model.MNames, "Value", "Name"),"-- SELECT MNAME --",new{  id="txtMName", @class="select2" })
+                </div>
+                <div class="col-2-xxxl col-xl-2 col-lg-3 col-12 form-group">
+                    <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
+                </div>
+                <div class="col-1-xxxl col-xl-1 col-lg-3 col-12 form-group">
+                    <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+                </div>
+            </div>
+        </form>
+        <div class="row">
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="ValidateGenerateBonafide()">GENERATE LEAVING CERTIFICATE</button>
+            </div>
+            <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
+                <button type="button" class="fw-btn-fill bg-blue-dark" onclick="BulkPrintBonafide()">PRINT LEAVING CERTIFICATE</button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table id="tblStudents" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" class="chkBulkBonafide" style="margin:5px 2px;height:15px; width:15px" />
+                        </th>
+                        <th>CARD ID</th>
+                        <th>STUDENT</th>
+                        <th>GR NO</th>
+                        <th>STD</th>
+                        <th>DIV</th>
+                        <th></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+<div class="modal fade" id="bulk-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog bulk-success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="item-title" id="searcherrormessage"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="bulk-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="bulk-input-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" onclick="closebulkinputmodal()"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label class="item-title" id="bulk-input-message">Reason For Leaving</label>
+                    <br />
+                    <input id="txtReasonForLeaving" style="font-size:medium" autocomplete="off" type="text" maxlength="200" class="form-control" />
+                    <label id="bulk-error-reasonforleaving" style="display:none;color:white;background-color:red;
+                        margin-top:5px;padding:5px;">
+                        Please enter the reason for leaving to continue.
+                    </label>
+                    
+                    <label class="item-title" id="bulk-input-message" style="margin-top:5px;">Date Of Leaving</label>
+                    <br />
+                    <input id="txtDateOfLeaving" style="height:35px;font-size:medium;" autocomplete="off" type="date" maxlength="10" class="form-control" />
+                    <label id="bulk-error-dateofleaving" style="display:none;color:white;background-color:red;
+                        margin-top:5px;padding:5px;">
+                        Please enter the date of leaving to continue.
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        onclick="ValidateReasonForLeaving()">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $.noConflict();
+
+        jQuery("#tblStudents").DataTable({
+            "processing": true, // for show progress bar
+            oLanguage: { sProcessing: "<div id='loader'></div>" },
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[1, "desc"]],
+            "ordering": false,
+            "lengthMenu": [[20000], [20000]],
+            "ajax": {
+                "url": "/leavingcertificate/read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d,
+                        {
+                            "GrNo": studentSearchModel.GrNo,
+                            "RFID": studentSearchModel.RFID,
+                            "Class": studentSearchModel.Class,
+                            "Division": studentSearchModel.Division,
+                            "FName": studentSearchModel.FName,
+                            "MName": studentSearchModel.MName,
+                            "LName": studentSearchModel.LName
+                        });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [1, 2] }
+                ],
+            "columns": [
+                {
+                    "render": function (data, type, data, meta) {
+                        var link = "chk_" + data.id + "_" + data.leavingcertificateid;
+                        var links = "<div style=''>";
+                        links = links + '<input style="margin:5px 3px;height:14px; width:14px" type="checkbox" name="' + link + '" id="' + link + '" class="bonafidecheckbox" autocomplete="off">';
+                        links = links + "</div>";
+                        return links
+                    }
+                },
+                { "data": "cardid", "name": "cardid", "autoWidth": true },
+                { "data": "fullname", "name": "fullname", "autoWidth": true },
+                { "data": "grno", "name": "grno", "autoWidth": true },
+                { "data": "std", "name": "std", "autoWidth": true },
+                { "data": "div", "name": "div", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        var links = "<div style='text-align:right'>";
+                        if (parseInt(data.leavingcertificateid) > 0) {
+                            links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="PrintBonafide(' + data.leavingcertificateid + ')" href="javascript:void()"> <i class="fas fa-print" ></i>&nbsp;Print</a>';
+                        }
+                        // links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/bonafide/details/' + data.id + '"> <i class="fas fa-certificate" ></i>&nbsp;Certificate Details</a>';
+                        links = links + "</div>"
+                        return links
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblStudents').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+
+
+    });
+
+    function PrintBonafide(id) {
+        jQuery("#loaderModelContent").html("Please wait ...")
+        jQuery("#loader-modal").modal('show');
+        jQuery.post("/leavingcertificate/print/" + id, { Options: "" }, function (result) {
+            if (result.status == "success") {
+                // alert(result.file);
+                // location.href = result.filename;
+                let a = document.createElement('a');
+                a.target = '_blank';
+                a.href = result.filename;
+                a.click();
+            }
+            else if (result.status == "nodata") {
+                jQuery("#searcherrormessage").html("Please generate leaving certificate first from Certificate Details Option.");
+                jQuery("#bulk-error-modal").modal('show');
+            }
+            else {
+                jQuery("#searcherrormessage").html("Some error occured, please contact administrator.");
+                jQuery("#bulk-error-modal").modal('show');
+            }
+            jQuery("#loader-modal").modal('hide');
+        });
+    }
+
+    function ValidateReasonForLeaving() {
+        var boxvalid = true;
+        jQuery("#bulk-error-reasonforleaving").modal('hide');
+        if (jQuery("#txtReasonForLeaving").val() == undefined || jQuery("#txtReasonForLeaving").val() == "") {
+            boxvalid = false;
+            jQuery("#bulk-error-reasonforleaving").modal('show');
+        }
+       
+        if (jQuery("#txtDateOfLeaving").val() == undefined || jQuery("#txtDateOfLeaving").val() == "") {
+            boxvalid = false;
+            jQuery("#bulk-error-dateofleaving").modal('show');
+        }
+
+        if(boxvalid == true) 
+        {
+            jQuery("#bulk-input-modal").modal('hide');
+            jQuery('.modal-backdrop').remove();
+            GenerateBonafide();
+        }
+    }
+
+    function closebulkinputmodal()
+    {
+        jQuery("#bulk-input-modal").modal('hide');
+        jQuery('.modal-backdrop').remove();
+    }
+
+    function ValidateGenerateBonafide() {
+        var studentids = "";
+        jQuery.each(jQuery('.bonafidecheckbox'), function (i, p) {
+            if (this.checked) {
+                var bonafideid = this.id.split("_")[2];
+                if (studentids == "" || studentids == undefined) {
+                    studentids = bonafideid;
+                }
+                else {
+                    studentids = studentids + "|" + bonafideid;
+                }
+            }
+        });
+        if (studentids == "" || studentids == undefined) {
+            jQuery("#searcherrormessage").html('Please select student(s) to generate leaving certificate(s).');
+            jQuery("#bulk-error-modal").modal('show');
+        }
+        else {
+            jQuery("#bulk-input-modal").modal('show');
+        }
+    }
+
+    function BulkPrintBonafide() {
+
+        var studentids = "";
+        var selectedUnGenerated = false;
+        jQuery.each(jQuery('.bonafidecheckbox'), function (i, p) {
+            if (this.checked) {
+                var bonafideid = this.id.split("_")[2];
+                if (bonafideid == "" || bonafideid == "0" || bonafideid == undefined) {
+                    selectedUnGenerated = true;
+                }
+                if (studentids == "" || studentids == undefined) {
+                    studentids = bonafideid;
+                }
+                else {
+                    studentids = studentids + "|" + bonafideid;
+                }
+            }
+        });
+
+        if (selectedUnGenerated == true) {
+            jQuery("#searcherrormessage").html('There are some students selected for which leaving certificate is not generated, please generate leaving certificate first and then print.');
+            jQuery("#bulk-error-modal").modal('show');
+            return;
+        }
+
+        if (studentids == "" || studentids == undefined) {
+            jQuery("#searcherrormessage").html('Please select student(s) to print leaving certificate(s).');
+            jQuery("#bulk-error-modal").modal('show');
+        }
+        else {
+            jQuery("#loaderModelContent").html("Please wait ...")
+            jQuery("#loader-modal").modal('show');
+            jQuery.post("/leavingcertificate/printbulk/", { bonafideids: studentids }, function (result) {
+
+                if (result.status == "success") {
+                    let a = document.createElement('a');
+                    a.target = '_blank';
+                    a.href = result.filename;
+                    a.click();
+                }
+                else if (result.status == "nodata") {
+                    jQuery("#searcherrormessage").html("Please generate leaving certificate first from Certificate Details Option.");
+                    jQuery("#bulk-error-modal").modal('show');
+                }
+                else {
+                    jQuery("#searcherrormessage").html("Some error occured, please contact administrator.");
+                    jQuery("#bulk-error-modal").modal('show');
+                }
+                jQuery("#loader-modal").modal('hide');
+            });
+        }
+    }
+
+    var studentSearchModel = {};
+
+    function InitSearchModel() {
+        studentSearchModel.GrNo = jQuery("#txtGrNo").val();
+        studentSearchModel.RFID = jQuery("#txtRFID").val()
+        studentSearchModel.Class = jQuery("#txtClass").val();
+        studentSearchModel.Division = jQuery("#txtDivision").val();
+        studentSearchModel.FName = jQuery("#txtFName").val();
+        studentSearchModel.MName = jQuery("#txtMName").val();
+        studentSearchModel.LName = jQuery("#txtLName").val();
+    }
+
+    function Search() {
+        jQuery(".chkBulkBonafide").prop("checked", false);
+        InitSearchModel();
+        jQuery("#tblStudents").DataTable().draw();
+    }
+
+    function Reset() {
+        jQuery(".chkBulkBonafide").prop("checked", false);
+        jQuery("#txtGrNo").prop('selectedIndex', 0);
+        jQuery("#txtGrNo").trigger('change');
+        jQuery("#txtRFID").prop('selectedIndex', 0);
+        jQuery("#txtRFID").trigger('change');
+        jQuery("#txtClass").prop('selectedIndex', 0);
+        jQuery("#txtClass").trigger('change');
+        jQuery("#txtDivision").prop('selectedIndex', 0);
+        jQuery("#txtDivision").trigger('change');
+        jQuery("#txtFName").prop('selectedIndex', 0);
+        jQuery("#txtFName").trigger('change');
+        jQuery("#txtMName").prop('selectedIndex', 0);
+        jQuery("#txtMName").trigger('change');
+        jQuery("#txtLName").prop('selectedIndex', 0);
+        jQuery("#txtLName").trigger('change');
+        Search();
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+    jQuery('.chkBulkBonafide').click(function () {
+        if (!jQuery(this).is(':checked')) {
+            jQuery(".bonafidecheckbox").prop("checked", false);
+        }
+        else {
+            jQuery(".bonafidecheckbox").prop("checked", true);
+        }
+    });
+
+    function GetDateOfLeaving() {
+        var originaldate = jQuery("#txtDateOfLeaving").val();
+        var splidate = originaldate.split("-");
+        newdate = splidate[2] + "/" + splidate[1] + "/" + splidate[0];
+        return newdate;
+    }
+
+    function GenerateBonafide() {
+        var studentids = "";
+        // jQuery("#txtReasonForLeaving").val('');
+        jQuery.each(jQuery('.bonafidecheckbox'), function (i, p) {
+            if (this.checked) {
+                if (studentids == "" || studentids == undefined) {
+                    studentids = this.id.split("_")[1];
+                }
+                else {
+                    studentids = studentids + "|" + this.id.split("_")[1];
+                }
+            }
+        });
+        // alert(studentids);
+        if (studentids == "" || studentids == undefined) {
+            jQuery("#searcherrormessage").html('Please select student(s) to generate leaving certificate(s)');
+            jQuery("#bulk-error-modal").modal('show');
+            // e.preventDefault();
+        }
+        else {
+            jQuery("#loaderModelContent").html("Please wait generating leaving certificates(s).")
+            jQuery("#loader-modal").modal('show');
+            jQuery.post("/leavingcertificate/bulk/", { Students: studentids, reasonforleaving: jQuery("#txtReasonForLeaving").val(),
+                dateofleaving: GetDateOfLeaving()
+            }, function (result) {
+                jQuery("#txtReasonForLeaving").val('');
+                jQuery("#txtDateOfLeaving").val('');
+                if (result.status == "success") {
+                    jQuery("#promotion-success-message").html("Leaving Certificate(s) is generated for selected student(s).");
+                    jQuery("#bulk-success-modal").modal('show');
+                }
+                else if (result.status == "nodata") {
+                    jQuery("#searcherrormessage").html("Please generate leaving certificate first from Certificate Details Option.");
+                    jQuery("#bulk-error-modal").modal('show');
+                }
+                else {
+                    jQuery("#searcherrormessage").html("Some error occured, please contact administrator.");
+                    jQuery("#bulk-error-modal").modal('show');
+                }
+                jQuery("#loader-modal").modal('hide');
+                Search();
+            });
+        }
+    }
+
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+    .air-datep1icker-global-container {
+        z-index: 5000000 !important;
+    }
+</style>

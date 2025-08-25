@@ -1,0 +1,1364 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Scan ID</title>
+    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SMS.styles.css" asp-append-version="true" />*@
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="shortcut icon" type="/image/x-icon" href="/img/favicon.png">
+    <!-- Normalize CSS -->
+    <link rel="stylesheet" href="/css/normalize.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link href="~/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <!-- Fontawesome CSS -->
+    <link rel="stylesheet" href="/css/all.min.css">
+    <!-- Flaticon CSS -->
+    <link rel="stylesheet" href="/fonts/flaticon.css">
+    <!-- Full Calender CSS -->
+    <link rel="stylesheet" href="/css/fullcalendar.min.css">
+    <!-- Flaticon CSS -->
+    <link rel="stylesheet" href="/fonts/flaticon.css">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="/css/animate.min.css">
+    <!-- Data Table CSS -->
+    <link rel="stylesheet" href="/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="/css/buttons.dataTables.min.css">
+    <!-- Select 2 CSS -->
+    <link rel="stylesheet" href="/css/select2.min.css">
+    <!-- Date Picker CSS -->
+    <link rel="stylesheet" href="/css/datepicker.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- New Style CSS -->
+    <link rel="stylesheet" href="/css/NewStyle.css">
+    <!-- jquery-->
+    <script src="/js/jquery-3.3.1.min.js"></script>
+    <!-- Modernize js -->
+    <script src="/js/modernizr-3.6.0.min.js"></script>
+
+</head>
+<body>
+
+    <div class="modal-box">
+        <div class="modal fade" id="loader-modal" tabindex="-1" role="dialog"
+             aria-hidden="true">
+            <div class="modal-dialog success-modal-content" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        Please Wait ...
+                    </div>
+                    <div class="modal-body" style="margin:25px 0px;">
+                        <div class="success-message">
+                            <div class="item-icon">
+                                <i class="fas fa-spinner"></i>
+                            </div>
+                            <h3 class="item-title" id="loaderModelContent">@ViewBag.SuccessMessage</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal fade" id="delete-modal" tabindex="-1" role="dialog"
+         aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                        <div class="item-icon error">
+                            <i class="fas fa-exclamation"></i>
+                        </div>
+                        <h3 class="item-title">Do you want to delete this records ?</h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin" onclick="DeleteRecord()">Ok</button>
+                    <button type="button" class="footer-btn bg-dark-low"
+                            data-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Success Modal -->
+    <div class="modal-box">
+        <div class="modal fade" id="delete-success-modal" tabindex="-1" role="dialog"
+             aria-hidden="true">
+            <div class="modal-dialog success-modal-content" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"
+                                aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="success-message">
+                            <div class="item-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <h3 class="item-title" id="deletesuccessmessage">Record deleted successfully</h3>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="footer-btn bg-linkedin"
+                                data-dismiss="modal">
+                            Okay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Error Modal -->
+    <div class="modal fade" id="delete-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                        <div class="item-icon error">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="item-title">Some error occured, Please try again later.</h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin"
+                            data-dismiss="modal">
+                        Okay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-box">
+        <div class="modal fade" id="success-modal" tabindex="-1" role="dialog"
+             aria-hidden="true">
+            <div class="modal-dialog success-modal-content" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"
+                                aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="success-message">
+                            <div class="item-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <h3 class="item-title">@ViewBag.SuccessMessage</h3>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="footer-btn bg-linkedin"
+                                data-dismiss="modal">
+                            Okay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal fade" id="error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                        <div class="item-icon error">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="item-title" id="label-error-modal">@ViewBag.ErrorMessage</h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin"
+                            data-dismiss="modal">
+                        Okay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Fees Account Not Selected *@
+    @if (!string.IsNullOrEmpty(ViewBag.FeesAccountValidation))
+    {
+        <script>
+            jQuery(document).ready(function () {
+                var message = "You have not selected fees account, please select to continue using this feaure.";
+                jQuery("#label-error-modal").html(message);
+                jQuery("#error-modal").modal('show');
+            });
+        </script>
+    }
+
+    <!-- FEES ACCOUNT Modal -->
+    <div class="modal fade" id="feesaccount-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog success-modal-content" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Select Fees Account</h5>
+                    <button type="button" class="close" data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="success-message">
+                        @Html.DropDownList("ddlFeesAccount",new List<SelectListItem>(),"-- SELECT ACCOUNT --",new { @id ="ddlFeesAccount", @class="select2", autocomplete="off" })
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="footer-btn bg-linkedin"
+                            data-dismiss="modal" onclick="SetFeesAccount()">
+                        SET ACCOUNT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Menu Area Start Here -->
+    <div class="navbar navbar-expand-md header-menu-one bg-light">
+        <div class="nav-bar-header-one">
+            <div class="header-logo">
+                <a href="/home/dashboard">
+                    <!-- New Logo -->
+                    <img src="/img/SCANIDlogo.png" alt="logo" style="width:170px;">
+                </a>
+            </div>
+            <div class="toggle-button sidebar-toggle">
+                <button type="button" class="item-link">
+                    <span class="btn-icon-wrap">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="d-md-none mobile-nav-bar">
+            <button class="navbar-toggler pulse-animation" type="button" data-toggle="collapse" data-target="#mobile-navbar" aria-expanded="false">
+                <i class="far fa-arrow-alt-circle-down"></i>
+            </button>
+            <button type="button" class="navbar-toggler sidebar-toggle-mobile">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="header-main-menu collapse navbar-collapse" id="mobile-navbar">
+            <ul class="navbar-nav">
+                <li class="navbar-item header-search-bar" style="display:flex;">
+                    <div id="divAcademicHeader" style="float:left;">
+                        <label class="h4" id="labelAcademicHeader" style="margin-top:10px;margin-right:5px;font-size:small"></label>
+                    </div>
+                    <div id="divFeesAccountHeader" style="">
+                        <label class="h4" style="margin-top:10px;">|</label>
+                        <label class="h4" id="labelFeesAccountHeader" style="margin-top:10px;margin-left:5px;font-size:small"></label>
+                        <icon class="flaticon-settings-work-tool" style="font-size:x-small;color:red;display:inline-flex;margin-left:-20px;cursor:grab;" onclick="changefeesaccount()">&nbsp;change</icon>
+                    </div>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="navbar-item header-search-bar" style="display:flex;">
+                    <div style="float:left;">
+                        <img id="schoollogoimage" src="/img/figure/admin.jpg" style="width:50px;margin-right:5px;" alt="school logo" />
+                        <label class="h4" id="divSchoolName" style="margin-top:10px;margin-right:5px;">
+
+                        </label>
+                    </div>
+                </li>
+                <li class="navbar-item dropdown header-admin">
+                    <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                       aria-expanded="false">
+                        <div class="admin-title">
+                            <h5 class="item-title" id="lblUsername">@Context.User.Identity.Name</h5>
+                        </div>
+                        <div class="admin-img">
+                            <img src="/img/figure/admin.jpg" alt="Admin">
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div class="item-header">
+                            <h6 class="item-title" id="lblUsernameHeader">@Context.User.Identity.Name</h6>
+                        </div>
+                        <div class="item-content">
+                            <ul class="settings-list">
+                                @* <li><a href="#"><i class="flaticon-user"></i>My Profile</a></li>
+                                <li><a href="#"><i class="flaticon-list"></i>Task</a></li>
+                                <li><a href="#"><i class="flaticon-chat-comment-oval-speech-bubble-with-text-lines"></i>Message</a></li>
+                                <li><a href="#"><i class="flaticon-gear-loading"></i>Account Settings</a></li> *@
+                                <li><a href="/account/logout"><i class="flaticon-turn-off"></i>Log Out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                @*  <li class="navbar-item dropdown header-message">
+                <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                aria-expanded="false">
+                <i class="far fa-envelope"></i>
+                <div class="item-title d-md-none text-16 mg-l-10">Message</div>
+                <span>5</span>
+                </a>
+
+                <div class="dropdown-menu dropdown-menu-right">
+                <div class="item-header">
+                <h6 class="item-title">05 Message</h6>
+                </div>
+                <div class="item-content">
+                <div class="media">
+                <div class="item-img bg-skyblue author-online">
+                <img src="/img/figure/student11.png" alt="img">
+                </div>
+                <div class="media-body space-sm">
+                <div class="item-title">
+                <a href="#">
+                <span class="item-name">Maria Zaman</span>
+                <span class="item-time">18:30</span>
+                </a>
+                </div>
+                <p>
+                What is the reason of buy this item.
+                Is it usefull for me.....
+                </p>
+                </div>
+                </div>
+                <div class="media">
+                <div class="item-img bg-yellow author-online">
+                <img src="/img/figure/student12.png" alt="img">
+                </div>
+                <div class="media-body space-sm">
+                <div class="item-title">
+                <a href="#">
+                <span class="item-name">Benny Roy</span>
+                <span class="item-time">10:35</span>
+                </a>
+                </div>
+                <p>
+                What is the reason of buy this item.
+                Is it usefull for me.....
+                </p>
+                </div>
+                </div>
+                <div class="media">
+                <div class="item-img bg-pink">
+                <img src="/img/figure/student13.png" alt="img">
+                </div>
+                <div class="media-body space-sm">
+                <div class="item-title">
+                <a href="#">
+                <span class="item-name">Steven</span>
+                <span class="item-time">02:35</span>
+                </a>
+                </div>
+                <p>
+                What is the reason of buy this item.
+                Is it usefull for me.....
+                </p>
+                </div>
+                </div>
+                <div class="media">
+                <div class="item-img bg-violet-blue">
+                <img src="/img/figure/student11.png" alt="img">
+                </div>
+                <div class="media-body space-sm">
+                <div class="item-title">
+                <a href="#">
+                <span class="item-name">Joshep Joe</span>
+                <span class="item-time">12:35</span>
+                </a>
+                </div>
+                <p>
+                What is the reason of buy this item.
+                Is it usefull for me.....
+                </p>
+                </div>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li class="navbar-item dropdown header-notification">
+                <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                aria-expanded="false">
+                <i class="far fa-bell"></i>
+                <div class="item-title d-md-none text-16 mg-l-10">Notification</div>
+                <span>8</span>
+                </a>
+
+                <div class="dropdown-menu dropdown-menu-right">
+                <div class="item-header">
+                <h6 class="item-title">03 Notifiacations</h6>
+                </div>
+                <div class="item-content">
+                <div class="media">
+                <div class="item-icon bg-skyblue">
+                <i class="fas fa-check"></i>
+                </div>
+                <div class="media-body space-sm">
+                <div class="post-title">Complete Today Task</div>
+                <span>1 Mins ago</span>
+                </div>
+                </div>
+                <div class="media">
+                <div class="item-icon bg-orange">
+                <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="media-body space-sm">
+                <div class="post-title">Director Metting</div>
+                <span>20 Mins ago</span>
+                </div>
+                </div>
+                <div class="media">
+                <div class="item-icon bg-violet-blue">
+                <i class="fas fa-cogs"></i>
+                </div>
+                <div class="media-body space-sm">
+                <div class="post-title">Update Password</div>
+                <span>45 Mins ago</span>
+                </div>
+                </div>
+                </div>
+                </div>
+                </li> *@
+                @* <li class="navbar-item dropdown header-language">
+                <a class="navbar-nav-link dropdown-toggle" href="#" role="button"
+                data-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe-americas"></i>EN</a>
+                <div class="dropdown-menu dropdown-menu-right">
+                <a class="dropdown-item" href="#">English</a>
+                <a class="dropdown-item" href="#">Spanish</a>
+                <a class="dropdown-item" href="#">Franchis</a>
+                <a class="dropdown-item" href="#">Chiness</a>
+                </div>
+                </li> *@
+            </ul>
+        </div>
+    </div>
+    <!-- Header Menu Area End Here -->
+
+    <div class="dashboard-page-one">
+        <!-- Sidebar Area Start Here -->
+        <div class="sidebar-main sidebar-menu-one sidebar-expand-md sidebar-color">
+            <div class="mobile-sidebar-header d-md-none">
+                <div class="header-logo">
+                    <a href="/home/dashboard"><img src="/img/logo1.png" alt="logo"></a>
+                </div>
+            </div>
+            <div class="sidebar-menu-content">
+                <ul class="nav nav-sidebar-menu sidebar-toggle-view">
+                    <li class="nav-item" id="lidashbboard" onclick="setactiveli('lidashbboard')">
+                        <a href="/home/dashboard" class="nav-link"><i class="flaticon-dashboard"></i><span>Dashboard</span></a>
+                    </li>
+                    @if (User.IsInRole(Rights_Lookup.Masters))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="limaster" onclick="setactiveli('limaster')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('master')"><i class="flaticon-menu-1"></i><span>Masters</span></a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/serverconfig/details" class="nav-link"><i class="fas fa-angle-right"></i>Server Configuration</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/school/details" class="nav-link"><i class="fas fa-angle-right"></i>School Details</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/academicyears/all" class="nav-link"><i class="fas fa-angle-right"></i>Academic Years</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/admissiontypes/all" class="nav-link"><i class="fas fa-angle-right"></i>Admission Types</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/shifts/all" class="nav-link"><i class="fas fa-angle-right"></i>Shifts</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/sections/all" class="nav-link"><i class="fas fa-angle-right"></i>Sections</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/standards/all" class="nav-link"><i class="fas fa-angle-right"></i>Standards</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/divisions/all" class="nav-link"><i class="fas fa-angle-right"></i>Divisions</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/pta/all" class="nav-link"><i class="fas fa-angle-right"></i>PTA Members</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/designations/all" class="nav-link"><i class="fas fa-angle-right"></i>Designations</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/busgroup/all" class="nav-link"><i class="fas fa-angle-right"></i>Bus Groups</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/busnumber/all" class="nav-link"><i class="fas fa-angle-right"></i>Bus Numbers</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/busstudent/all" class="nav-link"><i class="fas fa-angle-right"></i>Bus Students</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/houses/all" class="nav-link"><i class="fas fa-angle-right"></i>Houses</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/bloodgroups/all" class="nav-link"><i class="fas fa-angle-right"></i>Blood Groups</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/castes/all" class="nav-link"><i class="fas fa-angle-right"></i>Castes</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/subcastes/all" class="nav-link"><i class="fas fa-angle-right"></i>Sub Castes</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/categories/all" class="nav-link"><i class="fas fa-angle-right"></i>Categories</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/religions/all" class="nav-link"><i class="fas fa-angle-right"></i>Religions</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/states/all" class="nav-link"><i class="fas fa-angle-right"></i>States</a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Attendance))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="liattendance" onclick="setactiveli('liattendance')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('attendance')"><i class="flaticon-back-arrow-circular-symbol"></i><span>Attendance</span></a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/attendance/student" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Manual Attendance
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/attendancereports/index" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Attendance Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/staffattendancereports/index" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Staff Attendance Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/attendance/import" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Import Attendance Data
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Students))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="listudent" onclick="setactiveli('listudent')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('students')"><i class="flaticon-classmates"></i><span>Students</span></a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/students/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>All
+                                        Students
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/students/create" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>New Student
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/students/import" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Import Students
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Student_Promotion))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="listudentpromotion" onclick="setactiveli('listudentpromotion')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('studentpromotion')">
+                                <i class="flaticon-reload"></i><span>Student Promotion</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/promotestandard/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Standard Mappings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/divisionMapping/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Division Mappings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/promotestudent/promotion" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Promote Students
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Student_ID_Cards))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="liidcard" onclick="setactiveli('liidcard')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('idcard')"><i class="flaticon-open-book"></i><span>Student Id Cards</span></a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/idcarddata/import" class="nav-link"><i class="fas fa-angle-right"></i>Import Data</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/idcarddata/imagesettings" class="nav-link"><i class="fas fa-angle-right"></i>Image Settings</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/idcarddata/datacorrection" class="nav-link"><i class="fas fa-angle-right"></i>Data Correction</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/idcardsettings/all" class="nav-link"><i class="fas fa-angle-right"></i>Settings</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/idcard/print" class="nav-link">
+                                        <i class="fas fa-angle-right"></i><span>Print</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/idcarddata/exporttostudentmaster" class="nav-link">
+                                        <i class="fas fa-angle-right"></i><span>Export Data</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Student_Fees))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="lifees" onclick="setactiveli('lifees')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('fees')"><i class="flaticon-money"></i><span>Student Fees</span></a>
+                            <ul class="nav sub-group-menu">
+
+                                <li class="nav-item">
+                                    <a href="/feescollection" class="nav-link"><i class="fas fa-angle-right"></i>Fees Collection</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feesdue/index" class="nav-link"><i class="fas fa-angle-right"></i>Fees Due</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feereceipts/index" class="nav-link"><i class="fas fa-angle-right"></i>Fees Receipts</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feesreports/index" class="nav-link"><i class="fas fa-angle-right"></i>Fees Reports</a>
+                                </li>
+                                <hr style="height:1px;background-color:blueviolet;" />
+                                <li class="nav-item">
+                                    <a href="/feesaccounts/all" class="nav-link"><i class="fas fa-angle-right"></i>Fees Accounts</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feescategories/all" class="nav-link"><i class="fas fa-angle-right"></i>Fees Categories</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feesfinecategories/all" class="nav-link"><i class="fas fa-angle-right"></i>Fine Categories</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feesheads/index" class="nav-link"><i class="fas fa-angle-right"></i>Fees Heads</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feesheadermaps/index" class="nav-link"><i class="fas fa-angle-right"></i>Fees Heads Association</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/feeparticular/index" class="nav-link"><i class="fas fa-angle-right"></i>Fees Particulars</a>
+                                </li>
+                                <li class="nav-item">
+                                <li class="nav-item">
+                                    <a href="/freeshiptypes/all" class="nav-link"><i class="fas fa-angle-right"></i>Freeship Types</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/freeshiprules/index" class="nav-link"><i class="fas fa-angle-right"></i>Freeship Rules</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/studentfreeship/index" class="nav-link"><i class="fas fa-angle-right"></i>Student Freeship</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/fourthchild/all" class="nav-link"><i class="fas fa-angle-right"></i>Fourth Child Masters</a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Exams))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="liexams" onclick="setactiveli('liexams')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('exams')">
+                                <i class="flaticon-calendar"></i><span>Exams</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/subjects/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Subjects
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/exams/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Exams
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/subjectmark/details" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Exam Subjects
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/classteachers/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Class Teachers
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/subjectteachers/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Subject Teachers
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/workingdays/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Working Days
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/grade/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Grade Masters
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/standardgrades/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Standard Grades
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/marksheet/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Marksheet
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/reexammarksheet/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Reexam Marksheet
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/gracemarks/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Grace Marks
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/marksheetattendance/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Marksheet Attendance
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/marksheetremarks/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Marksheet Remarks
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/marksheet/export" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Marksheet Export
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/marksheet/import" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Marksheet Import
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Results))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="liresults" onclick="setactiveli('liresults')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('results')">
+                                <i class="flaticon-mortarboard"></i><span>Results</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/marksheetprinting/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Marksheet Printing
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/marksheetreport/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Marksheet Reports
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.BonafideCertificates))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="libonafide" onclick="setactiveli('libonafide')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('bonafide')">
+                                <i class="flaticon-list"></i><span>Bonafide Certificates</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/bonafide/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Individual
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/bonafide/bulk" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Bulk
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.LeavingCertificate))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="lileavingcertificate" onclick="setactiveli('lileavingcertificate')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('leavingcertificate')">
+                                <i class="flaticon-shopping-list"></i><span>Leaving Certificates</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/leavingcertificate/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Individual
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/leavingcertificate/bulk" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Bulk
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/leavingcertificate/bulkdata" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Settings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/leavingcertificate/report" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Report
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Staffs))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="listaff" onclick="setactiveli('listaff')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('staff')">
+                                <i class="flaticon-user"></i><span>Staffs</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/staff/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>All
+                                        Staff
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/staff/create" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Add Staff
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/staff/resetpassword" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Reset Password
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Notifications))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="linotification" onclick="setactiveli('linotification')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('notification')">
+                                <i class="flaticon-chat"></i><span>Notifications</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/smssettings/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        SMS Settings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/whatsappsettings/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Whatsapp Settings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/emailsettings/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Email Settings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/messagetemplates/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Message Temaplates
+                                    </a>
+                                </li>
+                                <hr style="height:1px;background-color:blueviolet;" />
+                                <li class="nav-item">
+                                    <a href="/notification/studentabsentism" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Absentism
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/notification/studentpresentism" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Presentism
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/notification/absentismgroup" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Absentism Group
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/notification/Individual" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Special
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/notification/studentgroup" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Group
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/notification/studentclasswise" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Classwise
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a href="/notification/staff" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Staff Special
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/notification/pta" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        PTA Notification
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/notification/busnotification" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Bus Notification
+                                    </a>
+                                </li>
+                                <hr style="height:1px;background-color:blueviolet;" />
+                                <li class="nav-item">
+                                    <a href="/studentnotificationreports/auto" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Auto Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/studentnotificationreports/manual" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Student Manual Reports
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/staffnotificationreports/index" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>
+                                        Staff Reports
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.Access_Management))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="liaccessmanagement" onclick="setactiveli('liaccessmanagement')">
+                            <a href="#" class="nav-link"><i class="flaticon-books"></i><span>Access Management</span></a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/roles/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Roles
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/rolesandrights/management" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Roles And Rights
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole(Rights_Lookup.ApplicationSettings))
+                    {
+                        <li class="nav-item sidebar-nav-item" id="liapplicationsettings" onclick="setactiveli('liapplicationsettings')">
+                            <a href="#" class="nav-link" onclick="setmenuselectn('applicationsettings')">
+                                <i class="flaticon-settings"></i><span>Application Settings</span>
+                            </a>
+                            <ul class="nav sub-group-menu">
+                                <li class="nav-item">
+                                    <a href="/reportsettings/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i>Report Settings
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <!-- Sidebar Area End Here -->
+        <div class="dashboard-content-one">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- Footer Area Start Here -->
+    <footer class="footer-wrap-layout1" style="text-align:center;">
+        <div class="copyright">
+            © Copyrights <a href="#">ScanId</a> 2023. All rights reserved. Designed by <a href="#">ScanId</a>
+        </div>
+    </footer>
+    <!-- Footer Area End Here -->
+    <!-- Plugins js -->
+    <script src="/js/plugins.js"></script>
+    <!-- Popper js -->
+    <script src="/js/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="/js/bootstrap.min.js"></script>
+    <!-- Counterup Js -->
+    <script src="/js/jquery.counterup.min.js"></script>
+    <!-- Moment Js -->
+    <script src="/js/moment.min.js"></script>
+    <script src="~/js/bootstrap-datetimepicker.min.js"></script>
+    <!-- Waypoints Js -->
+    <script src="/js/jquery.waypoints.min.js"></script>
+    <!-- Select 2 Js -->
+    <script src="/js/select2.min.js"></script>
+    <!-- Date Picker Js -->
+    <script src="/js/datepicker.min.js"></script>
+    <!-- Scroll Up Js -->
+    <script src="/js/jquery.scrollUp.min.js"></script>
+    <!-- Full Calender Js -->
+    <script src="/js/fullcalendar.min.js"></script>
+    <!-- Chart Js -->
+    <script src="/js/Chart.min.js"></script>
+    <!-- Data Table Js -->
+    <script src="/js/jquery.dataTables.min.js"></script>
+    <script src="/js/dataTables.buttons.min.js"></script>
+    <script src="/js/buttons.html5.min.js"></script>
+    <script src="/js/buttons.print.min.js"></script>
+    <!-- Custom Js -->
+    <script src="/js/main.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/jquery.dirtyfields.js"></script>
+    <script src="/js/moment.min.js"></script>
+    <script src="/js/PDFLib.js"></script>
+    @*<script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)*@
+
+
+    @if (!string.IsNullOrEmpty(ViewBag.SuccessMessage))
+    {
+        <script>
+            jQuery(document).ready(function () {
+                jQuery("#success-modal").modal('show');
+            });
+        </script>
+    }
+
+    @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+    {
+        <script>
+            jQuery(document).ready(function () {
+                jQuery("#error-modal").modal('show');
+            });
+        </script>
+    }
+
+    <script>
+
+        jQuery(document).ready(function () {
+            setappheaders();
+
+            var activepanel = localStorage.getItem('activepanel');
+
+            if (activepanel != "" && activepanel != undefined) {
+                setactiveli(activepanel);
+                var ulmenu = '#' + activepanel + ' ul';
+                console.log(ulmenu);
+                jQuery(ulmenu).each(function () {
+                    jQuery(this).addClass("menu-open");
+                    jQuery(this).css("display", "block");
+                });
+
+            }
+        });
+
+        function resetactivemenu() {
+            jQuery("#lidashbboard").removeClass("active");
+            jQuery("#limaster").removeClass("active");
+            jQuery("#listudent").removeClass("active");
+            jQuery("#listudentpromotion").removeClass("active");
+            jQuery("#liidcard").removeClass("active");
+            jQuery("#lifees").removeClass("active");
+            jQuery("#listaff").removeClass("active");
+            jQuery("#liaccessmanagement").removeClass("active");
+            jQuery("#libonafide").removeClass("active");
+            jQuery("#lileavingcertificate").removeClass("active");
+            jQuery("#linotification").removeClass("active");
+            jQuery("#liapplicationsettings").removeClass("active");
+            jQuery("#liexams").removeClass("active");
+            jQuery("#liresults").removeClass("active");
+        }
+
+        function setactiveli(name) {
+            localStorage.setItem('activepanel', name);
+            resetactivemenu();
+            if (name == "lidashbboard") {
+                jQuery("#lidashbboard").addClass("active");
+            }
+            else if (name == "limaster") {
+                jQuery("#limaster").addClass("active");
+            }
+            else if (name == "listudent") {
+                jQuery("#listudent").addClass("active");
+            }
+            else if (name == "listudentpromotion") {
+                jQuery("#listudentpromotion").addClass("active");
+            }
+            else if (name == "liidcard") {
+                jQuery("#liidcard").addClass("active");
+            }
+            else if (name == "lifees") {
+                jQuery("#lifees").addClass("active");
+            }
+            else if (name == "listaff") {
+                jQuery("#listaff").addClass("active");
+            }
+            else if (name == "liaccessmanagement") {
+                jQuery("#liaccessmanagement").addClass("active");
+            }
+            else if (name == "bonafide") {
+                jQuery("#libonafide").addClass("active");
+            }
+            else if (name == "leavingcertificate") {
+                jQuery("#lileavingcertificate").addClass("active");
+            }
+            else if (name == "notification") {
+                jQuery("#linotification").addClass("active");
+            }
+            else if (name == "applicationsettings") {
+                jQuery("#liapplicationsettings").addClass("active");
+            }
+            else if (name == "exams") {
+                jQuery("#liexams").addClass("active");
+            }
+            else if (name == "results") {
+                jQuery("#liresults").addClass("active");
+            }
+        }
+
+        function changefeesaccount() {
+            jQuery.post("/feesaccounts/GetFeesAccounts", {}, function (result) {
+                jQuery("#ddlFeesAccount").empty();
+                jQuery("#ddlFeesAccount").append('<option value=""> -- SELECT ACCOUNT-- </option>');
+                jQuery.each(result, function (i, p) {
+                    jQuery('#ddlFeesAccount').append(jQuery('<option></option>').val(p.accountname).html(p.accountname));
+                });
+                jQuery("#feesaccount-modal").modal('show');
+                return;
+            });
+        }
+
+        function SetFeesAccount() {
+            if (jQuery("#ddlFeesAccount").val() != "" && jQuery("#ddlFeesAccount").val() != undefined) {
+                var feesAccount = jQuery("#ddlFeesAccount").val();
+                jQuery.post("/feesaccounts/SetFeesAccount", { FeesAccount: feesAccount }, function (result) {
+                    localStorage.setItem('activefeesaccount', feesAccount);
+                    if (feesAccount != "" && feesAccount != undefined) {
+                        jQuery("#labelFeesAccountHeader").text("Fees Account : " + feesAccount);
+                        jQuery("#divFeesAccountHeader").css("display", "block");
+                        location.reload();
+                    }
+                    else {
+                        jQuery("#labelFeesAccountHeader").text("");
+                        jQuery("#divFeesAccountHeader").css("display", "none");
+                    }
+                });
+            }
+        }
+
+        function setmenuselectn(currentmenu) {
+            // localStorage.setItem('activepanel', name);
+            var feesaccount = localStorage.getItem('activefeesaccount');
+            if (currentmenu == "fees") {
+                if (feesaccount == "" || feesaccount == undefined) {
+                    jQuery.post("/feesaccounts/GetFeesAccounts", {}, function (result) {
+                        jQuery("#ddlFeesAccount").empty();
+                        jQuery("#ddlFeesAccount").append('<option value=""> -- SELECT ACCOUNT-- </option>');
+                        jQuery.each(result, function (i, p) {
+                            jQuery('#ddlFeesAccount').append(jQuery('<option></option>').val(p.accountname).html(p.accountname));
+                        });
+                        jQuery("#feesaccount-modal").modal('show');
+                        return;
+                    });
+                }
+            }
+            console.log(currentmenu);
+            jQuery("#" + currentmenu).addClass('');
+        }
+
+        function setappheaders() {
+            jQuery.post("/school/GetAppHeaders", {}, function (result) {
+                if (result.academicyear != "" && result.academicyear != undefined) {
+                    jQuery("#labelAcademicHeader").text("Academic Year : " + result.academicyear);
+                    jQuery("#divAcademicHeader").css("display", "block");
+                }
+                else {
+                    jQuery("#labelAcademicHeader").text("");
+                    jQuery("#divAcademicHeader").css("display", "none");
+                }
+
+                if (result.feeaccount != "" && result.feeaccount != undefined) {
+                    jQuery("#labelFeesAccountHeader").text("Fees Account : " + result.feeaccount);
+                    jQuery("#divFeesAccountHeader").css("display", "block");
+                }
+                else {
+                    jQuery("#labelFeesAccountHeader").text("");
+                    jQuery("#divFeesAccountHeader").css("display", "none");
+                }
+
+                if (result.personname != "" && result.personname != undefined) {
+                    jQuery("#lblUsername").text(result.personname);
+                    jQuery("#lblUsernameHeader").text(result.personname);
+                }
+                else {
+                    jQuery("#lblUsername").text("");
+                    jQuery("#lblUsernameHeader").text("");
+                }
+
+                if (result.school != "" && result.school != undefined) {
+                    jQuery("#divSchoolName").text(result.school);
+                    jQuery("#divSchoolName").text(result.school);
+                }
+                else {
+                    jQuery("#divSchoolName").text("");
+                    jQuery("#divSchoolName").text("");
+                }
+
+                if (result.schoologo != "" && result.schoologo != undefined) {
+                    jQuery("#schoollogoimage").attr("src", result.schoologo);
+                }
+                else {
+                    jQuery("#schoollogoimage").attr("src", "/img/figure/admin.jpg");
+                }
+            });
+        }
+    </script>
+
+    <style>
+        .modal-content .modal-body .success-message {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .modal-content .modal-body .success-message .item-icon {
+                margin-right: 45px;
+                text-align: center;
+                display: inline-block;
+                font-size: 14px;
+                color: #ffffff;
+                height: 44px;
+                width: 44px;
+                line-height: 44px;
+                border-radius: 50%;
+                background-color: #92c755;
+                position: relative;
+            }
+
+        .error {
+            margin-right: 45px;
+            text-align: center;
+            display: inline-block;
+            font-size: 14px;
+            color: #ffffff;
+            height: 44px;
+            width: 44px;
+            line-height: 44px;
+            border-radius: 50%;
+            background-color: red !important;
+            position: relative;
+        }
+
+        .modal-content .modal-footer .footer-btn {
+            cursor: pointer;
+            font-size: 14px;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 15px;
+            -webkit-transition: all 0.3s ease-out;
+            -moz-transition: all 0.3s ease-out;
+            -ms-transition: all 0.3s ease-out;
+            -o-transition: all 0.3s ease-out;
+            transition: all 0.3s ease-out;
+        }
+
+        .modal-content .modal-body .success-message .item-title {
+            font-size: 16px;
+            color: #646464;
+            font-style: italic;
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        .dataTables_wrapper .table tbody tr td {
+            padding: 2px !important;
+        }
+
+        .dataTables_wrapper .table thead tr th {
+            padding: 2px !important;
+        }
+    </style>
+</body>
+</html>

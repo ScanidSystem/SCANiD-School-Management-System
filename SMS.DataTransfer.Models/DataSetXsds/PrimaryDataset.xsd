@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="PrimaryDataset" targetNamespace="http://tempuri.org/PrimaryDataset.xsd" xmlns:mstns="http://tempuri.org/PrimaryDataset.xsd" xmlns="http://tempuri.org/PrimaryDataset.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="PrimaryDataset" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="PrimaryDataset" msprop:Generator_UserDSName="PrimaryDataset">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DataTable1" msprop:Generator_TableClassName="DataTable1DataTable" msprop:Generator_TableVarName="tableDataTable1" msprop:Generator_TablePropName="DataTable1" msprop:Generator_RowDeletingName="DataTable1RowDeleting" msprop:Generator_RowChangingName="DataTable1RowChanging" msprop:Generator_RowEvHandlerName="DataTable1RowChangeEventHandler" msprop:Generator_RowDeletedName="DataTable1RowDeleted" msprop:Generator_UserTableName="DataTable1" msprop:Generator_RowChangedName="DataTable1RowChanged" msprop:Generator_RowEvArgName="DataTable1RowChangeEvent" msprop:Generator_RowClassName="DataTable1Row">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="RcptDate" msprop:Generator_ColumnVarNameInTable="columnRcptDate" msprop:Generator_ColumnPropNameInRow="RcptDate" msprop:Generator_ColumnPropNameInTable="RcptDateColumn" msprop:Generator_UserColumnName="RcptDate" type="xs:string" minOccurs="0" />
+              <xs:element name="RcptNo" msprop:Generator_ColumnVarNameInTable="columnRcptNo" msprop:Generator_ColumnPropNameInRow="RcptNo" msprop:Generator_ColumnPropNameInTable="RcptNoColumn" msprop:Generator_UserColumnName="RcptNo" type="xs:string" minOccurs="0" />
+              <xs:element name="GRNO" msprop:Generator_ColumnVarNameInTable="columnGRNO" msprop:Generator_ColumnPropNameInRow="GRNO" msprop:Generator_ColumnPropNameInTable="GRNOColumn" msprop:Generator_UserColumnName="GRNO" type="xs:string" minOccurs="0" />
+              <xs:element name="STD" msprop:Generator_ColumnVarNameInTable="columnSTD" msprop:Generator_ColumnPropNameInRow="STD" msprop:Generator_ColumnPropNameInTable="STDColumn" msprop:Generator_UserColumnName="STD" type="xs:string" minOccurs="0" />
+              <xs:element name="Period" msprop:Generator_ColumnVarNameInTable="columnPeriod" msprop:Generator_ColumnPropNameInRow="Period" msprop:Generator_ColumnPropNameInTable="PeriodColumn" msprop:Generator_UserColumnName="Period" type="xs:string" minOccurs="0" />
+              <xs:element name="TutFees" msprop:Generator_ColumnVarNameInTable="columnTutFees" msprop:Generator_ColumnPropNameInRow="TutFees" msprop:Generator_ColumnPropNameInTable="TutFeesColumn" msprop:Generator_UserColumnName="TutFees" type="xs:int" minOccurs="0" />
+              <xs:element name="TermFeeI" msprop:Generator_ColumnVarNameInTable="columnTermFeeI" msprop:Generator_ColumnPropNameInRow="TermFeeI" msprop:Generator_ColumnPropNameInTable="TermFeeIColumn" msprop:Generator_UserColumnName="TermFeeI" type="xs:int" minOccurs="0" />
+              <xs:element name="TermFeeII" msprop:Generator_ColumnVarNameInTable="columnTermFeeII" msprop:Generator_ColumnPropNameInRow="TermFeeII" msprop:Generator_ColumnPropNameInTable="TermFeeIIColumn" msprop:Generator_UserColumnName="TermFeeII" type="xs:int" minOccurs="0" />
+              <xs:element name="LateFees" msprop:Generator_ColumnVarNameInTable="columnLateFees" msprop:Generator_ColumnPropNameInRow="LateFees" msprop:Generator_ColumnPropNameInTable="LateFeesColumn" msprop:Generator_UserColumnName="LateFees" type="xs:int" minOccurs="0" />
+              <xs:element name="MclsFees" msprop:Generator_ColumnVarNameInTable="columnMclsFees" msprop:Generator_ColumnPropNameInRow="MclsFees" msprop:Generator_ColumnPropNameInTable="MclsFeesColumn" msprop:Generator_UserColumnName="MclsFees" type="xs:int" minOccurs="0" />
+              <xs:element name="Computr" msprop:Generator_ColumnVarNameInTable="columnComputr" msprop:Generator_ColumnPropNameInRow="Computr" msprop:Generator_ColumnPropNameInTable="ComputrColumn" msprop:Generator_UserColumnName="Computr" type="xs:int" minOccurs="0" />
+              <xs:element name="ExmFee" msprop:Generator_ColumnVarNameInTable="columnExmFee" msprop:Generator_ColumnPropNameInRow="ExmFee" msprop:Generator_ColumnPropNameInTable="ExmFeeColumn" msprop:Generator_UserColumnName="ExmFee" type="xs:int" minOccurs="0" />
+              <xs:element name="HiTechFee" msprop:Generator_ColumnVarNameInTable="columnHiTechFee" msprop:Generator_ColumnPropNameInRow="HiTechFee" msprop:Generator_ColumnPropNameInTable="HiTechFeeColumn" msprop:Generator_UserColumnName="HiTechFee" type="xs:int" minOccurs="0" />
+              <xs:element name="TotAmt" msprop:Generator_ColumnVarNameInTable="columnTotAmt" msprop:Generator_ColumnPropNameInRow="TotAmt" msprop:Generator_ColumnPropNameInTable="TotAmtColumn" msprop:Generator_UserColumnName="TotAmt" type="xs:long" minOccurs="0" />
+              <xs:element name="admission" msprop:Generator_ColumnVarNameInTable="columnadmission" msprop:Generator_ColumnPropNameInRow="admission" msprop:Generator_ColumnPropNameInTable="admissionColumn" msprop:Generator_UserColumnName="admission" type="xs:int" minOccurs="0" />
+              <xs:element name="registration" msprop:Generator_ColumnVarNameInTable="columnregistration" msprop:Generator_ColumnPropNameInRow="registration" msprop:Generator_ColumnPropNameInTable="registrationColumn" msprop:Generator_UserColumnName="registration" type="xs:int" minOccurs="0" />
+              <xs:element name="concession" msprop:Generator_ColumnVarNameInTable="columnconcession" msprop:Generator_ColumnPropNameInRow="concession" msprop:Generator_ColumnPropNameInTable="concessionColumn" msprop:Generator_UserColumnName="concession" type="xs:int" minOccurs="0" />
+              <xs:element name="extra" msprop:Generator_ColumnVarNameInTable="columnextra" msprop:Generator_ColumnPropNameInRow="extra" msprop:Generator_ColumnPropNameInTable="extraColumn" msprop:Generator_UserColumnName="extra" type="xs:long" minOccurs="0" />
+              <xs:element name="otherfees" msprop:Generator_ColumnVarNameInTable="columnotherfees" msprop:Generator_ColumnPropNameInRow="otherfees" msprop:Generator_ColumnPropNameInTable="otherfeesColumn" msprop:Generator_UserColumnName="otherfees" type="xs:long" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

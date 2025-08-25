@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="FeesRegisterds" targetNamespace="http://tempuri.org/FeesRegisterds.xsd" xmlns:mstns="http://tempuri.org/FeesRegisterds.xsd" xmlns="http://tempuri.org/FeesRegisterds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="FeesRegisterds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="FeesRegisterds" msprop:Generator_UserDSName="FeesRegisterds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="feesregister" msprop:Generator_TableClassName="feesregisterDataTable" msprop:Generator_TableVarName="tablefeesregister" msprop:Generator_TablePropName="feesregister" msprop:Generator_RowDeletingName="feesregisterRowDeleting" msprop:Generator_RowChangingName="feesregisterRowChanging" msprop:Generator_RowEvHandlerName="feesregisterRowChangeEventHandler" msprop:Generator_RowDeletedName="feesregisterRowDeleted" msprop:Generator_UserTableName="feesregister" msprop:Generator_RowChangedName="feesregisterRowChanged" msprop:Generator_RowEvArgName="feesregisterRowChangeEvent" msprop:Generator_RowClassName="feesregisterRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="Date" msprop:Generator_ColumnPropNameInTable="DateColumn" msprop:Generator_UserColumnName="Date" type="xs:string" minOccurs="0" />
+              <xs:element name="month" msprop:Generator_ColumnVarNameInTable="columnmonth" msprop:Generator_ColumnPropNameInRow="month" msprop:Generator_ColumnPropNameInTable="monthColumn" msprop:Generator_UserColumnName="month" type="xs:string" minOccurs="0" />
+              <xs:element name="accountname" msprop:Generator_ColumnVarNameInTable="columnaccountname" msprop:Generator_ColumnPropNameInRow="accountname" msprop:Generator_ColumnPropNameInTable="accountnameColumn" msprop:Generator_UserColumnName="accountname" type="xs:string" minOccurs="0" />
+              <xs:element name="admission" msprop:Generator_ColumnVarNameInTable="columnadmission" msprop:Generator_ColumnPropNameInRow="admission" msprop:Generator_ColumnPropNameInTable="admissionColumn" msprop:Generator_UserColumnName="admission" type="xs:string" minOccurs="0" />
+              <xs:element name="tution" msprop:Generator_ColumnVarNameInTable="columntution" msprop:Generator_ColumnPropNameInRow="tution" msprop:Generator_ColumnPropNameInTable="tutionColumn" msprop:Generator_UserColumnName="tution" type="xs:string" minOccurs="0" />
+              <xs:element name="term" msprop:Generator_ColumnVarNameInTable="columnterm" msprop:Generator_ColumnPropNameInRow="term" msprop:Generator_ColumnPropNameInTable="termColumn" msprop:Generator_UserColumnName="term" type="xs:string" minOccurs="0" />
+              <xs:element name="idcard" msprop:Generator_ColumnVarNameInTable="columnidcard" msprop:Generator_ColumnPropNameInRow="idcard" msprop:Generator_ColumnPropNameInTable="idcardColumn" msprop:Generator_UserColumnName="idcard" type="xs:string" minOccurs="0" />
+              <xs:element name="finaltotal" msprop:Generator_ColumnVarNameInTable="columnfinaltotal" msprop:Generator_ColumnPropNameInRow="finaltotal" msprop:Generator_ColumnPropNameInTable="finaltotalColumn" msprop:Generator_UserColumnName="finaltotal" type="xs:long" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

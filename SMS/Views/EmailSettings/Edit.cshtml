@@ -1,0 +1,82 @@
+﻿@model EmailSettingsViewModel
+
+@{
+    ViewData["Title"] = "Edit Email Setting";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3> Email Settings</h3>
+    <ul>
+        <li>
+            <a href="/emailsettings/all">Email Settings</a>
+        </li>
+        <li>Edit Email Setting</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>SMS Setting</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("Edit", "emailsettings", FormMethod.Post, new { @id = "editform" }))
+        {
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.isactive)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.email, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.email, new{ @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.email,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.password, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.password, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.password,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.smtpserver, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.smtpserver, new{ @class="form-control", maxlength="200", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.smtpserver,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.port, new { @class="requiredlabel" })
+                            @Html.TextBoxFor(m => m.port, new{ @class="form-control", maxlength="10", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.port,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    @Html.ActionLink("Cancel","all","emailsettings",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+</script>

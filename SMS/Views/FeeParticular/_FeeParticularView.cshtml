@@ -1,0 +1,39 @@
+﻿@model System.Data.DataTable
+
+@if (Model != null && Model.Rows.Count > 0)
+{
+    <div class="table-responsive" style="margin-top:10px;">
+        <table id="tblParticulars" class="table display data-table text-nowrap" style="font-size:small;">
+            <tbody>
+                <tr>
+                    @foreach (System.Data.DataColumn column in Model.Columns)
+                    {
+                        <th class="sorting_asc">@column.ColumnName.ToUpper()</th>
+                    }
+                </tr>
+                @foreach (System.Data.DataRow row in Model.Rows)
+                {
+                    <tr>
+                        @foreach (var column in row.ItemArray)
+                        {
+                            <td>
+                                @column.ToString().ToUpper()
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <table id="tblParticulars" class="table display data-table text-nowrap" style="font-size:small;">
+        <tbody>
+            <tr>
+                <td style="font-size:medium;text-align:center;margin-top:10px;background-color:slategray;color:black;">No Particulars, Please select right fees account to display particulars.</td>
+            </tr>
+        </tbody>
+    </table>
+}
+

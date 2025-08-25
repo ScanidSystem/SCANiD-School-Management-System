@@ -1,0 +1,540 @@
+﻿@{
+    ViewData["Title"] = "Subject Marks All";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Subject Marks</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>All Subject Marks</li>
+    </ul>
+</div>
+
+<!-- Breadcubs Area End Here -->
+<!-- Student Table Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>All Subject Marks Data</h3>
+            </div>
+        </div>
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-6-xxxl col-xl-4 col-lg-4 col-12 form-group">
+                    @Html.DropDownList("txtExams",new SelectList(ViewBag.Exams, "Value", "Name"),"-- SELECT EXAM --",new{  id="txtExams", @class="select2" })
+                </div>
+                <div class="col-6-xxxl col-xl-4 col-lg-4 col-12 form-group">
+                    @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+                </div>
+                @* <div class="col-1-xxxl col-xl-1 col-lg-1 col-12 form-group">
+                <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
+                </div>
+                <div class="col-1-xxxl col-xl-1 col-lg-1 col-12 form-group">
+                <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+                </div> *@
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table id="tblStandards" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>SR</th>
+                        <th>SUBJECT</th>
+                        <th>MIN</th>
+                        <th>MAX</th>
+                        <th>GRADE</th>
+                        <th>ACADEMIC</th>
+                        <th>NOT ACADEMIC</th>
+                        <th></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Student Table Area End Here -->
+
+<div class="modal fade" id="search-error-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="item-title" id="searcherrormessage"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promotion-success-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message">
+                    <div class="item-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="item-title" id="promotion-success-message"></h3>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-linkedin"
+                        data-dismiss="modal">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="bulk-input-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog success-modal-content" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" onclick="closebulkinputmodal()"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label id="lblDuplicateError" style="display:none;color:white;background-color:red;
+                        margin-top:5px;margin-bottom:5px;padding:5px;">
+                        This subject is already added to selected exam and standard.
+                    </label>
+
+                    <input type="hidden" name="hiddenSubjectMarks" id="hiddenSubjectMarks" />
+                    <label class="item-title" id="bulk-input-message">Sr No.</label>
+                    <br />
+                    <input id="txtSR" style="font-size:medium" autocomplete="off" type="text" maxlength="3"
+                           class="form-control numberonlybox" />
+                    <label id="error-SR" style="display:none;color:white;background-color:red;
+                        margin-top:5px;padding:5px;">
+                        Please enter the sr no
+                    </label>
+
+                    <label class="item-title" id="bulk-input-message" style="margin-top:5px;">
+                        Subject
+                    </label>
+                    <br />
+                    @Html.DropDownList("txtSubject", new SelectList(ViewBag.Subjects, "Value", "Name"),"Select Subject" , new{ id="txtSubject", @class="select2", autocomplete="off" })
+                    <label id="error-Subject" style="display:none;color:white;background-color:red;
+                        margin-top:5px;padding:5px;">
+                        Please select subject
+                    </label>
+
+                    <label class="item-title" id="bulk-input-message" style="margin-top:5px;">
+                        Minimum Marks
+                    </label>
+                    <br />
+                    <input id="txtMinMarks" style="height:35px;font-size:medium;" autocomplete="off" type="text"
+                           maxlength="3" class="form-control numberonlybox" />
+                    <label id="error-MinMarks" style="display:none;color:white;background-color:red;
+                    margin-top:5px;padding:5px;">
+                        Please enter the min marks.
+                    </label>
+
+                    <label class="item-title" id="bulk-input-message" style="margin-top:5px;">
+                        Max Marks
+                    </label>
+                    <br />
+                    <input id="txtMaxMarks" style="height:35px;font-size:medium;" autocomplete="off" type="text"
+                           maxlength="3" class="form-control numberonlybox" />
+                    <label id="error-MaxMarks" style="display:none;color:white;background-color:red;
+                    margin-top:5px;padding:5px;">
+                        Please enter the max marks.
+                    </label>
+
+                    <div style="margin-top:10px;display:flex;">
+                        <div style="width:33%">
+                            <label><input type="checkbox" id="chkGrade" /> Grade </label>
+                        </div>
+                        <div style="width:33%">
+                            <label><input type="checkbox" id="chkAcademic" /> Academic </label>
+                        </div>
+                        <div style="width:33%">
+                            <label style="float:right;"><input type="checkbox" id="chkNonAcademic" /> Non Academic</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="footer-btn bg-git"
+                        onclick="closebulkinputmodal()">
+                    Cancel
+                </button>
+                <button type="button" class="footer-btn bg-linkedin"
+                        onclick="validateAddNewSubject()">
+                    Add Subject
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $.noConflict();
+
+        jQuery("#tblStandards").DataTable({
+            "processing": true, // for show progress bar
+            "serverSide": true, // for process server side
+            "filter": true, // this is for disable filter (search box)
+            "orderMulti": false, // for disable multiple column at once
+            "order": [[0, "desc"]],
+            "lengthMenu": [[10, 20, 50, 100], [10, 20, 50, 100]],
+            "ajax": {
+                "url": "/SubjectMark/Read",
+                "datatype": "application/json",
+                "data": function (d) {
+                    return jQuery.extend({}, d, {
+                        "standard": searchModel.standard,
+                        "exam": searchModel.exam,
+                        // "month": searchModel.month,
+                    });
+                },
+                "type": "POST"
+            },
+            "columnDefs":
+                [{
+                    // "targets": [0],
+                    "visible": false,
+                    "searchable": false
+                },
+                { "orderable": true, "targets": [0, 1] }
+                ],
+            "columns": [
+                { "data": "srno", "name": "srno", "autoWidth": true },
+                { "data": "subjectname", "name": "subjectname", "autoWidth": true },
+                { "data": "minmarks", "name": "minmarks", "autoWidth": true },
+                { "data": "maxmarks", "name": "maxmarks", "autoWidth": true },
+                {
+                    "render": function (data, type, data, meta) {
+                        if (parseInt(data.grade) > 0) {
+                            return "Yes";
+                        }
+                        else {
+                            return "No";
+                        }
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        if (parseInt(data.scholastic_academic) > 0) {
+                            return "Yes";
+                        }
+                        else {
+                            return "No";
+                        }
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        if (parseInt(data.scholastic_nonacademic) > 0) {
+                            return "Yes";
+                        }
+                        else {
+                            return "No";
+                        }
+                    }
+                },
+                {
+                    "render": function (data, type, data, meta) {
+                        var links = "<div style='text-align:right'>";
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="openNewSubjectPopoup(' + data.id + ')" href="#"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + "</div>"
+                        return links
+                    }
+                },
+            ]
+        });
+
+        jQuery.fn.dataTable.ext.errMode = 'none';
+
+        jQuery('#tblStandards').on('error.dt', function (e, settings, techNote, message) {
+            console.log('An error has been reported by DataTables: ', message);
+        }).DataTable();
+
+        jQuery("#tblStandards_length").append("<input onclick='openNewSubjectPopoup()' style='margin-left:10px;width:150px;margin-bottom:5px;' class='fw-btn-fill bg-blue-dark' type='button' value='Add New Subject'></input>");
+    });
+
+    var deleteRow;
+    function ConfirmDelete(id) {
+        deleteRow = id;
+        jQuery("#delete-modal").modal('show');
+    }
+
+    function closebulkinputmodal() {
+        jQuery("#bulk-input-modal").modal('hide');
+        jQuery('.modal-backdrop').remove();
+    }
+
+    function resetSubject() {
+        jQuery("#lblDuplicateError").modal('hide');
+        jQuery("#error-SR").modal('hide');
+        jQuery("#error-Subject").modal('hide');
+        jQuery("#error-MinMarks").modal('hide');
+        jQuery("#error-MaxMarks").modal('hide');
+
+        jQuery("#txtSR").val('');
+        jQuery("#txtSubject").prop('selectedIndex', 0);
+        jQuery("#txtSubject").trigger('change');
+        jQuery("#txtMinMarks").val('');
+        jQuery("#txtMaxMarks").val('');
+
+        jQuery("#chkGrade").prop('checked', false);
+        jQuery("#chkAcademic").prop('checked', false);
+        jQuery("#chkNonAcademic").prop('checked', false);
+
+        jQuery("#hiddenSubjectMarks").val('0');
+    }
+
+    jQuery('#chkAcademic').click(function () {
+        if (jQuery(this).is(':checked')) {
+            jQuery("#chkNonAcademic").prop('checked', false);
+        }
+    });
+
+    jQuery('#chkNonAcademic').click(function () {
+        if (jQuery(this).is(':checked')) {
+            jQuery("#chkAcademic").prop('checked', false);
+        }
+    });
+
+
+    function validateAddNewSubject() {
+        var boxvalid = true;
+        if (jQuery("#txtSR").val() == undefined || jQuery("#txtSR").val() == "") {
+            boxvalid = false;
+            jQuery("#error-SR").modal('show');
+        }
+        else {
+            jQuery("#error-SR").modal('hide');
+        }
+
+        if (jQuery("#txtSubject").val() == undefined || jQuery("#txtSubject").val() == "") {
+            boxvalid = false;
+            jQuery("#error-Subject").modal('show');
+        }
+        else {
+            jQuery("#error-Subject").modal('hide');
+        }
+
+        if (jQuery("#txtMinMarks").val() == undefined || jQuery("#txtMinMarks").val() == "") {
+            boxvalid = false;
+            jQuery("#error-MinMarks").modal('show');
+        }
+        else {
+            jQuery("#error-MinMarks").modal('hide');
+        }
+
+        if (jQuery("#txtMaxMarks").val() == undefined || jQuery("#txtMaxMarks").val() == "") {
+            boxvalid = false;
+            jQuery("#error-MaxMarks").modal('show');
+        }
+        else {
+            jQuery("#error-MaxMarks").modal('hide');
+        }
+
+        if (boxvalid == true) {
+            var model = {};
+            model.std = jQuery("#txtStandards").val();
+            model.examname = jQuery("#txtExams").val();
+            model.srno = jQuery("#txtSR").val();
+            model.subject = jQuery("#txtSubject").val();
+            model.minmarks = jQuery("#txtMinMarks").val();
+            model.maxmarks = jQuery("#txtMaxMarks").val();
+            model.id = jQuery("#hiddenSubjectMarks").val();
+            if (jQuery("#chkGrade").is(':checked')) {
+                model.grade = 1;
+            }
+            else {
+                model.grade = 0;
+            }
+            if (jQuery("#chkAcademic").is(':checked')) {
+                model.scholastic_academic = 1;
+            }
+            else {
+                model.scholastic_academic = 0;
+            }
+            if (jQuery("#chkNonAcademic").is(':checked')) {
+                model.scholastic_nonacademic = 1;
+            }
+            else {
+                model.scholastic_nonacademic = 0;
+            }
+            jQuery.post("/subjectmark/AddSubject",
+                {
+                    marksmodel: model
+                }, function (result) {
+                    if (result.status == "success") {
+                        closebulkinputmodal();
+                        Search(true, false);
+                    }
+                    else if (result.status == "duplicate") {
+                        // alert("This subject is already added to selected exam and standard");
+                        jQuery("#lblDuplicateError").modal('show');
+                    }
+                    else {
+                        Search(false, true);
+                    }
+                });
+        }
+    }
+
+    function openNewSubjectPopoup(id) {
+        resetSubject();
+        if (parseInt(id) > 0) {
+            getSubjectMarks(id);
+        }
+        else {
+            if (jQuery("#txtStandards").val() != "" && jQuery("#txtStandards").val() != undefined
+                && jQuery("#txtExams").val() != "" && jQuery("#txtExams").val() != undefined) {
+                jQuery.post("/subjectmark/validateexam", {
+                    exam: jQuery("#txtExams").val(),
+                    standard: jQuery("#txtStandards").val()
+                }, function (result) {
+                    if (result.status == "success") {
+                        jQuery("#bulk-input-modal").modal('show');
+                    }
+                    else {
+                        jQuery("#searcherrormessage").html('No entry created for selected exam and standard, please create exam for selected standard to continue.');
+                        jQuery("#search-error-modal").modal('show');
+                    }
+                });
+            }
+            else {
+                jQuery("#searcherrormessage").html('Please select exam and standard to add new subject.');
+                jQuery("#search-error-modal").modal('show');
+            }
+        }
+    }
+
+    function getSubjectMarks(id) {
+        jQuery.post("/subjectmark/getsubjectmarks", { subjectmarks: id }, function (result) {
+            jQuery("#hiddenSubjectMarks").val(result.id);
+            jQuery("#txtSR").val(result.srno);
+            jQuery("#txtSubject").val(result.subject);
+            jQuery("#txtSubject").trigger('change');
+            jQuery("#txtMinMarks").val(result.minmarks);
+            jQuery("#txtMaxMarks").val(result.maxmarks);
+            if (parseInt(result.grade) > 0) {
+                jQuery("#chkGrade").prop('checked', true);
+            }
+            if (parseInt(result.scholastic_academic) > 0) {
+                jQuery("#chkAcademic").prop('checked', true);
+            }
+            if (parseInt(result.scholastic_nonacademic) > 0) {
+                jQuery("#chkNonAcademic").prop('checked', true);
+            }
+            jQuery("#bulk-input-modal").modal('show');
+        });
+    }
+
+    function DeleteRecord() {
+        jQuery("#delete-modal").modal('hide');
+        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.SubjectMarks' }, function (result) {
+            console.log(result);
+            if (result == "success") {
+                jQuery("#delete-success-modal").modal('show');
+                Search();
+            }
+            else {
+                jQuery("#delete-error-modal").modal('show');
+            }
+        });
+    }
+
+    var searchModel = {};
+
+    function InitSearchModel() {
+        searchModel.standard = jQuery("#txtStandards").val();
+        searchModel.exam = jQuery("#txtExams").val();
+        // searchModel.month = jQuery("#txtMonths").val();
+    }
+
+    function Search(showsuccess, showerror) {
+        InitSearchModel();
+        jQuery("#tblStandards").DataTable().draw();
+        if (showsuccess == true) {
+            jQuery("#promotion-success-message").html("New subject added successfully to exam.");
+            jQuery("#promotion-success-modal").modal('show');
+        }
+        if (showerror == true) {
+            jQuery("#searcherrormessage").html('Some error occured while processing your request, please contact administrator.');
+            jQuery("#search-error-modal").modal('show');
+        }
+    }
+
+    $(document).keypress(function (event) {
+        var keycode = (event.keyCode ? event.keyCode : event.which);
+        if (keycode == '13') {
+            Search();
+        }
+    });
+
+    function Reset() {
+        jQuery("#txtStandards").prop('selectedIndex', 0);
+        jQuery("#txtStandards").trigger('change');
+        jQuery("#txtExams").prop('selectedIndex', 0);
+        jQuery("#txtExams").trigger('change');
+        // jQuery("#txtMonths").prop('selectedIndex', 0);
+        // jQuery("#txtMonths").trigger('change');
+        Search();
+    }
+
+    jQuery("#txtExams").on("change", function () {
+        Search();
+    });
+
+    jQuery("#txtStandards").on("change", function () {
+        Search();
+    });
+
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>

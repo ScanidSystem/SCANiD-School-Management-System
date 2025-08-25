@@ -1,0 +1,68 @@
+﻿@model FeesStandardViewModel
+
+@{
+    ViewData["Title"] = "Edit Standard Fees";
+}
+
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Standard Fees</h3>
+    <ul>
+        <li>
+            <a href="/standardfees/all">All Standard Fees</a>
+        </li>
+        <li>Edit Standard Fees</li>
+    </ul>
+</div>
+
+
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Edit Standard Fees Record</h3>
+            </div>
+
+        </div>
+
+        @using (Html.BeginForm("Edit", "StandardFees", FormMethod.Post, new { }))
+        {
+             @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.isactive)
+            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.accountname, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.accountname, new SelectList(Model.feesaccounts, "Value", "Name"),"Select Account" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.accountname,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.standards, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    @Html.ActionLink("Cancel","all","standardfees",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+
+<script>
+    $(document).ready(function () {
+        $("#editform").dirtyFields();
+    });
+</script>

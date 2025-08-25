@@ -1,0 +1,90 @@
+﻿@model ExcelImportModel
+
+@{
+    ViewData["Title"] = "Import Reexam Marksheet Data";
+}
+
+<!-- Breadcubs Area Start Here -->
+<div class="breadcrumbs-area">
+    <h3>Import Reexam Marksheet Data</h3>
+    <ul>
+        <li>
+            <a href="/home/dashboard">Home</a>
+        </li>
+        <li>Import Reexam Marksheet Data</li>
+    </ul>
+</div>
+
+<div class="card height-auto">
+    <div class="card-body" style="padding:15px 15px 0px 15px !important">
+        <div class="heading-layout1">
+            <div class="item-title">
+                <h3>Import Reexam Marksheet Data</h3>
+            </div>
+        </div>
+        @using (@Html.BeginForm("import", "reexammarksheet", FormMethod.Post, new { id = "ImportForm", @enctype = "multipart/form-data" }))
+        {
+            <div class="row">
+                <div class="col-md-12" style="padding:0px;">
+                    @if (ViewBag.Message != null && ViewBag.Message.Count > 0)
+                    {
+                        <div id="lblSuccessMessage" style="background-color:orangered;color:white;">
+                            <label style="margin-left:30px;text-transform:uppercase;padding:2px 0px;">Excel file is not havig valid format or data, please clear below errors which are found in validation process and upload file again.</label>
+                            <ul style="margin-left:30px;">
+                                @foreach (var message in ViewBag.Message)
+                                {
+                                    <li>@message</li>
+                                }
+                            </ul>
+                            <br />
+                        </div>
+                    }
+                    <br />
+                </div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+                <div class="col-md-12" style="font-family:PetitaBold">
+                    <label>Download the Marksheet Excel Template from Marksheet Export Screen, complete and upload.</label>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 30px; font-family: PetitaBold">
+                <div class="col-md-2 col-2">
+                    <label>Excel File :</label>
+                </div>
+                <div class="col-md-10 col-10">
+                    @Html.TextBoxFor(model => model.Attachment, new { @class = "custom-file-upload", type = "file", id = "Attachment", name = "files", accept = ".xlsx, .xls, .csv" })
+                    <br />@Html.ValidationMessageFor(model => model.Attachment, "", new { @class = "required" })
+                </div>
+            </div>
+            <div class="row" style="margin-top:30px;">
+                <div class="col-md-6">
+                    <input type="submit" value="Submit File" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="" />
+                </div>
+                <div class="col-md-6">
+                    
+                </div>
+            </div>
+            <div class="row" style="margin-top: 30px;font-family: PetitaBold">
+                <div class="col-md-12" style="background-color:red;">
+                    <label style="color:white !important;padding:4px 2px;">Note 1 : Please make sure you use the excel template download from Marksheet Export Screen, dont change any column names or excel sheet name.</label>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function showloader() { 
+        jQuery("#loaderModelContent").html("Please wait importing data, don't close this window.")
+        jQuery("#loader-modal").modal('show');
+    }
+
+    $("#ImportForm").on("submit", function (e) {
+        if ($("#ImportForm").valid())
+        {
+            showloader();
+        }
+    });
+
+
+</script>

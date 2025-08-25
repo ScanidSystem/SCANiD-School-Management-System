@@ -1,0 +1,530 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="DataSetXsds\CancellationReceiptds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CancellationReceiptds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Certificates\Bonafideds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Bonafideds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Certificates\Leavingds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Leavingds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\CollegeDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CollegeDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\ConcessionStudentds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ConcessionStudentds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Exams\FinalExamdataset.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FinalExamdataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Exams\Std9dataset.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std9dataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Exams\StudentDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StudentDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeeBalanceds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeeBalanceds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeeCollect.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeeCollect.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Feecollection2ds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Feecollection2ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesBookedds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesBookedds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesBookeddsclg.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesBookeddsclg.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesRegisterds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesRegisterds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeesSummaryDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeesSummaryDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FeeSummaryDs2.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FeeSummaryDs2.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\FreeshipStudds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FreeshipStudds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\LedgerDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>LedgerDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\CollegeSubjDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CollegeSubjDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\EGradeds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>EGradeds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\EvaluationDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>EvaluationDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\OverallSummeryData.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>OverallSummeryData.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std1_2Teacherds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std1_2Teacherds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std1_2TeacherFinalds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std1_2TeacherFinalds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std3_4Teacherds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std3_4Teacherds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std3_4TeacherFinal.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std3_4TeacherFinal.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std5Teacherds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std5Teacherds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std5TeacherFinal.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std5TeacherFinal.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std6_7TeacherFinal.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std6_7TeacherFinal.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std8Teacherds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std8Teacherds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std8TeacherFinal.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std8TeacherFinal.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std9AvgDsnew.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std9AvgDsnew.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std9ConsolidateddsNew.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std9ConsolidateddsNew.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\StdXICommds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StdXICommds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\StdXICommMarklistds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StdXICommMarklistds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\StdXIScids.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StdXIScids.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\StdXISciMarklistds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StdXISciMarklistds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Std_Grade_ds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Std_Grade_ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Marksheet_Reports\Subject_Sheet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Subject_Sheet.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Notifications\inoutmonthlyds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>inoutmonthlyds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Notifications\monthlysmspunchds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>monthlysmspunchds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Notifications\Punchsmsds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Punchsmsds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Notifications\smsdata.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>smsdata.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Outstandingfeesds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Outstandingfeesds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\PrimaryDataset.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PrimaryDataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Receiptcancelds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Receiptcancelds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\ReceiptDS.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ReceiptDS.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\absent.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>absent.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\consolidatedstaff.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>consolidatedstaff.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\consolidatedstudds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>consolidatedstudds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\edureport.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>edureport.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\Inoutds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Inoutds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\Monthlyinoutds.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Monthlyinoutds.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\MonthlyRegister.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MonthlyRegister.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\StudentDayBook.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StudentDayBook.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\StudentInOut.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StudentInOut.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DataSetXsds\Students\WeeklyDs.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>WeeklyDs.xsd</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="DataSetXsds\CancellationReceiptds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>CancellationReceiptds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Certificates\Bonafideds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Bonafideds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Certificates\Leavingds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Leavingds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\CollegeDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>CollegeDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\ConcessionStudentds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ConcessionStudentds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Exams\FinalExamdataset.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FinalExamdataset.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Exams\Std9dataset.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std9dataset.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Exams\StudentDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StudentDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeeBalanceds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeeBalanceds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeeCollect.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeeCollect.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Feecollection2ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Feecollection2ds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesBookedds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesBookedds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesBookeddsclg.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesBookeddsclg.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesRegisterds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesRegisterds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeesSummaryDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeesSummaryDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FeeSummaryDs2.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FeeSummaryDs2.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\FreeshipStudds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FreeshipStudds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\LedgerDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>LedgerDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\CollegeSubjDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>CollegeSubjDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\EGradeds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>EGradeds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\EvaluationDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>EvaluationDs.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\OverallSummeryData.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>OverallSummeryData.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std1_2Teacherds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std1_2Teacherds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std1_2TeacherFinalds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std1_2TeacherFinalds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std3_4Teacherds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std3_4Teacherds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std3_4TeacherFinal.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std3_4TeacherFinal.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std5Teacherds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std5Teacherds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std5TeacherFinal.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std5TeacherFinal.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std6_7TeacherFinal.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std6_7TeacherFinal.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std8Teacherds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std8Teacherds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std8TeacherFinal.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std8TeacherFinal.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std9AvgDsnew.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std9AvgDsnew.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std9ConsolidateddsNew.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std9ConsolidateddsNew.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\StdXICommds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StdXICommds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\StdXICommMarklistds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StdXICommMarklistds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\StdXIScids.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StdXIScids.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\StdXISciMarklistds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StdXISciMarklistds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Std_Grade_ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Std_Grade_ds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Marksheet_Reports\Subject_Sheet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Subject_Sheet.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Notifications\inoutmonthlyds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>inoutmonthlyds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Notifications\monthlysmspunchds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>monthlysmspunchds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Notifications\Punchsmsds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Punchsmsds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Notifications\smsdata.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>smsdata.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Outstandingfeesds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Outstandingfeesds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\PrimaryDataset.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>PrimaryDataset.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Receiptcancelds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Receiptcancelds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\ReceiptDS.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ReceiptDS.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\absent.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>absent.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\consolidatedstaff.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>consolidatedstaff.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\consolidatedstudds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>consolidatedstudds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\edureport.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>edureport.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\Inoutds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Inoutds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\Monthlyinoutds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Monthlyinoutds.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\MonthlyRegister.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>MonthlyRegister.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\StudentDayBook.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StudentDayBook.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\StudentInOut.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StudentInOut.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DataSetXsds\Students\WeeklyDs.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>WeeklyDs.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>

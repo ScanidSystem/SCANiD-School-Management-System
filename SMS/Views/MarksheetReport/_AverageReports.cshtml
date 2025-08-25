@@ -1,0 +1,22 @@
+﻿<div class="row">
+    <div class="col-xl-6 col-lg-6 col-6 form-group">
+        <label>Standard</label>
+        <br />
+        @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{ id="txtStandards", @class="select2" })
+    </div>
+    <div class="col-xl-6 col-lg-6 col-6 form-group">
+        <label>Division</label>
+        <br />
+        @Html.DropDownList("txtDivisions",new SelectList(ViewBag.Divisions, "Value", "Name"),"-- SELECT DIVISION --",new{ id="txtDivisions", @class="select2" })
+    </div>
+</div>
+
+<script>
+
+</script>
+
+<style>
+    .select2 {
+        width: 100% !important;
+    }
+</style>
