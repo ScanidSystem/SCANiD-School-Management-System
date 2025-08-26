@@ -1,32 +1,13 @@
 ﻿@model DivisionViewModel
 
 @{
-    ViewData["Title"] = "New Division";
+    ViewBag.Title = "New Division";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Divisions</h3>
-    <ul>
-        <li>
-            <a href="/divisions/all">All Divisions</a>
-        </li>
-        <li>New Division</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Division Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "Divisions", FormMethod.Post, new { }))
         {
             <div class="row">

@@ -1,36 +1,13 @@
 ﻿@model SubCasteViewModel
 
 @{
-    ViewData["Title"] = "New Sub Caste";
+    ViewBag.Title = "New Sub Caste";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-       Sub Castes
-    </h3>
-    <ul>
-        <li>
-            <a href="/subcastes/all">All Sub Castes</a>
-        </li>
-        <li>
-            New Sub Caste
-        </li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Sub Caste Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "SubCastes", FormMethod.Post, new { }))
         {
             <div class="row">

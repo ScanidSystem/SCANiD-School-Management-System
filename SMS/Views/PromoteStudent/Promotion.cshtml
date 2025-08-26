@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "Student Promotion";
+   ViewBag.Title = "Student Promotion";
 }
 
  <!-- GR Confirmation Modal -->
@@ -116,18 +116,6 @@
         </div>
   </div>
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Student Promotion</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>Student Promotion</li>
-    </ul>
-</div>
-
-<!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
@@ -174,12 +162,12 @@
                         All controls are locked with current search filters. To startover or change search filter reset the search.
                     </div>
                 </div>
-                <div class="col-2-xxxl col-xl-4 col-lg-6 col-12 form-group">
-                    <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SHOW DATA</button>
-                </div>
-                <div class="col-1-xxxl col-xl-2 col-lg-6 col-12 form-group">
-                    <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
-                </div>
+                    <div class="col-2-xxxl col-xl-2 col-lg-2 col-2 form-group float-right">
+                        <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SHOW DATA</button>
+                    </div>
+                    <div class="col-1-xxxl col-xl-2 col-lg-2 col-2 form-group float-right">
+                        <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+                    </div>
              </div>
              <div class="heading-layout1" style="margin-top:10px;">
                     <div class="item-title">
@@ -198,10 +186,10 @@
                        </label>
 
                     </div>
-                    <div class="col-3-xxxl col-xl-6 col-lg-12 col-12 form-group">
+                    <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
                          <button disabled="disabled" id="btnGenerateGR" type="button" class="fw-btn-fill" onclick="GenerateGRS()">Genarate New GR NO</button>
                     </div>
-                    <div class="col-3-xxxl col-xl-6 col-lg-12 col-12 form-group">
+                    <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
                          <button id="btnPromotion" type="button" class="fw-btn-fill gradient-pastel-green" onclick="SavePromotion()">Save Promotion</button>
                     </div>
              </div>

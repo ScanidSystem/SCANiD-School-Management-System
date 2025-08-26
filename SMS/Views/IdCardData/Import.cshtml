@@ -1,27 +1,13 @@
 ﻿@model ExcelImportModel
 
 @{
-    ViewData["Title"] = "Import Id Card Data";
+    ViewBag.Title = "Import Id Card Data";
+    ViewBag.url = "Import";
 }
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>ID Card Data Import</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>ID Card Data Import</li>
-    </ul>
-</div>
 
 <div class="card height-auto">
     <div class="card-body" style="padding:15px 15px 0px 15px !important">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Import Id Card Data</h3>
-            </div>
-        </div>
+       
         @using (@Html.BeginForm("Import", "IdCardData", FormMethod.Post, new {id="ImportForm", @enctype = "multipart/form-data" }))
         {
             <div class="row">
@@ -45,7 +31,7 @@
             <div class="row" style="margin-top:10px;">
                 <div class="col-md-12" style="font-family:PT sans">
                     <label>Download the Id Card Data Excel Template, complete and upload.</label> 
-                    <a href="/templates/IdCardData_Excel_Template.xlsx" class="btn ALZSecondaryButton" style="margin-left:10px;">DownloadFile</a>
+                    <a href="/templates/IdCardData_Excel_Template.xlsx" class="btn ALZSecondaryButton btn-outline-primary" style="margin-left:10px; font-size:medium;">Download File</a>
                 </div>
             </div>
             <div class="row" style="margin-top: 30px; font-family: PT sans">
@@ -59,11 +45,9 @@
             </div>
             <div class="row" style="margin-top:30px;">
                   <div class="col-md-6">
-                    <input type="submit" value="Submit File" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="" />
+                    <input type="submit" value="Submit File" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark font1" />
                 </div>
-                <div class="col-md-6">
-                    
-                </div>
+               
             </div>
             <div class="row" style="margin-top: 30px;font-family: PT sans">
                 <div class="col-md-12" style="background-color:red;">

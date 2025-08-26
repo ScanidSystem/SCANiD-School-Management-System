@@ -1,32 +1,11 @@
 ﻿@model StudentViewModel
 
 @{
-    ViewData["Title"] = "New Student";
+    ViewBag.Title = "New Student";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Students</h3>
-    <ul>
-        <li>
-            <a href="/students/all">All Students</a>
-        </li>
-        <li>New Student</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Student Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "Students", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             <div class="row">

@@ -100,7 +100,6 @@ namespace SMS.Controllers
             }
         }
 
-
         public IActionResult Create()
         {
             return View(new PromotedStandardViewModel { standards = getStadnadards() });

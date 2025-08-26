@@ -1,32 +1,13 @@
 ﻿@model PTAMasterViewModel
 
 @{
-    ViewData["Title"] = "Edit PTA Member";
+    ViewBag.Title = "Edit PTA Member";
+    ViewBag.url = "ALL";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>PTA Members</h3>
-    <ul>
-        <li>
-            <a href="/pta/all">All Standards</a>
-        </li>
-        <li>Edit PTA Member</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit PTA Member</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "PTA", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor( m=> m.grno, new { id ="hiddenGR"})

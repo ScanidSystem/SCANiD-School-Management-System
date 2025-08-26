@@ -1,36 +1,15 @@
 ﻿@model IdCardImageSettingsViewModel
 
 @{
-    ViewData["Title"] = "Id Card Images Settings";
+    ViewBag.Title = "Id Card Images Settings";
+   
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Id Card Images Settings
-    </h3>
-    <ul>
-        <li>
-            Id Card Images Settings
-        </li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Id Card Images Settings</h3>
-            </div>
-
-        </div>
-
+      
         @using (Html.BeginForm("ImageSettings", "IdCardData", FormMethod.Post, new { }))
         {
-
             @Html.HiddenFor(m => m.id)
             @Html.HiddenFor(m => m.createdon)
             @Html.HiddenFor(m => m.createdby)

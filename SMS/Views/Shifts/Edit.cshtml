@@ -1,32 +1,14 @@
 ﻿@model ShiftViewModel
 
 @{
-    ViewData["Title"] = "Edit Shift";
+    ViewBag.Title = "Edit Shift";
+    ViewBag.url = "ALL";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Shifts</h3>
-    <ul>
-        <li>
-            <a href="/shifts/all">All Shift</a>
-        </li>
-        <li>Edit Shift</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Shift Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "Shifts", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

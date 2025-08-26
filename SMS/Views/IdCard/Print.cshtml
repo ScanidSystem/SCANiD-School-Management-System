@@ -1,31 +1,16 @@
 ﻿@model StudentSearchModel
 
 @{
-    ViewData["Title"] = "Students ID Cards";
+    ViewBag.Title = "Students ID Cards";
 }
 
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>ID Cards</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>ID Cards</li>
-    </ul>
-</div>
 
 
 <!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>All Students Data</h3>
-            </div>
-        </div>
         @using (Html.BeginForm("printcards", "idcard", FormMethod.Post, new { id = "printform", @class = "mg-b-20", style = "margin-top:20px;", enctype = "multipart/form-data" }))
         {
             @Html.HiddenFor(m => m.StudentIds,new{ @id ="hiddenStudentIds"})

@@ -1,33 +1,11 @@
 ﻿@model ImportAttendanceViewModel
 @{
-    ViewData["Title"] = "Attendance - Import Data";
+   ViewBag.Title = "Attendance - Import Data";
 }
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Attendance - Import Data
-    </h3>
-    <ul>
-        <li>
-            Attendance - Import Data
-        </li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>
-                    Attendance - Import Data
-                </h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Import", "Attendance", FormMethod.Post, new { @enctype = "multipart/form-data" }))
         {
             <div class="row">

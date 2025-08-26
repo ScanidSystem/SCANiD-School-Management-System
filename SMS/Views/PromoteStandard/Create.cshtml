@@ -1,32 +1,13 @@
 ﻿@model PromotedStandardViewModel
 
 @{
-    ViewData["Title"] = "New Standard Promotion";
+    ViewBag.Title= "New Standard Promotion";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Promoted Standards</h3>
-    <ul>
-        <li>
-            <a href="/promotestandard/all">All Promoted Standards</a>
-        </li>
-        <li>New Standard Promotion</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Standard Promotion Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "promotestandard", FormMethod.Post, new { }))
         {
             <div class="row">

@@ -1,36 +1,13 @@
 ﻿@model DesignationViewModel
 
 @{
-    ViewData["Title"] = "New Designation";
+    ViewBag.Title = "New Designation";
+    ViewBag.url = "ALL";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Castes
-    </h3>
-    <ul>
-        <li>
-            <a href="/designations/all">All Designations</a>
-        </li>
-        <li>
-            New Designation
-        </li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Designation Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "Designations", FormMethod.Post, new { }))
         {
             <div class="row">

@@ -1,30 +1,15 @@
 ﻿@model PTAMasterViewModel
 
 @{
-    ViewData["Title"] = "New PTA Member";
+    ViewBag.Title = "New PTA Member";
+    ViewBag.url = "ALL";
 }
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Standards</h3>
-    <ul>
-        <li>
-            <a href="/pta/all">All PTA Members</a>
-        </li>
-        <li>New PTA Member</li>
-    </ul>
-</div>
+
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create PTA Member Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "pta", FormMethod.Post, new { }))
         {
             @Html.HiddenFor( m=> m.grno, new { id ="hiddenGR"})

@@ -1,32 +1,13 @@
 ﻿@model CasteViewModel
 
 @{
-    ViewData["Title"] = "Edit Caste";
+    ViewBag.Title = "Edit Caste";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Castes</h3>
-    <ul>
-        <li>
-            <a href="/castes/all">All Castes</a>
-        </li>
-        <li>Edit Caste</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Caste Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "Castes", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

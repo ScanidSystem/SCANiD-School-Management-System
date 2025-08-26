@@ -1,36 +1,13 @@
 ﻿@model StateViewModel
 
 @{
-    ViewData["Title"] = "New State";
+    ViewBag.Title = "New State";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        States
-    </h3>
-    <ul>
-        <li>
-            <a href="/states/all">All State</a>
-        </li>
-        <li>
-            New State
-        </li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create State Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "States", FormMethod.Post, new { }))
         {
             <div class="row">

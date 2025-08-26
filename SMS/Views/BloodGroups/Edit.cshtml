@@ -1,32 +1,12 @@
 ﻿@model BloodGroupViewModel
 
 @{
-    ViewData["Title"] = "Edit Blood Group";
+    ViewBag.Title = "Edit Blood Group";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Blood Groups</h3>
-    <ul>
-        <li>
-            <a href="/bloodgroups/all">All Blood Groups</a>
-        </li>
-        <li>Edit Blood Group</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Blood Group Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "BloodGroups", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

@@ -1,32 +1,11 @@
 ﻿@model ReligionViewModel
 
 @{
-    ViewData["Title"] = "New Religion";
+    ViewBag.Title = "New Religion";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Religions</h3>
-    <ul>
-        <li>
-            <a href="/religions/all">All Religions</a>
-        </li>
-        <li>New Religion</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Religion Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "Religions", FormMethod.Post, new { }))
         {
             <div class="row">

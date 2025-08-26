@@ -20,7 +20,6 @@ namespace SMS.Controllers
             _configuration = configuration;
             _mapper = mapper;
         }
-
         public IActionResult All()
         {
             var _context = GetContext();

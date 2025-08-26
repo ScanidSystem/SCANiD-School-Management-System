@@ -1,32 +1,15 @@
 ﻿@model StateViewModel
 
 @{
-    ViewData["Title"] = "State Edit";
+    ViewBag.Title = "State Edit";
+    ViewBag.url = "All";
 }
 
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>States</h3>
-    <ul>
-        <li>
-            <a href="/states/all">All States</a>
-        </li>
-        <li>Edit State</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit State Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "States", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

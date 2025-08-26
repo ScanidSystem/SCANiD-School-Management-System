@@ -1,32 +1,13 @@
 ﻿@model BusNumberViewModel
 
 @{
-    ViewData["Title"] = "Edit Bus Number";
+    ViewBag.Title = "Edit Bus Number";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Bus Group</h3>
-    <ul>
-        <li>
-            <a href="/busnumber/all">All Bus Numbers</a>
-        </li>
-        <li>Edit Bus Number</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Bus Number Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("edit", "busnumber", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

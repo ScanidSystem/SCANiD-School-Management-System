@@ -1,32 +1,14 @@
 ﻿@model StandardViewModel
 
 @{
-    ViewData["Title"] = "Edit Standard";
+    ViewBag.Title = "Edit Standard";
+    ViewBag.url = "ALL";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Standards</h3>
-    <ul>
-        <li>
-            <a href="/standards/all">All Standards</a>
-        </li>
-        <li>Edit Standard</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Standard Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "Standards", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

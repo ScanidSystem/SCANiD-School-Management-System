@@ -1,32 +1,14 @@
 ﻿@model StandardDivisionMappingViewModel
 
 @{
-    ViewData["Title"] = "Edit Division Mapping";
+    
+    ViewBag.Title= "Edit Division Mapping";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Division Mapping</h3>
-    <ul>
-        <li>
-            <a href="/divisionmapping/all">All Division Mappings</a>
-        </li>
-        <li>Edit Division Mapping</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Division Mapping Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "divisionmapping", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

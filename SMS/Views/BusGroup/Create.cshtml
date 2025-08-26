@@ -1,32 +1,14 @@
 ﻿@model BusGroupViewModel
 
 @{
-    ViewData["Title"] = "New Bus Group";
+    ViewBag.Title = "New Bus Group";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Bus Group</h3>
-    <ul>
-        <li>
-            <a href="/busgroup/all">All Bus Groups</a>
-        </li>
-        <li>New Bus Group</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Bus Group Record</h3>
-            </div>
-
-        </div>
-
+      
         @using (Html.BeginForm("create", "busgroup", FormMethod.Post, new { }))
         {
             <div class="row">

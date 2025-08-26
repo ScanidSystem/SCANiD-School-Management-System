@@ -121,7 +121,7 @@ namespace SMS.Controllers
         [Route("busnumber/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            var _context =   GetContext();
             var model = _mapper.Map<BusNumberViewModel>(_context.BusNumbers.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }

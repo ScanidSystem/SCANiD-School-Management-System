@@ -1,32 +1,13 @@
 ﻿@model IdCardSettingViewModel
 
 @{
-    ViewData["Title"] = "New Id Card Setting";
+    ViewBag.Title = "New Id Card Setting";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Id Card Setting</h3>
-    <ul>
-        <li>
-            <a href="/idcardsettings/all">All Id Card Settings</a>
-        </li>
-        <li>New Id Card Setting</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Id Card Setting Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "idcardsettings", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             @Html.HiddenFor(m => m.backgroundimage,new { id ="hiddenPhotopath"})

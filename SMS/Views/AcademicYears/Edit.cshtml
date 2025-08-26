@@ -1,32 +1,16 @@
 ﻿@model AcademicYearViewModel
 
 @{
-    ViewData["Title"] = "Edit Academic Year";
+    ViewBag.Title = "Edit Academic Year";
+    ViewBag.url = "All";
+    
 }
 
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Academic Years</h3>
-    <ul>
-        <li>
-            <a href="/academicyears/all">All Academic Years</a>
-        </li>
-        <li>Edit Academic Year</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Academic Year Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "AcademicYears", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

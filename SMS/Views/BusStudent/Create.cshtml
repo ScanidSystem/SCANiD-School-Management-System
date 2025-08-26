@@ -1,29 +1,13 @@
 ﻿@model BusStudentViewModel
 
 @{
-    ViewData["Title"] = "New Bus Student";
+    ViewBag.Title = "New Bus Student";
+    ViewBag.url = "All";
 }
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Bus Students</h3>
-    <ul>
-        <li>
-            <a href="/busstudent/all">All Bus Student</a>
-        </li>
-        <li>New Bus Student</li>
-    </ul>
-</div>
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Bus Student</h3>
-            </div>
-
-        </div>
 
         @using (Html.BeginForm("Create", "busstudent", FormMethod.Post, new { }))
         {

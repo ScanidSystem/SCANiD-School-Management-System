@@ -107,12 +107,15 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
-                _context.BusGroups.Add(_mapper.Map<BusGroupModel>(model));
+                BusGroupModel bus = new BusGroupModel();
+                bus.description = model.description;
+                bus.busgroupname = model.busgroupname;
+                bus.isactive = true;
+                bus.createdon = DateTime.Now;
+                bus.createdby= GetUsername();
+                bus.lastupdatedon = DateTime.Now;
+                bus.lastupdatedby= GetUsername();
+                _context.BusGroups.Add(bus);
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Bus Group created successfully";
                 return RedirectToAction("all");

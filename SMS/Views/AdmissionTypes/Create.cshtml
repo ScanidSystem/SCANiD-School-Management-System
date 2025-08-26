@@ -1,36 +1,15 @@
 ﻿@model AdmissionTypeViewModel
 
 @{
-    ViewData["Title"] = "New Admission Type";
+    ViewBag.Title = "New Admission Type";
+    ViewBag.url = "All";
 }
 
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Admission Types
-    </h3>
-    <ul>
-        <li>
-            <a href="/admissiontypes/all">All Admission Types</a>
-        </li>
-        <li>
-            New Admission Type
-        </li>
-    </ul>
-</div>
 
-
-<!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Admission Type Record</h3>
-            </div>
-
-        </div>
-
+        
         @using (Html.BeginForm("Create", "admissiontypes", FormMethod.Post, new { }))
         {
             <div class="row">

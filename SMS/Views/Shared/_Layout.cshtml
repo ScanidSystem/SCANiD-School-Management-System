@@ -7,8 +7,8 @@
     @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/SMS.styles.css" asp-append-version="true" />*@
-
-    <link rel="stylesheet" href="~/css/site.css" />
+   
+    <link rel="stylesheet" href="/css/site.css" />
     <link rel="shortcut icon" type="/image/x-icon" href="/img/favicon.png">
     <!-- Normalize CSS -->
     <link rel="stylesheet" href="/css/normalize.css">
@@ -276,7 +276,7 @@
             <button class="navbar-toggler pulse-animation" type="button" data-toggle="collapse" data-target="#mobile-navbar" aria-expanded="false">
                 <i class="far fa-arrow-alt-circle-down"></i>
             </button>
-            <button type="button" class="navbar-toggler sidebar-toggle-mobile">
+            <button type="button" class="navbar-toggler sidebar-toggle-mobile"  >
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -1044,6 +1044,20 @@
         </div>
         <!-- Sidebar Area End Here -->
         <div class="dashboard-content-one">
+            <div class="breadcrumbs-area">
+                <h3>@ViewBag.Title</h3>
+                <ul>
+                        @if (!string.IsNullOrEmpty(ViewBag.url) == true)
+                        {
+                            <li>
+                                @* <a href="/home/dashboard">Home</a> *@
+                            <a href="@Url.Action("All")" class="font1">@ViewBag.url</a>
+                            </li>
+                        }
+                   
+                    <li>@ViewBag.Title</li>
+                </ul>
+            </div>
             @RenderBody()
         </div>
     </div>
@@ -1056,6 +1070,7 @@
     </footer>
     <!-- Footer Area End Here -->
     <!-- Plugins js -->
+
     <script src="/js/plugins.js"></script>
     <!-- Popper js -->
     <script src="/js/popper.min.js"></script>
@@ -1115,6 +1130,16 @@
     }
 
     <script>
+           jQuery(document).ready(function() {
+            jQuery('.navbar-toggler').on('click', function () {
+                debugger;
+                alert("Hello");
+
+                const target = $($(this).data('target'));
+                target.collapse('toggle'); // Toggles the collapse
+            });
+        });
+
 
         jQuery(document).ready(function () {
             setappheaders();
@@ -1133,6 +1158,7 @@
             }
         });
 
+       
         function resetactivemenu() {
             jQuery("#lidashbboard").removeClass("active");
             jQuery("#limaster").removeClass("active");
@@ -1246,6 +1272,8 @@
             console.log(currentmenu);
             jQuery("#" + currentmenu).addClass('');
         }
+                
+
 
         function setappheaders() {
             jQuery.post("/school/GetAppHeaders", {}, function (result) {
@@ -1358,6 +1386,14 @@
 
         .dataTables_wrapper .table thead tr th {
             padding: 2px !important;
+        }
+        .font1 {
+            background-color: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
         }
     </style>
 </body>

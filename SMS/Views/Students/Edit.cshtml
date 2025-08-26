@@ -1,32 +1,14 @@
 ﻿@model StudentViewModel
 
 @{
-    ViewData["Title"] = "Edi Student";
+    ViewBag.Title = "Edit Student";
+    ViewBag.url = "All";
 }
-
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Students</h3>
-    <ul>
-        <li>
-            <a href="/students/all">All Students</a>
-        </li>
-        <li>Edit Student</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Update Student Record</h3>
-            </div>
-        </div>
-
         @using (Html.BeginForm("Edit", "Students", FormMethod.Post, new { id = "editform", enctype = "multipart/form-data" }))
         {
             @Html.HiddenFor(m => m.Id)

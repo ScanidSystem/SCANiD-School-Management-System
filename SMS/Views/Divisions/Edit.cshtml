@@ -1,32 +1,12 @@
 ﻿@model DivisionViewModel
 
 @{
-    ViewData["Title"] = "Edit Division";
+    ViewBag.Title = "Edit Division";
+    ViewBag.url = "ALL";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Divisions</h3>
-    <ul>
-        <li>
-            <a href="/divisions/all">All Standards</a>
-        </li>
-        <li>Edit Division</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Division Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "Divisions", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)
@@ -59,7 +39,6 @@
     </div>
 </div>
 <!-- Admit Form Area End Here -->
-
 
 <script>
     $(document).ready(function () {
