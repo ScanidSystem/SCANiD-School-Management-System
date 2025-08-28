@@ -1,34 +1,11 @@
 ﻿@model StudentGroupAbsentViewModel
 @{
-    ViewData["Title"] = "Absentism Notification";
+    ViewBag.Title = "Absentism Notification";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Absentism Notification
-    </h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>
-            Absentism Notification
-        </li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Absentism Notification</h3>
-            </div>
-        </div>
-
         @using (Html.BeginForm("studentabsentism", "notification", FormMethod.Post, new { id = "AbsentNotificationForm" }))
         {
             <div class="row">

@@ -1,32 +1,14 @@
 ﻿@model StaffMasterViewModel
 
 @{
-    ViewData["Title"] = "New Staff";
+    ViewBag.Title = "New Staff";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Staffs</h3>
-    <ul>
-        <li>
-            <a href="/staff/all">All Staffs</a>
-        </li>
-        <li>New Staff</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Staff Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "Staff", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             <div class="row">

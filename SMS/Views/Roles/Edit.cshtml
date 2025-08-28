@@ -1,32 +1,14 @@
 ﻿@model RoleViewModel
 
 @{
-    ViewData["Title"] = "Edit Role";
+   ViewBag.Title = "Edit Role";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Roles</h3>
-    <ul>
-        <li>
-            <a href="/roles/all">All Roles</a>
-        </li>
-        <li>Edit Role</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Role Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "Roles", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

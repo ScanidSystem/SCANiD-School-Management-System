@@ -1,34 +1,15 @@
 ﻿@model LeavingCertificateBulkDataModel
 
 @{
-    ViewData["Title"] = "Leaving Certificate Bulk Data Update";
+    ViewBag.Title = "Leaving Certificate Bulk Data Update";
+    ViewBag.url = "All";
 }
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Leaving Certificate Bulk Data Update
-    </h3>
-    <ul>
-        <li>
-            <a href="/leavingcertificate/all">Leaving Certificates</a>
-        </li>
-        <li>
-            Leaving Certificate Bulk Data Update
-        </li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Leaving Certificate Bulk Data Update</h3>
-            </div>
-
-        </div>
         @using (Html.BeginForm("bulkdata", "leavingcertificate", FormMethod.Post, new { }))
         {
 

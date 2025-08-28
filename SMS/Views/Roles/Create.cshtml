@@ -1,32 +1,13 @@
 ﻿@model RoleViewModel
 
 @{
-    ViewData["Title"] = "New Role";
+    ViewBag.Title= "New Role";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Role</h3>
-    <ul>
-        <li>
-            <a href="/roles/all">All Roles</a>
-        </li>
-        <li>New Role</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Role Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "Roles", FormMethod.Post, new { }))
         {
             <div class="row">

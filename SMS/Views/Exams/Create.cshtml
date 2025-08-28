@@ -1,29 +1,12 @@
 ﻿@model ExamViewModel
 
 @{
-    ViewData["Title"] = "New Exam";
+    ViewBag.Title = "New Exam";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Exams</h3>
-    <ul>
-        <li>
-            <a href="/exams/all">All Exams</a>
-        </li>
-        <li>New Exam</li>
-    </ul>
-</div>
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Exam Record</h3>
-            </div>
-
-        </div>
         @using (Html.BeginForm("Create", "Exams", FormMethod.Post, new { }))
         {
             <div class="row">

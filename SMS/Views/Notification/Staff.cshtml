@@ -1,34 +1,11 @@
 ﻿@model StaffNotificationViewModel
 @{
-    ViewData["Title"] = "Staff Notification";
+    ViewBag.Title = "Staff Notification";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Staff Notification
-    </h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>
-            Staff Notification
-        </li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Staff Notification</h3>
-            </div>
-        </div>
-
         @using (Html.BeginForm("staff", "notification", FormMethod.Post, new { id = "StaffNotificationForm" }))
         {
             <div class="row">

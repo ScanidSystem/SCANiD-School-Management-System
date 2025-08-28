@@ -1,32 +1,13 @@
 ﻿@{
-    ViewData["Title"] = "Fourth Child Masters All";
+    ViewBag.Title = "Fourth Child Masters All";
+    ViewBag.url = "All";
 }
 
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Fourth Child Masters</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>All Fourth Child Masters</li>
-    </ul>
-</div>
-
-<!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>All Fourth Child Masters Data</h3>
-            </div>
-            <div class="dropdown">
-                <div>
-                    <a href="/fourthchild/create" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
-                </div>
-            </div>
+        <div class="float-right">
+            <a href="@Url.Action("create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
         </div>
         <form class="mg-b-20">
             <div class="row gutters-8">

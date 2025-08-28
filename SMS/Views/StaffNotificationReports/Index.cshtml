@@ -2,7 +2,8 @@
 @model NotificationReportModel
 
 @{
-    ViewData["Title"] = "Staff Notification Reports";
+    ViewBag.Title = "Staff Notification Reports";
+    ViewBag.index = "Index";
 }
 
 <link href="~/css/pdfviewer.jquery.css" rel="stylesheet" />
@@ -10,26 +11,11 @@
 <script src="~/js/pdf.min.js"></script>
 <script src="~/js/pdfviewer.jquery.js"></script>
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Staff Notification Reports</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>Staff Notification Reports</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Staff Notification Reports</h3>
-            </div>
-        </div>
         <div class="row">
             <div class="col-xl-4 col-lg-12 col-4 form-group" id="divMonth" style="display:none;">
                 <label>Month</label>

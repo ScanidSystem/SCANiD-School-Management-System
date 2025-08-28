@@ -1,32 +1,12 @@
 ﻿@model MessageTemplateViewModel
 
 @{
-    ViewData["Title"] = "Edit Message Template";
+   ViewBag.Title = "Edit Message Template";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Message Templates</h3>
-    <ul>
-        <li>
-            <a href="/messagetemplates/all">Message Templates</a>
-        </li>
-        <li>Edit Message Template</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Message Template</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("edit", "messagetemplates", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

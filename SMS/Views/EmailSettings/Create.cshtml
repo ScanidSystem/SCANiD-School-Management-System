@@ -1,35 +1,14 @@
 ﻿@model EmailSettingsViewModel
 
 @{
-    ViewData["Title"] = "New Email Setting";
+   ViewBag.Title = "New Email Setting";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Email Settings
-    </h3>
-    <ul>
-        <li>
-            <a href="/emailsettings/all">Email Settings</a>
-        </li>
-        <li>
-            New Email Setting
-        </li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Email Setting Record</h3>
-            </div>
-        </div>
-
         @using (Html.BeginForm("Create", "emailsettings", FormMethod.Post, new { }))
         {
             <div class="row">

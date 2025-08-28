@@ -1,32 +1,14 @@
 ﻿@model ReportSettingsViewModel
 
 @{
-    ViewData["Title"] = "Edit Report Setting";
+    ViewBag.Title = "Edit Report Setting";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Report Settings</h3>
-    <ul>
-        <li>
-            <a href="/reportsettings/all">All Report Settings</a>
-        </li>
-        <li>Edit Report Setting</li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Report Setting Record</h3>
-            </div>
-
-        </div>
-
+      
         @using (Html.BeginForm("edit", "reportsettings", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

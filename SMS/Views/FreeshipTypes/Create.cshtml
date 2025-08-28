@@ -1,36 +1,13 @@
 ﻿@model FreeshipTypeViewModel
 
 @{
-    ViewData["Title"] = "New Freeship Type";
+    ViewBag.Title = "New Freeship Type";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Freeship Types
-    </h3>
-    <ul>
-        <li>
-            <a href="/freeshiptypes/all">All Freeship Types</a>
-        </li>
-        <li>
-            Freeship Types
-        </li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Freeship Type Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "FreeshipTypes", FormMethod.Post, new { }))
         {
             <div class="row">

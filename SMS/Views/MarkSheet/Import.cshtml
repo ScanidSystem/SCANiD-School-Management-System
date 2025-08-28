@@ -1,27 +1,12 @@
 ﻿@model ExcelImportModel
 
 @{
-    ViewData["Title"] = "Import Marksheet Data";
+    ViewBag.Title= "Import Marksheet Data";
+    ViewBag.url = "All";
 }
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Import Marksheet Data</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>Import Marksheet Data</li>
-    </ul>
-</div>
 
 <div class="card height-auto">
     <div class="card-body" style="padding:15px 15px 0px 15px !important">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Import Marksheet Data</h3>
-            </div>
-        </div>
         @using (@Html.BeginForm("import", "marksheet", FormMethod.Post, new {id="ImportForm", @enctype = "multipart/form-data" }))
         {
             <div class="row">

@@ -1,31 +1,15 @@
 ﻿@{
-    ViewData["Title"] = "Subejct Teachers All";
+    ViewBag.Title = "Subejct Teachers All";
+    ViewBag.url = "All";
 }
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Subejct Teachers</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>All Subejct Teachers</li>
-    </ul>
-</div>
 
 <!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>All Subejct Teachers Data</h3>
-            </div>
-            <div class="dropdown">
-                <div>
-                    <a href="/subjectteachers/create" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
-                </div>
-            </div>
+        <div class="float-right">
+            <a href="@Url.Action("create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
         </div>
         <form class="mg-b-20">
             <div class="row gutters-8">
@@ -41,8 +25,7 @@
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
                     @Html.DropDownList("txtTeachers",new SelectList(ViewBag.Teachers, "Value", "Name"),"-- SELECT TEACHER --",new{  id="txtTeachers", @class="select2" })
                 </div>
-                <div class="col-10-xxxl col-xl-10 col-lg-10 col-10 form-group">
-                </div>
+              
                 <div class="col-1-xxxl col-xl-1 col-lg-2 col-1 form-group">
                     <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
                 </div>

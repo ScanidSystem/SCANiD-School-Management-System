@@ -1,28 +1,15 @@
 ﻿@{
-    ViewData["Title"] = "Subject Marks All";
+    ViewBag.Title = "Subject Marks All";
 }
 
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Subject Marks</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>All Subject Marks</li>
-    </ul>
-</div>
-
-<!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>All Subject Marks Data</h3>
-            </div>
+        <div class="float-right">
+            <button type="button" class="btn btn-primary" onclick='openNewSubjectPopoup()'> <i class="fa fa-plus"></i> &nbsp; Add New Subject</button>
         </div>
+       
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-6-xxxl col-xl-4 col-lg-4 col-12 form-group">
@@ -283,7 +270,7 @@
             console.log('An error has been reported by DataTables: ', message);
         }).DataTable();
 
-        jQuery("#tblStandards_length").append("<input onclick='openNewSubjectPopoup()' style='margin-left:10px;width:150px;margin-bottom:5px;' class='fw-btn-fill bg-blue-dark' type='button' value='Add New Subject'></input>");
+        //jQuery("#tblStandards_length").append("<input onclick='openNewSubjectPopoup()' style='margin-left:10px;width:150px;margin-bottom:5px;' class='fw-btn-fill bg-blue-dark' type='button' value='Add New Subject'></input>");
     });
 
     var deleteRow;

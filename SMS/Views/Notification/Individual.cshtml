@@ -1,32 +1,13 @@
 ﻿@model IndividualNotificationViewModel
 @{
-    ViewData["Title"] = "Student Notification";
+    ViewBag.Title = "Student Notification";
+    ViewBag.url = "All";
 }
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Student Notification
-    </h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>
-            Student Notification
-        </li>
-    </ul>
-</div>
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Student Notification</h3>
-            </div>
-        </div>
-
         @using (Html.BeginForm("individual", "notification", FormMethod.Post, new { id = "StudentNotificationForm" }))
         {
             @Html.HiddenFor(m => m.mobile,new { id= "hiddenMobile"})

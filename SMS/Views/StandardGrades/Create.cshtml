@@ -1,32 +1,12 @@
 ﻿@model StandardGradeViewModel
 
 @{
-    ViewData["Title"] = "New Standard Grade";
+    ViewBag.Title = "New Standard Grade";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Standard Grades</h3>
-    <ul>
-        <li>
-            <a href="/standardgrades/all">All Standard Grades</a>
-        </li>
-        <li>New Standard Grade</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Standard Grade Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("create", "standardgrades", FormMethod.Post, new { }))
         {
             <div class="row">

@@ -1,32 +1,14 @@
 ﻿@model SmsSettingsViewModel
 
 @{
-    ViewData["Title"] = "Edit SMS Setting";
+    ViewBag.Title = "Edit SMS Setting";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3> SMS Settings</h3>
-    <ul>
-        <li>
-            <a href="/smssettings/all">SMS Settings</a>
-        </li>
-        <li>Edit SMS Setting</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>SMS Setting</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "smssettings", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

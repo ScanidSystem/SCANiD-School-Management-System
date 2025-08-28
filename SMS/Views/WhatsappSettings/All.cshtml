@@ -1,32 +1,13 @@
 ﻿@{
-    ViewData["Title"] = "Whatsapp Settings All";
+    ViewBag.Title = "Whatsapp Settings All";
+    ViewBag.url = "All";
 }
 
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Whatsapp Settings</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>All Whatsapp Settings</li>
-    </ul>
-</div>
-
-<!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>All Whatsapp Settings Data</h3>
-            </div>
-            <div class="dropdown">
-                <div>
-                    <a href="/whatsappsettings/create" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
-                </div>
-            </div>
+        <div class="float-right">
+            <a href="@Url.Action("Create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
         </div>
         <div class="table-responsive">
             <table id="tblCastes" class="table display data-table text-nowrap">

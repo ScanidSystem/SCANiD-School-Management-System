@@ -1,32 +1,14 @@
 ﻿@model FourthChildViewModel
 
 @{
-    ViewData["Title"] = "Edit Fourth Child Master";
+    ViewBag.Title = "Edit Fourth Child Master";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Fourth Child Master</h3>
-    <ul>
-        <li>
-            <a href="/fourthchild/all">All New Fourth Child Masters</a>
-        </li>
-        <li>Edit Fourth Child Master</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Fourth Child Master Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "fourthchild", FormMethod.Post, new { }))
         {
             @Html.HiddenFor(m => m.id)

@@ -1,32 +1,12 @@
 ﻿@model FreeshipTypeViewModel
 
 @{
-    ViewData["Title"] = "Edit Freeship Type";
+    ViewBag.Title = "Edit Freeship Type";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Freeship Types</h3>
-    <ul>
-        <li>
-            <a href="/freeshiptypes/all">All Freeship Types</a>
-        </li>
-        <li>Edit Freeship Type</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Freeship Type Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "FreeshipTypes", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

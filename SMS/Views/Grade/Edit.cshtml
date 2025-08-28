@@ -1,32 +1,12 @@
 ﻿@model GradeViewModel
 
 @{
-    ViewData["Title"] = "Edit Grade";
+    ViewBag.Title = "Edit Grade";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Grades</h3>
-    <ul>
-        <li>
-            <a href="/grade/all">All Grades</a>
-        </li>
-        <li>Edit Grade</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Grade Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("edit", "grade", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)

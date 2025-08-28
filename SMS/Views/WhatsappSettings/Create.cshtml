@@ -1,35 +1,13 @@
 ﻿@model WhatsappSettingViewModel
 
 @{
-    ViewData["Title"] = "New Whatsapp Setting";
+    ViewBag.Title= "New Whatsapp Setting";
+    ViewBag.url = "All";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>
-        Whatsapp Settings
-    </h3>
-    <ul>
-        <li>
-            <a href="/whatsappsettings/all">Whatsapp Settings</a>
-        </li>
-        <li>
-            New Whatsapp Setting
-        </li>
-    </ul>
-</div>
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create SMS Setting Record</h3>
-            </div>
-        </div>
-
         @using (Html.BeginForm("create", "whatsappsettings", FormMethod.Post, new { }))
         {
             <div class="row">
