@@ -12,7 +12,7 @@ namespace SMS.Models.ViewModels.Bus
         public int id { get; set; }
         [Display(Name = "Bus Group")]
         [Required]
-        public string busgroupname { get; set; }
+        public string busgroupname { get; set; }=string.Empty;
         [Display(Name = "Description")]
         public string? description { get; set; }
         public bool isactive { get; set; }

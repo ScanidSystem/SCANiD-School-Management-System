@@ -12,7 +12,7 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Display(Name = "Sub Caste")]
         [Required]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(@"^[a-zA-Z ][\w -]*$", ErrorMessage = "Please enter valid string")]
         [MaxLength(50)]
         public string subcaste { get; set; }
         [Display(Name = "Description")]

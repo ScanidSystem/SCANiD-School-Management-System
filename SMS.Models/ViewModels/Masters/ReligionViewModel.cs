@@ -13,8 +13,9 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Display(Name = "Religion")]
         [Required]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(@"^[a-zA-Z][\w -]*$", ErrorMessage = "Please enter valid string")]
         [MaxLength(50)]
+        [DataType(DataType.Text)]
         public string religion { get; set; }
         [Display(Name = "Description")]
         [MaxLength(50)]

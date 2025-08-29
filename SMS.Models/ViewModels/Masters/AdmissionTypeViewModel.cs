@@ -11,10 +11,11 @@ namespace SMS.Models.ViewModels.Masters
     {
         public int id { get; set; }
         [Required]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [DataType(DataType.Text)]
+        [RegularExpression(@"^[a-zA-Z ]*$", ErrorMessage = "Please enter valid string")]
         [Display(Name = "Admission Type")]
         [MaxLength(50)]
-        public string admissiontype { get; set; }
+        public string admissiontype { get; set; } = string.Empty;
         [Display(Name = "Description")]
         [MaxLength(70)]
         [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]

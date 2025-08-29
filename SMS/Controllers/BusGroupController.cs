@@ -1,11 +1,13 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SMS.Models.Database.Bus;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Bus;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
+using System.Collections.Generic;
 
 namespace SMS.Controllers
 {
@@ -38,6 +40,7 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
+            var _context = GetContext();
             // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
             // Sort Column Direction ( asc ,desc)  
@@ -51,7 +54,6 @@ namespace SMS.Controllers
 
             var busgroup = (!string.IsNullOrEmpty(Request.Form["Standard"])) ? Convert.ToString(Request.Form["Standard"]).Trim() : string.Empty;
             var entities = GetBusGroups(busgroup);
-
             //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
@@ -65,9 +67,6 @@ namespace SMS.Controllers
                         entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
                 }
             }
-
-
-
             //total number of rows count 
             recordsTotal = entities.Count();
             //Paging   
@@ -86,7 +85,17 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<BusGroupViewModel>>(_context.BusGroups.Where(m => m.isactive == true).OrderBy(o => o.busgroupname).ToList());
+               return _context.BusGroups.Select(x =>
+                new BusGroupViewModel
+                {   
+                    id=x.id,
+                    busgroupname = x.busgroupname ,
+                    description = x.description,
+                    isactive = x.isactive,
+                    
+                }
+                ).Where(x => x.isactive == true).ToList();
+             
             }
         }
 
@@ -128,7 +137,19 @@ namespace SMS.Controllers
         public IActionResult Edit(int id)
         {
             var _context = GetContext();
-            var model = _mapper.Map<BusGroupViewModel>(_context.BusGroups.Where(s => s.id == id).FirstOrDefault());
+            var model = _context.BusGroups.Select(x =>
+                new BusGroupViewModel
+                {
+                    id = x.id,
+                    busgroupname = x.busgroupname,
+                    description = x.description,
+                    isactive = x.isactive,
+                    createdby = x.createdby,
+                    lastupdatedby = x.lastupdatedby,
+                    createdon = x.createdon,
+                    lastupdatedon = x.lastupdatedon,
+                }
+                ).Where(x => x.id == id).FirstOrDefault();
             return View(model);
         }
 
@@ -143,9 +164,16 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
                     return View(model);
                 }
+                BusGroupModel bus = new BusGroupModel();
+                bus.id = model.id;
+                bus.description = model.description;
+                bus.busgroupname = model.busgroupname;
+                bus.isactive = true;
+                bus.createdon = DateTime.Now;
+                bus.createdby = GetUsername();
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
-                _context.BusGroups.Update(_mapper.Map<BusGroupModel>(model));
+                _context.Entry(bus).State= EntityState.Modified;
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Bus Group record updated successfully";
                 return RedirectToAction("all");

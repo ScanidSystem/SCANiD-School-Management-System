@@ -1,14 +1,14 @@
 ﻿@{
-    ViewBag.Title = "Academic Years All";
+    ViewBag.Title = "Academic Years ";
+    ViewBag.url = "Index";
 }
 
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
         <div class="float-right">
-            <a href="/academicyears/create" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
+            <a href="@Url.Action("Create") " class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
         </div>
-       
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
@@ -22,13 +22,13 @@
                 </div>
             </div>
         </form>
-        <div class="table-responsive">
-            <table id="tblAcademicYears" class="table display data-table text-nowrap">
+        <div class=" table table-responsive">
+            <table id="tblAcademicYears" class="table">
                 <thead>
                     <tr>
                         <th>ACADEMIC YEAR</th>
                         <th>DESCRIPTION</th>
-                        <th></th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
             </table>
@@ -64,14 +64,14 @@
                     "visible": false,
                     "searchable": false
                 },
-                { "orderable": true, "targets": [0, 1] }
+                { "orderable": true, "targets": [0, 2] , className: 'dt-center'}
                 ],
             "columns": [
                 { "data": "year", "name": "year", "autoWidth": true },
                 { "data": "description", "name": "description", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
+                        var links = "<div style='text-align:center'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/academicyears/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"

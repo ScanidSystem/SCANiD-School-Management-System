@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "School Section All";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 
 <!-- Student Table Area Start Here -->
@@ -23,12 +23,12 @@
             </div>
         </form>
         <div class="table-responsive">
-            <table id="tblSections" class="table display data-table text-nowrap">
+            <table id="tblSections" class="table display">
                 <thead>
                     <tr>
                         <th>SECTION</th>
                         <th>DESCRIPTION</th>
-                        <th></th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
             </table>
@@ -64,14 +64,14 @@
                     "visible": false,
                     "searchable": false
                 },
-                { "orderable": true, "targets": [0, 1] }
+                { "orderable": true, "targets": [0, 1], className: 'dt-center' }
                 ],
             "columns": [
                 { "data": "sectionname", "name": "sectionname", "autoWidth": true },
                 { "data": "description", "name": "description", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
+                        var links = "<div style='text-align:center'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/sections/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"

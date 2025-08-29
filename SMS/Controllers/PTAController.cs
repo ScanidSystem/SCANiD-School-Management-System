@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.Models.Database.Masters;
 using SMS.Models.Database.Student;
 using SMS.Models.SearchModels;
@@ -31,6 +32,7 @@ namespace SMS.Controllers
                 Name = s.sectionname,
                 Value = s.sectionname,
             }).OrderBy(a => a.Name).ToList();
+
             ViewBag.Stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -184,6 +186,7 @@ namespace SMS.Controllers
             var model = _mapper.Map<PTAMasterViewModel>(_context.PTAMembers.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
+                ViewBag.section = new SelectList(Enumerable.Empty<dynamic>(), "Value", "Name");
                 model.sections = _context.Sections.Where(a => a.isactive == true).Select(s => new ValuePairModel
                 {
                     Name = s.sectionname,
@@ -221,8 +224,8 @@ namespace SMS.Controllers
                                         Value = s.Id.ToString(),
                                     }).OrderBy(a => a.Name).ToList();
 
-                    model.studentid = students.Where(s => s.grno == model.grno && s.schoolsection == model.section && s.std == model.std
-                                     && s.div == model.div).FirstOrDefault().Id;
+                    //model.studentid = students.Where(s => s.grno == model.grno && s.schoolsection == model.section && s.std == model.std
+                    //                 && s.div == model.div).FirstOrDefault().Id;
                 }
             }
 
@@ -250,13 +253,15 @@ namespace SMS.Controllers
             if (!string.IsNullOrEmpty(Section) && !string.IsNullOrEmpty(Standard) && !string.IsNullOrEmpty(Division))
             {
                 var _context = GetContext();
-                var students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
-                                    && s.schoolsection == Section && s.std == Standard && s.div == Division)
-                                    .Select(s => new ValuePairModel
-                                    {
-                                        Name = s.grno + " - " + s.fullname,
-                                        Value = s.Id.ToString(),
-                                    }).OrderBy(a => a.Name).ToList();
+                var students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() 
+                && s.std == Standard
+                && s.div == Division)
+                    .Select(s => new ValuePairModel
+                    {
+                        Name = s.grno + " - " + s.fullname,
+                        Value = s.Id.ToString(),
+                    }).OrderBy(a => a.Name).ToList();
+
                 return Json(students);
             }
             else

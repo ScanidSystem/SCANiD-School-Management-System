@@ -36,6 +36,7 @@ namespace SMS.Controllers
             return View();
         }
 
+        [HttpGet]
         public IActionResult Read(string draw, string start, int length)
         {
             // Sort Column Name  

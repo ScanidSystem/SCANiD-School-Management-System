@@ -1049,8 +1049,8 @@
                 <ul>
                         @if (!string.IsNullOrEmpty(ViewBag.url) == true)
                         {
+                        <li><a href="@Url.Action("dashboard","Home")">Dashboard</a></li>
                             <li>
-                                @* <a href="/home/dashboard">Home</a> *@
                             <a href="@Url.Action("All")" class="font1">@ViewBag.url</a>
                         </li>
                     }
@@ -1401,6 +1401,7 @@
             justify-content: center;
             font-family: 'Inter', sans-serif;
             font-size: 16px;
+           text-transform:capitalize;
         }
 
         
