@@ -1,5 +1,5 @@
 ﻿@{
-    ViewBag.Title= "Exams All";
+    ViewBag.Title = "Exams All";
     ViewBag.url = "All";
 }
 
@@ -12,15 +12,15 @@
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
-                    @Html.DropDownList("txtExams",new SelectList(ViewBag.Exams, "Value", "Name"),"-- SELECT EXAM --",new{  id="txtExams", @class="select2" })
+                    @Html.DropDownList("txtExams", new SelectList(ViewBag.Exams, "Value", "Name"), "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })
                 </div>
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
-                    @Html.DropDownList("txtStandards",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandards", @class="select2" })
+                    @Html.DropDownList("txtStandards", new SelectList(ViewBag.Standards, "Value", "Name"), "-- SELECT STANDARD --", new { id = "txtStandards", @class = "select2" })
                 </div>
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
-                    @Html.DropDownList("txtMonths",new SelectList(ViewBag.Months, "Value", "Name"),"-- SELECT MONTH --",new{  id="txtMonths", @class="select2" })
+                    @Html.DropDownList("txtMonths", new SelectList(ViewBag.Months, "Value", "Name"), "-- SELECT MONTH --", new { id = "txtMonths", @class = "select2" })
                 </div>
-              
+
                 <div class="col-1-xxxl col-xl-1 col-lg-1 col-3 form-group">
                     <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
                 </div>
@@ -34,9 +34,11 @@
                 <thead>
                     <tr>
                         <th>ORDER</th>
+                        <th>EXAM CODE</th>
                         <th>STANDARD</th>
                         <th>EXAM</th>
                         <th>MONTH</th>
+                        <th></th>
                         <th></th>
                     </tr>
                 </thead>
@@ -77,21 +79,23 @@
                 },
                 { "orderable": true, "targets": [0, 1] }
                 ],
-            "columns": [
-                { "data": "examorder", "name": "examorder", "autoWidth": true },
-                { "data": "standard", "name": "standard", "autoWidth": true },
-                { "data": "examname", "name": "examname", "autoWidth": true },
-                { "data": "month", "name": "month", "autoWidth": true },
-                {
-                    "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/exams/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
-                        links = links + "</div>"
-                        return links
-                    }
-                },
-            ]
+                "columns": [
+      { "data": "examorder", "name": "examorder", "autoWidth": true },
+      { "data": "examcode", "name": "examcode", "autoWidth": true },
+      { "data": "standard", "name": "standard", "autoWidth": true },
+      { "data": "examname", "name": "examname", "autoWidth": true },
+      { "data": "month", "name": "month", "autoWidth": true },
+      {
+        "render": function (data, type, row, meta) {
+          var links = "<div style='text-align:right'>";
+          links += '<a class="tablealinks" href="/exams/edit/' + row.id + '"> <i class="fas fa-edit"></i>&nbsp;Edit</a>';
+          links += '<a class="tablealinks" onclick="ConfirmDelete(' + row.id + ')" href="#"> <i class="fas fa-trash"></i>&nbsp;Delete</a>';
+          links += "</div>";
+          return links;
+        }
+      }
+    ]
+
         });
 
         jQuery.fn.dataTable.ext.errMode = 'none';

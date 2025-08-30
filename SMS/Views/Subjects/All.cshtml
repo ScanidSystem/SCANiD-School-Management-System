@@ -1,6 +1,6 @@
 ﻿@{
-    ViewBag.Title = "Subjects All";
-    ViewBag.url = "All";
+    ViewBag.Title = "Subjects Master";
+    ViewBag.url = "Dashboard";
 }
 
 
@@ -9,12 +9,12 @@
 <div class="card height-auto">
     <div class="card-body">
         <div class="float-right">
-            <a href="@Url.Action("create")" class= "newlink" ><i class="fa fa-plus"></i> &nbsp;New</a>
+            <a href="@Url.Action("create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
         </div>
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
-                    @Html.DropDownList("txtStandard",new SelectList(ViewBag.Masters, "Value", "Name"),"-- SELECT SUBJECT --",new{  id="txtStandard", @class="select2" })
+                    @Html.DropDownList("txtStandard", new SelectList(ViewBag.Masters, "Value", "Name"), "-- SELECT SUBJECT --", new { id = "txtStandard", @class = "select2" })
                 </div>
                 <div class="col-1-xxxl col-xl-2 col-lg-3 col-12 form-group">
                     <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
@@ -28,8 +28,10 @@
             <table id="tblStandards" class="table display data-table text-nowrap">
                 <thead>
                     <tr>
+                        <th>ID</th>
+                        <th>SUBJECT CODE</th>
                         <th>SUBJECT</th>
-                        <th>ACADEMIV YEAR</th>
+                       @*  <th>ACADEMIV YEAR</th> *@
                         <th>DESCRIPTION</th>
                         <th></th>
                     </tr>
@@ -70,9 +72,11 @@
                 { "orderable": true, "targets": [0, 1] }
                 ],
             "columns": [
-                { "data": "subject", "name": "subject", "autoWidth": true },
-                 { "data": "acamdeicyear", "name": "acamdeicyear", "autoWidth": true },
-                { "data": "description", "name": "description", "autoWidth": true },
+                 {"data":"id", "name":"id"},
+    {"data":"subjectCode","name":"subjectCode"},
+    { "data": "subject", "name": "subject", "autoWidth": true },
+    // { "data": "acamdeicyear", "name": "acamdeicyear", "autoWidth": true },
+    { "data": "description", "name": "description", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
                         var links = "<div style='text-align:right'>";

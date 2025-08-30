@@ -1,9 +1,12 @@
-﻿using System;
+﻿using SMS.Models.ViewModels.Helpers;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace SMS.Models.ViewModels.Exams
 {
@@ -14,6 +17,8 @@ namespace SMS.Models.ViewModels.Exams
         [Display(Name = "Subject")]
         [MaxLength(200)]
         public string subject { get; set; }
+        
+       
         [Display(Name = "Description")]
         public string? description { get; set; }
         public string? acamdeicyear { get; set; }
@@ -22,5 +27,11 @@ namespace SMS.Models.ViewModels.Exams
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+        [ScaffoldColumn(false)] // hides it from scaffolding forms
+
+        public string? subjectCode { get; private set; }
+
+
     }
 }

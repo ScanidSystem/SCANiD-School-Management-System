@@ -1,7 +1,9 @@
-﻿using SMS.Models.ViewModels.Helpers;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
+using SMS.Models.ViewModels.Helpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -65,5 +67,8 @@ namespace SMS.Models.ViewModels.Exams
         public List<ValuePairModel>? months { get; set; }
         public List<ValuePairModel>? stds { get; set; }
         public string? standard { get; set; }
+        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+        [BindNever]
+        public string? examcode { get; set; }
     }
 }

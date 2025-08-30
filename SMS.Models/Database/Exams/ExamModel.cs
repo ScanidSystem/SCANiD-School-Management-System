@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -39,5 +40,8 @@ namespace SMS.Models.Database.Exams
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+        [BindNever]
+        public string? examcode { get; set; }
     }
 }

@@ -169,6 +169,9 @@ RemarkViewModel>().ReverseMap();
 MarksheetPromotionViewModel>().ReverseMap();
             CreateMap<SchoolUdiSeViewModel,
 SchoolUdiSeModel>().ReverseMap();
+            //CreateMap<SubjectViewModel, SubjectModel>().ReverseMap();
+            CreateMap<ExamModel, ExamViewModel>();
+
         }
 
     }
