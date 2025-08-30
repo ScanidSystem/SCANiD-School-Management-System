@@ -21,8 +21,9 @@
 
   },
   {
+
     "schoolname": "karthika",
-    "dbconnection": "Server=DESKTOP-0HF17CR\\SERVER2022;Initial Catalog=SCANID_KARTHIKA_NEW_ERP_2024_2025;MultipleActiveResultSets=true;User ID=sa;Password=123456;TrustServerCertificate=true"
+    "dbconnection": "Server=DESKTOP-QD60FCP\\MSSQLSERVER2022;Initial Catalog=SCANID_KARTHIKA_NEW_ERP_2024_2025;MultipleActiveResultSets=true;User ID=sa;Password=123456;TrustServerCertificate=true"
 
 
   }

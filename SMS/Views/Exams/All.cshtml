@@ -7,7 +7,7 @@
 <div class="card height-auto">
     <div class="card-body">
         <div class="float-right">
-            <a href="@Url.Action("create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
+            <a href="@Url.Action("create")" class="newlink"><i class="fa fa-plus"></i> &nbsp; Add New Subjects </a>
         </div>
         <form class="mg-b-20">
             <div class="row gutters-8">
@@ -27,6 +27,9 @@
                 <div class="col-1-xxxl col-xl-1 col-lg-1 col-3 form-group">
                     <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
                 </div>
+            </div>
+            <div class="row gutters-8 form-group m-3">
+                <h3 class="newlink">Total No. Of Exams Name: <span id="recordCount" class="newlink">0</span></h3>
             </div>
         </form>
         <div class="table-responsive">
@@ -88,14 +91,18 @@
       {
         "render": function (data, type, row, meta) {
           var links = "<div style='text-align:right'>";
-          links += '<a class="tablealinks" href="/exams/edit/' + row.id + '"> <i class="fas fa-edit"></i>&nbsp;Edit</a>';
-          links += '<a class="tablealinks" onclick="ConfirmDelete(' + row.id + ')" href="#"> <i class="fas fa-trash"></i>&nbsp;Delete</a>';
+          links += '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/exams/preview/' + row.id + '">  <i class="fas fa-eye" ></i>&nbsp; Preview &nbsp;&nbsp;  </a>';
+          links += '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/exams/edit/' + row.id + '">  <i class="fas fa-edit" ></i>&nbsp; Edit &nbsp;&nbsp;  </a>';
+          links += '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + row.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp; Delete&nbsp;&nbsp;  </a>';
           links += "</div>";
           return links;
         }
       }
-    ]
-
+    ],"drawCallback": function (settings) {
+        var api = this.api();
+        var totalRecords = api.page.info().recordsTotal;
+        jQuery("#recordCount").text(totalRecords);
+                }
         });
 
         jQuery.fn.dataTable.ext.errMode = 'none';

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.AspNetCore.Mvc;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
@@ -97,6 +98,8 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
+                model.subject = model.subject?.ToUpper();
+                model.description = model.description?.ToUpper();
                 var _context = GetContext();
                 if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear == GetAcademicYear() && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
                 {
@@ -128,6 +131,39 @@ namespace SMS.Controllers
 
         [HttpPost]
         public IActionResult Edit(SubjectViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                model.subject = model.subject?.ToUpper();
+                model.description = model.description?.ToUpper();
+                var _context = GetContext();
+                if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear == GetAcademicYear() && s.id != model.id && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
+                {
+                    ViewBag.ErrorMessage = "Subject with same name already exists";
+                    return View(model);
+                }
+                model.lastupdatedon = DateTime.Now;
+                model.lastupdatedby = GetUsername();
+                model.acamdeicyear = GetAcademicYear();
+                _context.Subjects.Update(_mapper.Map<SubjectModel>(model));
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "Subject record updated successfully";
+                return RedirectToAction("all");
+            }
+            return View(model);
+        }
+
+        [HttpGet]
+        [Route("subjects/preview/{id}")]
+        public IActionResult Preview(int id)
+        {
+            var _context = GetContext();
+            var model = _mapper.Map<SubjectViewModel>(_context.Subjects.Where(s => s.id == id).FirstOrDefault());
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult Preview(SubjectViewModel model)
         {
             if (ModelState.IsValid)
             {

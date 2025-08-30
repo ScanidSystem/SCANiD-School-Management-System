@@ -1,0 +1,58 @@
+﻿@model ExamMasterViewModel
+
+@{
+    ViewBag.Title = "New Exam";
+    ViewBag.url = "All";
+}
+@* exam master add new exam name  *@
+<!-- Admit Form Area Start Here -->
+<div class="card height-auto">
+    <div class="card-body">
+        @using (Html.BeginForm("Create", "ExamMaster", FormMethod.Post, new { }))
+        {
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.examname, new { @class = "requiredlabel" })
+                            @Html.TextBoxFor(m => m.examname, new { @class = "form-control text-uppercase", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.examname, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.examorder, new { @class = "requiredlabel" })
+                            @Html.TextBoxFor(m => m.examorder, new { @class = "form-control numberonlybox", maxlength = "3", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.examorder, string.Empty, new { @class = "required" })
+                        </div>
+                    </div>
+                
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- Admit Form Area End Here -->
+
+<script>
+    $(document).ready(function () {
+        // $("#editform").dirtyFields();
+    });
+
+    $('.numberonlybox').on('paste', function (event) {
+        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
+            event.preventDefault();
+        }
+    });
+
+    $(".numberonlybox").on("keypress", function (event) {
+        if (event.which < 48 || event.which > 58) {
+            return false;
+        }
+    });
+
+</script>

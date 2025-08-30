@@ -141,6 +141,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
+                model.examname = model.examname?.ToUpper();
                 var _context = GetContext();
                 if (_context.Exams.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                     && s.examname.ToLower() == model.examname.ToLower()
@@ -211,6 +212,18 @@ namespace SMS.Controllers
             return View(model);
         }
 
+        [HttpGet]
+        [Route("exams/preview/{id}")]
+        public IActionResult Preview(int id) {
+            var _context = GetContext();
+            var model = _mapper.Map<ExamViewModel>(_context.Exams.Where(s => s.id == id).FirstOrDefault());
+            if (model != null)
+            {
+                model.months = MonthHelper.GetMonths();
+                model.stds = GetStandards();
+            }
+            return View(model);
+        }
         private List<ValuePairModel> GetStandards()
         {
             var _context = GetContext();
