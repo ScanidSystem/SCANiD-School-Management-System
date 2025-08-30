@@ -13,7 +13,7 @@ namespace SMS.Models.Database.Bus
     {
         [Key]
         public int id { get; set; }
-        public string busgroupname { get; set; }
+        public string busgroupname { get; set; } = string.Empty;
         public string? description { get; set; }
         public bool isactive { get; set; }
         public DateTime? createdon { get; set; }

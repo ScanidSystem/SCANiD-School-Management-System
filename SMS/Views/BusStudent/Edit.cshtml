@@ -1,32 +1,12 @@
 ﻿@model BusStudentViewModel
 
 @{
-    ViewData["Title"] = "Edit Bus Student";
+    ViewBag.Title = "Edit Bus Student";
+    ViewBag.url = "Index";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Bus Students</h3>
-    <ul>
-        <li>
-            <a href="/pta/all">All Bus Students</a>
-        </li>
-        <li>Edit Bus Student</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Bus Student</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "busstudent", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor( m=> m.grno, new { id ="hiddenGR"})
@@ -64,7 +44,7 @@
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
                             @Html.LabelFor(m => m.cardid, new { @class="" })
-                            @Html.TextBoxFor(m => m.cardid, new{ id="txtcardid",maxlength="10", @class="form-control", autocomplete="off" })
+                            @Html.TextBoxFor(m => m.cardid, new{ id="txtcardid", @class="form-control", autocomplete="off",@readonly="" })
                             @Html.ValidationMessageFor(m => m.cardid,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">

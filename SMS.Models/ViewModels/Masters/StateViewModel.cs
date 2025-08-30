@@ -13,7 +13,7 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Display(Name = "State")]
         [Required]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(@"^[a-zA-Z][\w -]*$", ErrorMessage = "Please enter valid string")]
         [StringLength(60)]
         public string state { get; set; }
         [Display(Name = "Description")]

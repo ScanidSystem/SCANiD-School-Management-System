@@ -1,10 +1,9 @@
 ﻿@model SchoolMasterViewModel
 
 @{
-    ViewBag.Title = "School Master";
-   
+    ViewBag.Title = "School Detail's";
+    ViewBag.url = "Index";
 }
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
@@ -16,13 +15,18 @@
             @Html.HiddenFor(m => m.createdon)
             @Html.HiddenFor(m => m.createdby)
             <div class="row">
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                <div class="col-xl-12 col-lg-24 col-12">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.schoolname, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.schoolname, new{ @class="form-control", maxlength="300", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.schoolname,string.Empty,new{ @class="required" })
+                        <div class="col-xl-6 col-lg-6 col-6">
+                            @Html.LabelFor(m => m.schoolname, new { @class = "requiredlabel" })
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="bi bi-wrench"></i></span>
+                                @Html.TextBoxFor(m => m.schoolname, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                            </div>
+                            @Html.ValidationMessageFor(m => m.schoolname, "", new { @class = "required" })
                         </div>
+
+                        
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
                             @Html.LabelFor(m => m.shortname, new { @class="requiredlabel" })
                             @Html.TextBoxFor(m => m.shortname, new{ @class="form-control", maxlength="100", autocomplete="off" })

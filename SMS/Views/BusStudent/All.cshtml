@@ -1,5 +1,6 @@
 ﻿@{
     ViewBag.Title = "Bus Students All";
+    ViewBag.url = "Index";
 }
 
 <!-- Student Table Area Start Here -->
@@ -37,7 +38,7 @@
             </div>
         </form>
         <div class="table-responsive">
-            <table id="tblStandards" class="table display data-table text-nowrap">
+            <table id="tblStandards" class="table-active">
                 <thead>
                     <tr>
                         <th>GR</th>
@@ -46,7 +47,7 @@
                         <th>DIV</th>
                         <th>BUS NO</th>
                         <th>BUS GROUP</th>
-                        <th></th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
             </table>
@@ -87,7 +88,7 @@
                     "visible": false,
                     "searchable": false
                 },
-                { "orderable": true, "targets": [0, 1] }
+                { "orderable": true, "targets": [0, 1],className: 'dt-center' }
                 ],
             "columns": [
                 { "data": "grno", "name": "grno", "autoWidth": true },
@@ -98,7 +99,7 @@
                 { "data": "busgroupname", "name": "busgroupname", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
+                        var links = "<div style='text-align:center'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/busstudent/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"

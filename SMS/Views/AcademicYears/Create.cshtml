@@ -1,14 +1,13 @@
 ﻿@model AcademicYearViewModel
 
 @{
-    ViewBag.Title = "New Academic Year";
-    ViewBag.url="All";
+    ViewBag.Title = "Add Academic Year";
+    ViewBag.url="Index";
 }
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-
         @using (Html.BeginForm("Create", "AcademicYears", FormMethod.Post, new { }))
         {
             <div class="row">

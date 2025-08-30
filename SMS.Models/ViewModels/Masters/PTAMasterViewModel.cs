@@ -20,6 +20,8 @@ namespace SMS.Models.ViewModels.Masters
         public string? address { get; set; }
         [Display(Name = "Mobile")]
         [Required]
+        [DataType(DataType.PhoneNumber)]
+        [RegularExpression(@"^[0-9]\d{10}$", ErrorMessage = "Invalid Mobile Number")]
         public string? mob { get; set; }
         [Display(Name = "Office No.")]
         public string? offno { get; set; }

@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Edit Blood Group";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
@@ -31,7 +31,7 @@
             </div>
             <div class="row">
                 <div class="col-12 form-group mg-t-8">
-                    @Html.ActionLink("Cancel","all","bloodgroups",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    @Html.ActionLink("Cancel","all","bloodgroups",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow float-right" })
                     <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
                 </div>
             </div>

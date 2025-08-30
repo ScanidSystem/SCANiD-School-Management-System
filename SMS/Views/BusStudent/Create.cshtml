@@ -1,8 +1,8 @@
 ﻿@model BusStudentViewModel
 
 @{
-    ViewBag.Title = "New Bus Student";
-    ViewBag.url = "All";
+    ViewBag.Title = "Add Bus Student";
+    ViewBag.url = "Index";
 }
 
 <!-- Admit Form Area Start Here -->
@@ -43,7 +43,7 @@
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
                             @Html.LabelFor(m => m.cardid, new { @class="" })
-                            @Html.TextBoxFor(m => m.cardid, new{ id="txtcardid",maxlength="10", @class="form-control", autocomplete="off" })
+                            @Html.TextBoxFor(m => m.cardid, new{ id="txtcardid", @class="form-control", autocomplete="off",@readonly="" })
                             @Html.ValidationMessageFor(m => m.cardid,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">

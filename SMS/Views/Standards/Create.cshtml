@@ -2,20 +2,11 @@
 
 @{
     ViewBag.Title = "New Standard";
-    ViewBag.url = "ALL";
+    ViewBag.url = "Index";
 }
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Standard Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Create", "Standards", FormMethod.Post, new { }))
         {
             <div class="row">

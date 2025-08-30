@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Shifts All";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 
 <!-- Student Table Area Start Here -->
@@ -33,7 +33,7 @@
                         <th>SPAN IN TIME</th>
                         <th>LUNCH START</th>
                         <th>LUNCH END</th>
-                        <th></th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
             </table>
@@ -69,10 +69,10 @@
                     "visible": false,
                     "searchable": false
                 },
-                { "orderable": true, "targets": [0, 1] }
+                { "orderable": true, "targets": [0, 7],className: 'dt-center' }
                 ],
             "columns": [
-                { "data": "shiftname", "name": "shiftname", "autoWidth": true },
+                { "data": "shiftname", "name": "shiftname", "autoWidth": true, },
                 { "data": "starttime", "name": "starttime", "autoWidth": true },
                 { "data": "endtime", "name": "endtime", "autoWidth": true },
                 { "data": "graceintime", "name": "graceintime", "autoWidth": true },
@@ -81,7 +81,7 @@
                 { "data": "lunchend", "name": "lunchend", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
+                        var links = "<div style='text-align:center'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/shifts/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"
