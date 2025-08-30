@@ -15,27 +15,26 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "School Name")]
         [MaxLength(200)]
         [Required]
-        // [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? schoolname { get; set; }
         [Display(Name = "Short Name")]
         [MaxLength(100)]
         [Required]
-        // [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? shortname { get; set; }
         [Display(Name = "Address")]
         [MaxLength(300)]
         [Required]
-        // [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
         public string? address { get; set; }
         [Display(Name = "City")]
         [MaxLength(100)]
         [Required]
-        // [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? city { get; set; }
         [Display(Name = "Pin")]
         [MaxLength(7)]
         [Required]
-        [RegularExpression(@"^\d+", ErrorMessage = "Only numbers allowed")]
+        [RegularExpression(RegExpression.pin, ErrorMessage = RegExpression.pinError)]
         public string? pin { get; set; }
         [Display(Name = "State")]
         [Required]
@@ -43,16 +42,17 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Phone")]
         [MaxLength(10)]
         [Required]
-        // [RegularExpression(@"^\d+", ErrorMessage = "Only numbers allowed")]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? phone { get; set; }
         [Display(Name = "Mobile")]
         [MaxLength(10)]
         [Required]
-        // [RegularExpression(@"^\d+", ErrorMessage = "Only numbers allowed")]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? mobile { get; set; }
         [Display(Name = "Email ID")]
         [MaxLength(50)]
         [EmailAddress(ErrorMessage = "Provide valid e-mail address.")]
+        [RegularExpression(RegExpression.EmailId, ErrorMessage = RegExpression.EmailIdError)]
         public string? email { get; set; }
         [Display(Name = "Website")]
         [MaxLength(100)]
@@ -60,7 +60,7 @@ namespace SMS.Models.ViewModels.Masters
         public string? weeklyoff1 { get; set; }
         public string? weeklyoff2 { get; set; }
         [Display(Name = "Sender Id")]
-        [MaxLength(100)]
+        [MaxLength(100,ErrorMessage ="Maximum 10 digit")]
         public string? senderid { get; set; }
         [Display(Name = "School Logo")]
         [MaxLength(250)]
@@ -72,11 +72,12 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "SMS Limit")]
         [MaxLength(7)]
         [Required]
-        [RegularExpression(@"^\d+", ErrorMessage = "Only numbers allowed")]
+        [RegularExpression(RegExpression.Numeric, ErrorMessage = RegExpression.NumericError)]
         public string? smslimit { get; set; }
         [Display(Name = "Scanid Contact")]
-        [MaxLength(50)]
+        [MaxLength(10)]
         [Required]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? scanidcontact { get; set; }
         [Display(Name = "Scanid Incharge Contact")]
         [MaxLength(50)]

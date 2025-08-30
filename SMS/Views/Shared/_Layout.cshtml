@@ -1056,10 +1056,14 @@
                     }
                     @if (!string.IsNullOrEmpty(ViewBag.index) == true)
                     {
+                        <li> <a href="/home/dashboard">Home</a></li>
                         <li>
-                            @* <a href="/home/dashboard">Home</a> *@
                             <a href="@Url.Action("Index")" class="font1">@ViewBag.index</a>
                         </li>
+                    }
+                    @if (!string.IsNullOrEmpty(ViewBag.detail) == true)
+                    {
+                        <li> <a href="/home/dashboard">Home</a></li>
                     }
 
                     <li>@ViewBag.Title</li>

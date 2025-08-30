@@ -13,9 +13,9 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Display(Name = "Shift Name")]
         [Required]
-        [RegularExpression(@"^[a-zA-Z][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [MaxLength(100)]
-        public string shiftname { get; set; }
+        public string shiftname { get; set; } = string.Empty;
         [Display(Name = "Is Out Punch")]
         public string? isoutpunch { get; set; }
         [Display(Name = "Start Time")]

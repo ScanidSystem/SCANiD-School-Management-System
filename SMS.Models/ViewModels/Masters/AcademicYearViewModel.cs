@@ -12,9 +12,9 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Display(Name = "Academic Year")]
         [Required]
-        [MaxLength(70)]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
-        public string year { get; set; }
+        [MaxLength(10)]
+        [RegularExpression(RegExpression.Year, ErrorMessage = RegExpression.YearError)]
+        public string year { get; set; } =string.Empty;
         public string? databasename { get; set; }
         [Display(Name = "Description")]
         [MaxLength(70)]

@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Subjects Master";
-    ViewBag.url = "Dashboard";
+    ViewBag.url = "Index";
 }
 
 
@@ -9,7 +9,7 @@
 <div class="card height-auto">
     <div class="card-body">
         <div class="float-right">
-            <a href="@Url.Action("create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
+            <a href="@Url.Action("create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;&nbsp; Add New Subject</a>
         </div>
         <form class="mg-b-20">
             <div class="row gutters-8">
@@ -22,13 +22,18 @@
                 <div class="col-1-xxxl col-xl-1 col-lg-3 col-12 form-group">
                     <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
                 </div>
+                
             </div>
+            <div class="row gutters-8 form-group m-3">
+                <h3 class="newlink">Total No. Of Subject: <span id="recordCount" class="newlink">0</span></h3>
+            </div>
+
         </form>
         <div class="table-responsive">
             <table id="tblStandards" class="table display data-table text-nowrap">
                 <thead>
                     <tr>
-                        <th>ID</th>
+                      @*   <th>ID</th> *@
                         <th>SUBJECT CODE</th>
                         <th>SUBJECT</th>
                        @*  <th>ACADEMIV YEAR</th> *@
@@ -72,7 +77,7 @@
                 { "orderable": true, "targets": [0, 1] }
                 ],
             "columns": [
-                 {"data":"id", "name":"id"},
+                 // {"data":"id", "name":"id"},
     {"data":"subjectCode","name":"subjectCode"},
     { "data": "subject", "name": "subject", "autoWidth": true },
     // { "data": "acamdeicyear", "name": "acamdeicyear", "autoWidth": true },
@@ -80,13 +85,19 @@
                 {
                     "render": function (data, type, data, meta) {
                         var links = "<div style='text-align:right'>";
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subjects/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subjects/preview/' + data.id + '"> <i class="fas fa-eye" ></i>&nbsp; Preview  </a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subjects/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp; Edit  </a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp; Delete  </a>';
                         links = links + "</div>"
+                           links = links + "</div>"
                         return links
                     }
                 },
-            ]
+            ],"drawCallback": function (settings) {
+        var api = this.api();
+        var totalRecords = api.page.info().recordsTotal;
+        jQuery("#recordCount").text(totalRecords);
+    }
         });
 
         jQuery.fn.dataTable.ext.errMode = 'none';

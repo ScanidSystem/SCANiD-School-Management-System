@@ -12,13 +12,12 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Required]
         [DataType(DataType.Text)]
-        [RegularExpression(@"^[a-zA-Z ]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [Display(Name = "Admission Type")]
         [MaxLength(50)]
         public string admissiontype { get; set; } = string.Empty;
         [Display(Name = "Description")]
-        [MaxLength(70)]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [MaxLength(100)]
         public string? description { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

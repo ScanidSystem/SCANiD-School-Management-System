@@ -47,18 +47,52 @@ namespace SMS.Controllers
             return View(model);
         }
 
-        private string AddSchoolLogo(IFormFile StudentImage)
+        private string AddSchoolLogo(IFormFile studentImage)
         {
-            var studentimage = Guid.NewGuid().ToString();
-            var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["SchoolDocs"].ToString() + GetSchoolName() + "\\");
-            studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
-            var storepath = Path.Combine(FolderPath, studentimage);
-            using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
+            if (studentImage == null || studentImage.Length == 0)
             {
-                StudentImage.CopyTo(fileStream);
+                throw new ArgumentException("Invalid image file.");
             }
-            return studentimage;
-        }
+
+            var extension = Path.GetExtension(studentImage.FileName);
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
+
+            if (!allowedExtensions.Contains(extension.ToLower()))
+            {
+                throw new InvalidOperationException("Unsupported file type.");
+            }
+
+            var uniqueFileName = Guid.NewGuid().ToString() + extension;
+            var folderPath = Path.Combine(Directory.GetCurrentDirectory(),"wwwroot"+ _configuration["SchoolDocs"].ToString()+GetSchoolName() + "\\" );
+
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(folderPath);
+            }
+
+            var storePath = Path.Combine(folderPath, uniqueFileName);
+
+            using (var fileStream = new FileStream(storePath, FileMode.Create))
+            {
+                studentImage.CopyTo(fileStream);
+            }
+
+            return uniqueFileName; // or return a relative path if needed
+        }   
+
+
+        //private string AddSchoolLogo(IFormFile StudentImage)
+        //{
+        //    var studentimage = Guid.NewGuid().ToString();
+        //    var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["SchoolDocs"].ToString() + GetSchoolName() + "\\");
+        //    studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
+        //    var storepath = Path.Combine(FolderPath, studentimage);
+        //    using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
+        //    {
+        //        StudentImage.CopyTo(fileStream);
+        //    }
+        //    return studentimage;
+        //}
 
         [HttpPost]
         public IActionResult Details(SchoolMasterViewModel model)
