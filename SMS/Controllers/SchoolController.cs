@@ -150,6 +150,7 @@ namespace SMS.Controllers
                         {
                             schoolmaster.cardbackground = model.cardbackground;
                         }
+                     
                         schoolmaster.enableemail = model.enableemail;
                         schoolmaster.schoolname = model.schoolname;
                         schoolmaster.shortname = model.shortname;

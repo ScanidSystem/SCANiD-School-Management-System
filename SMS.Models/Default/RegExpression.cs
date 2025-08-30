@@ -26,10 +26,11 @@
     public const string MACAddress = @"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$";
     public const string UUID = @"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$";
     public const string HTMLTag = @"<[^>]+>";
+    public const string BloodGroup=@"^(A|B|AB|O)[+-]$";
 
     // Add more as needed errors messages, etc.
     public const string OnlyAlphabetsError = "Only Alphabets are allowed";
-    public const string AlphanumericError = "Invalid Formate";
+    public const string AlphanumericError = "Only Alphanumeric are allowed";
     public const string EmailError = "Invalid Email Address";
     public const string NumericError = "Only Numeric values are allowed";
     public const string PhoneNumberError = "Invalid Phone Number";
@@ -40,6 +41,7 @@
     public const string pinError = "Invalid Pin Code";
     public const string IndianPhoneNumberError = "Invalid Indian Phone Number";
     public const string EmailIdError = "Invalid Email Address";
+    public const string BloodGroupError = "Invalid Blood Group (e.g., A+, O-)";
 
 
 }

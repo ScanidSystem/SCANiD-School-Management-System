@@ -8,10 +8,10 @@
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        @using (Html.BeginForm("Edit", "PTA", FormMethod.Post, new { @id = "editform" }))
+        @using (Html.BeginForm(null,null, FormMethod.Post))
         {
            
-           @Html.HiddenFor( m=> m.grno, new { id ="hiddenGR"})
+            @Html.HiddenFor( m=> m.grno, new { id ="hiddenGR"})
             @Html.HiddenFor( m=> m.childname, new { id ="hiddenChildName"}) 
             @Html.HiddenFor(m => m.id)
             @Html.HiddenFor(m => m.isactive)

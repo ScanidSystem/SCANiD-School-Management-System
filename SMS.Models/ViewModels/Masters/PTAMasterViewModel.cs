@@ -14,14 +14,16 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Parent Name")]
         [Required]
         [MaxLength(100)]
-        public string parentname { get; set; }
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
+        public string parentname { get; set; } = string.Empty;
         [Display(Name = "Address")]
         [Required]
         public string? address { get; set; }
         [Display(Name = "Mobile")]
         [Required]
         [DataType(DataType.PhoneNumber)]
-        [RegularExpression(@"^[0-9]\d{10}$", ErrorMessage = "Invalid Mobile Number")]
+        [MaxLength(10)]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? mob { get; set; }
         [Display(Name = "Office No.")]
         public string? offno { get; set; }

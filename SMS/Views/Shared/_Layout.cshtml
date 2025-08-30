@@ -254,7 +254,7 @@
     </div>
 
     <!-- Header Menu Area Start Here -->
-    <div class="navbar navbar-expand-md header-menu-one bg-light">
+    <div class="navbar navbar-expand-md header-menu-one bg-light h10">
         <div class="nav-bar-header-one">
             <div class="header-logo">
                 <a href="/home/dashboard">
@@ -273,9 +273,12 @@
             </div>
         </div>
         <div class="d-md-none mobile-nav-bar">
-            <button class="navbar-toggler pulse-animation" type="button" data-toggle="collapse" data-target="#mobile-navbar" aria-expanded="false">
+           @*  <button class="navbar-toggler pulse-animation" type="button" data-toggle="collapse" data-target="#mobile-navbar" aria-expanded="false">
                 <i class="far fa-arrow-alt-circle-down"></i>
-            </button>
+            </button> *@
+            <button class="navbar-toggler pulse-animation" type="button" data-toggle="collapse" href="#mobile-navbar" aria-controls="mobile-navbar" aria-expanded="false">
+                <i class="far fa-arrow-alt-circle-down"></i>
+            </button> 
             <button type="button" class="navbar-toggler sidebar-toggle-mobile"  >
                 <i class="fas fa-bars"></i>
             </button>
@@ -296,9 +299,9 @@
             <ul class="navbar-nav">
                 <li class="navbar-item header-search-bar" style="display:flex;">
                     <div style="float:left;">
-                        <img id="schoollogoimage" src="/img/figure/admin.jpg" style="width:50px;margin-right:5px;" alt="school logo" />
+                        <img id="schoollogoimage" src="/img/figure/admin.jpg" style="width:30px;margin-right:4px;" alt="school logo" />
                         <label class="h4" id="divSchoolName" style="margin-top:10px;margin-right:5px;">
-
+                           
                         </label>
                     </div>
                 </li>
@@ -1047,7 +1050,7 @@
             <div class="breadcrumbs-area">
                 <h3>@ViewBag.Title</h3>
                 <ul>
-                        @if (!string.IsNullOrEmpty(ViewBag.url) == true)
+                     @if (!string.IsNullOrEmpty(ViewBag.url) == true)
                         {
                         <li><a href="@Url.Action("dashboard","Home")">Dashboard</a></li>
                             <li>
@@ -1056,14 +1059,14 @@
                     }
                     @if (!string.IsNullOrEmpty(ViewBag.index) == true)
                     {
-                        <li> <a href="/home/dashboard">Home</a></li>
+                        <li> <a href="/home/dashboard">Dashboard</a></li>
                         <li>
                             <a href="@Url.Action("Index")" class="font1">@ViewBag.index</a>
                         </li>
                     }
                     @if (!string.IsNullOrEmpty(ViewBag.detail) == true)
                     {
-                        <li> <a href="/home/dashboard">Home</a></li>
+                        <li> <a href="/home/dashboard">Dashboard</a></li>
                     }
 
                     <li>@ViewBag.Title</li>
@@ -1407,7 +1410,9 @@
             font-size: 16px;
            text-transform:capitalize;
         }
-
+        .h10{
+            height: 54px;
+        }
         
     </style>
 </body>

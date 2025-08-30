@@ -13,6 +13,7 @@ namespace SMS.Models.ViewModels.Staff
         [Display(Name = "Designation")]
         [Required]
         [MaxLength(50)]
+        [RegularExpression(RegExpression.Alphanumeric,ErrorMessage =RegExpression.AlphanumericError)]
         public string? desig { get; set; }
         [Display(Name = "Designation")]
         [MaxLength(50)]

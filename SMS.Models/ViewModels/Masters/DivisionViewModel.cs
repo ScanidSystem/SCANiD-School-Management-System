@@ -11,13 +11,13 @@ namespace SMS.Models.ViewModels.Masters
     {
         public int id { get; set; }
         [Display(Name = "Division")]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
         [Required]
         [MaxLength(40)]
-        public string div { get; set; }
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
+        public string div { get; set; } = string.Empty;
         [Display(Name = "Description")]
         [MaxLength(50)]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? description { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

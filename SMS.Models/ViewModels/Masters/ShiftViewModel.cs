@@ -13,7 +13,7 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Display(Name = "Shift Name")]
         [Required]
-        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         [MaxLength(100)]
         public string shiftname { get; set; } = string.Empty;
         [Display(Name = "Is Out Punch")]
@@ -21,19 +21,24 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Start Time")]
         [Required]
         [MaxLength(50)]
+        [DataType(DataType.Time)]
         public string? starttime { get; set; }
         [Display(Name = "End Time")]
         [Required]
         [MaxLength(50)]
+        [DataType(DataType.Time)]
         public string? endtime { get; set; }
         [Display(Name = "Grace Time")]
         [Required]
+        [DataType(DataType.Time)]
         public string? graceintime { get; set; }
         [Display(Name = "Span Time")]
         [Required]
+        [DataType(DataType.Time)]
         public string? spanintime { get; set; }
         [Display(Name = "Lunch Start Time")]
         [Required]
+        [DataType(DataType.Time)]
         public string? lunchstart { get; set; }
         [Display(Name = "Lunch End Time")]
         [Required]
