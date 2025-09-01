@@ -99,10 +99,12 @@
         jQuery("#delete-modal").modal('hide');
         jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.BloodGroups' }, function (result) {
             console.log(result);
+            debugger;
             if (result == "success")
-            {
+            { 
+                window.location.href='/All';
                 jQuery("#delete-success-modal").modal('show');
-                window.location.href='All';
+                 location.reload();
                 Reset();
             }
             else {
