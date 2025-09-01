@@ -100,6 +100,7 @@
             console.log(result);
             if (result == "success") {
                 jQuery("#delete-success-modal").modal('show');
+                window.location.href="All";
                 Reset();
             }
             else {
@@ -137,5 +138,10 @@
 <style>
     .dataTables_filter {
         display: none;
+    }
+
+    .table thead tr th{
+       text-align:center;
+        text-transform: uppercase;
     }
 </style>

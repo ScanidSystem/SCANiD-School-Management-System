@@ -11,7 +11,7 @@ namespace SMS.Models.ViewModels.Masters
     {
         public int id { get; set; }
         [Required]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         [Display(Name = "House")]
         [MaxLength(75)]
         public string house { get; set; }

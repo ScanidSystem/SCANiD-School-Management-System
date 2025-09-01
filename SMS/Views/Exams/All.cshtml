@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Exams All";
-    ViewBag.url = "Index";
+    ViewBag.Detail = "Index";
 }
 
 <!-- Student Table Area Start Here -->
@@ -124,6 +124,7 @@
             console.log(result);
             if (result == "success") {
                 jQuery("#delete-success-modal").modal('show');
+                    window.location.href = 'All';
                 Reset();
             }
             else {

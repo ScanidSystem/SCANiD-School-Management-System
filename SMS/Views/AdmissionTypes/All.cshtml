@@ -94,12 +94,14 @@
     }
 
     function DeleteRecord() {
+        debugger;
         jQuery("#delete-modal").modal('hide');
         jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.AdmissionTypes' }, function (result) {
             console.log(result);
             if (result == "success")
             {
                 jQuery("#delete-success-modal").modal('show');
+                window.location.href = 'All';
                 Reset();
             }
             else {

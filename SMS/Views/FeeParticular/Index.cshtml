@@ -2,29 +2,14 @@
 
 @{
     ViewData["Title"] = "Fee Particular";
+    ViewBag.detail = "Index"; 
 }
 
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Fee Particular</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>All Fee Particulars</li>
-    </ul>
-</div>
 
 <!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>All Fee Particulars Data</h3>
-            </div>
-        </div>
         <div class="row">
             <div class="col-4 form-group">
                 @Html.DropDownList("txtAccountName",new SelectList(Model.FeesAccounts, "Value", "Name"),"-- SELECT FEES ACCOUNT --",new{  id="txtAccountName", @class="select2" })

@@ -27,6 +27,7 @@
     public const string UUID = @"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$";
     public const string HTMLTag = @"<[^>]+>";
     public const string BloodGroup=@"^(A|B|AB|O)[+-]$";
+    public const string VahicleNumber=@"^[A-Za-z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$"; // Example: MH01AB1234
 
     // Add more as needed errors messages, etc.
     public const string OnlyAlphabetsError = "Only Alphabets are allowed";
@@ -42,6 +43,7 @@
     public const string IndianPhoneNumberError = "Invalid Indian Phone Number";
     public const string EmailIdError = "Invalid Email Address";
     public const string BloodGroupError = "Invalid Blood Group (e.g., A+, O-)";
+    public const string VahicleNumberError = "Invalid Vehicle Number (e.g., MH01AB1234)";
 
 
 }

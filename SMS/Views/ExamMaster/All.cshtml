@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Exam Master";
-    ViewBag.url = "all";
+    ViewBag.detail = "Index";
 }
 
 @* i have written this this is new exam master  *@
@@ -104,6 +104,7 @@
             console.log(result);
             if (result == "success") {
                 jQuery("#delete-success-modal").modal('show');
+                    window.location.href = 'All';
                 Reset();
             }
             else {
