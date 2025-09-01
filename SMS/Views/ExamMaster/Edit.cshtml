@@ -1,37 +1,40 @@
-﻿@model SubjectViewModel
+﻿@model ExamMasterViewModel
 
 @{
-    ViewBag.Title = "Edit Subject";
+    ViewBag.Title = "Edit Exam";
     ViewBag.url = "Index";
 }
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        @using (Html.BeginForm("Edit", "Subjects", FormMethod.Post, new { @id = "editform" }))
+        @using (Html.BeginForm("Edit", "Exammaster", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)
             @Html.HiddenFor(m => m.isactive)
             @Html.HiddenFor(m => m.createdon)
             @Html.HiddenFor(m => m.createdby)
+
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.subject, new { @class = "requiredlabel" })
-                            @Html.TextBoxFor(m => m.subject, new { @class = "form-control text-uppercase", maxlength = "200", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.subject, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.examname, new { @class = "requiredlabel" })
+                            @Html.TextBoxFor(m => m.examname, new { @class = "form-control text-uppercase", maxlength = "200", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.examname, string.Empty, new { @class = "required" })
                         </div>
+
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.description, new { @class = "" })
-                            @Html.TextBoxFor(m => m.description, new { @class = "form-control text-uppercase", maxlength = "200", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.description, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.examorder)
+                            @Html.TextBoxFor(m => m.examorder, new { @class = "form-control text-uppercase", maxlength = "200", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.examorder, string.Empty, new { @class = "required" })
                         </div>
                     </div>
                 </div>
             </div>
+
             <div class="row">
                 <div class="col-12 form-group mg-t-8">
-                    @Html.ActionLink("Cancel", "all", "subjects", null, new { @class = "btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    @Html.ActionLink("Cancel", "all", "exammaster", null, new { @class = "btn-fill-lg bg-blue-dark btn-hover-yellow" })
                     <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
                 </div>
             </div>
@@ -40,13 +43,8 @@
 </div>
 <!-- Admit Form Area End Here -->
 
-
 <script>
     $(document).ready(function () {
         $("#editform").dirtyFields();
-
-    }
-
-
     });
 </script>

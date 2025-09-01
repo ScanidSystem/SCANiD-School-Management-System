@@ -126,7 +126,6 @@ namespace SMS.Controllers
                 return records.OrderBy(o => o.standard).ThenBy(o => o.examname).ToList();
             }
         }
-
         [HttpGet]
         public IActionResult Create()
         {
@@ -214,16 +213,43 @@ namespace SMS.Controllers
 
         [HttpGet]
         [Route("exams/preview/{id}")]
-        public IActionResult Preview(int id) {
+        public IActionResult Preview(int id)
+        {
             var _context = GetContext();
-            var model = _mapper.Map<ExamViewModel>(_context.Exams.Where(s => s.id == id).FirstOrDefault());
+            var model = _mapper.Map<ExamViewModel>(_context.Exams.FirstOrDefault(s => s.id == id));
             if (model != null)
             {
                 model.months = MonthHelper.GetMonths();
                 model.stds = GetStandards();
+
+                // Map std ID to Name from standards table
+                var standardEntry = model.stds.FirstOrDefault(s => s.Value == model.std.ToString());
+                if (standardEntry != null)
+                    model.standard = standardEntry.Name;
             }
             return View(model);
         }
+
+        [HttpPost]
+        [Route("exams/delete")]
+        public IActionResult Delete(int id)
+        {
+            var _context = GetContext();
+            var exam = _context.Exams.FirstOrDefault(e => e.id == id);
+            if (exam != null)
+            {
+                exam.isactive = false;   // soft delete
+                exam.lastupdatedon = DateTime.Now;
+                exam.lastupdatedby = GetUsername();
+
+                _context.Exams.Update(exam);
+                _context.SaveChanges();
+                return Json("success");
+            }
+            return Json("error");
+        }
+
+
         private List<ValuePairModel> GetStandards()
         {
             var _context = GetContext();
@@ -232,6 +258,25 @@ namespace SMS.Controllers
                 Name = s.std,
                 Value = s.id.ToString(),
             }).OrderBy(a => a.Name).ToList();
+        }
+        private List<ValuePairModel> GetExamname()
+        {
+            var _context = GetContext();
+            return _context.Examsmaster.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.examname,
+                Value = s.id.ToString(),
+            }).OrderBy(a => a.Name).ToList();
+        }
+        [HttpGet]
+        public IActionResult GetExamOrder(string examname)
+        {
+            var _context = GetContext();
+            var exam = _context.Examsmaster.FirstOrDefault(e => e.examname.ToLower() == examname.ToLower());
+            if (exam == null)
+                return Json(new { examorder = "" });
+
+            return Json(new { examorder = exam.examorder });
         }
 
     }

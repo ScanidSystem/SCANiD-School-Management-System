@@ -368,6 +368,7 @@ namespace SMS.EF
         public DbSet<RemarkModel> Remarks { get; set; }
         public DbSet<MarksheetPromotionModel> ExamPromotions { get; set; }
         public DbSet<SchoolUdiSeModel> SchoolUdis { get; set; }
+        public DbSet<ExamsMasterModel> Examsmaster { get; set; }
     }
 }
 

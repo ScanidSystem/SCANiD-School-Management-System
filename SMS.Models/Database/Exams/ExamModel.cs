@@ -16,7 +16,7 @@ namespace SMS.Models.Database.Exams
         public int id { get; set; }
         public string examname { get; set; }
         public int examorder { get; set; }
-        public int std { get; set; }
+        public int? std { get; set; }
         public string month { get; set; }
         public bool writeen { get; set; }
         public bool oral { get; set; }

@@ -19,10 +19,10 @@ namespace SMS.Models.ViewModels.Exams
         public string examname { get; set; }
         [Required]
         [Display(Name = "Exam Order")]
-        public int examorder { get; set; }
+        public int? examorder { get; set; }
         [Required]
         [Display(Name = "Standard")]
-        public int std { get; set; }
+        public int? std { get; set; }
         [Required]
         [Display(Name = "Month")]
         public string month { get; set; }
@@ -66,9 +66,11 @@ namespace SMS.Models.ViewModels.Exams
         public string? lastupdatedby { get; set; }
         public List<ValuePairModel>? months { get; set; }
         public List<ValuePairModel>? stds { get; set; }
+
+        public List<ValuePairModel> ExamList { get; set; } = new List<ValuePairModel>();
+
         public string? standard { get; set; }
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-        [BindNever]
+     
         public string? examcode { get; set; }
     }
 }

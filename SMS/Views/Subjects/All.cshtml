@@ -1,6 +1,6 @@
-﻿@{
-    ViewBag.Title = "Subjects Master";
-    ViewBag.url = "Index";
+﻿﻿@{
+ViewBag.Title = "Subjects Master";
+ViewBag.url = "Index";
 }
 
 
@@ -113,9 +113,11 @@
         jQuery("#delete-modal").modal('show');
     }
 
-    function DeleteRecord() {
+        function DeleteRecord() {
         jQuery("#delete-modal").modal('hide');
-        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.Subjects' }, function (result) {
+
+        // Call SubjectsController soft delete
+        jQuery.post("/subjects/delete", { id: deleteRow }, function (result) {
             console.log(result);
             if (result == "success") {
                 jQuery("#delete-success-modal").modal('show');

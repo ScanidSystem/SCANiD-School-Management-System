@@ -16,6 +16,7 @@ namespace SMS.Models.ViewModels.Exams
         [Required]
         [Display(Name = "Subject")]
         [MaxLength(200)]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string subject { get; set; }
         
        

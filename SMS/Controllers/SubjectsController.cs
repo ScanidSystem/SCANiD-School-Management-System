@@ -183,5 +183,23 @@ namespace SMS.Controllers
             }
             return View(model);
         }
+        [HttpPost]
+        [Route("subjects/delete")]
+        public IActionResult Delete(int id) {
+            var _context = GetContext(); // your DbContext
+            var subject = _context.Subjects.FirstOrDefault(s => s.id == id);
+
+            if (subject == null)
+                return Json("error"); // subject not found
+
+            // Soft delete
+            subject.isactive = false;
+            subject.lastupdatedon = DateTime.Now;
+            subject.lastupdatedby = GetUsername(); // your helper to get current user
+
+            _context.SaveChanges();
+
+            return Json("success");
+        }
     }
 }

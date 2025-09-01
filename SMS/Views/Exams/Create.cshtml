@@ -14,12 +14,17 @@
                     <div class="row">
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
                             @Html.LabelFor(m => m.examname, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.examname, new { @class = "form-control text-uppercase", autocomplete = "off" })
+                            @* @Html.TextBoxFor(m => m.examname, new { @class = "form-control text-uppercase", autocomplete = "off" }) *@
+                            @Html.DropDownListFor(m => m.examname,
+                            new SelectList(Model.ExamList, "Name", "Name"),
+                                                "Select Exam", new { @class = "select2", id = "examDropdown", autocomplete = "off" })
+
                             @Html.ValidationMessageFor(m => m.examname,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
                             @Html.LabelFor(m => m.examorder, new { @class = "requiredlabel" })
-                            @Html.TextBoxFor(m => m.examorder, new { @class = "form-control numberonlybox", maxlength = "3", autocomplete = "off" })
+
+                        @Html.TextBoxFor(m => m.examorder, new { @class = "form-control numberonlybox", maxlength = "3", autocomplete = "off" , ReadOnly = "readonly"})
                             @Html.ValidationMessageFor(m => m.examorder, string.Empty, new { @class = "required" })
                         </div>
                     </div>
