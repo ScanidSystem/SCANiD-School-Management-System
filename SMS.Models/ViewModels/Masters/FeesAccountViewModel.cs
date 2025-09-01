@@ -13,12 +13,11 @@ namespace SMS.Models.ViewModels.Masters
         public int id { get; set; }
         [Display(Name ="Account Name")]
         [Required]
-        // [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
         [MaxLength(500)]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string accountname { get; set; }
         [Display(Name = "Receipt Name")]
         [Required]
-        // [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
         [MaxLength(500)]
         public string receiptname { get; set; }
         public bool? isactive { get; set; }
