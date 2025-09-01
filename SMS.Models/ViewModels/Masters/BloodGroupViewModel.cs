@@ -11,9 +11,9 @@ namespace SMS.Models.ViewModels.Masters
     {
         public int id { get; set; }
         [Required]
-        // [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
-        [Display(Name = "Blood Group")]
         [MaxLength(50)]
+        [Display(Name = "Blood Group")]
+        [RegularExpression(RegExpression.BloodGroup, ErrorMessage = RegExpression.BloodGroupError)]
         public string bloodgrp { get; set; }
         [Display(Name = "Description")]
         [MaxLength(50)]

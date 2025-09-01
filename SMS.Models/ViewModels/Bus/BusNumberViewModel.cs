@@ -12,6 +12,7 @@ namespace SMS.Models.ViewModels.Bus
         public int id { get; set; }
         [Display(Name = "Bus Number")]
         [Required]
+        [RegularExpression(RegExpression.VahicleNumber,ErrorMessage =RegExpression.VahicleNumberError)]
         public string busnumber { get; set; }
         [Display(Name = "Description")]
         public string? description { get; set; }

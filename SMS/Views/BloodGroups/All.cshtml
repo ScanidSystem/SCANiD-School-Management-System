@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title= "Blood Groups All";
-    ViewBag.url = "Index";
+    ViewBag.detail = "Index";
 }
 
 <!-- Student Table Area Start Here -->
@@ -102,6 +102,7 @@
             if (result == "success")
             {
                 jQuery("#delete-success-modal").modal('show');
+                window.location.href='All';
                 Reset();
             }
             else {

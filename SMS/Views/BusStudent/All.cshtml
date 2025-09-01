@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Bus Students All";
-    ViewBag.url = "Index";
+    ViewBag.detail = "Index";
 }
 
 <!-- Student Table Area Start Here -->
@@ -128,6 +128,7 @@
             console.log(result);
             if (result == "success") {
                 jQuery("#delete-success-modal").modal('show');
+                window.location.href="All";
                 Reset();
             }
             else {

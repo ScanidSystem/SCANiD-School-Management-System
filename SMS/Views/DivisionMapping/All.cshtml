@@ -1,5 +1,6 @@
 ﻿@{
-  ViewBag.Title = "Division Mappings All";
+    ViewBag.Title = "Division Mappings All";
+    ViewBag.detail = "Index";
 }
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
@@ -109,6 +110,7 @@
             if (result == "success")
             {
                 jQuery("#delete-success-modal").modal('show');
+                    window.location.href = 'All';
                 Reset();
             }
             else {
