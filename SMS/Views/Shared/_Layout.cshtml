@@ -730,6 +730,11 @@
                                     </a>
                                 </li>
                                 <li class="nav-item">
+                                    <a href="/exammaster/all" class="nav-link">
+                                        <i class="fas fa-angle-right"></i> Exam Master
+                                    </a>
+                                </li>
+                                <li class="nav-item">
                                     <a href="/exams/all" class="nav-link">
                                         <i class="fas fa-angle-right"></i> Exams
                                     </a>
@@ -1048,7 +1053,9 @@
         <!-- Sidebar Area End Here -->
         <div class="dashboard-content-one">
             <div class="breadcrumbs-area">
-                <h3>@ViewBag.Title</h3>
+                <h3 style="font-family: Arial, Helvetica, sans-serif !important;">
+                    @ViewBag.Title
+                </h3>
                 <ul>
                      @if (!string.IsNullOrEmpty(ViewBag.url) == true)
                         {
