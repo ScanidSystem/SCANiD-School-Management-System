@@ -4,7 +4,6 @@
     ViewBag.Title = "Add New State";
     ViewBag.url = "Index";
 }
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
@@ -13,12 +12,17 @@
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.state, new { @class="requiredlabel" })
                             @Html.TextBoxFor(m => m.state, new{ @class="form-control", maxlength="60", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.state,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.countryid, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.countryid, ViewBag.countries as SelectList," ", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.countryid, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.description, new { @class="" })
                             @Html.TextBoxFor(m => m.description, new{ @class="form-control", maxlength="50", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.description,string.Empty,new{ @class="required" })

@@ -14,6 +14,7 @@ namespace SMS.Models.Database.Masters
         [Key]
         public int id { get; set; }
         public string state { get; set; }
+        public int? CountryId { get; set; }
         public string? description { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

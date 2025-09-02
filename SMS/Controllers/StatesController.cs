@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
@@ -95,6 +96,7 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewBag.countries = new SelectList(GetContext().countries.Where(c => c.isactive == true), "Id", "CountryName");
             return View(new StateViewModel());
         }
 

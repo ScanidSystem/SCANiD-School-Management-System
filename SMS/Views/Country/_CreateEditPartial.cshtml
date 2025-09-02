@@ -1,0 +1,15 @@
+﻿@model CountryViewModel
+@{
+    <div class="row">
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.CountryName, new { @class = "requiredlabel" })
+            @Html.TextBoxFor(m => m.CountryName, new { @class = "form-control", maxlength = "40", autocomplete = "off" })
+            @Html.ValidationMessageFor(m => m.CountryName, string.Empty, new { @class = "required" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.CountryCode, new { @class = "requiredlabel" })
+            @Html.TextBoxFor(m => m.CountryCode, new { @class = "form-control", maxlength = "10", autocomplete = "off" })
+            @Html.ValidationMessageFor(m => m.CountryCode, string.Empty, new { @class = "required" })
+        </div>
+    </div>
+}

@@ -16,9 +16,12 @@ namespace SMS.Models.ViewModels.Masters
         [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [StringLength(60)]
         public string state { get; set; }
+
+        [Display(Name = "Country")]
+        public int countryid { get; set; }
+
         [Display(Name = "Description")]
         [MaxLength(50)]
-        [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
         public string? description { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

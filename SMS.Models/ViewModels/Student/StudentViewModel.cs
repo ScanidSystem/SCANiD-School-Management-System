@@ -16,23 +16,23 @@ namespace SMS.Models.ViewModels.Student
     {
         public int Id { get; set; }
         [Display(Name = "Student Id")]
-        [MaxLength(200)]
-        [RegularExpression(@"^[a-zA-Z0-9]*$", ErrorMessage = "Only letters/numbers allowed")]
+        [MaxLength(100)]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? studentid { get; set; }
         [Display(Name = "First Name")]
         [Required]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
-        [MaxLength(200)]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
+        [MaxLength(50)]
         public string? fname { get; set; }
         [Display(Name = "Middle Name")]
         [Required]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
-        [MaxLength(200)]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
+        [MaxLength(50)]
         public string? mname { get; set; }
         [Display(Name = "Last Name")]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [Required]
-        [MaxLength(200)]
+        [MaxLength(50)]
         public string? lname { get; set; }
 
         [Required]
@@ -46,10 +46,10 @@ namespace SMS.Models.ViewModels.Student
         [Required]
         [Display(Name = "Roll No")]
         [MaxLength(5)]
-        [RegularExpression(@"\d+", ErrorMessage = "Only numbers allowed")]
+        [RegularExpression(RegExpression.Numeric, ErrorMessage = RegExpression.NumericError)]
         public string rollno { get; set; }
         [Required]
-        [RegularExpression(@"^[a-zA-Z0-9]*$", ErrorMessage = "Only letters/numbers allowed")]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         [Display(Name = "GR No")]
         [MaxLength(200)]
         public string grno { get; set; }
@@ -82,10 +82,10 @@ namespace SMS.Models.ViewModels.Student
         public string? address { get; set; }
         [Display(Name = "City")]
         [MaxLength(100)]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? city { get; set; }
         [MaxLength(100)]
-        [RegularExpression(@"^\d+", ErrorMessage = "Only numbers allowed")]
+        [RegularExpression(RegExpression.pin, ErrorMessage = RegExpression.pinError)]
         public string? pin { get; set; }
         [Display(Name = "State")]
         [MaxLength(50)]
@@ -95,22 +95,23 @@ namespace SMS.Models.ViewModels.Student
         public string? fathername { get; set; }
         [Display(Name = "Mother Name")]
         [MaxLength(200)]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? mothername { get; set; }
         [Required]
         [Display(Name = "Primary Contact")]
         [MaxLength(10, ErrorMessage = "Mobile No Should be 10 digit")]
         [MinLength(10, ErrorMessage = "Mobile No Should be 10 digit")]
-        [RegularExpression(@"\d+", ErrorMessage = "Only numbers are allowed")]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? mobile { get; set; }
         [Display(Name = "Secondary Contact")]
         [MinLength(10, ErrorMessage = "Mobile No Should be 10 digit")]
         [MaxLength(10, ErrorMessage = "Mobile No Should be 10 digit")]
-        [RegularExpression(@"\d+", ErrorMessage = "Only numbers are allowed")]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? contact2 { get; set; }
         [Display(Name = "Email ID")]
         [MaxLength(50)]
         [EmailAddress(ErrorMessage = "Provide valid e-mail address.")]
+        [RegularExpression(RegExpression.Email, ErrorMessage = RegExpression.EmailError)]
         public string? email { get; set; }
 
         [Required]
@@ -123,7 +124,7 @@ namespace SMS.Models.ViewModels.Student
         public string? photopath { get; set; }
 
         [Display(Name = "RFID")]
-        [RegularExpression(@"^[a-zA-Z0-9]*$", ErrorMessage = "Only letters/numbers allowed")]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         [MaxLength(500)]
         public string? cardid { get; set; }
 
@@ -145,14 +146,15 @@ namespace SMS.Models.ViewModels.Student
         public string? ispromoted { get; set; }
         [Display(Name = "Saral ID")]
         [MaxLength(100)]
-        // [RegularExpression(@"^[a-zA-Z0-9]*$", ErrorMessage = "Only letters/numbers allowed")]
+     
         public string? saralid { get; set; }
         [Display(Name = "Aadhar Card No")]
         [MaxLength(12, ErrorMessage = "Aadhar No Should be 12 digit")]
         [MinLength(12, ErrorMessage = "Aadhar No Should be 12 digit")]
-        [RegularExpression(@"\d+", ErrorMessage = "Only numbers allowed")]
+        [RegularExpression(RegExpression.AadharNumber, ErrorMessage = RegExpression.AadharNumberError)]
         public string? aadharcard { get; set; }
         [MaxLength(200)]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? bankname { get; set; }
         [MaxLength(100)]
         public string? bankacc { get; set; }
@@ -176,24 +178,24 @@ namespace SMS.Models.ViewModels.Student
 
         [Display(Name = "Birth Place")]
         [MaxLength(500)]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? placeofbirth { get; set; }
         [Display(Name = "Birth Taluka")]
         [MaxLength(500)]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? birthtaluka { get; set; }
         [Display(Name = "Birth District")]
         [MaxLength(500)]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? birthdistrict { get; set; }
         [Display(Name = "Birth State")]
         [MaxLength(500)]
         public string? birthstate { get; set; }
         [Display(Name = "Birth Country")]
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [MaxLength(500)]
         public string? birthcountry { get; set; }
-        [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "Only letters allowed")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [Display(Name = "Mother Tongue")]
         [MaxLength(500)]
         public string? mothertongue { get; set; }
@@ -256,7 +258,7 @@ namespace SMS.Models.ViewModels.Student
         public string? libraryid { get; set; }
         [Display(Name = "Uniform ID")]
         [MaxLength(500)]
-        [RegularExpression(@"^[a-zA-Z0-9]*$", ErrorMessage = "Only letters/numbers allowed")]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? uniformid { get; set; }
         [MaxLength(500)]
         public string? stdstudyinginwords { get; set; }

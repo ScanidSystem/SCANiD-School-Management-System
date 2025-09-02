@@ -1,7 +1,8 @@
 ﻿@model StudentViewModel
 
 @{
-    ViewBag.Title = "New Student";
+    ViewBag.Title = "Add New Student";
+    ViewBag.url = "Index";
 }
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
@@ -133,10 +134,16 @@
                             @Html.TextBoxFor(m => m.uniformid, new{ @class="form-control", maxlength="25", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.uniformid,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-lg-6 col-12 form-group">
-                            @Html.LabelFor(m => m.address, new { @class="" })
-                            @Html.TextAreaFor(t => t.address,new{ @class="textarea form-control", style="height:100px;", maxlength="300", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.address,string.Empty,new{ @class="required" })
+                        <div class="col-xl-4 col-lg-8 col-12 form-group">
+                            @Html.LabelFor(m => m.nationality, new { @class = "" })
+                            @Html.DropDownListFor(m => m.nationality, new SelectList(Model.nationalitylist, "Value", "Name"), "Select Nationality", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.nationality, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-3 col-lg-6 col-12 form-group">
+                            @Html.LabelFor(m => m.state, new { @class = "" })
+                            @Html.DropDownListFor(m => m.state, new SelectList(Model.states, "Value", "Name"), "Select State", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.state, string.Empty, new { @class = "required" })
+
                         </div>
                         <div class="col-xl-3 col-lg-6 col-12 form-group">
                             @Html.LabelFor(m => m.city, new { @class="" })
@@ -144,12 +151,7 @@
                             @Html.ValidationMessageFor(m => m.city,string.Empty,new{ @class="required" })
 
                         </div>
-                        <div class="col-xl-3 col-lg-6 col-12 form-group">
-                            @Html.LabelFor(m => m.state, new { @class="" })
-                            @Html.DropDownListFor(m => m.state, new SelectList(Model.states, "Value", "Name"),"Select State" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.state,string.Empty,new{ @class="required" })
-
-                        </div>
+                       
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.placeofbirth, new { @class="" })
                             @Html.TextBoxFor(m => m.placeofbirth, new{ @class="form-control", maxlength="40", autocomplete="off" })
@@ -180,10 +182,10 @@
                             @Html.TextBoxFor(m => m.mothertongue, new{ @class="form-control", maxlength="40", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.mothertongue,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.nationality, new { @class="" })
-                            @Html.DropDownListFor(m => m.nationality, new SelectList(Model.nationalitylist, "Value", "Name"),"Select Nationality" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.nationality,string.Empty,new{ @class="required" })
+                        <div class="col-lg-6 col-12 form-group">
+                            @Html.LabelFor(m => m.address, new { @class = "" })
+                            @Html.TextAreaFor(t => t.address, new { @class = "textarea form-control", style = "height:100px;", maxlength = "300", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.address, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.sms, new { @class="" }) <br />
