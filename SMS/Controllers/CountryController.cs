@@ -37,13 +37,14 @@ namespace SMS.Controllers
         {
             var _context = GetContext();
             if (ModelState.IsValid)
-            {  
-                model.isactive = true;
-                model.createdby = HttpContext.Session.GetString("UserName");
-                model.createdon = DateTime.Now;
-                model.lastupdatedby = HttpContext.Session.GetString("UserName");
-                model.lastupdatedon = DateTime.Now;
-                _context.countries.Add(_mapper.Map<CountryModel>(model));
+            {
+                CountryModel country = new CountryModel();
+                country.CountryName = model.CountryName;
+                country.CountryCode = model.CountryCode;
+                country.createdby = GetUsername();
+                country.isactive = true;
+                country.createdon = DateTime.Now;
+                _context.countries.Add(country);
                 _context.SaveChanges();
                 return RedirectToAction("Index");
             }
@@ -54,7 +55,7 @@ namespace SMS.Controllers
         public IActionResult Edit(int id)
         {
             var _context = GetContext();
-            var data = _context.countries.FirstOrDefault(x => x.Id == id);
+            var data = _context.countries.Where(x => x.Id == id).FirstOrDefault();
             return View(_mapper.Map<CountryViewModel>(data));
         }
 

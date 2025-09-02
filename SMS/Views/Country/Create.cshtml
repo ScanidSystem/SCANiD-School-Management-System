@@ -5,16 +5,16 @@
 }
 <div class="card height-auto">
     <div class="card-body">
-        @using(Html.BeginForm(null,null,FormMethod.Post))
+        @using (Html.BeginForm())
         {
-            @html.partial("_CreateEditPartial.cshtml")
+            @Html.Partial("_CreateEditPartial", Model)
 
-         <div class="row mt-3">
+            <div class="row mt-3">
                 <div class="col-12 form-group mg-t-8">
                     <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
                     <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
                 </div>
-         </div>
+            </div>
         }
-    </div>  
+    </div>
 </div>

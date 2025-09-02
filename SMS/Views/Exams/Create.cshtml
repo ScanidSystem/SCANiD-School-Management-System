@@ -1,7 +1,7 @@
 ﻿@model ExamViewModel
 
 @{
-    ViewBag.Title = "New Exam";
+    ViewBag.Title = "Add New Exam With Std.";
     ViewBag.url = "All";
 }
 <!-- Admit Form Area Start Here -->
@@ -115,22 +115,21 @@
     </div>
 </div>
 <!-- Admit Form Area End Here -->
-
 <script>
     $(document).ready(function () {
-        // $("#editform").dirtyFields();
+        $("#examDropdown").change(function () {
+            var examname = $(this).val();
+            if (examname) {
+                $.get("@Url.Action("GetExamOrder", "Exams")", { examname: examname }, function (data) {
+                    if (data && data.examorder) {
+                        $("#examorder").val(data.examorder);
+                    } else {
+                        $("#examorder").val("");
+                    }
+                });
+            } else {
+                $("#examorder").val("");
+            }
+        });
     });
-
-    $('.numberonlybox').on('paste', function (event) {
-        if (event.originalEvent.clipboardData.getData('Text').match(/[^\d]/)) {
-            event.preventDefault();
-        }
-    });
-
-    $(".numberonlybox").on("keypress", function (event) {
-        if (event.which < 48 || event.which > 58) {
-            return false;
-        }
-    });
-
 </script>

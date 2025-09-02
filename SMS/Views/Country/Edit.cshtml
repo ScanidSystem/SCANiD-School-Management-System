@@ -11,9 +11,8 @@
             @Html.HiddenFor(x => x.createdon)
             @Html.HiddenFor(x => x.createdby)
             @Html.HiddenFor(x => x.isactive)
-
-            @html.partial("_CreateEditPartial.cshtml")
-
+            @Html.Partial("_CreateEditPartial")
+          
             <div class="row mt-3">
                 <div class="col-12 form-group mg-t-8">
                     <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
