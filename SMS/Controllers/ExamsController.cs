@@ -132,6 +132,7 @@ namespace SMS.Controllers
             var model = new ExamViewModel() { grandtotal = true };
             model.months = MonthHelper.GetMonths();
             model.stds = GetStandards();
+            model.ExamList = GetExamname();
             return View(model);
         }
 
@@ -178,6 +179,7 @@ namespace SMS.Controllers
             {
                 model.months = MonthHelper.GetMonths();
                 model.stds = GetStandards();
+                model.ExamList = GetExamname();
             }
             return View(model);
         }
@@ -268,6 +270,7 @@ namespace SMS.Controllers
                 Value = s.id.ToString(),
             }).OrderBy(a => a.Name).ToList();
         }
+
         [HttpGet]
         public IActionResult GetExamOrder(string examname)
         {
@@ -278,6 +281,7 @@ namespace SMS.Controllers
 
             return Json(new { examorder = exam.examorder });
         }
+
 
     }
 }

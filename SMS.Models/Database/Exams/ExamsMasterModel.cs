@@ -15,6 +15,8 @@ namespace SMS.Models.Database.Exams
         [Required, MaxLength(200)]
         public string examname { get; set; }
 
+        public int? std { get; set; }
+
         [Required]
         public int examorder { get; set; }
 

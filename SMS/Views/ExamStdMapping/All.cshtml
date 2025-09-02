@@ -1,0 +1,60 @@
+﻿@model List<SMS.Models.ViewModels.Exams.ExamStdMappingViewModel>
+
+<h3>Exam / Std Mapping</h3>
+
+<form asp-action="Save" method="post">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Standard</th>
+                @* Global Check All *@
+                <th>
+                    Check All
+                    <input type="checkbox" id="check-all-global" />
+                </th>
+                @foreach (var exam in Model.FirstOrDefault()?.Exams ?? new List<SMS.Models.ViewModels.Exams.ExamCheckBoxViewModel>())
+                {
+                    <th>@exam.ExamName</th>
+                }
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Model[i].StdName
+                        <input type="hidden" name="[@i].StdId" value="@Model[i].StdId" />
+                    </td>
+
+                    @* Empty cell for global checkbox column *@
+                    <td></td>
+
+                    @for (int j = 0; j < Model[i].Exams.Count; j++)
+                    {
+                        <td>
+                            <input type="checkbox" name="[@i].Exams[@j].IsSelected" value="true" @(Model[i].Exams[j].IsSelected ? "checked" : "") />
+                            <input type="hidden" name="[@i].Exams[@j].ExamId" value="@Model[i].Exams[j].ExamId" />
+                        </td>
+                    }
+
+                    <td>
+                        <a href="@Url.Action("Preview", new { stdId = Model[i].StdId })" class="btn btn-info btn-sm">Preview</a>
+                        <a href="@Url.Action("Edit", new { stdId = Model[i].StdId })" class="btn btn-warning btn-sm">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Save Mapping</button>
+</form>
+
+<script>
+    // Global Check All logic
+    document.getElementById('check-all-global').addEventListener('change', function () {
+        let allCheckboxes = document.querySelectorAll('input[name*=".Exams"][type="checkbox"]');
+        allCheckboxes.forEach(cb => cb.checked = this.checked);
+    });
+</script>
