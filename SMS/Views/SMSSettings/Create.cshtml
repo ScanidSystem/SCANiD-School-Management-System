@@ -1,62 +1,55 @@
 ﻿@model SmsSettingsViewModel
 
 @{
-    ViewBag.Title = "New SMS Setting";
-    ViewBag.url = "All";
+    ViewBag.Title = "Add New SMS Setting";
+    ViewBag.url = "Index";
 }
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
         @using (Html.BeginForm("Create", "smssettings", FormMethod.Post, new { }))
         {
+         
             <div class="row">
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.smsprovider, new { @class="requiredlabel" })
-                            @* @Html.TextBoxFor(m => m.smsprovider, new{ @class="form-control", maxlength="500", autocomplete="off" }) *@
-                            @Html.DropDownListFor(m => m.smsprovider, new SelectList(Model.smsproviders, "Value", "Name"),"Select SMS Provider" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.smsprovider,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.smsprovider, new { @class="requiredlabel" })
+                    @* @Html.TextBoxFor(m => m.smsprovider, new{ @class="form-control", maxlength="500", autocomplete="off" }) *@
+                    @Html.DropDownListFor(m => m.smsprovider, new SelectList(Model.smsproviders, "Value", "Name"),"Select SMS Provider" , new{ @class="select2", autocomplete="off" })
+                    @Html.ValidationMessageFor(m => m.smsprovider,string.Empty,new{ @class="required" })
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.smsurl, new { @class="" })
-                            @Html.TextBoxFor(m => m.smsurl, new{ @class="form-control", maxlength="500", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.smsurl,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.smsurl, new { @class = "" })
+                    @Html.TextBoxFor(m => m.smsurl, new { @class = "form-control", maxlength = "500", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.smsurl, string.Empty, new { @class = "required" })
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.smsuser, new { @class="" })
-                            @Html.TextBoxFor(m => m.smsuser, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.smsurl,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.smspassword, new { @class="" })
-                            @Html.TextBoxFor(m => m.smspassword, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.smsurl,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.smsuser, new { @class = "" })
+                    @Html.TextBoxFor(m => m.smsuser, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.smsurl, string.Empty, new { @class = "required" })
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.smstype, new { @class="" })
-                            @Html.TextBoxFor(m => m.smstype, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.smstype,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.senderid, new { @class="" })
-                            @Html.TextBoxFor(m => m.senderid, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.senderid,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
+           </div>
+                
+              
+            <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.smspassword, new { @class="" })
+                    @Html.TextBoxFor(m => m.smspassword, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                    @Html.ValidationMessageFor(m => m.smsurl,string.Empty,new{ @class="required" })
                 </div>
+
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.smstype, new { @class = "" })
+                    @Html.TextBoxFor(m => m.smstype, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.smstype, string.Empty, new { @class = "required" })
+                </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.senderid, new { @class = "" })
+                    @Html.TextBoxFor(m => m.senderid, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.senderid, string.Empty, new { @class = "required" })
+                </div>
+
+            </div>
+               
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
@@ -72,7 +65,7 @@
                             </label>
                         </div>
                     </div>
-                </div>
+              
             </div>
             <div class="row">
                 <div class="col-12 form-group mg-t-8">
@@ -84,9 +77,3 @@
     </div>
 </div>
 <!-- Admit Form Area End Here -->
-
-<script>
-    $(document).ready(function () {
-        // $("#editform").dirtyFields();
-    });
-</script>

@@ -2,11 +2,12 @@
 
 @{
     ViewData["Title"] = "Bonafide Certificates";
+    ViewBag.url = "Index";
 }
 
 
 <!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
+@* <div class="breadcrumbs-area">
     <h3>
         Bonafide Certificates
     </h3>
@@ -18,18 +19,12 @@
             Generate Bonafide Certificate
         </li>
     </ul>
-</div>
+</div> *@
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Generate Bonafide Certificate</h3>
-            </div>
-
-        </div>
         @using (Html.BeginForm("details", "bonafide", FormMethod.Post, new { }))
         {
             @Html.HiddenFor(a => a.id)
