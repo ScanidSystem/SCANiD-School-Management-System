@@ -1,11 +1,7 @@
-﻿using AutoMapper;
-using DocumentFormat.OpenXml.Bibliography;
-using Microsoft.AspNetCore.Mvc;
-using SMS.Helpers;
+﻿using Microsoft.AspNetCore.Mvc;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
 using SMS.Models.ViewModels.Exams;
-using SMS.Models.ViewModels.Helpers;
 
 namespace SMS.Controllers
 {
@@ -14,12 +10,19 @@ namespace SMS.Controllers
         public IActionResult All()
         {
             var _context = GetContext();
+            var currentYear = GetAcademicYear();
 
             var standards = _context.Standards.Where(s => s.isactive == true).ToList();
+            var exams = _context.Examsmaster
+                .Where(e => e.isactive == true && e.academicyear == currentYear)
+                .ToList();
 
-            var exams = _context.Examsmaster.Where(e => e.isactive == true && e.academicyear == GetAcademicYear()).ToList();
+            var mappings = _context.ExamStdMapping
+                .Where(m => m.academicyear == currentYear)
+                .ToList();
 
             var model = new List<ExamStdMappingViewModel>();
+
             foreach (var std in standards)
             {
                 var row = new ExamStdMappingViewModel
@@ -34,8 +37,7 @@ namespace SMS.Controllers
                     {
                         ExamId = exam.id,
                         ExamName = exam.examname,
-                        // Check if mapping exists
-                        IsSelected = exam.std == std.id
+                        IsSelected = mappings.Any(m => m.examid == exam.id && m.stdid == std.id)
                     });
                 }
 
@@ -49,23 +51,34 @@ namespace SMS.Controllers
         public IActionResult Save(List<ExamStdMappingViewModel> model)
         {
             var _context = GetContext();
+            var currentYear = GetAcademicYear();
 
+            // remove old mappings
+            var oldMappings = _context.ExamStdMapping
+                .Where(m => m.academicyear == currentYear)
+                .ToList();
+            _context.ExamStdMapping.RemoveRange(oldMappings);
+
+            // insert new mappings
             foreach (var row in model)
             {
                 foreach (var exam in row.Exams)
                 {
-                    var examRecord = _context.Examsmaster.FirstOrDefault(e => e.id == exam.ExamId);
-                    if (examRecord != null)
+                    if (exam.IsSelected)
                     {
-                        // Update std mapping based on checkbox
-                        examRecord.std = exam.IsSelected ? row.StdId : (int?)null;
-                        _context.Examsmaster.Update(examRecord);
+                        _context.ExamStdMapping.Add(new ExamStdMapping
+                        {
+                            examid = exam.ExamId,
+                            stdid = row.StdId,
+                            academicyear = currentYear
+                        });
                     }
                 }
             }
 
             _context.SaveChanges();
             TempData["SuccessMessage"] = "Mapping saved successfully!";
+            TempData["SuccessMessage"] = "Mapping saved successfully";
             return RedirectToAction("All");
         }
     }

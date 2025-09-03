@@ -1,60 +1,98 @@
 ﻿@model List<SMS.Models.ViewModels.Exams.ExamStdMappingViewModel>
+@{
+    ViewBag.Title = "All Exams / Std Mapping";
+    ViewBag.Detail = "Index";
+}
 
-<h3>Exam / Std Mapping</h3>
+<!-- Card Layout -->
+<div class="card height-auto">
+    <div class="card-body">
 
-<form asp-action="Save" method="post">
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Standard</th>
-                @* Global Check All *@
-                <th>
-                    Check All
-                    <input type="checkbox" id="check-all-global" />
-                </th>
-                @foreach (var exam in Model.FirstOrDefault()?.Exams ?? new List<SMS.Models.ViewModels.Exams.ExamCheckBoxViewModel>())
-                {
-                    <th>@exam.ExamName</th>
-                }
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (int i = 0; i < Model.Count; i++)
-            {
-                <tr>
-                    <td>
-                        @Model[i].StdName
-                        <input type="hidden" name="[@i].StdId" value="@Model[i].StdId" />
-                    </td>
+        <h3 class="d-flex justify-content-between align-items-center">
+            <span>Exam / Std Mapping</span>
+            <span>
+                Check All
+                <input type="checkbox" id="check-all-global" />
+                <button type="button" id="unlock-grid" class="fw-btn-fill btn-gradient-yellow" style="margin-left:10px; display:none;">
+                    UNLOCK
+                </button>
+            </span>
+        </h3>
 
-                    @* Empty cell for global checkbox column *@
-                    <td></td>
+        <!-- Success Message -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
 
-                    @for (int j = 0; j < Model[i].Exams.Count; j++)
-                    {
-                        <td>
-                            <input type="checkbox" name="[@i].Exams[@j].IsSelected" value="true" @(Model[i].Exams[j].IsSelected ? "checked" : "") />
-                            <input type="hidden" name="[@i].Exams[@j].ExamId" value="@Model[i].Exams[j].ExamId" />
-                        </td>
-                    }
+        <form asp-action="Save" method="post" id="exam-std-form">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Standard</th>
+                            <th>Check All (Row)</th>
+                            @foreach (var exam in Model.FirstOrDefault()?.Exams ?? new List<SMS.Models.ViewModels.Exams.ExamCheckBoxViewModel>())
+                            {
+                                <th>@exam.ExamName</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    @Model[i].StdName
+                                    <input type="hidden" name="[@i].StdId" value="@Model[i].StdId" />
+                                </td>
 
-                    <td>
-                        <a href="@Url.Action("Preview", new { stdId = Model[i].StdId })" class="btn btn-info btn-sm">Preview</a>
-                        <a href="@Url.Action("Edit", new { stdId = Model[i].StdId })" class="btn btn-warning btn-sm">Edit</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                                @for (int j = 0; j < Model[i].Exams.Count; j++)
+                                {
+                                    <td>
+                                        <input type="checkbox" name="[@i].Exams[@j].IsSelected" value="true" @(Model[i].Exams[j].IsSelected ? "checked" : "") />
+                                        <input type="hidden" name="[@i].Exams[@j].ExamId" value="@Model[i].Exams[j].ExamId" />
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
 
-    <button type="submit" class="btn btn-success">Save Mapping</button>
-</form>
+            <div class="form-group mt-3">
+                <button type="submit" class="fw-btn-fill bg-blue-dark" style="padding: 6px 20px; font-size: 14px;">
+                    Save Exam/Std Mapping
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <script>
-    // Global Check All logic
+    // Global "Check All"
     document.getElementById('check-all-global').addEventListener('change', function () {
         let allCheckboxes = document.querySelectorAll('input[name*=".Exams"][type="checkbox"]');
         allCheckboxes.forEach(cb => cb.checked = this.checked);
+        document.querySelectorAll('.check-row').forEach(r => r.checked = this.checked);
+    });
+
+
+    // Lock grid after saving
+    document.getElementById('exam-std-form').addEventListener('submit', function () {
+        setTimeout(function () {
+            let checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.disabled = true);
+            document.getElementById('unlock-grid').style.display = 'inline-block';
+        }, 500);
+    });
+
+    // Unlock grid button
+    document.getElementById('unlock-grid').addEventListener('click', function () {
+        let checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(cb => cb.disabled = false);
+        this.style.display = 'none';
     });
 </script>

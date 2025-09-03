@@ -11,7 +11,11 @@ namespace SMS.Models.ViewModels.Masters
     {
         [Key]
         public int Id { get; set; }
+        [Required]
+        [Display(Name ="Country Name")]
+        [RegularExpression(RegExpression.OnlyAlphabets,ErrorMessage =RegExpression.OnlyAlphabets)]
         public string CountryName { get; set; }
+        [Display(Name = "Country Code")]
         public string CountryCode { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

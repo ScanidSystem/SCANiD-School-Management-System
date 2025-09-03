@@ -136,6 +136,7 @@ namespace SMS.Controllers
             return View(model);
         }
 
+        
         [HttpPost]
         public IActionResult Create(ExamViewModel model)
         {
@@ -143,15 +144,29 @@ namespace SMS.Controllers
             {
                 model.examname = model.examname?.ToUpper();
                 var _context = GetContext();
-                if (_context.Exams.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
+
+                // Check duplicates
+                if (_context.Exams.Any(s => s.isactive == true
+                    && s.academicyear == GetAcademicYear()
                     && s.examname.ToLower() == model.examname.ToLower()
-                    && s.std == model.std && s.month.ToLower() == model.month.ToLower()).FirstOrDefault() != null)
+                    && s.std == model.std
+                    && s.month.ToLower() == model.month.ToLower()))
                 {
                     ViewBag.ErrorMessage = "Exam with same name, month and standard already exists.";
                     model.months = MonthHelper.GetMonths();
                     model.stds = GetStandards();
                     return View(model);
                 }
+
+                // ✅ Fetch examcode from Examsmaster
+                var masterExam = _context.Examsmaster
+                    .FirstOrDefault(e => e.examname.ToLower() == model.examname.ToLower());
+                if (masterExam != null)
+                {
+                    model.examcode = masterExam.examcode;
+                    model.examorder = masterExam.examorder; // keep consistency
+                }
+
                 model.grandtotal = true;
                 model.academicyear = GetAcademicYear();
                 model.isactive = true;
@@ -159,11 +174,14 @@ namespace SMS.Controllers
                 model.lastupdatedon = DateTime.Now;
                 model.createdby = GetUsername();
                 model.lastupdatedby = GetUsername();
+
                 _context.Exams.Add(_mapper.Map<ExamModel>(model));
                 _context.SaveChanges();
+
                 TempData["SuccessMessage"] = "New Exam created successfully";
                 return RedirectToAction("all");
             }
+
             model.months = MonthHelper.GetMonths();
             model.stds = GetStandards();
             return View(model);
@@ -271,15 +289,16 @@ namespace SMS.Controllers
             }).OrderBy(a => a.Name).ToList();
         }
 
+   
         [HttpGet]
         public IActionResult GetExamOrder(string examname)
         {
             var _context = GetContext();
             var exam = _context.Examsmaster.FirstOrDefault(e => e.examname.ToLower() == examname.ToLower());
             if (exam == null)
-                return Json(new { examorder = "" });
+                return Json(new { examorder = "", examcode = "" });
 
-            return Json(new { examorder = exam.examorder });
+            return Json(new { examorder = exam.examorder, examcode = exam.examcode });
         }
 
 

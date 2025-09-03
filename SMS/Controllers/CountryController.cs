@@ -55,8 +55,17 @@ namespace SMS.Controllers
         public IActionResult Edit(int id)
         {
             var _context = GetContext();
-            var data = _context.countries.Where(x => x.Id == id).FirstOrDefault();
-            return View(_mapper.Map<CountryViewModel>(data));
+            var query = _context.countries.Where(x=>x.Id==id).FirstOrDefault();
+            //var query = _context.countries.Select(q => new
+            //CountryViewModel
+            //{
+            //    Id = q.Id,
+            //    CountryName = q.CountryName,
+            //    CountryCode = q.CountryCode,
+            //});.Where(x => x.Id == id).FirstOrDefault();
+
+
+            return View(query);
         }
 
         [HttpPost]

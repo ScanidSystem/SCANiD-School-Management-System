@@ -1,43 +1,52 @@
 ﻿@model  IEnumerable<SMS.Models.Database.Masters.CountryModel>
-@using System.Linq
+
 @{
     ViewBag.Title = "Country Details";
     ViewBag.detail = "Index";
 }
 
-<table class="table table-bordered table-striped hover">
-    <thead>
-        <tr>
-            <th>Country ID</th>
-            <th>Country Name</th>
-            <th>Country Code</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var country in Model)
-        {
+<div class="card height-auto">
+    <div class="card-body">
+
+ <div class="float-right">
+            <a href="@Url.Action("Create")" class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
+ </div>
+   
+    <table class="table table-bordered table-striped hover">
+        <thead>
             <tr>
-                <td>@country.Id</td>
-                <td>@country.CountryName</td>
-                <td>@country.CountryCode</td>
-                <td>
-                    @Html.ActionLink("Edit", "Edit", new { id = country.Id }, new { @class = "btn btn-primary btn-sm" }) |
-                    @Html.ActionLink("Details", "Details", new { id = country.Id }, new { @class = "btn btn-info btn-sm" }) |
-                    @Html.ActionLink("Delete", "Delete", new { id = country.Id }, new { @class = "btn btn-danger btn-sm" })
-                </td>
+                <th>Country ID</th>
+                <th>Country Name</th>
+                <th>Country Code</th>
+              @*   <th>Actions</th> *@
             </tr>
-        }
-    </tbody>
-    </table>
+        </thead>
+        <tbody>
+            @foreach (var country in Model)
+            {
+                <tr>
+                    <td>@country.Id</td>
+                    <td>@country.CountryName</td>
+                    <td>@country.CountryCode</td>
+                  @*   <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = country.Id }, new { @class = "btn btn-primary btn-sm" }) |
+                        @Html.ActionLink("Details", "Details", new { id = country.Id }, new { @class = "btn btn-info btn-sm" }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = country.Id }, new { @class = "btn btn-danger btn-sm" })
+                    </td> *@
+                </tr>
+            }
+        </tbody>
+        </table>
 
-@if (!Model.Any())
-{
-    <div class="alert alert-info" role="alert">
-        No country records found.
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info" role="alert">
+            No country records found.
+        </div>
+    }
+
     </div>
-}
-
+</div>
 <script type="text/javascript">
     $(document).ready(function(){
         $('.table').DataTable()

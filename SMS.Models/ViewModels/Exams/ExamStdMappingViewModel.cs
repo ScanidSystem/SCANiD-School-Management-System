@@ -17,4 +17,5 @@ namespace SMS.Models.ViewModels.Exams
         public List<ExamCheckBoxViewModel> Exams { get; set; } = new List<ExamCheckBoxViewModel>();
 
     }
+
 }

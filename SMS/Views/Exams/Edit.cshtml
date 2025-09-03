@@ -1,8 +1,8 @@
 ﻿@model ExamViewModel
 
 @{
-    ViewBag.Title = "Edit Exam Std";
-    ViewBag.url = "Index";
+    ViewBag.Title = "Edit Exam";
+    ViewBag.url = "All";
 }
 
 
@@ -19,23 +19,96 @@
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                        <div class="col-xl-12 col-lg-12 col-12 form-group">
                             @Html.LabelFor(m => m.examname, new { @class = "requiredlabel" })
-                            @Html.TextBoxFor(m => m.examname, new { @class = "form-control text-uppercase", autocomplete = "off" })
+                            @Html.TextBoxFor(m => m.examname, new { @class = "form-control", maxlength = "200", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.examname, string.Empty, new { @class = "required" })
                         </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.examorder, new { @class = "requiredlabel" })
                             @Html.TextBoxFor(m => m.examorder, new { @class = "form-control numberonlybox", maxlength = "3", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.examorder, string.Empty, new { @class = "required" })
                         </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.std, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"), "Select Standard", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.std, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.month, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.month, new SelectList(Model.months, "Value", "Name"), "Select Month", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.month, string.Empty, new { @class = "required" })
+                        </div>
                     </div>
-
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.dailyobservation, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.dailyobservation, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.oral, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.oral, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.practical, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.practical, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.activity, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.activity, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.project, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.project, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.unittest, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.unittest, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.selfstudy, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.selfstudy, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.other, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.other, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.formativetotal, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.formativetotal, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.summativeoral, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.summativeoral, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.summativewriteen, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.summativewriteen, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.summativetotal, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.summativetotal, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.grandtotal, new { disabled = "disabled", @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.grandtotal, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.grade, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.grade, new { @class = "" })
+                        </div>
+                        <div class="col-xl-2 col-lg-2 col-2 form-group">
+                            @Html.CheckBoxFor(m => m.average, new { @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                            &nbsp;@Html.LabelFor(m => m.average, new { @class = "" })
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-12 form-group mg-t-8">
-                    @Html.ActionLink("Cancel","all","exams",null,new{ @class="btn-fill-lg bg-blue-dark btn-hover-yellow" })
+                    @Html.ActionLink("Cancel", "all", "exams", null, new { @class = "btn-fill-lg bg-blue-dark btn-hover-yellow" })
                     <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Save</button>
                 </div>
             </div>
