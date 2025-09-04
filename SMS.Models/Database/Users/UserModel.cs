@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.Database.Masters;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -18,5 +19,6 @@ namespace SMS.Models.Database.Users
         public string? personname { get; set; }
         public string? contact { get; set; }
         public string? emailid { get; set; }
+        public int? org_Id { get; set; }
     }
 }

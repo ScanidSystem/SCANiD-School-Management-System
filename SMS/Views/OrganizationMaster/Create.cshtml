@@ -1,0 +1,32 @@
+﻿@model SMS.Models.ViewModels.Masters.OrganizationViewModel
+@{
+    ViewBag.Title = "Add New Organization";
+    ViewBag.index = "Index";
+}
+
+<div class="card height-auto">
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Name, new { @class = "requiredlabel" })
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", maxlength = "40", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Name, string.Empty, new { @class = "required" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Code, new { @class = "requiredlabel" })
+                    @Html.TextBoxFor(m => m.Code, new { @class = "form-control", maxlength = "10", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Code, string.Empty, new { @class = "required" })
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>

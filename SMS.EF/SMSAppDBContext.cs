@@ -370,7 +370,7 @@ namespace SMS.EF
         public DbSet<SchoolUdiSeModel> SchoolUdis { get; set; }
         public DbSet<ExamsMasterModel> Examsmaster { get; set; }
         public DbSet<CountryModel> countries { get; set; }
-
+        public DbSet<OrganizationMasterModel> organizationMaster { get; set; }
         public DbSet<ExamStdMapping> ExamStdMapping { get; set; }
     }
 }
