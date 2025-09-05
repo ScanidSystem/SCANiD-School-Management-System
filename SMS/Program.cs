@@ -33,8 +33,8 @@ builder.Services.AddAutoMapper(typeof(Program));
 // Sachin - Authentication with JWT
 builder.Services.AddAuthentication(x =>
 {
-    //x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-    //x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
     x.DefaultScheme = "MultiAuthSchemes";
     x.DefaultChallengeScheme = "MultiAuthSchemes";
 })
@@ -110,10 +110,11 @@ builder.Services.AddAuthorization(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-//builder.Services.AddDbContext<SMSAppDBContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("SMSAppDBContext")
-//    ,provideroptions => {
-//        provideroptions.CommandTimeout(20);
-//    }));
+builder.Services.AddDbContext<SMSAppDBContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("SMSAppDBContext")
+    , provideroptions =>
+    {
+        provideroptions.CommandTimeout(20);
+    }));
 builder.Services.AddScoped<IFeeParticularDBService, FeeParticularDBService>();
 builder.Services.AddScoped<IFeesDueDBService, FeesDueDBService>();
 builder.Services.AddScoped<IFeesPaymentDBService, FeesPaymentDBService>();

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.VisualBasic;
 using SCANiD.DataSetxsd.DSFeesReport;
@@ -22,6 +23,12 @@ namespace SMS.DAL
 {
     public class FeesReportDBService : BaseDBService, IFeesReportDBService
     {
+        private readonly string _connectionString;
+
+        public FeesReportDBService(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("SMSAppDBContext");
+        }
         public List<MonthAndAmountViewModel> GetFeesDetailsByAcademicYear(string academicyear)
         {
             var monthAndAmounts = new List<MonthAndAmountViewModel>();
@@ -31,7 +38,7 @@ namespace SMS.DAL
             var sql = "select MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) as [Month],sum(Cast(Amtpaid as int)) from studentfees where " +
                       "academicyear='" + academicyear + "' and (receiptstatus is null or receiptstatus='ChequeCleared') " +
                       "Group By MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) order by [Month]";
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var cmd = new SqlCommand(sql, con);
             var reader = cmd.ExecuteReader();
@@ -48,7 +55,7 @@ namespace SMS.DAL
 
         public DataTable GetFeesCollectionExcelData()
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             DataTable table = new DataTable();
             // string query3 = "Select ROW_NUMBER() OVER (ORDER BY fc.Receiptdate) AS srno,fc.[Grno],fc.[Receiptno],''+CONVERT(varchar(20), cast(fc.[Receiptdate] as date),103) as [Receiptdate],fc.[std],fc.[div],fc.[Studentname],fc.[Amtpaid],fc.[TotalAmt],sm.[SchoolName],sm.[Address],sm.[logopath] From FeesCollection as fc, SchoolMaster as sm Order by fc.[Receiptdate],fc.[Receiptno] ASC;";
@@ -63,7 +70,7 @@ namespace SMS.DAL
 
         public void GetStudentConcessions(string std, string div, string academicyear, ref ConcessionStudentds concessiondataset)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = string.Empty;
             if (string.IsNullOrEmpty(std) && string.IsNullOrEmpty(div))
@@ -93,7 +100,7 @@ namespace SMS.DAL
         public void GetStudentsWithFreeship(string freeship, string standard, string division, string academicyear, ref FreeshipStudds freeshipdataset)
         {
             string query = string.Empty;
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             if (!string.IsNullOrEmpty(freeship))
             {
@@ -123,7 +130,7 @@ namespace SMS.DAL
 
         public void GetCancelledReceipts(string fromdate, string todate, string accountname, ref CancellationReceiptds cancellationReceips)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "select std,div,grno,studentname,Receiptno,receiptdate,chequecleardate as canceldate,amtpaid as amount,reason,accountname " +
                            "From studentfees where receiptstatus='Cancel' and CAST(chequecleardate AS datetime) Between CAST('" + fromdate + "' AS datetime) and CAST('" + todate + "' AS datetime) and accountname='" + accountname + "';";
@@ -135,7 +142,7 @@ namespace SMS.DAL
 
         public long GetRecipetTotalsByStudent(string fromdate, string todate, string std, string grno, string accountname, string academicyear)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             long totalamount = 0;
             var query = "select SUM(Convert(int,Amtpaid)) From studentfees " +
@@ -156,7 +163,7 @@ namespace SMS.DAL
 
         public void GetStudentWithSrNo(string accountname, string academicyear, ref FeeSummaryDs2 dataset)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = string.Empty;
             if (accountname == "ALL")
@@ -179,7 +186,7 @@ namespace SMS.DAL
 
         public long GetTotalAmountCollected(string accountname, string fromdate, string todate, string academicyear)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             long totalamount = 0;
             var query = "select SUM(Convert(int,Amtpaid)) From studentfees " +
@@ -198,7 +205,7 @@ namespace SMS.DAL
 
         public long GetParticularAmountByParticularName(string feeheadername, string std, string academicyear)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             long amount = 0;
             var query = "select [" + feeheadername + "] From FeeParticular where [std-div]='" + std + "' and academicyear='" + academicyear + "';";
@@ -215,7 +222,7 @@ namespace SMS.DAL
 
         public DataTable GetFresships(string accountname, string std, string rulename)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             DataTable table = new DataTable();
             var query = "SELECT dbo.FeesAccounts_Std.Accountname, dbo.FeesAccounts_Std.std, dbo.FreeshipRules.rulename, dbo.FreeshipRules.feeheadername, " +
@@ -233,7 +240,7 @@ namespace SMS.DAL
         public long GetParticularTotalByStandard(string std, string academicyear)
         {
             long totalfees = 0;
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var query = "select total From FeeParticular where [std-div]='" + std + "' and academicyear='" + academicyear + "';";
             var cmd = new SqlCommand(query, con);
@@ -251,7 +258,7 @@ namespace SMS.DAL
         public long GetConcessionByRecipetNo(string receiptno, string grno, string feesconcession)
         {
             long concession = 0;
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var query = "select AmtPaid From ReceiptReport where receiptno='" + receiptno + "' and grno='" + grno + "' and particular='Concession'; ";
             var cmd = new SqlCommand(query, con);
@@ -267,7 +274,7 @@ namespace SMS.DAL
 
         public long GetLateFeesByReceiptNo(string receiptno, string grno, string FeeCollectionLateFees)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             long LateFees = 0;
             var query = "select AmtPaid From ReceiptReport where receiptno='" + receiptno + "' and grno='" + grno + "' and particular='Fine'; ";
@@ -285,7 +292,7 @@ namespace SMS.DAL
         public DataTable GetFeeHeaderAndRecipetRecords(string fromdate, string todate, string grno, string std, string receiptno, string subtype)
         {
             DataTable table = new DataTable();
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = string.Empty;
             if (subtype == "FullReport")
@@ -312,7 +319,7 @@ namespace SMS.DAL
         public DataTable GetStudentWithFeesAndRecipetsTables(string std, string div, string accountname, string academicyear)
         {
             DataTable table = new DataTable();
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "";
             SqlCommand cmd = null;
@@ -344,7 +351,7 @@ namespace SMS.DAL
 
         public string GetLastRecipetPeriod(string gr, string std, string account, string academicyear, bool datefilter = false, string fromdate = "", string todate = "")
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var lastperiod = string.Empty;
             var query = string.Empty;
@@ -375,7 +382,7 @@ namespace SMS.DAL
 
         public void GetParticularTotalByHeader(string feeheadername, string std, string academicyear, ref long particularamt, ref long totalamt)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var query = "select [" + feeheadername + "],total From FeeParticular where [std-div]='" + std + "' and academicyear='" + academicyear + "';";
             var cmd = new SqlCommand(query, con);
@@ -391,7 +398,7 @@ namespace SMS.DAL
 
         public DataTable GetHeaderByFreeshipPartial(string accountname)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "select rulename,accountname,feeheadername,feecategory,[percent],[month] From View_Freeship_FeeHeader where accountname='" + accountname + "' and partial='1';";
             SqlCommand cmd = new SqlCommand(query, con);
@@ -405,7 +412,7 @@ namespace SMS.DAL
         public StringBuilder GetTermFeeAndTutionFee(string std, string months)
         {
             var headerlist = new StringBuilder();
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "select [Fee_header] From View_FeeAccStd_View_FeeAccFeeHeader " +
                     "where std='" + std + "' and [month] IN (" + months + ") and feecategory in ('TermFee','TutionFee');";
@@ -426,7 +433,7 @@ namespace SMS.DAL
         public StringBuilder GetCategoriesByAccountForOtehrThanJuneMonth(string accountname, string std, StringBuilder categorybuilder)
         {
             var builder = new StringBuilder();
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var query = "select Fee_Header From View_FeeAccStd_View_FeeAccFeeHeader where accountname='" + accountname + "' and std='" + std + "' and [month]<>'June' and feecategory in (" + categorybuilder.ToString() + ");";
             var cmd = new SqlCommand(query, con);
@@ -446,7 +453,7 @@ namespace SMS.DAL
         public StringBuilder GetCategoriesByAccountForJune(string accountname)
         {
             var categorybuilder = new StringBuilder();
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var query = " select feecategory From FeeCategory where accountname='" + accountname + "' and feecategory not in ('" + FeeCategoryTypes.AdmissionFee.ToString() + "','" + FeeCategoryTypes.TermFee.ToString() + "','" + FeeCategoryTypes.TutionFee.ToString() + "');";
             var cmd = new SqlCommand(query, con);
@@ -467,7 +474,7 @@ namespace SMS.DAL
         public long GetFeeParticularTotal(StringBuilder headerlist, string std, string academicyear)
         {
             long total = 0;
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             var query = "select " + headerlist.ToString() + " From FeeParticular where [std-div]='" + std + "' and academicyear='" + academicyear + "';";
             var cmd = new SqlCommand(query, con);
@@ -489,7 +496,7 @@ namespace SMS.DAL
         public StringBuilder GetFeeHeadsByStandardAndMonth(string std, string months)
         {
             var headerlist = new StringBuilder();
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "select [Fee_header] From View_FeeAccStd_View_FeeAccFeeHeader " +
                     "where std='" + std + "' and [month] IN (" + months + ")";
@@ -511,7 +518,7 @@ namespace SMS.DAL
         public StringBuilder GetFeesHeadersByStandard(string accountname, string std)
         {
             var builder = new StringBuilder();
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "select Fee_Header From View_FeeAccStd_View_FeeAccFeeHeader where accountname='" + accountname + "' and std='" + std + "' and [month]='June' ";
             SqlCommand cmd = new SqlCommand(query, con);
@@ -530,7 +537,7 @@ namespace SMS.DAL
 
         public void ClearFeesCollectionTable()
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "Delete From FeesCollection;";
             SqlCommand cmd = new SqlCommand(query, con);
@@ -540,7 +547,7 @@ namespace SMS.DAL
 
         public void FillFeesCollectionTable(string accountname, string fromdate, string todate, string academicyear)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "";
             if (accountname.Equals("ALL"))
@@ -577,7 +584,7 @@ namespace SMS.DAL
 
         public void GetFeesCollectionTotals(ref string amtpaid, ref string total, ref string fine, ref string concession, ref string balance)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "Select Sum(Cast([amtpaid] as int)),Sum(Cast([totalamt] as int)),Sum(Cast([fine] as int)),Sum(Cast([concession] as int)),Sum(cast([amtbalance] as int)) From FeesCollection;";
             SqlCommand cmd = new SqlCommand(query, con);
@@ -596,7 +603,7 @@ namespace SMS.DAL
 
         public void GetFeesCollectionData(ref SCANiD.DataSetxsd.DSFeesReport.FeeCollect feecollect)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             // string query = "Select fs.cashiername as [user], fc.[Grno],fc.[Receiptno], CONVERT(varchar(20), cast(fc.[Receiptdate] as date),103) as [Receiptdate], fc.[std],fc.[div],fc.[Studentname],fc.[Amtpaid],fc.[TotalAmt],sm.[SchoolName],sm.[Address],sm.[logopath] From FeesCollection fc INNER JOIN StudentFees fs on fc.Receiptno = fs.Receiptno, SchoolMaster as sm Order by fc.[Receiptdate],fc.[Receiptno] ASC";
             string query = "Select distinct fs.cashiername as [user], fc.[Grno],fc.[Receiptno], fc.[Receiptdate] as [Receiptdate], fc.[std],fc.[div],fc.[Studentname],fc.[Amtpaid],fc.[TotalAmt],sm.[SchoolName],sm.[Address],sm.[logopath] From FeesCollection fc INNER JOIN StudentFees fs on fc.Receiptno = fs.Receiptno, SchoolMaster as sm Order by fc.[Receiptdate],fc.[Receiptno] ASC";
@@ -609,7 +616,7 @@ namespace SMS.DAL
 
         public DataTable GetFeesRecordsByPaymentMode(string paymode, string accountname, string fromdate, string todate, string academicyear)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = string.Empty;
             if (paymode.Equals("ALL"))
@@ -649,7 +656,7 @@ namespace SMS.DAL
         public void GetStudentsByAccountAndAcademicYear(ref FeeBalanceds _feesbalancds, string fullnameformat, string account, string academicyear, string std,
             string div)
         {
-            SqlConnection con = new SqlConnection(connectionstring);
+            SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             string query = "";
             if (std.ToLower().Equals("all") && div.ToLower().Equals("all"))

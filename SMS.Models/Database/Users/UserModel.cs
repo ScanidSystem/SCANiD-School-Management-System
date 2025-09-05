@@ -20,5 +20,12 @@ namespace SMS.Models.Database.Users
         public string? contact { get; set; }
         public string? emailid { get; set; }
         public int? org_Id { get; set; }
+        public bool? isactive { get; set; }
+
+        public int RoleId { get; set; }
+        public DateTime? createdon { get; set; }
+        public string? createdby { get; set; }
+        public DateTime? lastupdatedon { get; set; }
+        public string? lastupdatedby { get; set; }
     }
 }
