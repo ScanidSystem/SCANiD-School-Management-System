@@ -12,18 +12,20 @@ namespace SMS.Controllers
 {
     public class SubCastesController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public SubCastesController(IConfiguration configuration, IMapper mapper)
+        public SubCastesController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+           
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -81,7 +83,7 @@ namespace SMS.Controllers
 
         private List<SubCasteViewModel> GetSubCastes(SubCasteSearchModel searchModel)
         {
-            var _context = GetContext();
+           
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.SubCaste))
             {
                 return _mapper.Map<List<SubCasteViewModel>>(_context.SubCastes.Where(a => a.subcaste == searchModel.SubCaste && a.isactive == true).OrderBy(o => o.subcaste).ToList());
@@ -103,7 +105,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.SubCastes.Where(s => s.isactive == true && s.subcaste.ToLower() == model.subcaste.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Sub Caste entry with same name already exists";
@@ -126,7 +128,7 @@ namespace SMS.Controllers
         [Route("subcastes/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<SubCasteViewModel>(_context.SubCastes.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -136,7 +138,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.SubCastes.Where(s => s.isactive == true && s.id != model.id && s.subcaste.ToLower() == model.subcaste.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Sub Caste entry with same name already exists";

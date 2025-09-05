@@ -11,20 +11,21 @@ using SMS.Models.ViewModels.Masters;
 
 namespace SMS.Controllers
 {
-    public class StatesController : BaseController
+    public class StatesController : Controller
     {
-        readonly IConfiguration _configuration;
+        private readonly SMSAppDBContext _context;
         readonly IMapper _mapper;
 
-        public StatesController(IConfiguration configuration, IMapper mapper)
+        public StatesController(IMapper mapper, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this._context = context;
+            this._mapper = mapper;
+
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -82,7 +83,7 @@ namespace SMS.Controllers
 
         private List<StateViewModel> GetStates(StateSearchModel searchModel)
         {
-            var _context = GetContext();
+
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.State))
             {
                 return _mapper.Map<List<StateViewModel>>(_context.States.Where(a => a.state == searchModel.State && a.isactive == true).OrderBy(o => o.state).ToList());
@@ -96,7 +97,7 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            ViewBag.countries = new SelectList(GetContext().countries.Where(c => c.isactive == true), "Id", "CountryName");
+            ViewBag.countries = new SelectList(_context.countries.Where(c => c.isactive == true), "Id", "CountryName");
             return View(new StateViewModel());
         }
 
@@ -105,7 +106,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.States.Where(s => s.isactive == true && s.state.ToLower() == model.state.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "State entry with same name already exists";
@@ -114,8 +115,8 @@ namespace SMS.Controllers
                 model.isactive = true;
                 model.createdon = DateTime.Now;
                 model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
+                //model.createdby = GetUsername();
+                //model.lastupdatedby = GetUsername();
                 _context.States.Add(_mapper.Map<StateModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "State entry created successfully";
@@ -128,7 +129,7 @@ namespace SMS.Controllers
         [Route("states/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<StateViewModel>(_context.States.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -138,14 +139,14 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.States.Where(s => s.isactive == true && s.id != model.id && s.state.ToLower() == model.state.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "State entry with same name already exists";
                     return View(model);
                 }
                 model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
+                //model.lastupdatedby = GetUsername();
                 _context.States.Update(_mapper.Map<StateModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "State record updated successfully";

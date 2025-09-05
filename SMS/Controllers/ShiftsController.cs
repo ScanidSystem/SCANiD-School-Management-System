@@ -13,16 +13,17 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        readonly SMSAppDBContext _context;
 
-        public ShiftsController(IConfiguration configuration, IMapper mapper)
+        public ShiftsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -80,7 +81,6 @@ namespace SMS.Controllers
 
         private List<ShiftViewModel> GetShifts(ShiftSearchModel searchModel)
         {
-            var _context = GetContext();
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.Shift))
             {
                 return _mapper.Map<List<ShiftViewModel>>(_context.Shifts.Where(a => a.shiftname == searchModel.Shift && a.isactive == true).OrderBy(o => o.shiftname).ToList());
@@ -103,7 +103,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.Shifts.Where(s => s.isactive == true && s.shiftname.ToLower() == model.shiftname.ToLower()).FirstOrDefault() != null)
                 {
                     model = getMasterData(model);
@@ -128,7 +127,6 @@ namespace SMS.Controllers
         [Route("shifts/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<ShiftViewModel>(_context.Shifts.Where(s => s.id == id).FirstOrDefault());
             if(model != null) { model = getMasterData(model); }
             return View(model);
@@ -139,7 +137,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.Shifts.Where(s => s.isactive == true && s.id != model.id && s.shiftname.ToLower() == model.shiftname.ToLower()).FirstOrDefault() != null)
                 {
                     model = getMasterData(model);

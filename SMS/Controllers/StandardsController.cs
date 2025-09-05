@@ -12,17 +12,19 @@ namespace SMS.Controllers
 {
     public class StandardsController : BaseController
     {
+        public readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public StandardsController(IConfiguration configuration, IMapper mapper)
+        public StandardsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
         public IActionResult All()
         {
-            var _context = GetContext();
+          
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -81,7 +83,6 @@ namespace SMS.Controllers
 
         private List<StandardViewModel> GetStandards(StandardSearchModel searchModel)
         {
-            var _context = GetContext();
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.Standard))
             {
                 return _mapper.Map<List<StandardViewModel>>(_context.Standards.Where(a => a.std == searchModel.Standard && a.isactive == true).OrderBy(o => o.std).ToList());
@@ -103,7 +104,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.Standards.Where(s => s.isactive == true && s.std.ToLower() == model.std.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Standard with same name already exists";
@@ -126,7 +126,6 @@ namespace SMS.Controllers
         [Route("standards/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<StandardViewModel>(_context.Standards.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -136,7 +135,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.Standards.Where(s => s.isactive == true && s.id != model.id && s.std.ToLower() == model.std.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Standard with same name already exists";

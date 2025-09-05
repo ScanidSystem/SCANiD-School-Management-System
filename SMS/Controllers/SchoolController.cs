@@ -15,23 +15,25 @@ namespace SMS.Controllers
 {
     public class SchoolController : BaseController
     {
+        public readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public SchoolController(IConfiguration configuration, IMapper mapper)
+        public SchoolController(SMSAppDBContext dbContext,IConfiguration configuration, IMapper mapper)
         {
+            _context = dbContext;
             _configuration = configuration;
             _mapper = mapper;
         }
 
         public IActionResult Details()
         {
-            var model = _mapper.Map<SchoolMasterViewModel>(GetContext().Schools.AsNoTracking().FirstOrDefault());
+            var model = _mapper.Map<SchoolMasterViewModel>(_context.Schools.AsNoTracking().FirstOrDefault());
             if (model == null)
             {
                 model = new SchoolMasterViewModel();
             }
-            model.states = GetContext().States.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            model.states = _context.States.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.state,
                 Value = s.state,
@@ -97,7 +99,6 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Details(SchoolMasterViewModel model)
         {
-            var _context = GetContext();
             if (ModelState.IsValid)
             {
                 if (model.id == 0)
@@ -190,7 +191,8 @@ namespace SMS.Controllers
             model.academicyear = (User != null && User.Claims != null && User.Claims.Count() > 0 && User.Claims.Where(i => i.Type == ClaimTypes.GivenName).FirstOrDefault() != null) ? User.Claims.Where(i => i.Type == ClaimTypes.GivenName).FirstOrDefault().Value : string.Empty;
             model.feeaccount = (HttpContext != null && HttpContext.Session != null && HttpContext.Session.Keys.Contains("Session_Fees_Account")) ? HttpContext.Session.GetString("Session_Fees_Account").ToString() : string.Empty;
             model.personname = (User != null && User.Claims != null && User.Claims.Count() > 0 && User.Claims.Where(i => i.Type == ClaimTypes.SerialNumber).FirstOrDefault() != null) ? User.Claims.Where(i => i.Type == ClaimTypes.SerialNumber).FirstOrDefault().Value : string.Empty;
-            var schoolDetails = GetContext().Schools.FirstOrDefault();
+            //var schoolDetails = GetContext().Schools.FirstOrDefault();
+            var schoolDetails = _context.Schools.FirstOrDefault();
             if (schoolDetails != null)
             {
                 model.school = schoolDetails.schoolname;

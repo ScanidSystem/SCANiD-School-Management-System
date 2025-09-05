@@ -12,18 +12,19 @@ namespace SMS.Controllers
 {
     public class AcademicYearsController : BaseController
     {
+        public readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public AcademicYearsController(IConfiguration configuration, IMapper mapper)
+        public AcademicYearsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -81,7 +82,6 @@ namespace SMS.Controllers
 
         private List<AcademicYearViewModel> GetAcademicYears(AcademicYearSearchModel searchModel)
         {
-            var _context = GetContext();
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.AcademicYear))
             {
                 return _mapper.Map<List<AcademicYearViewModel>>(_context.AcademicYears.Where(a => a.year == searchModel.AcademicYear && a.isactive == true).OrderBy(o => o.year).ToList());
@@ -103,7 +103,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.AcademicYears.Where(s => s.isactive == true && s.year.ToLower() == model.year.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Academic Year entry with same name already exists";
@@ -126,7 +125,6 @@ namespace SMS.Controllers
         [Route("academicyears/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<AcademicYearViewModel>(_context.AcademicYears.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -136,7 +134,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.AcademicYears.Where(s => s.isactive == true && s.id != model.id && s.year.ToLower() == model.year.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Academic Year entry with same name already exists";

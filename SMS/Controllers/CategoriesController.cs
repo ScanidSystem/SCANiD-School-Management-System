@@ -12,18 +12,20 @@ namespace SMS.Controllers
 {
     public class CategoriesController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public CategoriesController(IConfiguration configuration, IMapper mapper)
+        public CategoriesController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+             
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -81,7 +83,7 @@ namespace SMS.Controllers
 
         private List<CategoryViewModel> GetCategories(CategoriesSearchModel searchModel)
         {
-            var _context = GetContext();
+             
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.Category))
             {
                 return _mapper.Map<List<CategoryViewModel>>(_context.Categories.Where(a => a.category == searchModel.Category && a.isactive == true).OrderBy(o => o.category).ToList());
@@ -103,7 +105,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (_context.Categories.Where(s => s.isactive == true && s.category.ToLower() == model.category.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Category entry with same name already exists";
@@ -126,7 +128,7 @@ namespace SMS.Controllers
         [Route("categories/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+             
             var model = _mapper.Map<CategoryViewModel>(_context.Categories.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -136,7 +138,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (_context.Categories.Where(s => s.isactive == true && s.id != model.id && s.category.ToLower() == model.category.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Category entry with same name already exists";

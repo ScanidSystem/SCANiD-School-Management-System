@@ -4,6 +4,7 @@ using DocumentFormat.OpenXml.InkML;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -16,6 +17,7 @@ using SMS.Models.Database;
 using SMS.Models.Database.Users;
 using SMS.Models.ViewModels.Generic;
 using SMS.Models.ViewModels.Helpers;
+using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Staff;
 using SMS.Models.ViewModels.Users;
 using System.IdentityModel.Tokens.Jwt;
@@ -211,6 +213,7 @@ namespace SMS.Controllers
 
         [HttpPost]
         [Route("APILogin")]
+        [AllowAnonymous]
         public IActionResult APILogin([FromBody] UserViewModel model)
         {
             if (model == null || string.IsNullOrEmpty(model.username) || string.IsNullOrEmpty(model.password))
@@ -249,11 +252,6 @@ namespace SMS.Controllers
                     Message = "Contact the administrator"
                 });
             }
-            //var token =  GenerateToken(result.UserName,result.RoleType);
-            //if (model.AccessKey == _configuration["JWT:Key"])
-            //{
-
-            //}
             if (result == null)
             {
                 return Ok(new { StatusCodes.Status401Unauthorized, message = "credentials are wrong" });
@@ -288,26 +286,30 @@ namespace SMS.Controllers
 
         public string GenerateRefreshToken(int userId)
         {
-            var tokenId = Guid.NewGuid().ToString();
+            
+                var tokenId = Guid.NewGuid().ToString();
 
-            var refreshToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+                var refreshToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
 
-            // Set the expiry for the refresh token
+                // Set the expiry for the refresh token
 
-            var expiryDays = Convert.ToInt32(5);
+                var expiryDays = Convert.ToInt32(5);
 
-            var expiryDate = DateTime.UtcNow.AddDays(expiryDays);
+                var expiryDate = DateTime.UtcNow.AddDays(expiryDays);
 
-            var token = new RefreshToken
-            {
-                UserId = userId,
-                TokenId = tokenId,
-                RefreshUserToken = refreshToken
-            };
+                var token = new RefreshToken
+                {
+                    UserId = userId,
+                    TokenId = tokenId,
+                    RefreshUserToken = refreshToken,
+                    Createon = DateTime.Now
+                };
 
-            _appDBContext.RefreshToken.Add(token);
-            _appDBContext.SaveChanges();
-            return refreshToken;
+                _appDBContext.RefreshToken.Add(token);
+                _appDBContext.SaveChanges();
+                return refreshToken;
+          
+            
         }
         public IActionResult Forbidden()
         {

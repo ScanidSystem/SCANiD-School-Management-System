@@ -13,6 +13,7 @@ namespace SMS.Models.Database.Users
         public int Id { get; set; }
         public int UserId { get; set; }
         public string? TokenId { get; set; }
+        public DateTime? Createon { get; set; }
         public string? RefreshUserToken { get; set; }
 
     }

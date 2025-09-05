@@ -12,18 +12,20 @@ namespace SMS.Controllers
 {
     public class BloodGroupsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public BloodGroupsController(IConfiguration configuration, IMapper mapper)
+        public BloodGroupsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+            
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -82,7 +84,7 @@ namespace SMS.Controllers
 
         private List<BloodGroupViewModel> GetBloodGroups(BloodGroupSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.BloodGroup))
             {
                 return _mapper.Map<List<BloodGroupViewModel>>(_context.BloodGroups.Where(a => a.bloodgrp == searchModel.BloodGroup && a.isactive == true ).OrderBy(o => o.bloodgrp).ToList());
@@ -104,7 +106,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.BloodGroups.Where(s => s.isactive == true && s.bloodgrp.ToLower() == model.bloodgrp.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bloodgroup entry with same name already exists";
@@ -127,7 +129,7 @@ namespace SMS.Controllers
         [Route("bloodgroups/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<BloodGroupViewModel>(_context.BloodGroups.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -137,7 +139,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.BloodGroups.Where(s => s.isactive == true && s.id != model.id && s.bloodgrp.ToLower() == model.bloodgrp.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bloodgroup entry with same name already exists";

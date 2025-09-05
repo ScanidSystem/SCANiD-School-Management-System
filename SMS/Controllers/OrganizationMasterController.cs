@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Masters;
@@ -8,10 +9,12 @@ namespace SMS.Controllers
 {
     public class OrganizationMasterController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         private readonly IMapper mapper;
         readonly IConfiguration _configuration;
-        public OrganizationMasterController(IMapper _mapper, IConfiguration configuration)
+        public OrganizationMasterController(IMapper _mapper, IConfiguration configuration,SMSAppDBContext context)
         {
+            _context = context;
             this.mapper = _mapper;
             _configuration = configuration;
         }
@@ -34,7 +37,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 int nextId = (_context.organizationMaster.Max(x => (int?)x.Id) ?? 0) + 1; // get the number of existing records
 
                 OrganizationMasterModel Orgmaster = new OrganizationMasterModel
@@ -106,7 +109,7 @@ namespace SMS.Controllers
         
         private List<OrganizationViewModel> GetOrganizationViewModels(OrganizationSearchViewModel searchModel)
         {
-            var _context = GetContext();
+            
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.NameSearch))
             {
                 return mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(a => a.Name == searchModel.NameSearch && a.isactive == true).OrderByDescending(o => o.Name).ToList());

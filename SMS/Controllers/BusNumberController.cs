@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Bus;
 using SMS.Models.ViewModels.Bus;
 using SMS.Models.ViewModels.Helpers;
@@ -8,18 +9,19 @@ namespace SMS.Controllers
 {
     public class BusNumberController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public BusNumberController(IConfiguration configuration, IMapper mapper)
+        public BusNumberController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
+            _context = context;
             _configuration = configuration;
             _mapper = mapper;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -44,7 +46,6 @@ namespace SMS.Controllers
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
             int recordsTotal = 0;
-
 
             var busnumber = (!string.IsNullOrEmpty(Request.Form["Standard"])) ? Convert.ToString(Request.Form["Standard"]).Trim() : string.Empty;
             var entities = GetBusNumbers(busnumber);
@@ -76,7 +77,6 @@ namespace SMS.Controllers
 
         private List<BusNumberViewModel> GetBusNumbers(string busnumber)
         {
-            var _context = GetContext();
             if (!string.IsNullOrEmpty(busnumber))
             {
                 return _mapper.Map<List<BusNumberViewModel>>(_context.BusNumbers.Where(a => a.busnumber == busnumber && a.isactive == true).OrderBy(o => o.busnumber).ToList());
@@ -98,7 +98,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.BusNumbers.Where(s => s.isactive == true && s.busnumber.ToLower() == model.busnumber.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bus Number already exists";
@@ -121,7 +120,6 @@ namespace SMS.Controllers
         [Route("busnumber/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context =   GetContext();
             var model = _mapper.Map<BusNumberViewModel>(_context.BusNumbers.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -131,7 +129,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.BusNumbers.Where(s => s.isactive == true && s.id != model.id && s.busnumber.ToLower() == model.busnumber.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bus Number already exists";

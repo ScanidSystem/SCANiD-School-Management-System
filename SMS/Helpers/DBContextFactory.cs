@@ -16,9 +16,9 @@ namespace SMS.Helpers
         {
             if(!string.IsNullOrEmpty(connid))
             {
-                var connstr = ConnectionStrings[connid];
+                //var connstr = ConnectionStrings[connid];
                 var optionsbuilder = new DbContextOptionsBuilder<SMSAppDBContext>();
-                optionsbuilder.UseSqlServer(connstr);
+                optionsbuilder.UseSqlServer("SMSAppDBContext");
                 return new SMSAppDBContext(optionsbuilder.Options);
             }
             else

@@ -9,18 +9,20 @@ namespace SMS.Controllers
 {
     public class CountryController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
   
-        public CountryController(IConfiguration configuration, IMapper mapper)
+        public CountryController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            var _context = GetContext();
+            
             var lst= _context.countries.Where(x=>x.isactive==true).ToList();
             return View(lst);
         }
@@ -35,7 +37,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Create(CountryViewModel model)
         {
-            var _context = GetContext();
+            
             if (ModelState.IsValid)
             {
                 CountryModel country = new CountryModel();
@@ -54,7 +56,7 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var query = _context.countries.Where(x=>x.Id==id).FirstOrDefault();
             //var query = _context.countries.Select(q => new
             //CountryViewModel
@@ -71,7 +73,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Edit(CountryViewModel model)
         {
-            var _context = GetContext();
+            
             if (ModelState.IsValid)
             {
                 var data = _context.countries.FirstOrDefault(x => x.Id == model.Id);

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.Database.Student;
 using SMS.Models.SearchModels;
@@ -11,18 +12,17 @@ namespace SMS.Controllers
 {
     public class PTAController : BaseController
     {
-        readonly IConfiguration _configuration;
+        private readonly SMSAppDBContext _context;
         readonly IMapper _mapper;
 
-        public PTAController(IConfiguration configuration, IMapper mapper)
+        public PTAController( IMapper mapper,SMSAppDBContext context)
         {
-            _configuration = configuration;
+            _context = context;
             _mapper = mapper;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -104,7 +104,7 @@ namespace SMS.Controllers
 
         private List<PTAMasterViewModel> GetPTAMembers(PTASearchModel searchModel)
         {
-            var _context = GetContext();
+          
             if (!string.IsNullOrEmpty(searchModel.parentname) || !string.IsNullOrEmpty(searchModel.mobile)
                 || !string.IsNullOrEmpty(searchModel.std) || !string.IsNullOrEmpty(searchModel.div))
             {
@@ -126,7 +126,7 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var _context = GetContext();
+          
             var model = new PTAMasterViewModel();
             model.sections = _context.Sections.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -164,7 +164,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+             
                 model.isactive = true;
                 model.createdon = DateTime.Now;
                 model.lastupdatedon = DateTime.Now;
@@ -182,7 +182,7 @@ namespace SMS.Controllers
         [Route("pta/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+       
             var model = _mapper.Map<PTAMasterViewModel>(_context.PTAMembers.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -237,7 +237,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+              
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
                 _context.PTAMembers.Update(_mapper.Map<PTAMasterModel>(model));
@@ -252,7 +252,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Section) && !string.IsNullOrEmpty(Standard) && !string.IsNullOrEmpty(Division))
             {
-                var _context = GetContext();
+             
                 var students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() 
                 && s.std == Standard
                 && s.div == Division)
@@ -274,7 +274,7 @@ namespace SMS.Controllers
         {
             if (Id > 0)
             {
-                var _context = GetContext();
+               
                 var student = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                                && s.Id == Id).FirstOrDefault();
                 if (student == null) return Json(new StudentModel());

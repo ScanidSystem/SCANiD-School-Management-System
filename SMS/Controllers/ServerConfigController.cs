@@ -15,19 +15,20 @@ namespace SMS.Controllers
         readonly IMapper _mapper;
         readonly IWebHostEnvironment _hostingEnvironment;
         readonly IAttendanceDBService _attendanceDBService;
+        readonly SMSAppDBContext _context;
 
         public ServerConfigController(IConfiguration configuration, IMapper mapper,
-            IWebHostEnvironment hostingEnvironment, IAttendanceDBService attendanceDBService)
+            IWebHostEnvironment hostingEnvironment, IAttendanceDBService attendanceDBService, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _hostingEnvironment = hostingEnvironment;
             _attendanceDBService = attendanceDBService;
+            _context = context;
         }
 
         public IActionResult Details()
         {
-            var _context = GetContext();
             var model = _mapper.Map<ServerConfigViewModel>(_context.ServerConfigs.FirstOrDefault());
             if (model == null) { model = new ServerConfigViewModel(); }
             if (TempData["SuccessMessage"] != null)
@@ -42,7 +43,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (model.id == 0)
                 {
                     model.createdby = GetUsername();

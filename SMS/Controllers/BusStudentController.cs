@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using SMS.EF;
 using SMS.Models.Database.Bus;
 using SMS.Models.ViewModels.Bus;
 using SMS.Models.ViewModels.Helpers;
@@ -9,18 +10,19 @@ namespace SMS.Controllers
 {
     public class BusStudentController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public BusStudentController(IConfiguration configuration, IMapper mapper)
+        public BusStudentController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
+            _context = context;
             _configuration = configuration;
             _mapper = mapper;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -104,7 +106,7 @@ namespace SMS.Controllers
         private List<BusStudentViewModel> GetBusStudents(string busnumber, string busgroup, string section,
                                                         string std, string div, string grno)
         {
-            var _context = GetContext();
+        
             if (!string.IsNullOrEmpty(busnumber) || !string.IsNullOrEmpty(busgroup) || !string.IsNullOrEmpty(section)
                || !string.IsNullOrEmpty(std) || !string.IsNullOrEmpty(div) || !string.IsNullOrEmpty(grno))
             {
@@ -128,7 +130,6 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var _context = GetContext();
             var model = new BusStudentViewModel();
             model.busnumbers = _context.BusNumbers.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -165,7 +166,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+             
                 model.isactive = true;
                 model.createdon = DateTime.Now;
                 model.lastupdatedon = DateTime.Now;
@@ -183,7 +184,6 @@ namespace SMS.Controllers
         [Route("busstudent/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<BusStudentViewModel>(_context.BusStudents.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -230,7 +230,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
                 _context.BusStudents.Update(_mapper.Map<BusStudentModel>(model));
@@ -243,7 +242,6 @@ namespace SMS.Controllers
 
         public IActionResult GetStudentByStandardAndDivision(string Section, string Standard, string Division)
         {
-            var _context = GetContext();
             var names = _context.Students.Where(a => a.isactive == true && a.schoolsection == Section && a.std == Standard && a.div == Division && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
                 Name = s.grno + " - " + s.fullname,
@@ -255,7 +253,6 @@ namespace SMS.Controllers
 
         public IActionResult GetStudentDetails(int Id)
         {
-            var _context = GetContext();
             var student = _context.Students.Where(a => a.isactive == true && a.Id == Id && a.academicyear == GetAcademicYear()).FirstOrDefault();
             return Json(student);
         }

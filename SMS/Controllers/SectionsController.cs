@@ -12,18 +12,19 @@ namespace SMS.Controllers
 {
     public class SectionsController : BaseController
     {
+        public readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public SectionsController(IConfiguration configuration, IMapper mapper)
+        public SectionsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -81,7 +82,6 @@ namespace SMS.Controllers
 
         private List<SectionViewModel> GetSections(SectionSearchModel searchModel)
         {
-            var _context = GetContext();
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.Section))
             {
                 return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(a => a.sectionname == searchModel.Section && a.isactive == true).OrderBy(o => o.sectionname).ToList());
@@ -103,7 +103,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.Sections.Where(s => s.isactive == true && s.sectionname.ToLower() == model.sectionname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Section with same name already exists";
@@ -126,7 +125,6 @@ namespace SMS.Controllers
         [Route("sections/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<SectionViewModel>(_context.Sections.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -136,7 +134,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.Sections.Where(s => s.isactive == true && s.id != model.id && s.sectionname.ToLower() == model.sectionname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Section with same name already exists";

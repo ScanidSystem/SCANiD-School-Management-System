@@ -14,16 +14,17 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        readonly SMSAppDBContext _context;
 
-        public AdmissionTypesController(IConfiguration configuration, IMapper mapper)
+        public AdmissionTypesController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -82,7 +83,6 @@ namespace SMS.Controllers
 
         private List<AdmissionTypeViewModel> GetAdmissionTypes(AdmissionTypeSearchModel searchModel)
         {
-            var _context = GetContext();
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.AdmissionType))
             {
                 return _mapper.Map<List<AdmissionTypeViewModel>>(_context.AdmissionTypes.Where(a => a.admissiontype == searchModel.AdmissionType && a.isactive == true).OrderBy(o => o.admissiontype).ToList());
@@ -104,7 +104,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.AdmissionTypes.Where(s => s.isactive == true && s.admissiontype.ToLower() == model.admissiontype.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Admission Type entry with same name already exists";
@@ -127,7 +126,6 @@ namespace SMS.Controllers
         [Route("admissiontypes/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<AdmissionTypeViewModel>(_context.AdmissionTypes.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -137,7 +135,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.AdmissionTypes.Where(s => s.isactive == true && s.id != model.id && s.admissiontype.ToLower() == model.admissiontype.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Admission Type entry with same name already exists";

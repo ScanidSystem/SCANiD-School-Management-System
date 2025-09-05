@@ -1,31 +1,37 @@
 ﻿using DocumentFormat.OpenXml.Spreadsheet;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SMS.DAL.Interfaces;
+using SMS.EF;
 using SMS.Models;
 using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Fees;
+using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
 using System.Diagnostics;
 using System.Globalization;
 
 namespace SMS.Controllers
 {
+   
     public class HomeController : BaseController
     {
         private readonly ILogger<HomeController> _logger;
         readonly IConfiguration _configuration;
         readonly IFeesReportDBService _reportDBService;
+        private readonly SMSAppDBContext _context;
 
-        public HomeController(ILogger<HomeController> logger, IConfiguration configuration, IFeesReportDBService reportDBService)
+        public HomeController(ILogger<HomeController> logger, IConfiguration configuration, IFeesReportDBService reportDBService,SMSAppDBContext context)
         {
             _logger = logger;
             _configuration = configuration;
             _reportDBService = reportDBService;
+            _context = context;
         }
 
         public JsonResult GetFeeData()
         {
-            var _context = GetContext();
+           
             var model = new MonthlyCollectionViewModel();
             model.academicyear = GetAcademicYear();
             model.months = new List<MonthAndAmountViewModel>();
@@ -464,7 +470,7 @@ namespace SMS.Controllers
 
         public IActionResult dashboard()
         {
-            var _context = GetContext();
+          
             var Students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()).
                            Select(s => new StudentViewModel
                            {
@@ -487,6 +493,35 @@ namespace SMS.Controllers
             ViewBag.PresentStudents = PresentStudents;
             return View();
         }
+
+     
+
+        //[HttpGet("APIdashboard")]
+        //public IActionResult APIdashboard()
+        //{
+        //    var dashBoard = new DashBoard();
+        // var Students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()).
+        //                   Select(s => new StudentViewModel
+        //                   { gender = s.gender });
+        //        dashBoard.TotalStudent = Students.Count();
+        //        dashBoard.TotalTeachers = _context.Staffs.Where(s => s.isactive == true).Count();
+        //        var AbsentStudents = 0;
+        //        var PresentStudents = 0;
+        //        var Boys = 0;
+        //        var Girls = 0;
+        //        if (Students.Any())
+        //        {
+        //            Girls = Students.Where(s => s.gender == Gender_Code_Lookup.Female).Count();
+        //            Boys = Students.Where(s => s.gender == Gender_Code_Lookup.Male).Count();
+        //        }
+        //        dashBoard.TotalGirl = Girls;
+        //        dashBoard.TotalBoy = Boys;
+        //        dashBoard.AbsentStudents = AbsentStudents;
+        //        dashBoard.PresentStudents = PresentStudents;
+        //        return Ok(new { Status = StatusCodes.Status200OK, Data = dashBoard });
+        //}
+
+
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

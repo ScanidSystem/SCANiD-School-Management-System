@@ -12,18 +12,20 @@ namespace SMS.Controllers
 {
     public class DivisionsController : BaseController
     {
+        public readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public DivisionsController(IConfiguration configuration, IMapper mapper)
+        public DivisionsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+           
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -82,7 +84,7 @@ namespace SMS.Controllers
 
         private List<DivisionViewModel> GetDivisions(DivisionSearchModel searchModel)
         {
-            var _context = GetContext();
+           
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.Division))
             {
                 return _mapper.Map<List<DivisionViewModel>>(_context.Divisions.Where(a => a.div == searchModel.Division && a.isactive == true).OrderBy(o => o.div).ToList());
@@ -104,7 +106,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+              
                 if (_context.Divisions.Where(s => s.isactive == true && s.div.ToLower() == model.div.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Standard with same name already exists";
@@ -127,7 +129,7 @@ namespace SMS.Controllers
         [Route("divisions/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<DivisionViewModel>(_context.Divisions.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -137,7 +139,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+              
                 if (_context.Divisions.Where(s => s.isactive == true && s.id != model.id && s.div.ToLower() == model.div.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Division with same name already exists";

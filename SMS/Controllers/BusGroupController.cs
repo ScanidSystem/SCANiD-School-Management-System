@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using SMS.EF;
 using SMS.Models.Database.Bus;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
@@ -13,18 +14,20 @@ namespace SMS.Controllers
 {
     public class BusGroupController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public BusGroupController(IConfiguration configuration, IMapper mapper)
+        public BusGroupController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+            
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -40,7 +43,7 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            var _context = GetContext();
+            
             // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
             // Sort Column Direction ( asc ,desc)  
@@ -78,7 +81,7 @@ namespace SMS.Controllers
 
         private List<BusGroupViewModel> GetBusGroups(string busgroup)
         {
-            var _context = GetContext();
+           
             if (!string.IsNullOrEmpty(busgroup))
             {
                 return _mapper.Map<List<BusGroupViewModel>>(_context.BusGroups.Where(a => a.busgroupname == busgroup && a.isactive == true).OrderBy(o => o.busgroupname).ToList());
@@ -110,7 +113,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+              
                 if (_context.BusGroups.Where(s => s.isactive == true && s.busgroupname.ToLower() == model.busgroupname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
@@ -136,7 +139,7 @@ namespace SMS.Controllers
         [Route("busgroup/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _context.BusGroups.Select(x =>
                 new BusGroupViewModel
                 {
@@ -158,7 +161,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+              
                 if (_context.BusGroups.Where(s => s.isactive == true && s.id != model.id && s.busgroupname.ToLower() == model.busgroupname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
