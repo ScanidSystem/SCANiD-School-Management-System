@@ -70,8 +70,6 @@ namespace SMS.Controllers
                 }
             }
 
-
-
             //total number of rows count 
             recordsTotal = entities.Count();
             //Paging   

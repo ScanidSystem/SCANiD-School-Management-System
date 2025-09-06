@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Identity.Client;
 using SMS.DAL.Interfaces;
 using System;
@@ -17,6 +18,16 @@ namespace SMS.DAL
 {
     public class AttendanceDBService : BaseDBService, IAttendanceDBService
     {
+
+
+        private readonly string connectionstring;
+
+        public AttendanceDBService(IConfiguration configuration)
+        {
+            connectionstring = configuration.GetConnectionString("SMSAppDBContext");
+           // connectionstring = configuration.GetConnectionString("SMSAppDBContext");
+        }
+
         public void MoveStudentAttendanceEntriesFromTempToTable(string date)
         {
             SqlConnection con = new SqlConnection(connectionstring);

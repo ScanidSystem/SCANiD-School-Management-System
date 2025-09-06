@@ -7,19 +7,21 @@ namespace SMS.Controllers
 {
     public class CommonController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public CommonController(IConfiguration configuration, IMapper mapper)
+        public CommonController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            this._context = context;
         }
 
         [HttpPost]
         public IActionResult Delete(int id, string mastertype)
         {
-            var _context = GetContext();
+           
             if (id > 0 && !string.IsNullOrWhiteSpace(mastertype))
             {
                 switch (mastertype)

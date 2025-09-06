@@ -12,19 +12,20 @@ namespace SMS.Controllers
 {
     public class DivisionMappingController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public DivisionMappingController(IConfiguration configuration, IMapper mapper)
+        public DivisionMappingController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         [HttpGet]
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -94,7 +95,7 @@ namespace SMS.Controllers
 
         private List<StandardDivisionMappingViewModel> GetPromotedDivisions(DivisionMappingSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(searchModel.Section) || !string.IsNullOrEmpty(searchModel.Standard) || !string.IsNullOrEmpty(searchModel.Division))
             {
                 return _mapper.Map<List<StandardDivisionMappingViewModel>>(_context.StandardDivisionMappings.Where(x => (!string.IsNullOrWhiteSpace(searchModel.Section) ? x.shiftname == searchModel.Section : x.shiftname == x.shiftname)
@@ -118,7 +119,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.StandardDivisionMappings.Where(s => s.shiftname.ToLower() == model.shiftname.ToLower() && s.std.ToLower() == model.std.ToLower()
                     && s.div == model.div).FirstOrDefault() != null)
                 {
@@ -144,7 +145,7 @@ namespace SMS.Controllers
         [Route("divisionmapping/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<StandardDivisionMappingViewModel>(_context.StandardDivisionMappings.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
                 model = getMasters(model);
@@ -156,7 +157,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.StandardDivisionMappings.Where(s => s.id != model.id && s.shiftname.ToLower() == model.shiftname.ToLower()
                 && s.std.ToLower() == model.std.ToLower() && s.div == model.div).FirstOrDefault() != null)
                 {
@@ -177,7 +178,7 @@ namespace SMS.Controllers
 
         private StandardDivisionMappingViewModel getMasters(StandardDivisionMappingViewModel model)
         {
-            var _context = GetContext();
+            
             model.sections = _context.Sections.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.sectionname,

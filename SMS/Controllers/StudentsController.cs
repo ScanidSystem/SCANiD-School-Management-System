@@ -22,13 +22,15 @@ namespace SMS.Controllers
 
     public class StudentsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public StudentsController(IConfiguration configuration, IMapper mapper)
+        public StudentsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
@@ -97,7 +99,7 @@ namespace SMS.Controllers
 
         private List<StudentModel> GetStudents(StudentSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
             {
@@ -118,7 +120,7 @@ namespace SMS.Controllers
 
         public IActionResult ExportToExcel(string div, string std)
         {
-            var _context = GetContext();
+            
             var students = _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.std == std && x.div == div).ToList();
             if (students != null && students.Count > 0)
             {
@@ -203,7 +205,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.Students.Where(s => s.grno.ToLower() == model.grno.ToLower() && s.schoolsection == model.schoolsection
                     && s.std == model.std && s.academicyear == model.academicyear).FirstOrDefault() != null)
                 {
@@ -264,7 +266,7 @@ namespace SMS.Controllers
         [Route("students/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
             if (model != null)
             {
@@ -280,7 +282,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.Students.Where(s => s.Id != model.Id && s.grno.ToLower() == model.grno.ToLower() && s.schoolsection == model.schoolsection
                    && s.std == model.std && s.academicyear == model.academicyear).FirstOrDefault() != null)
                 {
@@ -376,7 +378,7 @@ namespace SMS.Controllers
         [Route("students/view/{id}")]
         public IActionResult View(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
             if (model != null && !string.IsNullOrEmpty(model.photopath))
                 model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
@@ -384,7 +386,7 @@ namespace SMS.Controllers
         }
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
-            var _context = GetContext();
+            
             var students = _context.Students.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
             model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
@@ -440,7 +442,7 @@ namespace SMS.Controllers
 
         private StudentViewModel getStudentMasters(StudentViewModel model)
         {
-            var _context = GetContext();
+            
             model.academicyears = _context.AcademicYears.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.year,
@@ -549,7 +551,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Import(ExcelImportModel model)
         {
-            var _context = GetContext();
+            
             var fileId = Guid.NewGuid();
             string FileExtension = Path.GetExtension(model.Attachment.FileName);
 

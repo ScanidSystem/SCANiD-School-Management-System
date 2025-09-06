@@ -16,25 +16,27 @@ namespace SMS.Controllers
 {
     public class FeeParticularController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IFeeParticularDBService service;
         readonly IStudentFeesDBService feedbservice;
 
         public FeeParticularController(IConfiguration configuration, IMapper mapper,
-            IFeeParticularDBService _service, IStudentFeesDBService _feedbservice)
+            IFeeParticularDBService _service, IStudentFeesDBService _feedbservice, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             service = _service;
             feedbservice = _feedbservice;
+            _context = context;
         }
 
         [Route("feeparticular/index")]
         public IActionResult Index()
         {
             var model = new FeesParticularScreenViewModel();
-            var _context = GetContext();
+             
             model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.accountname,
@@ -191,7 +193,7 @@ namespace SMS.Controllers
             DataTable dt = new DataTable(); if (string.IsNullOrEmpty(AccountName)) { return dt; }
             var headercols = new List<string>();
             var months = new List<string>();
-            var _context = GetContext();
+             
             var headers = (from fh in _context.FeesHeaders
                            join fah in _context.FeesAccountHeaders
                            on fh.fee_header.Trim().ToLower() equals fah.feeheader.Trim().ToLower()

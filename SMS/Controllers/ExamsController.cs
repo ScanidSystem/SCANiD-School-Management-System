@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
@@ -11,13 +12,15 @@ namespace SMS.Controllers
 {
     public class ExamsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
         public object MonthsHelper { get; private set; }
 
-        public ExamsController(IConfiguration configuration, IMapper mapper)
+        public ExamsController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
+            _context = context;
             _configuration = configuration;
             _mapper = mapper;
         }

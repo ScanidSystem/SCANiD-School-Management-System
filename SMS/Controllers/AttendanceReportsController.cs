@@ -23,17 +23,19 @@ namespace SMS.Controllers
 {
     public class AttendanceReportsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IStudentAttendanceReportDBService _studentAttendanceReportDbService;
         readonly IStudentAttendanceReportService _attendanceStudentReportService;
         public AttendanceReportsController(IConfiguration configuration, IMapper mapper,
-            IStudentAttendanceReportDBService studentAttendanceReportDbService, IStudentAttendanceReportService attendanceStudentReportService)
+            IStudentAttendanceReportDBService studentAttendanceReportDbService, IStudentAttendanceReportService attendanceStudentReportService, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _studentAttendanceReportDbService = studentAttendanceReportDbService;
             _attendanceStudentReportService = attendanceStudentReportService;
+            _context = context;
         }
 
         public IActionResult Index()
@@ -44,7 +46,6 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Presentiesm/{subreport}")]
         public IActionResult _Presentiesm(string subreport)
         {
-            var _context = GetContext();
             ViewBag.SubReport = subreport;
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -67,7 +68,7 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Absentiesm/{subreport}")]
         public IActionResult _Absentiesm(string subreport)
         {
-            var _context = GetContext();
+             
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -85,8 +86,8 @@ namespace SMS.Controllers
             }).Distinct().OrderBy(a => a.Name).ToList();
             ViewBag.Students = _context.Students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
-                Name = s.fullname,
-                Value = s.fullname,
+                Name = s.fullname ?? string.Empty,
+                Value = s.fullname ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
             ViewBag.Months = new List<ValuePairModel>
             {
@@ -109,7 +110,7 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Late_Comers/{subreport}")]
         public IActionResult _Late_Comers(string subreport)
         {
-            var _context = GetContext();
+             
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -127,8 +128,8 @@ namespace SMS.Controllers
             }).Distinct().OrderBy(a => a.Name).ToList();
             ViewBag.Students = _context.Students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
-                Name = s.fullname,
-                Value = s.fullname,
+                Name = s.fullname ?? string.Empty,
+                Value = s.fullname?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
             ViewBag.Months = new List<ValuePairModel>
             {
@@ -151,7 +152,7 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Monthly_Report/{subreport}")]
         public IActionResult _Monthly_Report(string subreport)
         {
-            var _context = GetContext();
+             
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -193,7 +194,7 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Monthly_Late_Staff/{subreport}")]
         public IActionResult _Monthly_Late_Staff(string subreport)
         {
-            var _context = GetContext();
+             
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -235,7 +236,7 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Early_Goers/{subreport}")]
         public IActionResult _Early_Goers(string subreport)
         {
-            var _context = GetContext();
+             
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -277,7 +278,7 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Consolidated_Report/{subreport}")]
         public IActionResult _Consolidated_Report(string subreport)
         {
-            var _context = GetContext();
+             
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -319,7 +320,7 @@ namespace SMS.Controllers
         [Route("AttendanceReports/_Monthly_InOut_Punch/{subreport}")]
         public IActionResult _Monthly_InOut_Punch(string subreport)
         {
-            var _context = GetContext();
+             
             ViewBag.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -479,7 +480,7 @@ namespace SMS.Controllers
 
         private string GetStudentMonthlyInOutPunchReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -502,7 +503,7 @@ namespace SMS.Controllers
 
         private string GetStudentMonthlyReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -524,7 +525,7 @@ namespace SMS.Controllers
 
         private string GetStudentConsolidatedReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -548,7 +549,7 @@ namespace SMS.Controllers
 
         private string GetStudentearlyGoersReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -572,7 +573,7 @@ namespace SMS.Controllers
 
         private string GetStudentLateComersReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -596,7 +597,7 @@ namespace SMS.Controllers
 
         private string GetStudentAbsentiesmReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -620,7 +621,7 @@ namespace SMS.Controllers
 
         private string Presentiesm_GetEducationalDepartmentReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -643,7 +644,7 @@ namespace SMS.Controllers
 
         private string Presentiesm_GetStudentWeeklyReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             var schoolname = string.Empty;
             var address = string.Empty;
@@ -675,7 +676,7 @@ namespace SMS.Controllers
 
         private string Presentiesm_GetStudentInOutReport(AttendanceReportSearchModel model)
         {
-            var _context = GetContext();
+             
             string report = string.Empty;
             List<string> divs = new List<string>();
             string schoolname = string.Empty;

@@ -13,18 +13,20 @@ namespace SMS.Controllers
 {
     public class FeesAccountsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FeesAccountsController(IConfiguration configuration, IMapper mapper)
+        public FeesAccountsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+            
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -82,7 +84,7 @@ namespace SMS.Controllers
 
         private List<FeesAccountViewModel> GetAccounts(FeesSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.Account))
             {
                 return _mapper.Map<List<FeesAccountViewModel>>(_context.FeesAccounts.Where(a => a.accountname == searchModel.Account && a.isactive == true).OrderBy(o => o.accountname).ToList());
@@ -96,7 +98,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult GetFeesAccounts()
         {
-            var _context = GetContext();
+            
             var accounts = _mapper.Map<List<FeesAccountViewModel>>(_context.FeesAccounts.Where(m => m.isactive == true).OrderBy(o => o.accountname).ToList());
             return Json(accounts);
         }
@@ -119,7 +121,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.FeesAccounts.Where(s => s.isactive == true && s.accountname.ToLower() == model.accountname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Account with same name already exists";
@@ -142,7 +144,7 @@ namespace SMS.Controllers
         [Route("feesaccounts/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<FeesAccountViewModel>(_context.FeesAccounts.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -152,7 +154,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.FeesAccounts.Where(s => s.isactive == true && s.id != model.id && s.accountname.ToLower() == model.accountname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Account with same name already exists";

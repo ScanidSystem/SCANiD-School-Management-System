@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models;
 using SMS.DataTransfer.Models.DataSetXsds.Students;
@@ -15,6 +16,12 @@ namespace SMS.DAL
 {
     public class StaffAttendanceReportDBService : BaseDBService, IStaffAttendanceReportDBService
     {
+
+        private readonly string connectionstring;
+        public StaffAttendanceReportDBService(IConfiguration configuration) 
+        {
+            connectionstring = configuration.GetConnectionString("SMSAppDBContext");
+        }
         public DataTable GetPresentisomReportDataSet(string shift, string staffname, string fromdate, string todate)
         {
             SqlConnection con = new SqlConnection(connectionstring);

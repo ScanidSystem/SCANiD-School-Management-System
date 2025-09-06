@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
@@ -11,11 +12,13 @@ namespace SMS.Controllers
 {
     public class ClassTeachersController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public ClassTeachersController(IConfiguration configuration, IMapper mapper)
+        public ClassTeachersController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
+            _context = context;
             _configuration = configuration;
             _mapper = mapper;
         }
@@ -33,7 +36,6 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -43,7 +45,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-            var _context = GetContext();
+           
             return _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -53,17 +55,17 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetTeachers()
         {
-            var _context = GetContext();
+           
             return _context.Staffs.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.fname + " - " + s.empcode,
-                Value = s.fname,
+                Value = s.fname??string.Empty,
             }).OrderBy(a => a.Name).ToList();
         }
 
         private List<ValuePairModel> GetDisignations()
         {
-            var _context = GetContext();
+           
             return new List<ValuePairModel>
             {
                 new ValuePairModel{ Name = "Class Teacher", Value = "Class Teacher" }
@@ -112,7 +114,6 @@ namespace SMS.Controllers
 
         private List<TeacherDetailViewModel> GetTeachersDetails(string Standard, string Division)
         {
-            var _context = GetContext();
             if (!string.IsNullOrEmpty(Standard) || !string.IsNullOrEmpty(Division))
             {
                 return _mapper.Map<List<TeacherDetailViewModel>>(_context.TeacherDetails.Where(x => x.isactive == true
@@ -142,7 +143,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.TeacherDetails.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                  && s.std.ToLower() == model.std.ToLower() && s.div.ToLower() == model.div.ToLower()).FirstOrDefault() != null)
                 {
@@ -175,7 +176,7 @@ namespace SMS.Controllers
         [Route("classteachers/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<TeacherDetailViewModel>(_context.TeacherDetails.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -192,7 +193,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.TeacherDetails.Where(s => s.isactive == true && s.id != model.id
                     && s.academicyear == GetAcademicYear() &&
                     s.std.ToLower() == model.std.ToLower() && s.div.ToLower() == model.div.ToLower()).FirstOrDefault() != null)

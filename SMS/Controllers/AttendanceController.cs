@@ -23,18 +23,20 @@ namespace SMS.Controllers
 {
     public class AttendanceController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
-        readonly IWebHostEnvironment _hostingEnvironment;
-        readonly IAttendanceDBService _attendanceDBService;
+        readonly IWebHostEnvironment _hostingEnvironment; 
+       readonly IAttendanceDBService _attendanceDBService;
 
-        public AttendanceController(IConfiguration configuration, IMapper mapper,
-            IWebHostEnvironment hostingEnvironment, IAttendanceDBService attendanceDBService)
+       
+        public AttendanceController(IConfiguration configuration, IWebHostEnvironment hostingEnvironment, IAttendanceDBService attendanceDBService, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _hostingEnvironment = hostingEnvironment;
             _attendanceDBService = attendanceDBService;
+            _context = context;
         }
 
         public IActionResult Import()
@@ -60,7 +62,7 @@ namespace SMS.Controllers
 
         private JsonResultModel MarkCardAttendance(DateTime p_date, DateTime p_todate)
         {
-            var _context = GetContext();
+           
             string result = string.Empty;
             string path = "";
             string _deviceid = "-1";
@@ -69,7 +71,7 @@ namespace SMS.Controllers
             var serverconfigentry = _context.ServerConfigs.FirstOrDefault();
             if (serverconfigentry != null)
             {
-                path = serverconfigentry.iodatapath;
+                path = serverconfigentry.iodatapath??string.Empty;
             }
             for (DateTime dateTime = p_date; dateTime <= p_todate; dateTime += TimeSpan.FromDays(1))
             {
@@ -98,7 +100,7 @@ namespace SMS.Controllers
                             String staffsection = "", empcode = "";
 
                             //Check for RFID if present in studentmaster
-                            _attendanceDBService.GetStudentRfIdDetails(arrtext[0], GetAcademicYear(), ref rfidcount, ref section, ref grno, ref isStudent);
+                           _attendanceDBService.GetStudentRfIdDetails(arrtext[0], GetAcademicYear(), ref rfidcount, ref section, ref grno, ref isStudent);
 
                             if (isbiometric == 0)
                             {
@@ -126,12 +128,12 @@ namespace SMS.Controllers
                                             var studentEntry = _context.Students.Where(s => s.cardid == arrtext[0] && s.academicyear == GetAcademicYear()).FirstOrDefault();
                                             if (studentEntry != null)
                                             {
-                                                arrtext2[0] = studentEntry.fullname;
-                                                arrtext2[1] = studentEntry.std;
-                                                arrtext2[2] = studentEntry.div;
-                                                arrtext2[3] = studentEntry.gender;
+                                                arrtext2[0] = studentEntry.fullname ?? string.Empty;
+                                                arrtext2[1] = studentEntry.std ?? string.Empty;
+                                                arrtext2[2] = studentEntry.div ?? string.Empty;
+                                                arrtext2[3] = studentEntry.gender ?? string.Empty;
                                                 arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
-                                                arrtext2[5] = studentEntry.shiftname;
+                                                arrtext2[5] = studentEntry.shiftname ?? string.Empty;
                                             }
 
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
@@ -160,12 +162,12 @@ namespace SMS.Controllers
                                             var studentEntry = _context.Students.Where(s => s.cardid == arrtext[0] && s.academicyear == GetAcademicYear()).FirstOrDefault();
                                             if (studentEntry != null)
                                             {
-                                                arrtext2[0] = studentEntry.fullname;
-                                                arrtext2[1] = studentEntry.std;
-                                                arrtext2[2] = studentEntry.div;
-                                                arrtext2[3] = studentEntry.gender;
+                                                arrtext2[0] = studentEntry.fullname ?? string.Empty;
+                                                arrtext2[1] = studentEntry.std ?? string.Empty;
+                                                arrtext2[2] = studentEntry.div ?? string.Empty;
+                                                arrtext2[3] = studentEntry.gender ?? string.Empty;
                                                 arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
-                                                arrtext2[5] = studentEntry.shiftname;
+                                                arrtext2[5] = studentEntry.shiftname ?? string.Empty;
                                             }
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                 Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent2, isStudent, attstatus2, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
@@ -467,23 +469,23 @@ namespace SMS.Controllers
 
         private void MarkStaffAbsent(string date, string _deviceid)
         {
-            var _context = GetContext();
-            var count = 0;
+           
+            //var count = 0;
             var staffs = _context.Staffs.Where(s => s.isactive == true);
             if (staffs.Any())
             {
                 foreach (var staff in staffs)
                 {
-                    String name = staff.fname;
+                    String name = staff.fname??string.Empty;
                     if (!string.IsNullOrEmpty(staff.cardid))
                     {
-                        count = count = _attendanceDBService.CheckIfStaffIsPresent(staff.cardid, date);
-                        if (count == 0)
-                        {
-                            _attendanceDBService.AddStaffEntryToTempAttendanceTable(staff.cardid, Convert.ToDateTime(date).ToString("yyyy/MM/dd"), "00:00", 0,
-                                                    0, AttendanceStatuses_Lookup.Absent, "NONE", "NONE", "NONE-NONE", staff.gender, staff.fname, staff.shiftname,
-                                                    staff.empcode, _deviceid, staff.id, GetUsername());
-                        }
+                        //count = count = _attendanceDBService.CheckIfStaffIsPresent(staff.cardid, date);
+                        //if (count == 0)
+                        //{
+                        //    _attendanceDBService.AddStaffEntryToTempAttendanceTable(staff.cardid, Convert.ToDateTime(date).ToString("yyyy/MM/dd"), "00:00", 0,
+                        //                            0, AttendanceStatuses_Lookup.Absent, "NONE", "NONE", "NONE-NONE", staff.gender, staff.fname, staff.shiftname,
+                        //                            staff.empcode, _deviceid, staff.id, GetUsername());
+                        //}
                     }
                 }
             }
@@ -491,29 +493,30 @@ namespace SMS.Controllers
 
         private void MarkStudentAbsent(string date, string _deviceid)
         {
-            var _context = GetContext();
-            int count = 0;
+           
+           // int count = 0;
             var students = _context.Students.Where(s => !string.IsNullOrEmpty(s.cardid) && s.academicyear == GetAcademicYear());
             if (students.Any())
             {
                 foreach (var student in students)
                 {
-                    String name = student.fullname;
-                    if (!string.IsNullOrEmpty(student.cardid))
-                    {
-                        count = _attendanceDBService.CheckIfStudentIsPresent(student.cardid, date);
-                        if (count == 0)
-                        {
-                            _attendanceDBService.AddEntryToTempAttendanceTable(student.cardid, Convert.ToDateTime(date).ToString("yyyy/MM/dd"),
-                                                    "00:00", 0, 1, AttendanceStatuses_Lookup.Absent, student.std, student.div,
-                                                   student.std + "-" + student.div, student.gender, student.fullname, student.shiftname,
-                                                   student.grno, _deviceid, student.Id, GetUsername());
-                        }
-                    }
+                    //String name = student.fullname;
+                    //if (!string.IsNullOrEmpty(student.cardid))
+                    //{
+                    //    count = _attendanceDBService.CheckIfStudentIsPresent(student.cardid, date);
+                    //    if (count == 0)
+                    //    {
+                    //        _attendanceDBService.AddEntryToTempAttendanceTable(student.cardid, Convert.ToDateTime(date).ToString("yyyy/MM/dd"),
+                    //                                "00:00", 0, 1, AttendanceStatuses_Lookup.Absent, student.std, student.div,
+                    //                               student.std + "-" + student.div, student.gender, student.fullname, student.shiftname,
+                    //                               student.grno, _deviceid, student.Id, GetUsername());
+                    //    }
+                    //}
                 }
             }
         }
 
+        [HttpGet]
         public IActionResult Student()
         {
             var model = getSearchMasters(new StudentSearchModel());
@@ -576,7 +579,7 @@ namespace SMS.Controllers
 
         private List<StudentViewModel> GetStudents(StudentSearchModel searchModel)
         {
-            var _context = GetContext();
+           
             var students = new List<StudentViewModel>();
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.StudentName) || !string.IsNullOrEmpty(searchModel.SearchShift))
@@ -647,38 +650,38 @@ namespace SMS.Controllers
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
-            var _context = GetContext();
+           
             var students = _context.Students.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
             model.Shifts = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
-                Name = s.shiftname,
-                Value = s.shiftname,
+                Name = s.shiftname ?? string.Empty,
+                Value = s.shiftname ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
             model.Classes = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
-                Name = s.std,
-                Value = s.std,
+                Name = s.std ?? string.Empty,
+                Value = s.std ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
             model.Divisions = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
-                Name = s.div,
-                Value = s.div,
+                Name = s.div ?? string.Empty,
+                Value = s.div ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
             model.GrNos = students.Where(s => !string.IsNullOrEmpty(s.grno)).Select(s =>
             new ValuePairModel
             {
-                Name = s.grno,
-                Value = s.grno,
+                Name = s.grno ?? string.Empty,
+                Value = s.grno ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
 
             model.FullNames = students.Where(s => !string.IsNullOrEmpty(s.fullname)).Select(s =>
             new ValuePairModel
             {
-                Name = s.fullname,
-                Value = s.fullname,
+                Name = s.fullname ?? string.Empty,
+                Value = s.fullname ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
 
             model.Filters = new List<ValuePairModel>
@@ -693,7 +696,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Shift))
             {
-                var _context = GetContext();
+               
                 return Json(_context.Shifts.Where(s => s.shiftname == Shift && s.isactive == true).FirstOrDefault());
             }
             return Json(ResponseMessages.error);
@@ -704,7 +707,6 @@ namespace SMS.Controllers
             if (!string.IsNullOrEmpty(Students) && !string.IsNullOrEmpty(InTime)
                 && !string.IsNullOrEmpty(OutTime) && !string.IsNullOrEmpty(Reason) && !string.IsNullOrEmpty(AttendanceDate))
             {
-                var _context = GetContext();
                 // for changing date format
                 DateTime parsedDate = DateTime.ParseExact(AttendanceDate, "dd/MM/yyyy", CultureInfo.InvariantCulture);
                 string formattedDate = parsedDate.ToString("yyyy/MM/dd");

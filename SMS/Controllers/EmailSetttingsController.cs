@@ -1,17 +1,21 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Notifications;
 using SMS.Models.ViewModels.Notifications;
+using System.Runtime.InteropServices;
 
 namespace SMS.Controllers
 {
     public class EmailSettingsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public EmailSettingsController(IConfiguration configuration, IMapper mapper)
+        public EmailSettingsController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
+            _context = context;
             _configuration = configuration;
             _mapper = mapper;
         }
@@ -66,7 +70,6 @@ namespace SMS.Controllers
 
         private List<EmailSettingsViewModel> GetSetings()
         {
-            var _context = GetContext();
             return _mapper.Map<List<EmailSettingsViewModel>>(_context.EmailSettings.Where(m => m.isactive == true).OrderBy(o => o.lastupdatedon).ToList());
         }
 
@@ -81,7 +84,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 model.isactive = true;
                 model.createdon = DateTime.Now;
                 model.lastupdatedon = DateTime.Now;
@@ -99,7 +102,7 @@ namespace SMS.Controllers
         [Route("emailsettings/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<EmailSettingsViewModel>(_context.EmailSettings.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -109,7 +112,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
                 _context.EmailSettings.Update(_mapper.Map<EmailSettingsModel>(model));

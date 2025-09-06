@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models.DataSetXsds.Certificates;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Certificates;
 using SMS.Models.Database.Student;
@@ -19,18 +20,20 @@ namespace SMS.Controllers
 {
     public class BonafideController : BaseController
     {
+        public readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly ICertificateDBService _dbService;
         readonly ICertificateReportService _reportService;
 
         public BonafideController(IConfiguration configuration, IMapper mapper, ICertificateDBService dbService,
-            ICertificateReportService reportService)
+            ICertificateReportService reportService,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _dbService = dbService;
             _reportService = reportService;
+            _context = context;
         }
 
         public IActionResult All()

@@ -60,13 +60,12 @@ namespace SMS.Controllers
             dashBoard.AbsentStudents = AbsentStudents;
             dashBoard.PresentStudents = PresentStudents;
             return Ok(new { Status = StatusCodes.Status200OK, Data = dashBoard });
-
         }
 
 
         [HttpPost]
         [Route("UserAPI")]
-        [Authorize(Roles = "SuperAdmin")]
+        [Authorize]
         public IActionResult UserAPI([FromBody] UserModel user)
         {
             if (ModelState.IsValid)

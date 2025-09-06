@@ -22,14 +22,16 @@ namespace SMS.Controllers
 {
     public class FeeReceiptsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IStudentFeesDBService service;
         readonly IFeesPaymentDBService feesPayService;
         readonly IFeesService feesService;
 
-        public FeeReceiptsController(IConfiguration configuration, IMapper mapper, IStudentFeesDBService _service, IFeesPaymentDBService _feesPayService, IFeesService _feesService)
+        public FeeReceiptsController(IConfiguration configuration, IMapper mapper, IStudentFeesDBService _service, IFeesPaymentDBService _feesPayService, IFeesService _feesService,SMSAppDBContext context)
         {
+            _context = context;
             _configuration = configuration;
             _mapper = mapper;
             service = _service;
@@ -39,7 +41,6 @@ namespace SMS.Controllers
 
         public IActionResult Index()
         {
-            var _context = GetContext();
             ViewBag.Standards = _context.FeesStandards.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -148,7 +149,7 @@ namespace SMS.Controllers
         {
             List<string> fileNamesofReport = new List<string>();
             string fileName = string.Empty;
-            var _context = GetContext();
+            
             foreach (var item in model)
             {
                 long total = 0;
@@ -244,7 +245,7 @@ namespace SMS.Controllers
         private List<StudentFeesModel> GetReceipts(string FromDate, string ToDate, bool AllDate, string ReceiptNo, string Standard, string Division, string Name, string GrNo, string CardNo,
              bool CashReceipet, bool ChequeReceipt, bool NetBanking, bool UPI)
         {
-            var _context = GetContext();
+            
             var paymentmode = string.Empty;
 
             if (CashReceipet)
@@ -390,7 +391,7 @@ namespace SMS.Controllers
             }
             else
             {
-                var _context = GetContext();
+                
                 var maxRecords = _context.StudentFees.Where(s => s.grno == gr && s.std == std && s.div == div && s.academicyear == GetAcademicYear() && s.accountname == account).Max(r => Convert.ToInt64(r.receiptno));
                 if (maxRecords != Convert.ToInt64(receiptno))
                 {
