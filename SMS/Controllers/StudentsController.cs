@@ -23,10 +23,10 @@ namespace SMS.Controllers
     public class StudentsController : BaseController
     {
         private readonly SMSAppDBContext _context;
-        readonly IConfiguration _configuration;
-        readonly IMapper _mapper;
+        private readonly IConfiguration _configuration;
+        private readonly IMapper _mapper;
 
-        public StudentsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
+        public StudentsController( SMSAppDBContext context ,IMapper mapper,IConfiguration configuration)
         {
             _configuration = configuration;
             _mapper = mapper;
@@ -38,6 +38,8 @@ namespace SMS.Controllers
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
+                
+
             }
             var model = getSearchMasters(new StudentSearchModel());
             return View(model);
@@ -251,14 +253,14 @@ namespace SMS.Controllers
         private string AddStudentPhoto(IFormFile StudentImage)
         {
             var studentimage = Guid.NewGuid().ToString();
-            var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["StudentsPhotoFolder"].ToString() + "\\" + GetSchoolName());
-            if (!System.IO.Directory.Exists(FolderPath)) System.IO.Directory.CreateDirectory(FolderPath);
-            studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
-            var storepath = Path.Combine(FolderPath, studentimage);
-            using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
-            {
-                StudentImage.CopyTo(fileStream);
-            }
+            //var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["StudentsPhotoFolder"].ToString() + "\\" + GetSchoolName());
+          //  if (!System.IO.Directory.Exists(FolderPath)) System.IO.Directory.CreateDirectory(FolderPath);
+           // studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
+            //var storepath = Path.Combine(FolderPath, studentimage);
+            //using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
+            //{
+            //    StudentImage.CopyTo(fileStream);
+            //}
             return studentimage;
         }
 
@@ -267,14 +269,14 @@ namespace SMS.Controllers
         public IActionResult Edit(int id)
         {
             
-            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
-            if (model != null)
-            {
-                if (!string.IsNullOrEmpty(model.photopath))
-                    model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
-                model = getStudentMasters(model);
-            }
-            return View(model);
+            //var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+            //if (model != null)
+            //{
+            //    if (!string.IsNullOrEmpty(model.photopath))
+            //        model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+            //    model = getStudentMasters(model);
+            //}model
+            return View();
         }
 
         [HttpPost]
@@ -308,7 +310,7 @@ namespace SMS.Controllers
                     {
                         photo = AddStudentPhoto(model.StudentImage);
                         student.photopath = (!string.IsNullOrEmpty(photo)) ? photo : string.Empty;
-                        student.webphotopath = (!string.IsNullOrEmpty(photo)) ? Path.Combine(_configuration["StudentsPhotoPath"].ToString() + GetSchoolName() + "//", photo) : string.Empty;
+                        //student.webphotopath = (!string.IsNullOrEmpty(photo)) ? Path.Combine(_configuration["StudentsPhotoPath"].ToString() + GetSchoolName() + "//", photo) : string.Empty;
                     }
 
                     student.isfourthchild = model.isfourthchild;
@@ -379,10 +381,11 @@ namespace SMS.Controllers
         public IActionResult View(int id)
         {
             
-            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
-            if (model != null && !string.IsNullOrEmpty(model.photopath))
-                model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
-            return View(model);
+            //var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+            //if (model != null && !string.IsNullOrEmpty(model.photopath))
+                //model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+                //model
+            return View();
         }
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {

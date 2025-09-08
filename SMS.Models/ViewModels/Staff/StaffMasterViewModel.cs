@@ -16,10 +16,12 @@ namespace SMS.Models.ViewModels.Staff
         [Display(Name = "Full Name")]
         [Required]
         [MaxLength(50)]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabets)]
         public string? fname { get; set; }
         [Display(Name = "Designation")]
         [Required]
         [MaxLength(50)]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? designation { get; set; }
         [Display(Name = "Employee Code")]
         [Required]
@@ -45,12 +47,16 @@ namespace SMS.Models.ViewModels.Staff
         [Display(Name = "Date Of Birth")]
         [Required]
         [MaxLength(50)]
+        [DataType(DataType.Date)]
         public string? dob { get; set; }
         [Display(Name = "Bloodgroup")]
+        [RegularExpression(RegExpression.BloodGroup, ErrorMessage = RegExpression.BloodGroupError)]
         public string? bloodgroup { get; set; }
         [Display(Name = "Caste")]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabets)]
         public string? caste { get; set; }
         [Display(Name = "Religion")]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? religion { get; set; }
         [Display(Name = "Category")]
         public string? category { get; set; }
@@ -71,9 +77,11 @@ namespace SMS.Models.ViewModels.Staff
         public string? state { get; set; }
         [Display(Name = "Mobile")]
         [Required, MaxLength(10)]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? mobile { get; set; }
         [Display(Name = "Password")]
         [Required]
+        [RegularExpression(RegExpression.Password, ErrorMessage = RegExpression.PasswordError)]
         public string? password { get; set; }
         public string? passwordsalt { get; set; }
         [Display(Name = "Role")]
@@ -82,6 +90,7 @@ namespace SMS.Models.ViewModels.Staff
         [Display(Name = "Email")]
         [DataType(DataType.EmailAddress)]
         [EmailAddress(ErrorMessage = "Invalid email address.")]
+        [RegularExpression(RegExpression.EmailId, ErrorMessage = RegExpression.EmailIdError)]
         public string? email { get; set; }
         [Display(Name = "Shift")]
         [Required]

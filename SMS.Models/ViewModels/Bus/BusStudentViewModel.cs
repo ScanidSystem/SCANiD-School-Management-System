@@ -11,15 +11,20 @@ namespace SMS.Models.ViewModels.Bus
     public class BusStudentViewModel
     {
         public int id { get; set; }
+
+        [RegularExpression(RegExpression.OnlyAlphabets,ErrorMessage =RegExpression.OnlyAlphabets)]
         public string studentname { get; set; }
         [Display(Name = "Student")]
         [Required]
+        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.Alphanumeric)]
         public int studentid { get; set; }
         [Display(Name = "Bus Stop")]
         [Required]
         public string? address { get; set; }
         [Display(Name = "Mobile")]
         [Required]
+        [MaxLength(10)]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? mob { get; set; }
         [Display(Name = "Standard")]
         [Required]
@@ -42,6 +47,7 @@ namespace SMS.Models.ViewModels.Bus
         public string? rfid { get; set; }
         [Display(Name = "Bus Number")]
         [Required]
+        [RegularExpression(RegExpression.VahicleNumber, ErrorMessage = RegExpression.VahicleNumberError)]
         public string? busnumber { get; set; }
         [Display(Name = "Bus Group")]
         [Required]

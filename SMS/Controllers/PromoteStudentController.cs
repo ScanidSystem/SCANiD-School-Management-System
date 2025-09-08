@@ -15,20 +15,22 @@ namespace SMS.Controllers
 {
     public class PromoteStudentController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public PromoteStudentController(IConfiguration configuration, IMapper mapper)
+        public PromoteStudentController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
 
         [Route("/promotestudent/promotion")]
         public IActionResult Promotion()
         {
-            var _context = GetContext();
+            // var _context = GetContext();
             var standardDivMappings = _context.StandardDivisionMappings.Where(s => s.isactive == true).ToList();
             ViewBag.AcademicYears = _context.AcademicYears.Where(y => y.isactive == true).Select(s =>
             new ValuePairModel
@@ -105,7 +107,7 @@ namespace SMS.Controllers
             if (!string.IsNullOrEmpty(searchModel.AcademicYear) && !string.IsNullOrEmpty(searchModel.Section) && !string.IsNullOrEmpty(searchModel.Standard)
                 && !string.IsNullOrEmpty(searchModel.Division))
             {
-                var _context = GetContext();
+                
                 var students = _context.Students.Where(x => x.academicyear == searchModel.AcademicYear
                                                         && x.schoolsection == searchModel.Section
                                                         && x.std == searchModel.Standard
@@ -116,14 +118,14 @@ namespace SMS.Controllers
                                                         new PromotionViewModel
                                                         {
                                                             rollno = s.rollno,
-                                                            std = s.std,
-                                                            div = s.div,
-                                                            grno = s.grno,
-                                                            studentname = s.fullname,
+                                                            std = s.std??string.Empty,
+                                                            div = s.div ?? string.Empty,
+                                                            grno = s.grno ?? string.Empty,
+                                                            studentname = s.fullname??string.Empty,
                                                             newstd = searchModel.PromotedStd,
                                                             newdiv = searchModel.Division,
                                                             promotedgrno = string.Empty,
-                                                            academicyear = s.academicyear,
+                                                            academicyear = s.academicyear?? string.Empty,
                                                             studentid = s.Id,
                                                         })
                                                     .OrderBy(s => s.rollno).ToList();
@@ -157,7 +159,7 @@ namespace SMS.Controllers
 
         private Int32 GetLastGr(string Section, out string Prefix)
         {
-            var _context = GetContext();
+            
             var recod = _context.Students.Where(s => s.schoolsection == Section).Max(x => x.grno);
             if (!string.IsNullOrEmpty(recod))
             {
@@ -174,7 +176,7 @@ namespace SMS.Controllers
 
         public IActionResult CheckStandardMapping(string Standard, string PromotedStandard)
         {
-            var _context = GetContext();
+            
             var check = _context.PromotedStandards.Where(s => s.std == Standard && s.promotedstd == PromotedStandard && s.isactive == true).FirstOrDefault();
             if (check == null)
             {
@@ -187,7 +189,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Section))
             {
-                var _context = GetContext();
+                
                 var Standards = _context.StandardDivisionMappings.Where(s => s.isactive == true && s.shiftname == Section).Select(s =>
                 new ValuePairModel
                 {
@@ -203,7 +205,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Standard))
             {
-                var _context = GetContext();
+                
                 var Divisions = _context.StandardDivisionMappings.Where(s => s.isactive == true && s.std == Standard).Select(s =>
                new ValuePairModel
                {
@@ -219,7 +221,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(PromotedSection))
             {
-                var _context = GetContext();
+                
                 var Standards = _context.StandardDivisionMappings.Where(s => s.isactive == true && s.shiftname == PromotedSection).Select(s =>
                 new ValuePairModel
                 {
@@ -234,7 +236,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult ProcessPromotion(StudentPromotionTableModel model)
         {
-            var _context = GetContext();
+            
             if (model != null && !string.IsNullOrEmpty(model.academicyear) && !string.IsNullOrEmpty(model.section) && !string.IsNullOrEmpty(model.standard)
                 && !string.IsNullOrEmpty(model.division) && !string.IsNullOrEmpty(model.promotedacademicyear) && !string.IsNullOrEmpty(model.promotedsection)
                 && !string.IsNullOrEmpty(model.promotedstd) && !string.IsNullOrEmpty(model.students))

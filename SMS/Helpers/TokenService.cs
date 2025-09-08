@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.SqlServer.Server;
 using SMS.EF;
 using SMS.Models.Database.Users;
+using SMS.Models.ViewModels.Users;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -21,6 +22,7 @@ namespace SMS.Helpers
         private readonly IConfiguration _configuration;
         private readonly SMSAppDBContext _context;
         private readonly IMapper _mapper;
+      
 
         public TokenService(IConfiguration configuration, IMapper mapper,ILogger logger,SMSAppDBContext context)
         {
@@ -28,6 +30,7 @@ namespace SMS.Helpers
             _configuration= configuration;
             _context= context;
             _mapper= mapper;
+          
         }
 
         public string GenerateAccessToken(string username, string Role)
@@ -55,6 +58,30 @@ namespace SMS.Helpers
 
         }
 
+        public string GenerateAccessRefreshToken(string username, string Role)
+        {
+            var claims = new[]
+            {
+                new Claim (ClaimTypes. Name, username),
+                new Claim (ClaimTypes. Role, Role)
+            };
+
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]));
+
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            var expires = DateTime.UtcNow.AddMinutes(Convert.ToDouble(_configuration["JWT:RefreshTokenExpiryDays"]));
+
+            var token = new JwtSecurityToken(
+                issuer: _configuration["JWT: Issuer"],
+                audience: _configuration["JWT: Audience"],
+                claims: claims,
+                expires: expires,
+                signingCredentials: creds);
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+
+        }
         public string GenerateRefreshToken(int userId)
         {
             var tokenId = Guid.NewGuid().ToString();
@@ -82,26 +109,27 @@ namespace SMS.Helpers
         }
 
 
-        public string GetRefreshToken(string token, string refreshToken)
+        public string GetRefreshToken(APIRefreshToken refere)
         {
-            if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(refreshToken))
+          
+            if (string.IsNullOrWhiteSpace(refere.oldtoken) || string.IsNullOrWhiteSpace(refere.oldrefreshtoken))
             {
                 return "401 Unauthorized - Missing token or refresh token";
             }
 
-            if (refreshToken.Length < 32 || refreshToken.Length > 256)
+            if (refere.oldtoken.Length < 32 || refere.oldrefreshtoken.Length > 256)
             {
                 return "400 Bad Request - Invalid refresh token length";
             }
 
             // Optional: Regex check (only alphanumeric)
-            if (!Regex.IsMatch(refreshToken, "^[a-zA-Z0-9]+$"))
+            if (!Regex.IsMatch(refere.oldrefreshtoken, "^[a-zA-Z0-9]+$"))
             {
                 return "400 Bad Request - Invalid refresh token format";
             }
 
             // Token logic goes here
-            var query = _context.RefreshToken.Where(x => x.TokenId == token && x.RefreshUserToken == refreshToken).Select(x => new
+            var query = _context.RefreshToken.Where(x => x.TokenId ==refere.oldtoken && x.RefreshUserToken == refere.oldrefreshtoken).Select(x => new
             {
                 UserId = x.UserId,
             }).FirstOrDefault();
@@ -109,19 +137,27 @@ namespace SMS.Helpers
             if (query!=null)
             {
                 // Get the user by usercode
-                var userdetail = _context.Users
-                    .FirstOrDefault(x => x.usercode == query.UserId);
+                var userdetail = _context.Users.FirstOrDefault(x => x.usercode == query.UserId);
+
 
                 if (userdetail == null)
                 {
                     // Handle not found user
                     return "401 Unauthorized";
                 }
-
+                if (userdetail.isactive == false)
+                {
+                    // Handle not found user
+                    return "401 Unauthorized";
+                }
                 // Get the role using user's RoleId
-                var userRole = _context.Roles
-                    .FirstOrDefault(role => role.id == userdetail.RoleId);
+                var userRole = _context.Roles.FirstOrDefault(role => role.id == userdetail.RoleId);
 
+                if (userRole.isactive == false)
+                {
+                    // Handle missing role
+                    return "401 Unauthorized";
+                }
                 if (userRole == null)
                 {
                     // Handle missing role
@@ -129,12 +165,12 @@ namespace SMS.Helpers
                 }
 
                 // Generate tokens
-                var tokens = GenerateAccessToken(userdetail.username, userRole.role);
-                var refreshtokens = GenerateRefreshToken(userdetail.usercode);
+                refere.newtoken = GenerateAccessRefreshToken(userdetail.username, userRole.role);
+                refere.newrefreshtoken = GenerateRefreshToken(userdetail.usercode);
                 
-
+                
             }
-            return "new_refresh_token"; // Replace with actual logic
+            return "";
         }
 
 

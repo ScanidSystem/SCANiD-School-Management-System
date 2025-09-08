@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using DocumentFormat.OpenXml.InkML;
+using DocumentFormat.OpenXml.Math;
+using DocumentFormat.OpenXml.Office2016.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -21,9 +23,11 @@ using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Staff;
 using SMS.Models.ViewModels.Users;
 using System.IdentityModel.Tokens.Jwt;
+using System.Reflection;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace SMS.Controllers
 {
@@ -34,6 +38,7 @@ namespace SMS.Controllers
         readonly IWebHostEnvironment _hostingEnvironment;
         readonly SMSAppDBContext _appDBContext;
         private readonly IConfiguration _configuration;
+       
 
         public AccountController(IMapper mapper, IWebHostEnvironment hostingEnvironment, SMSAppDBContext appDBContext, IConfiguration configuration)
         {
@@ -42,6 +47,7 @@ namespace SMS.Controllers
             _hostingEnvironment = hostingEnvironment;
             _appDBContext = appDBContext;
             _configuration = configuration;
+          
         }
 
         
@@ -259,6 +265,7 @@ namespace SMS.Controllers
             return Ok(new { result,token, referesh, StatusCodes.Status200OK, message = "Login successfully" });
         }
 
+
         public string GenerateAccessToken(string username,string Role)
         {
             var claims = new[]
@@ -315,6 +322,74 @@ namespace SMS.Controllers
         {
             return View();
         }
+
+        [HttpPost]
+        public IActionResult GetRefreshToken([FromBody] APIRefreshToken refere)
+        {
+            
+            if (string.IsNullOrWhiteSpace(refere.oldtoken) || string.IsNullOrWhiteSpace(refere.oldrefreshtoken))
+            {
+               return Ok(new {StatusCodes.Status401Unauthorized,message= "401 Unauthorized - Missing token or refresh token" });
+            }
+
+            if (refere.oldtoken.Length < 32 || refere.oldrefreshtoken.Length > 256)
+            {
+                return Ok(new { StatusCodes.Status400BadRequest, message = "400 Bad Request - Invalid refresh token length" });
+            }
+
+            // Optional: Regex check (only alphanumeric)
+            if (!Regex.IsMatch(refere.oldrefreshtoken, "^[a-zA-Z0-9]+$"))
+            {
+                return Ok(new { StatusCodes.Status400BadRequest, message = "400 Bad Request - Invalid refresh token format" });
+            }
+
+            // Token logic goes here
+            var query = _appDBContext.RefreshToken.Where(x => x.TokenId == refere.oldtoken && x.RefreshUserToken == refere.oldrefreshtoken).Select(x => new
+            {
+                UserId = x.UserId,
+            }).FirstOrDefault();
+
+            if (query != null)
+            {
+                // Get the user by usercode
+                var userdetail = _appDBContext.Users.FirstOrDefault(x => x.usercode == query.UserId);
+
+
+                if (userdetail == null)
+                {
+                    // Handle not found user
+                    //return "401 Unauthorized";
+                    return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
+                }
+                if (userdetail.isactive == false)
+                {
+                    // Handle not found user
+                    return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
+                }
+                // Get the role using user's RoleId
+                var userRole = _appDBContext.Roles.FirstOrDefault(role => role.id == userdetail.RoleId);
+              //  bool? roleIsActive = string.IsNullOrEmpty(userRole.isactive)? (bool?)null: Convert.ToBoolean(userRole.isactive);
+                if (userRole.isactive == false)
+                {
+                    // Handle missing role
+                    return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
+                }
+                if (userRole == null)
+                {
+                    // Handle missing role
+                    return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
+                }
+
+                // Generate tokens
+                //refere.newtoken =_tokenService.GenerateAccessRefreshToken(userdetail.username, userRole.role);
+                //refere.newrefreshtoken = GenerateRefreshToken(userdetail.usercode);
+
+
+            }
+            return Ok(new {refere,StatusCodes.Status200OK, message="Successfully generat refresh token"});
+        }
+      
+
 
         public async Task<IActionResult> LogOut()
         {

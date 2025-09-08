@@ -22,15 +22,17 @@ namespace SMS.Controllers
 {
     public class IdCardDataController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IWebHostEnvironment _hostingEnvironment;
 
-        public IdCardDataController(IConfiguration configuration, IMapper mapper, IWebHostEnvironment hostingEnvironment)
+        public IdCardDataController(IConfiguration configuration, IMapper mapper, IWebHostEnvironment hostingEnvironment, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _hostingEnvironment = hostingEnvironment;
+            _context = context;
         }
 
         public IActionResult Import()
@@ -41,7 +43,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Import(ExcelImportModel model)
         {
-            var _context = GetContext();
+            //var _context = GetContext();
             var fileId = Guid.NewGuid();
             string FileExtension = Path.GetExtension(model.Attachment.FileName);
 
@@ -264,7 +266,7 @@ namespace SMS.Controllers
         {
             if (students != null && students.Count > 0)
             {
-                var _context = GetContext();
+                //var _context = GetContext();
                 var imagePrefixEntry = _context.IdCardImageSettings.FirstOrDefault();
                 foreach (var student in students)
                 {
@@ -323,7 +325,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult DataCorrectionImport(ExcelImportModel model)
         {
-            var _context = GetContext();
+            //var _context = GetContext();
             var fileId = Guid.NewGuid();
             string FileExtension = Path.GetExtension(model.Attachment.FileName);
 
@@ -569,35 +571,35 @@ namespace SMS.Controllers
 
             model.Classes = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
-                Name = s.std,
-                Value = s.std,
+                Name = s.std ?? string.Empty,
+                Value = s.std ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
             model.Divisions = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
-                Name = s.div,
-                Value = s.div,
+                Name = s.div ?? string.Empty,
+                Value = s.div ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
             model.GrNos = students.Where(s => !string.IsNullOrEmpty(s.grno)).Select(s =>
             new ValuePairModel
             {
-                Name = s.grno,
-                Value = s.grno,
+                Name = s.grno ?? string.Empty,
+                Value = s.grno ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
 
             model.FullNames = students.Where(s => !string.IsNullOrEmpty(s.fullname)).Select(s =>
             new ValuePairModel
             {
-                Name = s.fullname,
-                Value = s.fullname,
+                Name = s.fullname ?? string.Empty,
+                Value = s.fullname ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
 
             model.Jobs = _context.IdCardJobs.Where(s => s.academicyear == GetAcademicYear()).OrderBy(c => c.createdon).Select(s =>
             new ValuePairModel
             {
-                Name = s.jobname,
-                Value = s.jobname.ToString(),
+                Name = s.jobname ?? string.Empty,
+                Value = s.jobname ?? string.Empty.ToString(),
             }).Distinct().ToList();
 
             return model;

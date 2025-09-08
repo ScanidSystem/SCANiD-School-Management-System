@@ -27,7 +27,7 @@ namespace SMS.Controllers
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IWebHostEnvironment _hostingEnvironment; 
-       readonly IAttendanceDBService _attendanceDBService;
+        readonly IAttendanceDBService _attendanceDBService;
 
        
         public AttendanceController(IConfiguration configuration, IWebHostEnvironment hostingEnvironment, IAttendanceDBService attendanceDBService, IMapper mapper, SMSAppDBContext context)
@@ -594,8 +594,8 @@ namespace SMS.Controllers
             }
             else
             {
-                // students = _mapper.Map<List<StudentViewModel>>(_context.Students.Where(x => x.academicyear == GetAcademicYear()).OrderBy(s => s.std).ToList());
-                students = new List<StudentViewModel>();
+                 students = _mapper.Map<List<StudentViewModel>>(_context.Students.Where(x => x.academicyear == GetAcademicYear()).OrderBy(s => s.std).ToList());
+                //students = new List<StudentViewModel>();
             }
             if (students.Any())
             {

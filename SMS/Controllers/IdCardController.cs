@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Office.CustomUI;
+using DocumentFormat.OpenXml.Office2010.CustomUI;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,20 +14,23 @@ using SMS.Models.ViewModels.IdCards;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace SMS.Controllers
 {
     public class IdCardController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IWebHostEnvironment _hostingEnvironment;
 
-        public IdCardController(IConfiguration configuration, IMapper mapper, IWebHostEnvironment hostingEnvironment)
+        public IdCardController(IConfiguration configuration, IMapper mapper, IWebHostEnvironment hostingEnvironment, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _hostingEnvironment = hostingEnvironment;
+            _context = context;
         }
 
         public IActionResult Print()
@@ -81,9 +85,6 @@ namespace SMS.Controllers
                         entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
                 }
             }
-
-
-
             //total number of rows count 
             recordsTotal = entities.Count();
             //Paging   
@@ -95,7 +96,7 @@ namespace SMS.Controllers
 
         private List<IdCardDataModel> GetStudents(StudentSearchModel searchModel)
         {
-            var _context = GetContext(); 
+           // var _context = GetContext(); 
             if (!string.IsNullOrEmpty(searchModel.JobId))
             {
                 var jobdetails = _context.IdCardJobs.Where(j => j.jobname == searchModel.JobId).Select(j => j.studentid).ToList();
@@ -177,7 +178,6 @@ namespace SMS.Controllers
 
         public List<IdCardDataModel> GetStudentByIds(string Ids)
         {
-            var _context = GetContext();
             var studentIds = Ids.Split(",").ToList<string>();
             if (studentIds != null && studentIds.Count > 0)
             {
@@ -218,7 +218,6 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult PrintCards(StudentSearchModel searchModel)
         {
-            var _context = GetContext();
             var s_jobname = string.Empty;
             if (!string.IsNullOrEmpty(searchModel.jobname) && !string.IsNullOrEmpty(searchModel.jobtype))
             {
@@ -384,7 +383,6 @@ namespace SMS.Controllers
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
-            var _context = GetContext();
             var students = _context.IdCards.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
             //model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>

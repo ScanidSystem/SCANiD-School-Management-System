@@ -31,4 +31,13 @@ namespace SMS.Models.ViewModels.Users
         public string school { get; set; }
         public List<ValuePairModel>? schools { get; set; }
     }
+
+
+    public class APIRefreshToken
+    {
+        public string oldtoken { get; set; }
+        public string oldrefreshtoken { get; set; }
+        public string newtoken { get; set; }
+        public string newrefreshtoken {  get; set; }
+    }
 }

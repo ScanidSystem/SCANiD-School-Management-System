@@ -12,19 +12,21 @@ namespace SMS.Controllers
 {
     public class PromoteStandardController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public PromoteStandardController(IConfiguration configuration, IMapper mapper)
+        public PromoteStandardController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         [HttpGet]
         public IActionResult All()
         {
-            var _context = GetContext();
+            //var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -88,7 +90,7 @@ namespace SMS.Controllers
 
         private List<PromotedStandardViewModel> GetPromotedStandards(PromotedStandardSearchModel searchModel)
         {
-            var _context = GetContext();
+          
             if (!string.IsNullOrEmpty(searchModel.Standard) || !string.IsNullOrEmpty(searchModel.PromotedStandard))
             {
                 return _mapper.Map<List<PromotedStandardViewModel>>(_context.PromotedStandards.Where(x => (!string.IsNullOrWhiteSpace(searchModel.Standard) ? x.std == searchModel.Standard : x.std == x.std)
@@ -110,7 +112,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+              
                 if (_context.PromotedStandards.Where(s => s.std.ToLower() == model.std.ToLower() && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
@@ -135,7 +137,7 @@ namespace SMS.Controllers
         [Route("promotestandard/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<PromotedStandardViewModel>(_context.PromotedStandards.Where(s => s.id == id).FirstOrDefault());
             model.standards = getStadnadards();
             return View(model);
@@ -146,7 +148,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.PromotedStandards.Where(s => s.id != model.id && s.std.ToLower() == model.std.ToLower() && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
@@ -166,7 +168,6 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> getStadnadards()
         {
-            var _context = GetContext();
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
