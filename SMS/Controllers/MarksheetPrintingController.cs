@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SMS.DataTransfer.Models;
 using SMS.DataTransfer.Models.DataSetXsds.Exams;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Exams;
 using SMS.Models.Infrastucture;
@@ -18,12 +19,14 @@ namespace SMS.Controllers
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IResultService _resultService;
+        private readonly SMSAppDBContext _context;
 
-        public MarksheetPrintingController(IConfiguration configuration, IMapper mapper, IResultService resultService)
+        public MarksheetPrintingController(IConfiguration configuration, IMapper mapper, IResultService resultService, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _resultService = resultService;
+            _context = context;
         }
 
         public IActionResult All()
@@ -41,7 +44,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult GetExams(int std)
         {
-            var _context = GetContext();
+            
             var exams = _context.Exams.Where(a => a.isactive == true && a.std == std && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
                 Name = s.examname,
@@ -52,7 +55,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
+            
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -62,7 +65,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-            var _context = GetContext();
+            
             return _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -119,7 +122,7 @@ namespace SMS.Controllers
 
         private List<StudentViewModel> GetStudents(int Standard, int Division, int Exam)
         {
-            var _context = GetContext();
+            
             if (Standard > 0 && Division > 0 && Exam > 0)
             {
                 var std = GetStandards().Where(s => s.Value == Standard.ToString()).FirstOrDefault();
@@ -146,7 +149,7 @@ namespace SMS.Controllers
         [HttpPost]
         public JsonResult PrintMarksheet(int StudentId, int Standanrd, int Exam)
         {
-            var _context = GetContext();
+            
             var standard = _context.Standards.Where(s => s.id == Standanrd).FirstOrDefault();
             if (standard != null && standard.std == "V")
                 return GetTermMarkSheetStdV(StudentId, Standanrd, Exam);
@@ -162,7 +165,7 @@ namespace SMS.Controllers
         [HttpPost]
         public JsonResult PrintFinalMarksheet(int StudentId, int Standanrd)
         {
-            var _context = GetContext();
+            
             var standard = _context.Standards.Where(s => s.id == Standanrd).FirstOrDefault();
             if (standard != null && standard.std == "V")
                 return GetFinalMarksheetStdV(StudentId, Standanrd);
@@ -180,7 +183,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new StudentReportCardViewModel();
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
                 var exam = _context.Exams.Where(s => s.id == Exam && s.isactive == true
                                                 && s.academicyear == GetAcademicYear()).FirstOrDefault();
@@ -345,7 +348,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new CollegeStudentReportViewModel();
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
 
                 var subjects = new List<SubjectModel>();
@@ -556,7 +559,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new StudentReportCardViewModel();
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
                 //var exam = _context.Exams.Where(s => s.id == Exam && s.isactive == true
                 //                                && s.academicyear == GetAcademicYear()).FirstOrDefault();
@@ -844,7 +847,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new StudentReportCardViewModel();
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
                 var exam = _context.Exams.Where(s => s.id == Exam && s.isactive == true
                                                 && s.academicyear == GetAcademicYear()).FirstOrDefault();
@@ -988,7 +991,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new StudentReportCardViewModel();
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
                 var exam = _context.Exams.Where(s => s.id == Exam && s.isactive == true
                                                 && s.academicyear == GetAcademicYear()).FirstOrDefault();
@@ -1170,7 +1173,7 @@ namespace SMS.Controllers
                 model.average = "0";
                 model.dsfinalmarks = new FinalExamdataset();
 
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
 
                 if (student != null)
@@ -1375,7 +1378,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new StudentReportCardViewModel() { finalremark = ResultRemarkLookup.Pass };
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
 
                 var subjects = new List<SubjectModel>();
@@ -1723,7 +1726,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new StudentReportCardViewModel();
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
                 var exam = _context.Exams.Where(s => s.id == Exam && s.isactive == true
                                                 && s.academicyear == GetAcademicYear()).FirstOrDefault();
@@ -1883,7 +1886,7 @@ namespace SMS.Controllers
             if (StudentId > 0)
             {
                 var model = new StudentReportCardViewModel() { finalremark = ResultRemarkLookup.Pass };
-                var _context = GetContext();
+                
                 var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
 
                 var subjects = new List<SubjectModel>();

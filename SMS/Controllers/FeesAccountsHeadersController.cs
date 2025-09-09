@@ -14,18 +14,19 @@ namespace SMS.Controllers
 {
     public class FeesAccountsHeadersController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FeesAccountsHeadersController(IConfiguration configuration, IMapper mapper)
+        public FeesAccountsHeadersController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -98,7 +99,7 @@ namespace SMS.Controllers
 
         private List<FeesAccountHeaderViewModel> GetFeesAccontsHeaders(FeesAccountHeaderSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(searchModel.AccountName) || !string.IsNullOrEmpty(searchModel.Header))
             {
                 return _mapper.Map<List<FeesAccountHeaderViewModel>>(_context.FeesAccountHeaders.Where(a => a.isactive == true
@@ -115,7 +116,6 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var _context = GetContext();
             var model = new FeesAccountHeaderViewModel();
             model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
@@ -140,7 +140,6 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Create(FeesAccountHeaderViewModel model)
         {
-            var _context = GetContext();
             var AccountHeaders = new List<ValuePairModel>();
             var categories = _context.FeesAccountHeaders.Where(a => a.isactive == true).ToList();
             if (ModelState.IsValid)
@@ -199,7 +198,6 @@ namespace SMS.Controllers
         [Route("feesaccountsheaders/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<FeesAccountHeaderViewModel>(_context.FeesAccountHeaders.Where(s => s.id == id).FirstOrDefault());
             model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
@@ -224,7 +222,6 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Edit(FeesAccountHeaderViewModel model)
         {
-            var _context = GetContext();
             if (ModelState.IsValid)
             {
                 if (_context.FeesAccountHeaders.Where(s => s.id != model.id && s.accountname.ToLower() == model.accountname.ToLower() 

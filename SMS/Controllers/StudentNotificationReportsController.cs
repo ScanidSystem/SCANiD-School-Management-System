@@ -8,6 +8,7 @@ using Microsoft.Extensions.Configuration;
 using SMS.DAL;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models.DataSetXsds.Notifications;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
@@ -20,22 +21,24 @@ namespace SMS.Controllers
 {
     public class StudentNotificationReportsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IStudentNotificationReportDBService _dbService;
         readonly IStudentNotificationReportService _reportService;
+
         public StudentNotificationReportsController(IConfiguration configuration, IMapper mapper, IStudentNotificationReportDBService
-            dbService, IStudentNotificationReportService reportService)
+            dbService, IStudentNotificationReportService reportService,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _dbService = dbService;
             _reportService = reportService;
+            _context = context;
         }
 
         public IActionResult Auto()
         {
-            var _context = GetContext();
             var model = new NotificationReportModel();
             model.shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -60,7 +63,7 @@ namespace SMS.Controllers
 
         public IActionResult Manual()
         {
-            var _context = GetContext();
+             
             var model = new NotificationReportModel();
             model.shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -211,7 +214,7 @@ namespace SMS.Controllers
 
         public string GetPunchReport(NotificationRequestModel model)
         {
-            var _context = GetContext();
+             
             var shift = _context.Shifts.Where(s => s.isactive == true && s.shiftname == model.Shift).FirstOrDefault();
             if (shift != null)
             {
@@ -260,7 +263,7 @@ namespace SMS.Controllers
             if (dataSet != null && dataSet.Tables != null && dataSet.Tables.Count > 0
                 && dataSet.Tables[0].Rows.Count > 0)
             {
-                var _context = GetContext();
+                 
                 var schoolname = string.Empty;
                 var address = string.Empty;
                 var logopath = string.Empty;
@@ -325,7 +328,7 @@ namespace SMS.Controllers
 
         public IActionResult GetStudentByStandardAndDivision(string Standard, string Division)
         {
-            var _context = GetContext();
+             
             var names = _context.Students.Where(a => a.isactive == true && a.std == Standard && a.div == Division && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
                 Name = s.fullname,

@@ -2,20 +2,19 @@
 
 @{
     ViewBag.Title = "Add New Exam With Std.";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
         @Html.HiddenFor(m => m.examcode, new { id = "examcode" })
         @using (Html.BeginForm("Create", "Exams", FormMethod.Post, new { }))
-
-
         {
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
+                       
                             @Html.LabelFor(m => m.examname, new { @class = "requiredlabel" })
                             @* @Html.TextBoxFor(m => m.examname, new { @class = "form-control text-uppercase", autocomplete = "off" }) *@
                             @Html.DropDownListFor(m => m.examname,

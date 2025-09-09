@@ -83,7 +83,7 @@ namespace SMS.Controllers
             var entities = GetStudents(searchModel);
             if (entities != null && entities.Count > 0)
             {
-                var _context = GetContext();
+               
                 foreach (var student in entities)
                 {
                     student.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + student.photopath;
@@ -186,7 +186,7 @@ namespace SMS.Controllers
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            var _context = GetContext();
+           
             var bonafidemodel = new BonafideViewModel();
             var studentmodel = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == studentid).FirstOrDefault());
             if (studentmodel != null)
@@ -231,7 +231,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Details(BonafideViewModel model)
         {
-            var _context = GetContext();
+           
             model.lastupdatedby = GetUsername();
             model.lastupdatedon = DateTime.Now;
             model.isactive = true;
@@ -257,7 +257,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Students))
             {
-                var _context = GetContext();
+               
                 var bonafides = _context.Bonafides.Count();
                 int count = bonafides + 1;
                 foreach (var student in Students.Split("|"))
@@ -312,7 +312,7 @@ namespace SMS.Controllers
 
         private List<StudentViewModel> GetStudents(StudentSearchModel searchModel)
         {
-            var _context = GetContext();
+           
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
             {
@@ -334,7 +334,7 @@ namespace SMS.Controllers
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
-            var _context = GetContext();
+           
             var students = _context.Students.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
             model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>

@@ -12,18 +12,19 @@ namespace SMS.Controllers
 {
     public class FreeshipTypesController : BaseController
     {
-        readonly IConfiguration _configuration;
-        readonly IMapper _mapper;
+        private readonly SMSAppDBContext _context;
+        private readonly IConfiguration _configuration;
+        private readonly IMapper _mapper;
 
-        public FreeshipTypesController(IConfiguration configuration, IMapper mapper)
+        public FreeshipTypesController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this._configuration = configuration;
+            this._mapper = mapper;
+            this._context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -82,7 +83,7 @@ namespace SMS.Controllers
 
         private List<FreeshipTypeViewModel> GetFreeshipTypes(FreeshipTypeSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.FreeshipType))
             {
                 return _mapper.Map<List<FreeshipTypeViewModel>>(_context.FreeshipTypes.Where(a => a.freeshiptype == searchModel.FreeshipType && a.isactive == true).OrderBy(o => o.freeshiptype).ToList());
@@ -104,7 +105,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.FreeshipTypes.Where(s => s.isactive == true && s.freeshiptype.ToLower() == model.freeshiptype.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Freeship Type entry with same name already exists";
@@ -127,7 +128,7 @@ namespace SMS.Controllers
         [Route("freeshiptypes/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<FreeshipTypeViewModel>(_context.FreeshipTypes.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -137,7 +138,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.FreeshipTypes.Where(s => s.isactive == true && s.id != model.id && s.freeshiptype.ToLower() == model.freeshiptype.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Freeship Type entry with same name already exists";

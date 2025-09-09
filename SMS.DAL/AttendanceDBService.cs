@@ -25,7 +25,6 @@ namespace SMS.DAL
         public AttendanceDBService(IConfiguration configuration)
         {
             connectionstring = configuration.GetConnectionString("SMSAppDBContext");
-           // connectionstring = configuration.GetConnectionString("SMSAppDBContext");
         }
 
         public void MoveStudentAttendanceEntriesFromTempToTable(string date)

@@ -37,7 +37,7 @@ namespace SMS.Controllers
         {
             var model = new FeesParticularScreenViewModel();
              
-            model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
+            model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.accountname,
                 Value = s.accountname,
@@ -139,7 +139,7 @@ namespace SMS.Controllers
                     }
                 }
 
-                DataTable feeparticular = null;
+                DataTable feeparticular = new DataTable();
                 if (builder != null && builder.Length > 0)
                 {
                     feeparticular = service.GetParticularDetails(builder.ToString(), GetAcademicYear());
@@ -206,7 +206,7 @@ namespace SMS.Controllers
                 foreach (var header in headers)
                 {
                     headercols.Add(header.fee_header);
-                    months.Add(header.month);
+                    months.Add(header.month??string.Empty);
                 }
 
                 dt.Columns.Add("Std-Div", typeof(string));
@@ -232,7 +232,7 @@ namespace SMS.Controllers
                 }
                 row[dt.Columns.Count - 1] = "Month";
                 dt.Rows.Add(row);
-                var standards = _context.FeesStandards.Where(a => a.isactive == true && a.accountname == AccountName);
+                var standards = _context.FeesStandard.Where(a => a.isactive == true && a.accountname == AccountName);
                 if (standards.Any())
                 {
                     foreach (var standard in standards)

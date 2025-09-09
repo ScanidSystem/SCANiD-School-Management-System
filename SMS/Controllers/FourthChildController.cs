@@ -2,6 +2,7 @@
 using DocumentFormat.OpenXml.Office2019.Drawing.Model3D;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Fees;
 using SMS.Models.Database.Student;
 using SMS.Models.SearchModels;
@@ -12,23 +13,24 @@ namespace SMS.Controllers
 {
     public class FourthChildController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FourthChildController(IConfiguration configuration, IMapper mapper)
+        public FourthChildController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this._context= context;
+            this._configuration = configuration;
+            this._mapper = mapper;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            ViewBag.Standards = _context.FeesStandards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            ViewBag.Standards = _context.FeesStandard.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
@@ -78,7 +80,7 @@ namespace SMS.Controllers
 
         private List<FourthChildModel> GetMasters(string std)
         {
-            var _context = GetContext();
+             
             if (!string.IsNullOrEmpty(std))
             {
                 return _context.FourthChildMasters.Where(x => x.academicyear == GetAcademicYear() &&
@@ -92,9 +94,9 @@ namespace SMS.Controllers
 
         public IActionResult GetFeeHeaders(string std)
         {
-            var _context = GetContext();
+             
             var result = (from e1 in _context.FeesAccountHeaders
-                          join e2 in _context.FeesStandards
+                          join e2 in _context.FeesStandard
                           on e1.accountname equals e2.accountname
                           where e2.std == std
                           select new ValuePairModel
@@ -108,9 +110,9 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var _context = GetContext();
+             
             var model = new FourthChildViewModel();
-            model.stds = _context.FeesStandards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.stds = _context.FeesStandard.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
@@ -124,12 +126,12 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (_context.FourthChildMasters.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                                 && s.std.ToLower() == model.std.ToLower() && s.feeparticular == model.feeparticular).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Standard and Fee Header combination already exists";
-                    model.stds = _context.FeesStandards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+                    model.stds = _context.FeesStandard.Where(a => a.isactive == true).Select(s => new ValuePairModel
                     {
                         Name = s.std,
                         Value = s.std,
@@ -155,15 +157,15 @@ namespace SMS.Controllers
         [Route("fourthchild/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+             
             var model = _mapper.Map<FourthChildViewModel>(_context.FourthChildMasters.Where(a => a.id == id).FirstOrDefault());
-            model.stds = _context.FeesStandards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.stds = _context.FeesStandard.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
             }).OrderBy(a => a.Name).ToList();
             model.particulars = (from e1 in _context.FeesAccountHeaders
-                                 join e2 in _context.FeesStandards.Where(s => s.std == model.std)
+                                 join e2 in _context.FeesStandard.Where(s => s.std == model.std)
                                  on e1.accountname equals e2.accountname
                                  select new ValuePairModel
                                  {
@@ -178,11 +180,11 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (_context.FourthChildMasters.Where(s => s.isactive == true && s.id != model.id && s.academicyear == GetAcademicYear()
                                 && s.std.ToLower() == model.std.ToLower() && s.feeparticular == model.feeparticular).FirstOrDefault() != null)
                 {
-                    model.stds = _context.FeesStandards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+                    model.stds = _context.FeesStandard.Where(a => a.isactive == true).Select(s => new ValuePairModel
                     {
                         Name = s.std,
                         Value = s.std,

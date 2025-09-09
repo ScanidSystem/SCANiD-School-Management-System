@@ -38,8 +38,6 @@ namespace SMS.Controllers
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
-                
-
             }
             var model = getSearchMasters(new StudentSearchModel());
             return View(model);
@@ -537,7 +535,7 @@ namespace SMS.Controllers
                 Name = s.house,
                 Value = s.house,
             }).OrderBy(a => a.Name).Distinct().ToList();
-            model.accountnamelist = _context.FeesStandards.Where(s => s.isactive == true).Select(s =>
+            model.accountnamelist = _context.FeesStandard.Where(s => s.isactive == true).Select(s =>
             new ValuePairModel
             {
                 Name = s.accountname,

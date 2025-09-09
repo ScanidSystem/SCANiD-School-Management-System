@@ -1,9 +1,7 @@
 ﻿@{
     ViewBag.Title = "Exam Master";
-    ViewBag.url = "all";
+    ViewBag.detail = "all";
 }
-
-@* i have written this this is new exam master  *@
 
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
@@ -14,8 +12,8 @@
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
-                    @Html.DropDownList("txtExams", new SelectList(ViewBag.Exams, "Value", "Name"), "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })
-                </div>
+                    @Html.DropDownList("txtStandard", ViewBag.Exams as SelectList, "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })
+                @*@Html.DropDownList("txtExams", new SelectList(ViewBag.Exams, "Value", "Name"), "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })*@                </div>
 
 
                 <div class="col-1-xxxl col-xl-1 col-lg-1 col-3 form-group">

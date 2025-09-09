@@ -21,7 +21,7 @@ namespace SMS.Models.Lookups
         public const string Standards = "Standards";
         public const string States = "States";
         public const string SubCastes = "SubCastes";
-        public const string FeesStandards = "FeesStandards";
+        public const string FeesStandard = "FeesStandard";
         public const string House = "House";
         public const string PromotedStandards = "PromotedStandards";
         public const string DivisionMappings = "DivisionMappings";

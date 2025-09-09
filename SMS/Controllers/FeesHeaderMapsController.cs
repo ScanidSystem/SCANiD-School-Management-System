@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.ViewModels.Fees;
@@ -12,18 +13,19 @@ namespace SMS.Controllers
 {
     public class FeesHeaderMapsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FeesHeaderMapsController(IConfiguration configuration, IMapper mapper)
+        public FeesHeaderMapsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            var _context = GetContext();
             ViewBag.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.accountname,
@@ -61,7 +63,6 @@ namespace SMS.Controllers
 
         private List<FeesHeaderViewModel> GetFeeHeaders(string AccountName)
         {
-            var _context = GetContext();
             var headers = _mapper.Map<List<FeesHeaderViewModel>>(_context.FeesHeaders.Where(m => m.isactive == true && m.accountname == AccountName).OrderBy(o => o.accountname).ToList());
             if (headers.Any())
             {
@@ -106,9 +107,6 @@ namespace SMS.Controllers
                         entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
                 }
             }
-
-
-
             //total number of rows count 
             recordsTotal = entities.Count();
             //Paging   
@@ -120,13 +118,12 @@ namespace SMS.Controllers
 
         private List<StandardViewModel> GetStandards(string AccountName)
         {
-            var _context = GetContext();
             var standards = _mapper.Map<List<StandardViewModel>>(_context.Standards.Where(m => m.isactive == true).OrderBy(o => o.std).ToList());
             if (standards.Any())
             {
                 foreach (var standard in standards)
                 {
-                    var mapping = _context.FeesStandards.Where(c => c.accountname == AccountName && c.std == standard.std).FirstOrDefault();
+                    var mapping = _context.FeesStandard.Where(c => c.accountname == AccountName && c.std == standard.std).FirstOrDefault();
                     if (mapping != null)
                         standard.Tick = true;
                 }
@@ -138,7 +135,6 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(AccountName))
             {
-                var _context = GetContext();
                 var existingItems = _context.FeesAccountHeaders.Where(a => a.accountname == AccountName).ToList();
                 if (existingItems.Any())
                 {
@@ -182,8 +178,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(AccountName))
             {
-                var _context = GetContext();
-                var existingItems = _context.FeesStandards.Where(a => a.accountname == AccountName).ToList();
+                var existingItems = _context.FeesStandard.Where(a => a.accountname == AccountName).ToList();
                 if (existingItems == null || existingItems.Count == 0)
                 {
                     return Json("notfound");
@@ -210,8 +205,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(AccountName))
             {
-                var _context = GetContext();
-                var existingItems = _context.FeesStandards.Where(a => a.accountname == AccountName).ToList();
+                var existingItems = _context.FeesStandard.Where(a => a.accountname == AccountName).ToList();
                 if (existingItems.Any())
                 {
                     foreach (var item in existingItems)
@@ -228,7 +222,7 @@ namespace SMS.Controllers
                     int i = 1;
                     foreach (var standard in standardlist)
                     {
-                        _context.FeesStandards.Add(new FeesStandardModel
+                        _context.FeesStandard.Add(new FeesStandardModel
                         {
                             accountname = AccountName,
                             std = standard,

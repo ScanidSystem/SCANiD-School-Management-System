@@ -14,13 +14,15 @@ namespace SMS.Controllers
 {
     public class SMSSettingsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public SMSSettingsController(IConfiguration configuration, IMapper mapper)
+        public SMSSettingsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
@@ -73,7 +75,7 @@ namespace SMS.Controllers
 
         private List<SmsSettingsViewModel> GetSetings()
         {
-            var _context = GetContext();
+           
             return _mapper.Map<List<SmsSettingsViewModel>>(_context.SmsSettings.Where(m => m.isactive == true).OrderBy(o => o.lastupdatedon).ToList());
         }
 
@@ -90,7 +92,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (model.isactivesms)
                 {
                     model.activesms = "True";
@@ -117,7 +119,7 @@ namespace SMS.Controllers
         [Route("smssettings/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<SmsSettingsViewModel>(_context.SmsSettings.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -135,7 +137,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (model.isactivesms)
                 {
                     model.activesms = "True";

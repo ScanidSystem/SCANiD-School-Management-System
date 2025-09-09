@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
@@ -12,11 +13,13 @@ namespace SMS.Controllers
 {
     public class GraceMarksController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public GraceMarksController(IConfiguration configuration, IMapper mapper)
+        public GraceMarksController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
+            this._context = context;
             _configuration = configuration;
             _mapper = mapper;
         }
@@ -36,7 +39,7 @@ namespace SMS.Controllers
 
         public IActionResult GetExams(int std)
         {
-            var _context = GetContext();
+            
             var exams = _context.Exams.Where(a => a.isactive == true && a.std == std && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
                 Name = s.examname,
@@ -47,7 +50,7 @@ namespace SMS.Controllers
 
         public IActionResult GetSubjects(int exam, int standard)
         {
-            var _context = GetContext();
+            
             var subjects = new List<ValuePairModel>();
             var examSubjects = _context.SubjectMarks.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                                && s.examname == exam && s.std == standard);
@@ -68,7 +71,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
+            
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -78,7 +81,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-            var _context = GetContext();
+            
             return _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -138,7 +141,7 @@ namespace SMS.Controllers
 
         private List<GraceMarkViewModel> GetWorkingDays(int Standard, int Division, int Exam, int Subejct)
         {
-            var _context = GetContext();
+            
             if (Standard > 0 && Division > 0 && Exam > 0 && Subejct > 0)
             {
                 var std = GetStandards().Where(s => s.Value == Standard.ToString()).FirstOrDefault();
@@ -191,7 +194,7 @@ namespace SMS.Controllers
         {
             if (model != null && model.Count > 0)
             {
-                var _context = GetContext();
+                
                 foreach (var graceMark in model)
                 {
                     var entry = _context.GraceMarks.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() &&

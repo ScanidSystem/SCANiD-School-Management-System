@@ -34,21 +34,24 @@ using SMS.DataTransfer.Models.DataSetXsds;
 using SMS.Models.Infrastucture;
 using SMS.Services.Interfaces;
 using SMS.Models.Database.Fees;
+using System.Security.AccessControl;
 
 namespace SMS.Controllers
 {
     public class FeesPayController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IFeesPaymentDBService service;
         readonly IFeesService _feesService;
-        public FeesPayController(IConfiguration configuration, IMapper mapper, IFeesPaymentDBService _service, IFeesService feesService)
+        public FeesPayController(IConfiguration configuration, IMapper mapper, IFeesPaymentDBService _service, IFeesService feesService, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
-            service = _service;
-            _feesService = feesService;
+            this._configuration = configuration;
+            this._mapper = mapper;
+            this.service = _service;
+            this._feesService = feesService;
+            this._context = context;
         }
 
         [Route("feescollection")]
@@ -122,7 +125,6 @@ namespace SMS.Controllers
         [Route("feespay/makepayment/{id}")]
         public IActionResult MakePayment(int id)
         {
-            var _context = GetContext();
             var model = new FeesPaymentModel();
             model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -173,7 +175,7 @@ namespace SMS.Controllers
 
         private List<FeesPaymentParticularScreenModel> GetFeeHeaders(string GrNo, int StudentId, string Std, string FeesAccount, bool NewAdmission, string FeesAmount = "0", string Concession = "0", string Fine = "0")
         {
-            var _context = GetContext();
+            
             var student = _context.Students.Where(s => s.Id == StudentId).FirstOrDefault();
             var feeheaders = service.GetFeesHeaders(FeesAccount, Std, GetAcademicYear()).Distinct().ToList();
             var feesentries = service.GetPaidFeesEntriesByGrAndStd(GrNo, Std, GetAcademicYear());
@@ -451,7 +453,7 @@ namespace SMS.Controllers
         public JsonResult SaveFeesDetails(FeesPayScreenViewModel model)
         {
             model.receiptdate = DateTime.Now.ToString(_configuration.GetSection("DateFormt").Value);
-            var _context = GetContext();
+            
             try
             {
                 long rcptno = GenerateReceiptNumber(model.feesaccount, GetAcademicYear());
@@ -552,7 +554,7 @@ namespace SMS.Controllers
 
         private string GenerateReceipt(string paidamt, string accountname, string receiptno, string paymode, string grno, DataTable feeheaders, string balance)
         {
-            var _context = GetContext();
+            
             long total = 0;
             long fine = 0;
             long fineamt = 0;
@@ -710,7 +712,7 @@ namespace SMS.Controllers
 
         private List<StudentModel> GetStudents(StudentSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
             {
@@ -731,45 +733,45 @@ namespace SMS.Controllers
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
-            var _context = GetContext();
-            var students = _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.accountname == GetFeesAccount());
+            
+            var students = _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.accountname == GetFeesAccount()).ToList();
             model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
             new ValuePairModel
             {
-                Name = s.cardid,
-                Value = s.cardid,
+                Name = s.cardid??string.Empty,
+                Value = s.cardid ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
 
             model.GrNos = students.Where(s => !string.IsNullOrEmpty(s.grno)).Select(s =>
             new ValuePairModel
             {
-                Name = s.grno,
-                Value = s.grno,
+                Name = s.grno ?? string.Empty,
+                Value = s.grno ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
 
             model.FNames = students.Where(s => !string.IsNullOrEmpty(s.fname)).Select(s =>
            new ValuePairModel
            {
-               Name = s.fname,
-               Value = s.fname,
+               Name = s.fname ?? string.Empty,
+               Value = s.fname ?? string.Empty,
            }).OrderBy(a => a.Name).Distinct().ToList();
 
 
             model.MNames = students.Where(s => !string.IsNullOrEmpty(s.mname)).Select(s =>
            new ValuePairModel
            {
-               Name = s.mname,
-               Value = s.mname,
+               Name = s.mname ?? string.Empty,
+               Value = s.mname ?? string.Empty,
            }).OrderBy(a => a.Name).Distinct().ToList();
 
             model.LNames = students.Where(s => !string.IsNullOrEmpty(s.lname)).Select(s =>
            new ValuePairModel
            {
-               Name = s.lname,
-               Value = s.lname,
+               Name = s.lname ?? string.Empty,
+               Value = s.lname ?? string.Empty,
            }).OrderBy(a => a.Name).Distinct().ToList();
             var feesaccount = GetFeesAccount();
-            model.Classes = _context.FeesStandards.Where(a => a.isactive == true && a.accountname == feesaccount).Select(s => new ValuePairModel
+            model.Classes = _context.FeesStandard.Where(a => a.isactive == true && a.accountname == feesaccount).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
@@ -783,8 +785,6 @@ namespace SMS.Controllers
 
             return model;
         }
-
-
 
     }
 }

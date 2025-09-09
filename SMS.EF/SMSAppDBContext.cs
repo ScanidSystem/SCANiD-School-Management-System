@@ -315,7 +315,7 @@ namespace SMS.EF
         public DbSet<AcademicYearModel> AcademicYears { get; set; }
         public DbSet<ErrorLogModel> ErrorLogs { get; set; }
         public DbSet<FeesAccountModel> FeesAccounts { get; set; }
-        public DbSet<FeesStandardModel> FeesStandards { get; set; }
+        public DbSet<FeesStandardModel> FeesStandard { get; set; }
         public DbSet<HouseModel> Houses { get; set; }
         public DbSet<PromotedDivModel> PromotedDivs { get; set; }
         public DbSet<PromotedStandardModel> PromotedStandards { get; set; }

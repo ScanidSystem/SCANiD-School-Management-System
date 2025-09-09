@@ -1,10 +1,8 @@
 ﻿﻿@{
-ViewBag.Title = "Subjects Master";
-ViewBag.url = "Index";
+    ViewBag.Title = "Subjects Master";
+    ViewBag.detail = "Index";
 }
 
-
-<!-- Breadcubs Area End Here -->
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
@@ -14,7 +12,8 @@ ViewBag.url = "Index";
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
-                    @Html.DropDownList("txtStandard", new SelectList(ViewBag.Masters, "Value", "Name"), "-- SELECT SUBJECT --", new { id = "txtStandard", @class = "select2" })
+                    @Html.DropDownList("txtStandard", ViewBag.Masters as SelectList, "-- SELECT SUBJECT --", new { id = "txtStandard", @class = "select2" })
+                 @*   @Html.DropDownList("txtStandard", new SelectList(ViewBag.Masters, "subject", "subject"), "-- SELECT SUBJECT --", new { id = "txtStandard", @class = "select2" }) *@
                 </div>
                 <div class="col-1-xxxl col-xl-2 col-lg-3 col-12 form-group">
                     <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
@@ -33,7 +32,7 @@ ViewBag.url = "Index";
             <table id="tblStandards" class="table display data-table text-nowrap">
                 <thead>
                     <tr>
-                        @*   <th>ID</th> *@
+                        @*<th>ID</th> *@
                         <th>SUBJECT CODE</th>
                         <th>SUBJECT</th>
                         @*  <th>ACADEMIV YEAR</th> *@
@@ -138,6 +137,7 @@ ViewBag.url = "Index";
 
     function Search() {
         InitSearchModel();
+        debugger;
         jQuery("#tblStandards").DataTable().draw();
     }
 

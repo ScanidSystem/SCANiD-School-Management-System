@@ -9,24 +9,25 @@ namespace SMS.Controllers
 {
     public class StudentFreeshipController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public StudentFreeshipController(IConfiguration configuration, IMapper mapper)
+        public StudentFreeshipController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this._configuration = configuration;
+            this._mapper = mapper;
+            this._context = context;
         }
 
         public IActionResult Index()
         {
-            var _context = GetContext();
             ViewBag.FreeshipTypes = _context.FreeshipTypes.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.freeshiptype,
                 Value = s.freeshiptype,
             }).OrderBy(a => a.Name).Distinct().ToList();
-            ViewBag.Standards = _context.FeesStandards.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
+            ViewBag.Standards = _context.FeesStandard.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
@@ -91,7 +92,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(GrNo) || !string.IsNullOrEmpty(Name))
             {
-                var _context = GetContext();
+                 
                 return _context.Students.Where(x => x.academicyear == GetAcademicYear() && (!string.IsNullOrWhiteSpace(GrNo) ? x.grno == GrNo : x.grno == x.grno)
                                                     && (!string.IsNullOrWhiteSpace(Name) ? x.fullname.Contains(Name) : x.fullname == x.fullname)
                                                     ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList();
@@ -106,7 +107,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Std) && !string.IsNullOrEmpty(Gr) && !string.IsNullOrEmpty(FreeshipType))
             {
-                var _context = GetContext();
+                 
                 var student = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() && s.std == Std && s.grno == Gr).FirstOrDefault();
                 if (student != null)
                 {
@@ -124,7 +125,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Std) && !string.IsNullOrEmpty(Gr))
             {
-                var _context = GetContext();
+                 
                 var student = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() && s.std == Std && s.grno == Gr).FirstOrDefault();
                 if (student != null)
                 {
@@ -142,7 +143,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Std) && !string.IsNullOrEmpty(FreeshipType))
             {
-                var _context = GetContext();
+                 
                 var students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() && s.std == Std);
                 if (students.Any())
                 {

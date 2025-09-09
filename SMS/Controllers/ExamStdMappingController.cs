@@ -12,7 +12,7 @@ namespace SMS.Controllers
         private readonly SMSAppDBContext _context;
         public ExamStdMappingController(SMSAppDBContext context)
         {
-            _context = context;
+           this._context = context;
         }
 
         public IActionResult All()

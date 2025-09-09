@@ -11,13 +11,15 @@ namespace SMS.Controllers
 {
     public class FreeshipRulesController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FreeshipRulesController(IConfiguration configuration, IMapper mapper)
+        public FreeshipRulesController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this._configuration = configuration;
+            this._mapper = mapper;
+            this._context = context;
         }
 
         public IActionResult All()
@@ -36,7 +38,7 @@ namespace SMS.Controllers
         }
         private List<ValuePairModel> GetCategoriesMasters(string Account)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(Account))
             {
                 return _context.FeeCategories.Where(s => s.isactive == true && s.accountname == Account).Select(s =>
@@ -59,7 +61,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetHeadersMasters(string Account, string Category)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(Account) && !string.IsNullOrEmpty(Category))
             {
                 return _context.FeesHeaders.Where(s => s.isactive == true && s.accountname == Account && s.feecategory == Category).Select(s =>
@@ -82,7 +84,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetAccountsMasters()
         {
-            var _context = GetContext();
+            
             return _context.FeesAccounts.Where(s => s.isactive == true && s.accountname == GetFeesAccount()).Select(s =>
             new ValuePairModel
             {
@@ -93,7 +95,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetRulesMasters()
         {
-            var _context = GetContext();
+            
             return _context.FreeshipTypes.Where(s => s.isactive == true).Select(s =>
             new ValuePairModel
             {
@@ -160,7 +162,7 @@ namespace SMS.Controllers
 
         private List<FreeshipRuleViewModel> GetFreeshipRules(FreeshipRuleSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(searchModel.Account) || !string.IsNullOrEmpty(searchModel.Header) || !string.IsNullOrEmpty(searchModel.Freeship))
             {
                 return _mapper.Map<List<FreeshipRuleViewModel>>(_context.FreeshipRules.Where(a => a.isactive == true
@@ -187,7 +189,7 @@ namespace SMS.Controllers
         {
             if (Rules != null)
             {
-                var _context = GetContext();
+                
                 if (Rules.Any())
                 {
                     foreach (var rule in Rules)
@@ -257,7 +259,7 @@ namespace SMS.Controllers
 
         private List<FreeshipRuleScreenViewModel> GetAddedHeaders(string Rule, string FeesAccount, string FeesCategory, string Data)
         {
-            var _context = GetContext();
+            
             var ruleslist = new List<FreeshipRuleScreenViewModel>();
             if (!string.IsNullOrEmpty(FeesAccount) && !string.IsNullOrEmpty(FeesCategory) && !string.IsNullOrEmpty(Rule))
             {
@@ -272,7 +274,7 @@ namespace SMS.Controllers
                             category = rule.feecategory,
                             header = rule.feeheadername,
                             percent = rule.percent,
-                            rule = rule.rulename,
+                            rule = rule.rulename??string.Empty,
                         });
                     }
                 }

@@ -16,16 +16,18 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        private readonly SMSAppDBContext _context;
 
-        public StaffController(IConfiguration configuration, IMapper mapper)
+        public StaffController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult ResetPassword()
         {
-            var _context = GetContext();
+            
             var staff = _context.Staffs.Where(s => s.isactive == true).ToList();
             ViewBag.Users = staff.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -41,7 +43,7 @@ namespace SMS.Controllers
             {
                 return Json("error");
             }
-            var _context = GetContext();
+            
             var staff = _context.Staffs.Where(i => i.id == id).FirstOrDefault();
             if (staff == null) return Json("error");
             string salt = PasswordHelper.GenerateSalt(70);
@@ -57,7 +59,7 @@ namespace SMS.Controllers
 
         public IActionResult All()
         {
-            var _context = GetContext();
+            
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -135,7 +137,7 @@ namespace SMS.Controllers
 
         private List<StaffMasterViewModel> GetStaffs(StaffSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(searchModel.name) || !string.IsNullOrEmpty(searchModel.designation) || !string.IsNullOrEmpty(searchModel.empcode))
             {
                 return _mapper.Map<List<StaffMasterViewModel>>(_context.Staffs.Where(x => x.isactive == true
@@ -174,7 +176,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.Staffs.Where(s => s.isactive == true && s.empcode.ToLower() == model.empcode.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Staff entry with same empcode already exists";
@@ -219,7 +221,7 @@ namespace SMS.Controllers
         [Route("staff/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -244,7 +246,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.Staffs.Where(s => s.id != model.id && s.isactive == true && s.empcode.ToLower() == model.empcode.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Staff entry with same name already exists";
@@ -273,7 +275,7 @@ namespace SMS.Controllers
         [Route("staff/view/{id}")]
         public IActionResult View(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -287,7 +289,7 @@ namespace SMS.Controllers
 
         public StaffMasterViewModel GetMasters(StaffMasterViewModel model)
         {
-            var _context = GetContext();
+            
             model.Stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,

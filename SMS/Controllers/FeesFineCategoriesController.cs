@@ -14,18 +14,19 @@ namespace SMS.Controllers
 {
     public class FeesFineCategoriesController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FeesFineCategoriesController(IConfiguration configuration, IMapper mapper)
+        public FeesFineCategoriesController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this. _configuration = configuration;
+            this._mapper = mapper;
+            this._context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -98,7 +99,7 @@ namespace SMS.Controllers
 
         private List<FineCategoryViewModel> GetFineCategories(FeesFineCategorySearchModel searchModel)
         {
-            var _context = GetContext();
+           
             if (!string.IsNullOrEmpty(searchModel.AccountName) || !string.IsNullOrEmpty(searchModel.FineAmount))
             {
                 return _mapper.Map<List<FineCategoryViewModel>>(_context.FineCategories.Where(a => a.isactive == true
@@ -116,7 +117,7 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var _context = GetContext();
+           
             var model = new FineCategoryViewModel();
             model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
@@ -131,7 +132,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.FineCategories.Where(s => s.isactive == true && s.fineamt.ToLower() == model.fineamt.ToLower() && s.accountname.ToLower() == model.accountname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Fine Category with same amount and account already exists";
@@ -159,7 +160,7 @@ namespace SMS.Controllers
         [Route("feesfinecategories/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<FineCategoryViewModel>(_context.FineCategories.Where(s => s.id == id).FirstOrDefault());
             model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
@@ -174,7 +175,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.FineCategories.Where(s => s.isactive == true && s.id != model.id && s.accountname.ToLower() == model.accountname.ToLower() && s.fineamt.ToLower() == model.fineamt.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Fine Category with same amount and account already exists";

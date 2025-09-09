@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Notifications;
 using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Helpers;
@@ -11,11 +12,12 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
-
-        public WhatsappSettingsController(IConfiguration configuration, IMapper mapper)
+        private readonly SMSAppDBContext _context;
+        public WhatsappSettingsController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context; 
         }
 
         public IActionResult All()
@@ -66,7 +68,7 @@ namespace SMS.Controllers
 
         private List<WhatsappSettingViewModel> GetSetings()
         {
-            var _context = GetContext();
+            
             return _mapper.Map<List<WhatsappSettingViewModel>>(_context.WhatsappSettings.Where(m => m.isactive == true).OrderBy(o => o.lastupdatedon).ToList());
         }
 
@@ -83,7 +85,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 model.isactive = true;
                 model.createdon = DateTime.Now;
                 model.lastupdatedon = DateTime.Now;
@@ -102,7 +104,7 @@ namespace SMS.Controllers
         [Route("whatsappsettings/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<WhatsappSettingViewModel>(_context.WhatsappSettings.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -116,7 +118,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
                 _context.WhatsappSettings.Update(_mapper.Map<WhatsappSettingModel>(model));

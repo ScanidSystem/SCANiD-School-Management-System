@@ -21,11 +21,13 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        private readonly SMSAppDBContext _context;
 
-        public ReExamMarksheetController(IConfiguration configuration, IMapper mapper)
+        public ReExamMarksheetController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
@@ -92,7 +94,7 @@ namespace SMS.Controllers
 
         private List<MarksheetViewModel> GetMarkSheets(int Standard, int Division, int Exam, int Subejct)
         {
-            var _context = GetContext();
+           
             if (Standard > 0 && Division > 0 && Exam > 0 && Subejct > 0)
             {
                 var std = GetStandards().Where(s => s.Value == Standard.ToString()).FirstOrDefault();
@@ -165,7 +167,7 @@ namespace SMS.Controllers
 
         public IActionResult GetExams(int std)
         {
-            var _context = GetContext();
+           
             var exams = _context.Exams.Where(a => a.isactive == true && a.std == std && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
                 Name = s.examname,
@@ -176,7 +178,7 @@ namespace SMS.Controllers
 
         public IActionResult GetSubjects(int exam, int standard)
         {
-            var _context = GetContext();
+           
             var subjects = new List<ValuePairModel>();
             var examSubjects = _context.SubjectMarks.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                                && s.examname == exam && s.std == standard).OrderBy(s => s.srno);
@@ -197,7 +199,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
+           
             return _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -207,7 +209,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-            var _context = GetContext();
+           
             return _context.Divisions.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -221,7 +223,7 @@ namespace SMS.Controllers
             var model = new MarksheetDisplayViewModel();
             if (ExamId > 0)
             {
-                var _context = GetContext();
+               
                 var exam = _context.Exams.Where(e => e.id == ExamId).FirstOrDefault();
                 if (exam != null)
                 {
@@ -324,7 +326,7 @@ namespace SMS.Controllers
         {
             if (StudentMarks != null && StudentMarks.Count > 0 && ExamSubject > 0 && Exam > 0)
             {
-                var _context = GetContext();
+               
                 foreach (MarksheetViewModel model in StudentMarks)
                 {
                     var existingRecord = _context.StudentReexamMarksheets.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
@@ -396,7 +398,7 @@ namespace SMS.Controllers
 
         public JsonResult GetGrade(int Standard, int Exam, int Subject, int Marks)
         {
-            var _context = GetContext();
+           
 
             var examSubject = _context.SubjectMarks.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                                 && s.std == Standard && s.examname == Exam && s.subject == Subject).FirstOrDefault();
@@ -465,7 +467,7 @@ namespace SMS.Controllers
         private List<DataTable> GetMarksTables(int Standard, int Div, int Exam, List<int> Subjects,
                                               bool Attendance, bool Remarks, bool Promotion)
         {
-            var _context = GetContext();
+           
             var tables = new List<DataTable>();
             var standard = _context.Standards.Where(s => s.isactive == true && s.id == Standard).FirstOrDefault();
             var division = _context.Divisions.Where(s => s.isactive == true && s.id == Div).FirstOrDefault();
@@ -771,7 +773,7 @@ namespace SMS.Controllers
             List<string> ErrorMessage = new List<string>();
             try
             {
-                var _context = GetContext();
+               
                 var dataTables = ReadExcelFileSheets(filePath, out ErrorMessage);
                 if (dataTables != null && dataTables.Count > 0)
                 {

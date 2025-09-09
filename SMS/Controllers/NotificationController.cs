@@ -2,6 +2,7 @@
 using DocumentFormat.OpenXml.Drawing;
 using Microsoft.AspNetCore.Mvc;
 using SMS.DAL.Interfaces;
+using SMS.EF;
 using SMS.Models.Database.Bus;
 using SMS.Models.Database.Masters;
 using SMS.Models.Database.Staff;
@@ -21,11 +22,13 @@ namespace SMS.Controllers
         readonly INotificationService _notificationService;
         readonly IStudentNotificationService _notificationDBService;
         readonly IMapper _mapper;
-        public NotificationController(IStudentNotificationService notificationDBService, INotificationService notificationService, IMapper mapper)
+        private readonly SMSAppDBContext _context;
+        public NotificationController(IStudentNotificationService notificationDBService, INotificationService notificationService, IMapper mapper,SMSAppDBContext context)
         {
             _notificationDBService = notificationDBService;
             _notificationService = notificationService;
             _mapper = mapper;
+            _context = context;
         }
 
         [HttpGet]
@@ -39,7 +42,7 @@ namespace SMS.Controllers
             {
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
-            var _context = GetContext();
+           
             var model = new IndividualNotificationViewModel();
             model.stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -89,7 +92,7 @@ namespace SMS.Controllers
             {
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
-            var _context = GetContext();
+           
             var model = new StaffNotificationViewModel();
             model.shifs = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -107,7 +110,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Staff(StaffNotificationViewModel model)
         {
-            var _context = GetContext();
+           
             var teachers = new List<StaffMasterModel>();
             if (model.shift == "ALL")
             {
@@ -146,7 +149,7 @@ namespace SMS.Controllers
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
             var model = new PTANotificationViewModel();
-            var _context = GetContext();
+           
             model.shifts = _context.Sections.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.sectionname,
@@ -163,7 +166,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult PTA(PTANotificationViewModel model)
         {
-            var _context = GetContext();
+           
             var ptaMembers = new List<PTAMasterModel>();
             if (model.section == "ALL")
             {
@@ -201,7 +204,7 @@ namespace SMS.Controllers
             {
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
-            var _context = GetContext();
+           
             var model = new StudentGroupNotificationViewModel();
             model.shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -229,7 +232,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult StudentGroup(StudentGroupNotificationViewModel model)
         {
-            var _context = GetContext();
+           
             var students = _context.Students.Where(a => a.isactive == true && a.academicyear == GetAcademicYear()
                             && a.shiftname == model.shift && a.std == model.std && a.div == model.div);
             if (students.Any())
@@ -261,7 +264,7 @@ namespace SMS.Controllers
             }
 
             var model = new StudentClassWiseNotificationModel();
-            var _context = GetContext();
+           
             model.stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -285,7 +288,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(model.students))
             {
-                var _context = GetContext();
+               
                 foreach (var studentid in model.students.Split('|'))
                 {
                     if (!string.IsNullOrEmpty(studentid) && Convert.ToInt16(studentid) > 0)
@@ -321,7 +324,7 @@ namespace SMS.Controllers
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
             var model = new StudentClassWiseNotificationModel();
-            var _context = GetContext();
+           
             model.stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -340,7 +343,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(model.students))
             {
-                var _context = GetContext();
+               
                 var absentmessage = "Your Child Name: ****** STD: ****** DIV: ****** is absent today.Principal,******";
                 var messageTemplate = _context.MessageTemplates.Where(m => m.isactive == true && m.smstext.Contains(absentmessage)).FirstOrDefault();
                 if (messageTemplate == null)
@@ -384,7 +387,7 @@ namespace SMS.Controllers
             {
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
-            var _context = GetContext();
+           
             model.shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -409,7 +412,7 @@ namespace SMS.Controllers
             var students = _notificationDBService.GetAbsentStudent(model.shift, model.std, model.div, DateTime.Now, GetAcademicYear());
             if (students.Any())
             {
-                var _context = GetContext();
+               
                 var absentmessage = "Your Child Name: ****** STD: ****** DIV: ****** is absent today.Principal,******";
                 var messageTemplate = _context.MessageTemplates.Where(m => m.isactive == true && m.smstext.Contains(absentmessage)).FirstOrDefault();
                 if (messageTemplate == null)
@@ -445,7 +448,7 @@ namespace SMS.Controllers
             {
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
-            var _context = GetContext();
+           
             model.busgroups = _context.BusGroups.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.busgroupname,
@@ -467,7 +470,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult BusNotification(BusNotificationViewModel model)
         {
-            var _context = GetContext();
+           
             var busStudents = new List<BusStudentModel>();
             if (model.section == "ALL")
             {
@@ -505,7 +508,7 @@ namespace SMS.Controllers
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
             var model = new StudentGroupPresentViewModel();
-            var _context = GetContext();
+           
             model.shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname,
@@ -517,7 +520,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult StudentPresentism(StudentGroupPresentViewModel model)
         {
-            var _context = GetContext();
+           
             var shiftDetails = _context.Shifts.Where(s => s.isactive == true && s.shiftname == model.shift).FirstOrDefault();
             if (shiftDetails != null)
             {
@@ -590,7 +593,7 @@ namespace SMS.Controllers
 
         public IActionResult GetStudentByStandardAndDivision(string Standard, string Division)
         {
-            var _context = GetContext();
+           
             var names = _context.Students.Where(a => a.isactive == true && a.std == Standard && a.div == Division && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
                 Name = s.grno + " - " + s.fullname,
@@ -602,7 +605,7 @@ namespace SMS.Controllers
 
         public IActionResult GetStudentDetails(int Id)
         {
-            var _context = GetContext();
+           
             var student = _context.Students.Where(a => a.isactive == true && a.Id == Id && a.academicyear == GetAcademicYear()).FirstOrDefault();
             return Json(student);
         }
@@ -651,7 +654,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Standard) && !string.IsNullOrEmpty(Division))
             {
-                var _context = GetContext();
+               
                 return _mapper.Map<List<StudentViewModel>>(_context.Students.Where(a => a.isactive == true
                        && a.std == Standard && a.div == Division && a.academicyear == GetAcademicYear())
                        .OrderBy(a => a.grno).ToList());

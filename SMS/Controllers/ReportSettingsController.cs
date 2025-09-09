@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Bus;
 using SMS.Models.Lookups;
 using SMS.Models.Reports;
@@ -13,16 +14,17 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
-
-        public ReportSettingsController(IConfiguration configuration, IMapper mapper)
+        private readonly SMSAppDBContext _context;
+        public ReportSettingsController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context= context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+            
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -79,7 +81,7 @@ namespace SMS.Controllers
 
         private List<ReportSettingsViewModel> GetReportSettings(string reporttype)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(reporttype))
             {
                 return _mapper.Map<List<ReportSettingsViewModel>>(_context.ReportSettings.Where(a => a.reporttype == reporttype && a.isactive == true).OrderBy(o => o.reporttype).ToList());
@@ -101,7 +103,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.ReportSettings.Where(s => s.isactive == true && s.reporttype.ToLower() == model.reporttype.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Report Settings already exists";
@@ -126,7 +128,7 @@ namespace SMS.Controllers
         [Route("reportsettings/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+            
             var model = _mapper.Map<ReportSettingsViewModel>(_context.ReportSettings.Where(s => s.id == id).FirstOrDefault());
             model.reporttypes = GetReportTypes();
             return View(model);
@@ -137,7 +139,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                
                 if (_context.ReportSettings.Where(s => s.isactive == true && s.id != model.id && s.reporttype.ToLower() == model.reporttype.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Report Setting already exists";

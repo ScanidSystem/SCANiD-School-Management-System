@@ -115,7 +115,7 @@
 
     function DeleteRecord() {
         jQuery("#delete-modal").modal('hide');
-        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.FeesStandards' }, function (result) {
+        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.FeesStandard' }, function (result) {
             console.log(result);
             if (result == "success") {
                 jQuery("#delete-success-modal").modal('show');

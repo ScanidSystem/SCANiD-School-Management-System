@@ -18,22 +18,23 @@ namespace SMS.Controllers
 {
     public class FeesDueController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IFeesDueDBService service;
         readonly IFeesPaymentDBService _feesPaymentDBService;
-        public FeesDueController(IConfiguration configuration, IMapper mapper, IFeesDueDBService _service, IFeesPaymentDBService feesPaymentDBService)
+        public FeesDueController(IConfiguration configuration, IMapper mapper, IFeesDueDBService _service, IFeesPaymentDBService feesPaymentDBService, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             service = _service;
             _feesPaymentDBService = feesPaymentDBService;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            var _context = GetContext();
-            ViewBag.Standards = _context.FeesStandards.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
+            ViewBag.Standards = _context.FeesStandard.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
@@ -46,18 +47,18 @@ namespace SMS.Controllers
             var students = _context.Students.Where(a => a.isactive == true && a.academicyear == GetAcademicYear() && a.accountname == GetFeesAccount());
             ViewBag.Students = students.Select(s => new ValuePairModel
             {
-                Name = s.fullname,
-                Value = s.fullname,
+                Name = s.fullname??string.Empty,
+                Value = s.fullname ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
             ViewBag.Grs = students.Select(s => new ValuePairModel
             {
-                Name = s.grno,
-                Value = s.grno,
+                Name = s.grno ?? string.Empty,
+                Value = s.grno ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
             ViewBag.Cards = students.Select(s => new ValuePairModel
             {
-                Name = s.cardid,
-                Value = s.cardid,
+                Name = s.cardid ?? string.Empty,
+                Value = s.cardid ?? string.Empty,
             }).OrderBy(a => a.Name).Distinct().ToList();
             if (string.IsNullOrEmpty(GetFeesAccount()))
                 ViewBag.FeesAccountValidation = "You have not selected fees account, please select to continue using this feaure.";
@@ -111,7 +112,7 @@ namespace SMS.Controllers
 
         private List<FeesDueScreenViewModel> GetStudents(string Standard, string Division, string GrNo, string CardNo, string Name)
         {
-            var _context = GetContext();
+            
             var studentWithDues = new List<FeesDueScreenViewModel>();
             if (!string.IsNullOrEmpty(GrNo) || !string.IsNullOrEmpty(Standard) || !string.IsNullOrEmpty(Division))
             {
@@ -132,9 +133,9 @@ namespace SMS.Controllers
                         {
                             studentWithDues.Add(new FeesDueScreenViewModel
                             {
-                                contact = student.mobile,
-                                div = student.div,
-                                studentname = student.fullname,
+                                contact = student.mobile ?? string.Empty,
+                                div = student.div ?? string.Empty,
+                                studentname = student.fullname ?? string.Empty,
                                 std = student.std,
                                 grno = student.grno,
                                 outstandingamount = outstandingamount,
@@ -155,7 +156,7 @@ namespace SMS.Controllers
 
         private long GetOutstandingAmount(String grno, String std)
         {
-            var _context = GetContext();
+            
             long balance = 0;
             string freeshiptype = "";
             string accountname = "";
@@ -171,7 +172,7 @@ namespace SMS.Controllers
             if (student != null && !string.IsNullOrEmpty(student.freeshiptype))
             {
                 freeshiptype = student.freeshiptype;
-                accountname = student.accountname;
+                accountname = student.accountname ?? string.Empty;
 
                 var rule = _context.FreeshipRules.Where(r => r.rulename == freeshiptype && accountname == accountname).FirstOrDefault();
                 var feeheaders = _feesPaymentDBService.GetFeesHeaders(accountname, std, GetAcademicYear());
@@ -211,7 +212,7 @@ namespace SMS.Controllers
         [Route("/FeeDue/_DueDetails/{grno}/{studname}/{std}/{div}")]
         public PartialViewResult _DueDetails(string grno, string studname, string std, string div)
         {
-            var _context = GetContext();
+            
             var model = new FeesDueDetailsScreenModel();
             model.gr = grno;
             model.studentname = studname;

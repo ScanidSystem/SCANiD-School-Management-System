@@ -2,31 +2,13 @@
 
 @{
     ViewData["Title"] = "New Fee Category";
+    ViewBag.url = "Index";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Fee Category</h3>
-    <ul>
-        <li>
-            <a href="/feescategories/all">All Fees Categories</a>
-        </li>
-        <li>New Fee Category</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Fee Category Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("create", "feescategories", FormMethod.Post, new { }))
         {
             <div class="row">
@@ -39,7 +21,7 @@
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
                             @Html.LabelFor(m => m.accountname, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.accountname, new SelectList(Model.FeesAccounts, "Value", "Name"),"Select Fee Account" , new{ @class="select2", autocomplete="off" })
+                            @Html.DropDownListFor(m => m.accountname, ViewBag.FeeAccounts as SelectList, "Select Fee Account", new { @class = "select2", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.accountname,string.Empty,new{ @class="required" })
                         </div>
                     </div>
@@ -55,9 +37,3 @@
     </div>
 </div>
 <!-- Admit Form Area End Here -->
-
-<script>
-    $(document).ready(function () {
-        // $("#editform").dirtyFields();
-    });
-</script>

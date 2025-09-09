@@ -14,15 +14,20 @@
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.orientation, new { @class="" })
                             @Html.DropDownListFor(m => m.orientation, new SelectList(Model.orientations, "Value", "Name"),"Select Orientations" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.orientation,string.Empty,new{ @class="required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.font, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.font, new SelectList(Model.fonts, "Value", "Name"), "Select Font", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.font, string.Empty, new { @class = "required" })
                         </div>
                     </div>
                 </div>
@@ -30,46 +35,38 @@
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.font, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.font, new SelectList(Model.fonts, "Value", "Name"),"Select Font" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.font,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.fontsize, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.fontsize, new SelectList(Model.fontsizes, "Value", "Name"),"Select Font Size" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.fontsize,string.Empty,new{ @class="required" })
                         </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.color, new { @class = "" })
+                            @Html.TextBoxFor(m => m.color, new { @class = "form-control", maxlength = "40", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.color, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.backgroundimage, new { @class = "" })
+                            @Html.TextBoxFor(m => m.IDCardBackgroundImage, new { id = "IDCardBackgroundImage", type = "file", accept = "image/*", onchange = "loadCardBackground(event)", @class = "form-control btn btn-outline-primary", style = "display:inline-block;" })
+                            @if (string.IsNullOrEmpty(Model.backgroundimage))
+                            {
+                                <div style="margin-top:15px;display:none;" id="CardBackgroundImageDiv">
+                                    <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeCardBackground()">Remove Card Background</button>
+                                    <img name="imgCardBackground" id="imgCardBackground" src="" height="100%" width="100%" alt="Card Background" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div style="margin-top:15px;" id="CardBackgroundImageDiv">
+                                    <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeCardBackground()">Remove Card Background</button>
+                                    <img name="imgCardBackground" id="imgCardBackground" src="@Model.webcardbackgroundpath" height="100%" width="100%" alt="Card Background" />
+                                </div>
+                            }
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-xl-12 col-lg-24 col-12 form-group">
-                <div class="row">
-                    <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.color, new { @class="" })
-                            @Html.TextBoxFor(m => m.color, new{ @class="form-control", maxlength="40", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.color,string.Empty,new{ @class="required" })
-                     </div>
-                     <div class="col-xl-6 col-lg-12 col-12 form-group">
-                        @Html.LabelFor(m => m.backgroundimage, new { @class="" })
-                        @Html.TextBoxFor(m => m.IDCardBackgroundImage, new { id = "IDCardBackgroundImage", type = "file", accept = "image/*", onchange = "loadCardBackground(event)", @class = "form-control btn btn-outline-primary", style = "display:inline-block;" })
-                        @if (string.IsNullOrEmpty(Model.backgroundimage))
-                        {
-                            <div style="margin-top:15px;display:none;" id="CardBackgroundImageDiv">
-                                <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeCardBackground()">Remove Card Background</button>
-                                <img name="imgCardBackground" id="imgCardBackground" src="" height="100%" width="100%" alt="Card Background" />
-                            </div>
-                        }
-                        else
-                        {
-                            <div style="margin-top:15px;" id="CardBackgroundImageDiv">
-                                <button type="button" class="btn btn-outline-danger" style="float:right;margin-bottom:10px;" onclick="removeCardBackground()">Remove Card Background</button>
-                                <img name="imgCardBackground" id="imgCardBackground" src="@Model.webcardbackgroundpath" height="100%" width="100%" alt="Card Background" />
-                            </div>
-                        }
-                     </div>
-                  </div>
-             </div> 
             <div class="row">
                 <div class="col-12 form-group mg-t-8">
                     <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>

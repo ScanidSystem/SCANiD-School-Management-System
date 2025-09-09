@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Exams;
@@ -21,9 +22,9 @@ namespace SMS.Controllers
 
         public ExamMasterController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
-            _context = context;
-            _configuration = configuration;
-            _mapper = mapper;
+            this._context = context;
+            this._configuration = configuration;
+            this._mapper = mapper;
         }
 
         public IActionResult All()
@@ -34,21 +35,11 @@ namespace SMS.Controllers
                 {
                     ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
                 }
-                var Exams = (from exam in _context.Examsmaster
-                             where exam.isactive == true && exam.academicyear == GetAcademicYear()
-                             select new
-                             {
-                                 examnme = exam.examname
-                             }).ToList();
+                var query = _context.Examsmaster.Where(x => x.isactive == true && x.academicyear == GetAcademicYear()).ToList();
+                ViewBag.Exams = new SelectList(query, "examname", "examname");
 
-                ViewBag.Exams = Exams.Select(s => new ValuePairModel
-                {
-                    Name = s.examnme,
-                    Value = s.examnme,
-                }).Distinct().OrderBy(a => a.Name).ToList();
-
-                ViewBag.Standards = GetStandards();
-                ViewBag.Months = MonthHelper.GetMonths();
+                //ViewBag.Standards = GetStandards();
+                //ViewBag.Months = MonthHelper.GetMonths();
                 return View();
             }
             catch (Exception ex)
@@ -182,7 +173,7 @@ namespace SMS.Controllers
 
         [HttpGet]
     
-        [Route("exammaster/edit/{id}")]
+        [Route("Examsmaster/edit/{id}")]
         public IActionResult Edit(int id)
         {
              
@@ -225,7 +216,7 @@ namespace SMS.Controllers
         }
         [HttpPost]
 
-        [Route("exammaster/delete")]
+        [Route("Examsmaster/delete")]
         public IActionResult Delete(int id)
         {
              
@@ -242,7 +233,7 @@ namespace SMS.Controllers
 
 
         [HttpGet]
-        [Route("exammaster/preview/{id}")]
+        [Route("Examsmaster/preview/{id}")]
         public IActionResult Preview(int id)
         {
              

@@ -24,10 +24,10 @@ namespace SMS.Controllers
         {
         }
 
-        public SMSAppDBContext GetContext()
-        {
-            return DBContextFactory.Create(GetSchoolName());
-        }
+        //public SMSAppDBContext GetContext()
+        //{
+        //    return DBContextFactory.Create("");
+        //}
 
 
         public string GetFeesAccount()

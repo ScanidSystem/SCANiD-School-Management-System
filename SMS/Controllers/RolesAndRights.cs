@@ -15,16 +15,17 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        private readonly SMSAppDBContext _context;
 
-        public RolesAndRightsController(IConfiguration configuration, IMapper mapper)
+        public RolesAndRightsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult Management()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -40,7 +41,7 @@ namespace SMS.Controllers
         [Route("RolesAndRights/GetRights/{id}")]
         public PartialViewResult GetRights(int id)
         {
-            var _context = GetContext();
+             
             var mappings = _context.RoleAndRights.Where(r => r.roleid == id && r.isactive == true);
             var rights = _mapper.Map<List<RightViewModel>>(_context.Rights.Where(i => i.isactive == true));
             if (mappings.Any())
@@ -66,7 +67,7 @@ namespace SMS.Controllers
             if (role == 0 || string.IsNullOrEmpty(rights))
                 return Json("error");
 
-            var _context = GetContext();
+             
 
             // update existing records
             var existingRights = _context.RoleAndRights.Where(s => s.roleid == role);
@@ -118,7 +119,7 @@ namespace SMS.Controllers
 
         public IActionResult All()
         {
-            var _context = GetContext();
+             
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -173,7 +174,7 @@ namespace SMS.Controllers
 
         private List<RoleViewModel> GetRoles(RoleRightSearchModel searchModel)
         {
-            var _context = GetContext();
+             
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.role))
             {
                 return _mapper.Map<List<RoleViewModel>>(_context.Roles.Where(a => a.role == searchModel.role && a.isactive == true).OrderBy(o => o.role).ToList());
@@ -195,7 +196,7 @@ namespace SMS.Controllers
         //{
         //    if (ModelState.IsValid)
         //    {
-        //        var _context = GetContext();
+        //         
         //        if (_context.Roles.Where(s => s.isactive == true && s.role.ToLower() == model.role.ToLower()).FirstOrDefault() != null)
         //        {
         //            ViewBag.ErrorMessage = "Role with same name already exists";
@@ -218,7 +219,7 @@ namespace SMS.Controllers
         //[Route("roles/edit/{id}")]
         //public IActionResult Edit(int id)
         //{
-        //    var _context = GetContext();
+        //     
         //    var model = _mapper.Map<RoleViewModel>(_context.Roles.Where(s => s.id == id).FirstOrDefault());
         //    return View(model);
         //}
@@ -228,7 +229,7 @@ namespace SMS.Controllers
         //{
         //    if (ModelState.IsValid)
         //    {
-        //        var _context = GetContext();
+        //         
         //        if (_context.Roles.Where(s => s.isactive == true && s.id != model.id && s.role.ToLower() == model.role.ToLower()).FirstOrDefault() != null)
         //        {
         //            ViewBag.ErrorMessage = "Role with same name already exists";

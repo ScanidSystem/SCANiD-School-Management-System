@@ -14,6 +14,7 @@ namespace SMS.Models.ViewModels.Fees
         [Display(Name = "Fee Category")]
         [Required]
         [MaxLength(100)]
+        [RegularExpression(RegExpression.Alphanumeric,ErrorMessage =RegExpression.AlphanumericError)]
         public string feecategory { get; set; }
         [Display(Name = "Fee Account")]
         [Required]

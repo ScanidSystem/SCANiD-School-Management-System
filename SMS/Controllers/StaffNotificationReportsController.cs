@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
@@ -17,18 +18,20 @@ namespace SMS.Controllers
         readonly IMapper _mapper;
         readonly IStaffNotificationReportDBService _dbService;
         readonly IStaffNotificationReportService _reportService;
+        private readonly SMSAppDBContext _context;
         public StaffNotificationReportsController(IConfiguration configuration, IMapper mapper, IStaffNotificationReportDBService
-            dbService, IStaffNotificationReportService reportService)
+            dbService, IStaffNotificationReportService reportService,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _dbService = dbService;
             _reportService = reportService;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            var _context = GetContext();
+           
             var model = new NotificationReportModel();
             model.shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -54,7 +57,7 @@ namespace SMS.Controllers
 
         public IActionResult GetStaffByShift(string Shift)
         {
-            var _context = GetContext();
+           
             var names = _context.Staffs.Where(a => a.isactive == true && a.shiftname == Shift).Select(s => new ValuePairModel
             {
                 Name = s.fname,

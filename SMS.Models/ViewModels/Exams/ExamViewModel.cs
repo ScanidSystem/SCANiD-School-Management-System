@@ -16,6 +16,7 @@ namespace SMS.Models.ViewModels.Exams
         [Required]
         [Display(Name = "Exam Name")]
         [MaxLength(200)]
+        [RegularExpression(RegExpression.Alphanumeric,ErrorMessage =RegExpression.AlphanumericError)]
         public string examname { get; set; }
         [Required]
         [Display(Name = "Exam Order")]

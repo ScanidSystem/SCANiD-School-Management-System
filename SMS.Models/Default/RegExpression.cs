@@ -29,8 +29,8 @@
     public const string BloodGroup=@"^(A|B|AB|O)[+-]$";
     public const string VahicleNumber=@"^[A-Za-z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$"; // Example: MH01AB1234
     public const string AadharNumber=@"^\d{4}\s\d{4}\s\d{4}$"; // Example: 1234 5678 9123
-    
-
+    public const string Grade = @"^[A-F][+-]?$";
+   
     // Add more as needed errors messages, etc.
     public const string OnlyAlphabetsError = "Only Alphabets are allowed";
     public const string AlphanumericError = "Only Alphanumeric are allowed";
@@ -47,6 +47,7 @@
     public const string BloodGroupError = "Invalid Blood Group (e.g., A+, O-)";
     public const string VahicleNumberError = "Invalid Vehicle Number (e.g., MH01AB1234)";
     public const string AadharNumberError = "Invalid Aadhar Number (e.g., 1234 5678 9123)";
+    public const string GradeError = "Invalid Grade should be A, B, C, D, or F (with optional + or -)";
 
 
 }

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
@@ -11,18 +12,19 @@ namespace SMS.Controllers
 {
     public class GradeController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public GradeController(IConfiguration configuration, IMapper mapper)
+        public GradeController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this._context = context;
+            this._configuration = configuration;
+            this._mapper = mapper;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -66,7 +68,6 @@ namespace SMS.Controllers
             }
 
 
-
             //total number of rows count 
             recordsTotal = entities.Count();
             //Paging   
@@ -78,7 +79,7 @@ namespace SMS.Controllers
 
         private List<GradeViewModel> GetGrades(string Grade)
         {
-            var _context = GetContext();
+             
             if (!string.IsNullOrEmpty(Grade))
             {
                 return _mapper.Map<List<GradeViewModel>>(_context.Grades.Where(a => a.grade == Grade && a.isactive == true && a.academicyear == GetAcademicYear()).OrderBy(o => o.grade).ToList());
@@ -100,7 +101,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (_context.Grades.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                 && s.grade.ToLower() == model.grade.ToLower()).FirstOrDefault() != null)
                 {
@@ -125,7 +126,7 @@ namespace SMS.Controllers
         [Route("grade/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+             
             var model = _mapper.Map<GradeViewModel>(_context.Grades.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -135,7 +136,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (_context.Grades.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                 && s.id != model.id && s.grade.ToLower() == model.grade.ToLower()).FirstOrDefault() != null)
                 {

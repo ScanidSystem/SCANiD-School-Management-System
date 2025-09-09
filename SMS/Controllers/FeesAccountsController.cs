@@ -2,6 +2,7 @@
 using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
@@ -14,28 +15,22 @@ namespace SMS.Controllers
     public class FeesAccountsController : BaseController
     {
         private readonly SMSAppDBContext _context;
-        readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FeesAccountsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
+        public FeesAccountsController(IMapper mapper, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
-            _context = context;
+            this._mapper = mapper;
+            this._context = context;
         }
 
         public IActionResult All()
         {
-            
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            ViewBag.Masters = _context.FeesAccounts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.accountname,
-                Value = s.accountname,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.Masters = new SelectList(_context.FeesAccounts.Where(x => x.isactive == true).ToList(), "accountname", "accountname");
+          
             return View();
         }
 
@@ -104,9 +99,9 @@ namespace SMS.Controllers
         }
 
         [HttpPost]
-        public IActionResult SetFeesAccount(string FeesAccount)
+        public IActionResult SetFeesAccount(string FeesAccounts)
         {
-            HttpContext.Session.SetString("Session_Fees_Account", FeesAccount);
+            HttpContext.Session.SetString("Session_Fees_Account", FeesAccounts);
             return Json("success");
         }
 

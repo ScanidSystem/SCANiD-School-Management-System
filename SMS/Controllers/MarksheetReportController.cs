@@ -9,6 +9,7 @@ using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models;
 using SMS.DataTransfer.Models.DataSetXsds.Exams;
 using SMS.DataTransfer.Models.DataSetXsds.Marksheet_Reports;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
@@ -29,13 +30,15 @@ namespace SMS.Controllers
         readonly IMapper _mapper;
         readonly IMarksheetReportService _marksheetReportService;
         readonly IMarksheetDBReportService _reportDbService;
+        private readonly SMSAppDBContext _context;
         public MarksheetReportController(IConfiguration configuration, IMapper mapper,
-            IMarksheetReportService marksheetReportService, IMarksheetDBReportService reportDbService)
+            IMarksheetReportService marksheetReportService, IMarksheetDBReportService reportDbService,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _marksheetReportService = marksheetReportService;
             _reportDbService = reportDbService;
+            _context = context;
         }
 
         public IActionResult All()
@@ -45,7 +48,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-            var _context = GetContext();
+            
             return _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -55,7 +58,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
+            
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -65,7 +68,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetSubjects()
         {
-            var _context = GetContext();
+            
             return _context.Subjects.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.subject,
@@ -75,7 +78,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetExams(int Standard)
         {
-            var _context = GetContext();
+            
             return _context.Exams.Where(a => a.isactive == true && a.std == Standard && a.academicyear == GetAcademicYear()
             ).OrderBy(e => e.examorder).Select(s => new ValuePairModel
             {
@@ -150,7 +153,7 @@ namespace SMS.Controllers
 
         public JsonResult GetReExamReport(ResultReportViewModel model)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(model.ReportType))
             {
                 if (model.ReportType == Lookup_Marksheet_Reports.TeacherReports)
@@ -534,7 +537,7 @@ namespace SMS.Controllers
 
         public JsonResult GetReport(ResultReportViewModel model)
         {
-            var _context = GetContext();
+            
             if (!string.IsNullOrEmpty(model.ReportType))
             {
                 if (model.ReportType == Lookup_Marksheet_Reports.TeacherReports)
@@ -1002,7 +1005,7 @@ namespace SMS.Controllers
 
         private List<StudentViewModel> GetStudents(int Standard, int Division)
         {
-            var _context = GetContext();
+            
             if (Standard > 0 && Division > 0)
             {
                 var std = GetStandards().Where(s => s.Value == Standard.ToString()).FirstOrDefault();
@@ -1031,7 +1034,7 @@ namespace SMS.Controllers
         public string TeacherReportStdXIComm(ResultReportViewModel model, string standard,
             string div, string examname, int outoftotal)
         {
-            var _context = GetContext();
+            
             StdXICommds _stdxicommds = new StdXICommds();
             var subjects = new List<SubjectModel>();
             var examSubjects = _context.SubjectMarks.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
@@ -1185,7 +1188,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStdXISci(ResultReportViewModel model, string standard, string div, string examname, int outoftotal)
         {
-            var _context = GetContext();
+            
             StdXIScids _stdxiscids = new StdXIScids();
             var subjects = new List<SubjectModel>();
             var examSubjects = _context.SubjectMarks.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
@@ -1349,7 +1352,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd1_2(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Std1_2Teacherds _Std1_2Teacherds = new Std1_2Teacherds();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -1514,7 +1517,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd1_2Final(ResultReportViewModel model, string standard, string div)
         {
-            var _context = GetContext();
+            
             Std1_2TeacherFinalds _Std8Teacherds = new Std1_2TeacherFinalds();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -1761,7 +1764,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd3_4(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Std3_4Teacherds _Std3_4Teacherds = new Std3_4Teacherds();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -1950,7 +1953,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd3_4Final(ResultReportViewModel model, string standard, string div)
         {
-            var _context = GetContext();
+            
             Std3_4TeacherFinal _Std3_4Teacherds = new Std3_4TeacherFinal();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -2218,7 +2221,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd5(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Std5Teacherds _Std5Teacherds = new Std5Teacherds();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -2407,7 +2410,7 @@ namespace SMS.Controllers
 
         public string StdVReexamTeacherReport(ResultReportViewModel model, string standard, string div)
         {
-            var _context = GetContext();
+            
             Std5TeacherFinal _Std5Teacherds = new Std5TeacherFinal();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -2698,7 +2701,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd5Final(ResultReportViewModel model, string standard, string div)
         {
-            var _context = GetContext();
+            
             Std5TeacherFinal _Std5Teacherds = new Std5TeacherFinal();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -2914,7 +2917,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd6_7(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Std8Teacherds _Std8Teacherds = new Std8Teacherds();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -3117,7 +3120,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd6_7Final(ResultReportViewModel model, string standard, string div)
         {
-            var _context = GetContext();
+            
             Std6_7TeacherFinal _Std8Teacherds = new Std6_7TeacherFinal();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -3403,7 +3406,7 @@ namespace SMS.Controllers
 
         public string StdVIIIReexamTeacherReport(ResultReportViewModel model, string standard, string div)
         {
-            var _context = GetContext();
+            
             Std8TeacherFinal _Std8Teacherds = new Std8TeacherFinal();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -3799,7 +3802,7 @@ namespace SMS.Controllers
 
         public string TeacherReportStd8(ResultReportViewModel model, string standard, string div)
         {
-            var _context = GetContext();
+            
             Std8TeacherFinal _Std8Teacherds = new Std8TeacherFinal();
             var subjects = new List<SubjectModel>();
             var attendances = _context.MarksheetAttendances.Where(a => a.academicyear == GetAcademicYear()
@@ -4084,7 +4087,7 @@ namespace SMS.Controllers
 
         public string GetEGradeReportStd8(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
 
             EGradeds _Egradeds = new EGradeds();
             var gradedsubj = 0;
@@ -4193,7 +4196,7 @@ namespace SMS.Controllers
 
         public string GetEGradeReportStd1_7(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
 
             EGradeds _Egradeds = new EGradeds();
             var gradedsubj = 0;
@@ -4260,7 +4263,7 @@ namespace SMS.Controllers
 
         public string GetSubjectReportStd1_7(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Subject_Sheet _subjectDs = new Subject_Sheet();
             var students = GetStudents(model.Standard, model.Division);
             var subject = _context.Subjects.Where(s => s.id == model.Subject).FirstOrDefault();
@@ -4376,7 +4379,7 @@ namespace SMS.Controllers
 
         public string GetSubjectReportStd8(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Subject_Sheet _subjectDs = new Subject_Sheet();
             var students = GetStudents(model.Standard, model.Division);
             var subject = _context.Subjects.Where(s => s.id == model.Subject).FirstOrDefault();
@@ -4492,7 +4495,7 @@ namespace SMS.Controllers
 
         public string GetSubjectReportStd9(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Subject_Sheet _subjectDs = new Subject_Sheet();
             var students = GetStudents(model.Standard, model.Division);
             var subject = _context.Subjects.Where(s => s.id == model.Subject).FirstOrDefault();
@@ -4582,7 +4585,7 @@ namespace SMS.Controllers
 
         public string GetSubjectReportStdXI(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             CollegeSubjDs _subjectDs = new CollegeSubjDs();
             var students = GetStudents(model.Standard, model.Division);
             var subject = _context.Subjects.Where(s => s.id == model.Subject).FirstOrDefault();
@@ -4718,7 +4721,7 @@ namespace SMS.Controllers
 
         private string GetAvergageReportForStd9(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             Std9AvgDsnew _std9avgds = new Std9AvgDsnew();
             var students = GetStudents(model.Standard, model.Division);
             var Exams = _context.Exams.Where(e => e.isactive == true && e.academicyear == GetAcademicYear()
@@ -5782,7 +5785,7 @@ namespace SMS.Controllers
 
         public string GetAvergageReportForXICommerce(ResultReportViewModel model, string standard, string div, string examname, int outoftotal)
         {
-            var _context = GetContext();
+            
             string schoolname = "", year = ""; string teachername = "";
             year = GetAcademicYear();
             var schooldetails = _context.Schools.FirstOrDefault();
@@ -5935,7 +5938,7 @@ namespace SMS.Controllers
 
         public string GetAvergageReportForXIScience(ResultReportViewModel model, string standard, string div, string examname, int outoftotal)
         {
-            var _context = GetContext();
+            
             string schoolname = "", year = ""; string teachername = "";
             year = GetAcademicYear();
             var schooldetails = _context.Schools.FirstOrDefault();
@@ -6096,7 +6099,7 @@ namespace SMS.Controllers
 
         private string GetConsolidatedReportForStd9(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             int sem1total = 600, sem2total = 600;
             var _std9consolidatedds = new Std9ConsolidateddsNew();
             var students = GetStudents(model.Standard, model.Division);
@@ -6505,7 +6508,7 @@ namespace SMS.Controllers
 
         private string GetMarkListReportXICommerce(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             int unittotal = 150, sem1total = 300, sem2total = 600;
             StdXICommMarklistds _StdXICommMarklistds = new StdXICommMarklistds();
             var students = GetStudents(model.Standard, model.Division);
@@ -6859,7 +6862,7 @@ namespace SMS.Controllers
 
         private string GetMarkListReportXIScience(ResultReportViewModel model, string standard, string div, string examname)
         {
-            var _context = GetContext();
+            
             int unittotal = 150, sem1total = 300, sem2total = 600;
             StdXISciMarklistds _StdXISciMarklistds = new StdXISciMarklistds();
             var students = GetStudents(model.Standard, model.Division);
@@ -7220,9 +7223,9 @@ namespace SMS.Controllers
 
         public JsonResult GetDynamicReport(int StandardId)
         {
-            var _conetxt = GetContext();
+            
             var dyanmicReports = new List<ValuePairModel>();
-            var Standard = _conetxt.Standards.Where(s => s.isactive == true && s.id == StandardId).FirstOrDefault();
+            var Standard = _context.Standards.Where(s => s.isactive == true && s.id == StandardId).FirstOrDefault();
             if (Standard != null)
             {
                 if (Standard.std == "I" || Standard.std == "II" || Standard.std == "III"
@@ -7284,7 +7287,7 @@ namespace SMS.Controllers
 
         private string GetOVerallSummaryReportForStdVItoVII(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -8020,7 +8023,7 @@ namespace SMS.Controllers
 
         private string GetOVerallSummaryReportForStdIIItoV(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -8667,7 +8670,7 @@ namespace SMS.Controllers
 
         private string GetOVerallSummaryReportForStdItoII(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -9249,7 +9252,7 @@ namespace SMS.Controllers
 
         private string GetLearingOutcomeAnnualReportForStdV(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -9331,7 +9334,7 @@ namespace SMS.Controllers
 
         private string GetLearingOutcomeAnnualReportForStd1to7(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -9414,7 +9417,7 @@ namespace SMS.Controllers
 
         private string GetClaasTeacherReportForStd1to7(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -9640,7 +9643,7 @@ namespace SMS.Controllers
 
         private string GetCastePercentageReportForStd1to7(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -9723,7 +9726,7 @@ namespace SMS.Controllers
 
         private string GetStandardGradeReportForStd1to7(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             var exams = new List<ExamModel>();
             if (standard == "V")
             {
@@ -9776,7 +9779,7 @@ namespace SMS.Controllers
 
         private string GetOVerallSummaryReportForStd8(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             int i = 0;
             string Grade = "";
             int eng1 = 0, eng2 = 0, mar1 = 0, mar2 = 0, hin2 = 0, hin1 = 0, evs1 = 0, evs2 = 0, math1 = 0, math2 = 0, sci1 = 0, sci2 = 0, art1 = 0, art2 = 0, wrk1 = 0, wrk2 = 0, pt1 = 0, pt2 = 0, ss1 = 0, ss2 = 0, comp1 = 0, comp2 = 0, mrl1 = 0, mrl2 = 0;
@@ -10501,7 +10504,7 @@ namespace SMS.Controllers
 
         private string GetLearingOutcomeAnnualReportForStd8(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             if (model.GeneratePercentage)
             {
                 int examid = 0;
@@ -10574,7 +10577,7 @@ namespace SMS.Controllers
 
         private string GetClaasTeacherReportForStd8(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             EvaluationDs _evalds = new EvaluationDs();
             string teachername = "";
             string schoolname = "", year = "";
@@ -10736,7 +10739,7 @@ namespace SMS.Controllers
 
         private string GetCastePercentageReportForStd8(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             if (model.GeneratePercentage)
             {
                 int examid = 0;
@@ -10807,7 +10810,7 @@ namespace SMS.Controllers
 
         private string GetPerformanceInKeySubjectsReportForStd9(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             if (model.GeneratePercentage)
             {
                 int examid = 0;
@@ -11108,7 +11111,7 @@ namespace SMS.Controllers
 
         private string GetLearingOutcomeAnnualReportForStd9(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             if (model.GeneratePercentage)
             {
                 int examid = 0;
@@ -11178,7 +11181,7 @@ namespace SMS.Controllers
 
         private string GetCastePercentageReportForStd9(ResultReportViewModel model, string standard, string division)
         {
-            var _context = GetContext();
+            
             if (model.GeneratePercentage)
             {
                 int examid = 0;
@@ -11261,7 +11264,7 @@ namespace SMS.Controllers
             eightyone = _reportDbService.GetPercentageCountBetween71to81(standard, division, GetAcademicYear());
             nintyone = _reportDbService.GetPercentageCountBetween91to100(standard, division, GetAcademicYear());
 
-            var _context = GetContext();
+            
             string schoolname = "", year = "", teachername = "";
             int classstrenth = 0;
             classstrenth = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
@@ -11287,7 +11290,7 @@ namespace SMS.Controllers
         {
             if (model.GeneratePercentage)
                 _reportDbService.CalcuatePercentageXI(standard, division, GetAcademicYear());
-            var _context = GetContext();
+            
             CasteStd _casteDS = _reportDbService.GetCastePerecentageDatasetForCollage(standard, division, GetAcademicYear());
             List<string> listpercentage = new List<string>();
             listpercentage.Add("Less than 35");

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models.DataSetXsds.Certificates;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Certificates;
 using SMS.Models.Database.Student;
@@ -19,18 +20,20 @@ namespace SMS.Controllers
 {
     public class LeavingCertificateController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly ICertificateDBService _dbService;
         readonly ICertificateReportService _reportService;
 
         public LeavingCertificateController(IConfiguration configuration, IMapper mapper, ICertificateDBService dbService,
-            ICertificateReportService reportService)
+            ICertificateReportService reportService,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
             _dbService = dbService;
             _reportService = reportService;
+            _context = context;
         }
 
         public IActionResult All()
@@ -80,7 +83,7 @@ namespace SMS.Controllers
             var entities = GetStudents(searchModel);
             if (entities != null && entities.Count > 0)
             {
-                var _context = GetContext();
+               
                 foreach (var student in entities)
                 {
                     student.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + student.photopath;
@@ -130,7 +133,7 @@ namespace SMS.Controllers
 
                 if (dataTable != null && dataTable.Rows.Count > 0)
                 {
-                    var _context = GetContext();
+                   
                     var reportname = "LeavingCertificate";
                     var customreport = _context.ReportSettings.Where(s => s.isactive == true && s.reporttype == ReportTypes_Lookup.LeavingCertificate).FirstOrDefault();
                     if (customreport != null)
@@ -168,7 +171,7 @@ namespace SMS.Controllers
                 }
                 if (dataTables.Count > 0)
                 {
-                    var _context = GetContext();
+                   
                     var reportname = "LeavingCertificate";
                     var customreport = _context.ReportSettings.Where(s => s.isactive == true && s.reporttype == ReportTypes_Lookup.LeavingCertificate).FirstOrDefault();
                     if (customreport != null)
@@ -199,7 +202,7 @@ namespace SMS.Controllers
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            var _context = GetContext();
+           
             var leavingCertificateViewModel = new LeavingCertificateViewModel();
             var studentmodel = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == studentid).FirstOrDefault());
             if (studentmodel != null)
@@ -263,7 +266,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Details(LeavingCertificateViewModel model)
         {
-            var _context = GetContext();
+           
             model.lastupdatedby = GetUsername();
             model.lastupdatedon = DateTime.Now;
             model.isactive = true;
@@ -303,7 +306,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Students))
             {
-                var _context = GetContext();
+               
                 var leavingCertificates = _context.LeavingCertificates.Count();
                 int count = leavingCertificates + 1;
                 foreach (var student in Students.Split("|"))
@@ -409,7 +412,7 @@ namespace SMS.Controllers
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            var _context = GetContext();
+           
             var model = new LeavingCertificateBulkDataModel();
             model.stds = _context.Standards.Where(s => s.isactive == true).Select(s =>
             new ValuePairModel
@@ -423,7 +426,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult BulkData(LeavingCertificateBulkDataModel model)
         {
-            var _context = GetContext();
+           
             if (ModelState.IsValid)
             {
                 var students = _context.Students.Where(s => s.std == model.std && s.academicyear == GetAcademicYear());
@@ -507,7 +510,7 @@ namespace SMS.Controllers
 
         private List<StudentViewModel> GetStudents(StudentSearchModel searchModel)
         {
-            var _context = GetContext();
+           
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
             {
@@ -529,7 +532,7 @@ namespace SMS.Controllers
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
-            var _context = GetContext();
+           
             var students = _context.Students.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
             model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
@@ -585,7 +588,7 @@ namespace SMS.Controllers
 
         public IActionResult Report()
         {
-            var _context = GetContext();
+           
             var model = new LeavingCertificateReportModel();
             var students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear());
 
@@ -669,7 +672,7 @@ namespace SMS.Controllers
             var dataTable = GetLeavingCertificates(model);
             if (dataTable != null && dataTable.Rows.Count > 0)
             {
-                var _context = GetContext();
+               
                 string schoolname = string.Empty;
                 var schoolDetails = _context.Schools.FirstOrDefault();
                 if (schoolDetails != null)
@@ -684,7 +687,7 @@ namespace SMS.Controllers
 
         private DataTable GetLeavingCertificates(LeavingCertificateReportModel model)
         {
-            var _context = GetContext();
+           
             var dataTable = GetDataTable();
             var records = _context.LeavingCertificates.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true
                                                    && (!string.IsNullOrEmpty(model.std) ? x.std == model.std : x.std == x.std)

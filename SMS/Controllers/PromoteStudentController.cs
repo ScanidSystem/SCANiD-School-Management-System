@@ -263,7 +263,7 @@ namespace SMS.Controllers
                                 {
                                     // account 
                                     var p_accountname = string.Empty;
-                                    var feesAccount = _context.FeesStandards.Where(s => s.std == model.promotedstd).FirstOrDefault();
+                                    var feesAccount = _context.FeesStandard.Where(s => s.std == model.promotedstd).FirstOrDefault();
                                     if (feesAccount != null) p_accountname = feesAccount.accountname;
 
                                     // subject and admission type

@@ -17,6 +17,7 @@ namespace SMS.Models.ViewModels.Fees
         [Display(Name = "Fees Header")]
         [Required]
         [MaxLength(50)]
+        [RegularExpression(RegExpression.Alphanumeric,ErrorMessage =RegExpression.AlphanumericError)]
         public string feeheader { get; set; }
         [Display(Name = "SR NO")]
         [Required]

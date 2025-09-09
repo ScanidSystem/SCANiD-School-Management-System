@@ -12,6 +12,7 @@ namespace SMS.Models.ViewModels.Exams
         public int id { get; set; }
         [Required]
         [Display(Name = "Grade")]
+        [RegularExpression(RegExpression.Grade,ErrorMessage =RegExpression.GradeError)]
         public string? grade { get; set; }
         [Display(Name = "Dsescription")]
         public string? description { get; set; }

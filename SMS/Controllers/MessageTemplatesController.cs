@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.Semantics;
+using SMS.EF;
 using SMS.Models.Database.Notifications;
 using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Helpers;
@@ -12,11 +13,13 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        private readonly SMSAppDBContext _context;
 
-        public MessageTemplatesController(IConfiguration configuration, IMapper mapper)
+        public MessageTemplatesController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context=context;
         }
 
         public IActionResult All()
@@ -69,7 +72,7 @@ namespace SMS.Controllers
 
         private List<MessageTemplateViewModel> GetSetings()
         {
-            var _context = GetContext();
+             
             return _mapper.Map<List<MessageTemplateViewModel>>(_context.MessageTemplates.Where(m => m.isactive == true).OrderBy(o => o.lastupdatedon).ToList());
         }
 
@@ -84,7 +87,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (model.isinsms == true)
                 {
                     model.insms = "true";
@@ -127,7 +130,7 @@ namespace SMS.Controllers
         [Route("messagetemplates/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+             
             var model = _mapper.Map<MessageTemplateViewModel>(_context.MessageTemplates.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -165,7 +168,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (model.isinsms == true)
                 {
                     model.insms = "true";

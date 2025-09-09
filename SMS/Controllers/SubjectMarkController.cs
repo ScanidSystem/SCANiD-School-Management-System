@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
 using SMS.Models.Infrastucture;
@@ -12,12 +13,12 @@ namespace SMS.Controllers
 {
     public class SubjectMarkController : BaseController
     {
-        readonly IConfiguration _configuration;
+        private readonly SMSAppDBContext _context;
         readonly IMapper _mapper;
 
-        public SubjectMarkController(IConfiguration configuration, IMapper mapper)
+        public SubjectMarkController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
-            _configuration = configuration;
+            this._context=context;
             _mapper = mapper;
         }
 
@@ -32,7 +33,6 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
             return _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -42,7 +42,6 @@ namespace SMS.Controllers
 
             private List<ValuePairModel> GetExams()
             {
-                var _context = GetContext();
                 var records = _context.Exams.Where(s => s.isactive == true);
                 if (records.Any())
                 {
@@ -99,7 +98,7 @@ namespace SMS.Controllers
 
         public JsonResult ValidateExam(int exam, int standard)
         {
-            var _context = GetContext();
+           
             var entry = _context.Exams.Where(e => e.id == exam && e.std == standard).FirstOrDefault();
             if (entry != null)
                 return Json(new JsonResultModel { status = ResponseMessages.success });
@@ -109,7 +108,7 @@ namespace SMS.Controllers
 
         public IActionResult AddSubject(SubjectMarksViewModel marksmodel)
         {
-            var _context = GetContext();
+           
             if (marksmodel.id > 0)
             {
                 var existinEntry = _context.SubjectMarks.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
@@ -160,7 +159,7 @@ namespace SMS.Controllers
 
         private List<SubjectMarksViewModel> GetSubjectMarks(string standard, string exam)
         {
-            var _context = GetContext();
+           
             if (!string.IsNullOrEmpty(standard) && !string.IsNullOrEmpty(exam))
             {
                 var records = _mapper.Map<List<SubjectMarksViewModel>>(_context.SubjectMarks.Where(x =>
@@ -185,13 +184,28 @@ namespace SMS.Controllers
             }
             else
             {
+               //return _context.SubjectMarks.Select(x => new SubjectMarksViewModel()
+               //{
+               //    id=x.id,
+               //    //examname=x.examname,
+               //    subject=x.subject,
+               //    srno=x.srno,
+               //    std=x.std,
+               //    minmarks=x.minmarks,
+               //    maxmarks=x.maxmarks,
+               //    academicyear=x.academicyear,
+               //    grade=x.grade
+               //    //subjectname=x.subjectname,
+
+               //}).Where(q=>q.isactive==true).ToList();
+               //var query= _mapper.Map<List<SubjectMarksViewModel>>(_context.SubjectMarks.ToList());
                 return new List<SubjectMarksViewModel>();
             }
         }
 
         public List<ValuePairModel> GetSubjects()
         {
-            var _context = GetContext();
+           
             return _context.Subjects.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.subject,
@@ -201,7 +215,7 @@ namespace SMS.Controllers
 
         public IActionResult GetSubjectMarks(int subjectmarks)
         {
-            var _context = GetContext();
+           
             var model = _context.SubjectMarks.Where(a => a.id == subjectmarks && a.isactive == true).FirstOrDefault();
             if (model == null) model = new SubjectMarksModel();
             return Json(model);

@@ -15,13 +15,15 @@ namespace SMS.Controllers
 {
     public class IdCardSettingsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public IdCardSettingsController(IConfiguration configuration, IMapper mapper)
+        public IdCardSettingsController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
@@ -82,7 +84,7 @@ namespace SMS.Controllers
 
         private List<IdCardSettingViewModel> GetSettings(IdCardSettingsSearchModel searchModel)
         {
-            var _context = GetContext();
+            
             if (searchModel != null && (!string.IsNullOrEmpty(searchModel.std) || !string.IsNullOrEmpty(searchModel.orientation)))
             {
                 return _mapper.Map<List<IdCardSettingViewModel>>(_context.IdCardSettings.Where(x => x.isactive == true
@@ -121,7 +123,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.IdCardSettings.Where(s => s.isactive == true && s.std.ToLower() == model.std.ToLower()).FirstOrDefault() != null)
                 {
                     model.stds = getStandards();
@@ -160,7 +161,6 @@ namespace SMS.Controllers
         [Route("idcardsettings/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<IdCardSettingViewModel>(_context.IdCardSettings.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -179,7 +179,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
                 if (_context.IdCardSettings.Where(s => s.isactive == true && s.id != model.id && s.std.ToLower() == model.std.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Id Card Setting entry with same Standard already exists";
@@ -217,7 +216,6 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> getStandards()
         {
-            var _context = GetContext();
             return _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,

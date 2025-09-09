@@ -30,6 +30,7 @@ namespace SMS.Controllers
 {
     public class FeesReportsController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         readonly IStudentFeesDBService dBService;
@@ -38,14 +39,15 @@ namespace SMS.Controllers
         readonly IFeesPaymentDBService _feesPaymentService;
 
         public FeesReportsController(IConfiguration configuration, IMapper mapper, IStudentFeesDBService _dBService,
-            IFeesReportDBService reportService, IFeesReportService feesReportService, IFeesPaymentDBService feesPaymentService)
+            IFeesReportDBService reportService, IFeesReportService feesReportService, IFeesPaymentDBService feesPaymentService, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
-            dBService = _dBService;
-            _reportService = reportService;
-            _feesReportService = feesReportService;
-            _feesPaymentService = feesPaymentService;
+           this._configuration = configuration;
+           this._mapper = mapper;
+           this.dBService = _dBService;
+           this._reportService = reportService;
+           this._feesReportService = feesReportService;
+           this._feesPaymentService = feesPaymentService;
+           this._context = context;
         }
 
         public IActionResult Index()
@@ -181,7 +183,7 @@ namespace SMS.Controllers
             _reportService.GetStudentConcessions(model.Standard, model.Division, GetAcademicYear(), ref concessiondataset);
             if (concessiondataset.Tables[0] != null && concessiondataset.Tables[0].Rows.Count > 0)
             {
-                var _context = GetContext();
+                
                 var schoolDetails = _context.Schools.FirstOrDefault();
                 var logopath = string.Empty;
                 if (schoolDetails != null && !string.IsNullOrEmpty(schoolDetails.logopath))
@@ -199,7 +201,7 @@ namespace SMS.Controllers
 
         private string GetStudentFreeshipReport(ReportSearchModel model)
         {
-            var _context = GetContext();
+            
             var account = string.Empty;
             var freeshipDetails = _context.FreeshipRules.Where(s => s.rulename == model.Freeship).FirstOrDefault();
             if (freeshipDetails != null) account = freeshipDetails.accountname;
@@ -243,7 +245,7 @@ namespace SMS.Controllers
 
         private string GetFeesSummaryReport(ReportSearchModel model)
         {
-            var _context = GetContext();
+            
             if (model.Detailed)
             {
                 FeeSummaryDs2 _feesummary = new FeeSummaryDs2();
@@ -373,12 +375,12 @@ namespace SMS.Controllers
 
         private void getIndividualTotalBookedFees(string accountname, string fromdate, string todate, string academicyear, ref FeeSummaryDs2 _feesummaryds)
         {
-            var _context = GetContext();
+            
             List<StandardViewModel> standards = new List<StandardViewModel>();
             List<FreeshipAmountViewModel> listfreeshipamt = new List<FreeshipAmountViewModel>();
             Dictionary<string, long> newadmissionfees = new Dictionary<string, long>();
 
-            var fees_accounts = _context.FeesStandards.Where(a => a.accountname == accountname);
+            var fees_accounts = _context.FeesStandard.Where(a => a.accountname == accountname);
             if (fees_accounts.Any())
             {
                 foreach (var fees_account in fees_accounts)
@@ -468,13 +470,13 @@ namespace SMS.Controllers
 
         private long GetTotalBookedTotalFees(string accountname, string fromdate, string todate, string academicyear)
         {
-            var _context = GetContext();
+            
             long bookedtotal = 0;
             var standards = new List<StandardViewModel>();
             List<FreeshipAmountViewModel> listfreeshipamt = new List<FreeshipAmountViewModel>();
             Dictionary<string, long> newadmissionfees = new Dictionary<string, long>();
 
-            var fees_accounts = _context.FeesStandards.Where(a => a.accountname == accountname);
+            var fees_accounts = _context.FeesStandard.Where(a => a.accountname == accountname);
             if (fees_accounts.Any())
             {
                 foreach (var fees_account in fees_accounts)
@@ -498,7 +500,7 @@ namespace SMS.Controllers
             {
                 foreach (var student in students)
                 {
-                    string rulename = student.freeshiptype;
+                    string rulename = student.freeshiptype?? string.Empty;
                     long totalamt = 0;
                     long freeshiptotal = 0;
                     long admissionamt = 0;
@@ -720,7 +722,7 @@ namespace SMS.Controllers
                         model.ToDate = todate[2] + "-" + todate[1] + "-" + todate[0];
                     }
                 }
-                var _context = GetContext();
+                
                 var schoolDetails = _context.Schools.FirstOrDefault();
                 var logopath = string.Empty;
                 if (schoolDetails != null && !string.IsNullOrEmpty(schoolDetails.logopath))
@@ -742,7 +744,7 @@ namespace SMS.Controllers
         }
         private string GetReceiptCancellationReport(ReportSearchModel model)
         {
-            var _context = GetContext();
+            
             var schoolname = string.Empty;
             CancellationReceiptds cancelledReceipts = new CancellationReceiptds();
             _reportService.GetCancelledReceipts(model.FromDate, model.ToDate, model.AccountName, ref cancelledReceipts);
@@ -769,7 +771,7 @@ namespace SMS.Controllers
 
         private string GetFeesCollectionReportByPayMode(ReportSearchModel model)
         {
-            var _context = GetContext();
+            
             var feescollection = new Feecollection2ds();
             string receiptheader = string.Empty;
             var datatable = _reportService.GetFeesRecordsByPaymentMode(model.PaymentMode, model.AccountName, model.FromDate, model.ToDate, GetAcademicYear());
@@ -839,7 +841,7 @@ namespace SMS.Controllers
                         model.ToDate = todate[2] + "-" + todate[1] + "-" + todate[0];
                     }
                 }
-                var _context = GetContext();
+                
                 var schoolDetails = _context.Schools.FirstOrDefault();
                 var logopath = string.Empty;
                 if (schoolDetails != null && !string.IsNullOrEmpty(schoolDetails.logopath))
@@ -856,7 +858,7 @@ namespace SMS.Controllers
 
         private string GetFeesOutstandingReportByMonth(ReportSearchModel model, bool DateFilter)
         {
-            var _context = GetContext();
+            
             FeeBalanceds _feesbalancds = new FeeBalanceds();
             AcademicMonthClass academic = AcademicMonthClass.Instance();
             long bookedfeesamtmonthly = 0;
@@ -1157,7 +1159,7 @@ namespace SMS.Controllers
 
         //private List<ValuePairModel> GetAccounts()
         //{
-        //    var _context = GetContext();
+        //    
         //    return _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
         //    {
         //        Name = s.accountname,
@@ -1167,8 +1169,8 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
-            return _context.FeesStandards.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
+            
+            return _context.FeesStandard.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
@@ -1188,7 +1190,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-            var _context = GetContext();
+            
             return _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -1198,7 +1200,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetFreeships()
         {
-            var _context = GetContext();
+            
             return _context.FreeshipRules.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.rulename,
@@ -1309,7 +1311,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(model.ReportType))
             {
-                var _context = GetContext();
+                
                 if (model.ReportType == Lookup_Fees_Reports._FeesCollection)
                 {
                     var table = _reportService.GetFeesCollectionExcelData();

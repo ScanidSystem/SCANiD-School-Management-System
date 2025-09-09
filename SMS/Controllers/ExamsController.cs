@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Exams;
@@ -13,31 +14,27 @@ namespace SMS.Controllers
     public class ExamsController : BaseController
     {
         private readonly SMSAppDBContext _context;
-        readonly IConfiguration _configuration;
+       // readonly IConfiguration _configuration;IConfiguration configuration
         readonly IMapper _mapper;
 
         public object MonthsHelper { get; private set; }
 
-        public ExamsController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
+        public ExamsController(IMapper mapper,SMSAppDBContext context)
         {
             _context = context;
-            _configuration = configuration;
+           // _configuration = configuration;
             _mapper = mapper;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+             
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            var Exams = _context.Exams.Where(a => a.isactive == true);
-            ViewBag.Exams = Exams.Select(s => new ValuePairModel
-            {
-                Name = s.examname,
-                Value = s.examname,
-            }).Distinct().OrderBy(a => a.Name).ToList();
+            var Exams = _context.Exams.Where(a => a.isactive == true).Distinct().ToList();
+            ViewBag.Exams = new SelectList(Exams, "examname", "examname");
             ViewBag.Standards = GetStandards();
             ViewBag.Months = MonthHelper.GetMonths();
             return View();
@@ -85,7 +82,7 @@ namespace SMS.Controllers
 
         private List<ExamViewModel> GetExams(string standard, string exam, string month)
         {
-            var _context = GetContext();
+             
             if (!string.IsNullOrEmpty(standard) || !string.IsNullOrEmpty(exam) || !string.IsNullOrEmpty(month))
             {
                 var records = _mapper.Map<List<ExamViewModel>>(_context.Exams.Where(x =>
@@ -146,7 +143,7 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                 model.examname = model.examname?.ToUpper();
-                var _context = GetContext();
+                 
 
                 // Check duplicates
                 if (_context.Exams.Any(s => s.isactive == true
@@ -194,7 +191,7 @@ namespace SMS.Controllers
         [Route("exams/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+             
             var model = _mapper.Map<ExamViewModel>(_context.Exams.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -210,7 +207,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+                 
                 if (_context.Exams.Where(s => s.isactive == true && s.id != model.id
                     && s.academicyear == GetAcademicYear() && s.examname.ToLower() == model.examname.ToLower()
                     && s.std == model.std && s.month.ToLower() == model.month.ToLower()).FirstOrDefault() != null)
@@ -238,7 +235,7 @@ namespace SMS.Controllers
         [Route("exams/preview/{id}")]
         public IActionResult Preview(int id)
         {
-            var _context = GetContext();
+             
             var model = _mapper.Map<ExamViewModel>(_context.Exams.FirstOrDefault(s => s.id == id));
             if (model != null)
             {
@@ -257,7 +254,7 @@ namespace SMS.Controllers
         [Route("exams/delete")]
         public IActionResult Delete(int id)
         {
-            var _context = GetContext();
+             
             var exam = _context.Exams.FirstOrDefault(e => e.id == id);
             if (exam != null)
             {
@@ -275,7 +272,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
+             
             return _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -284,7 +281,7 @@ namespace SMS.Controllers
         }
         private List<ValuePairModel> GetExamname()
         {
-            var _context = GetContext();
+             
             return _context.Examsmaster.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.examname,
@@ -296,7 +293,7 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult GetExamOrder(string examname)
         {
-            var _context = GetContext();
+             
             var exam = _context.Examsmaster.FirstOrDefault(e => e.examname.ToLower() == examname.ToLower());
             if (exam == null)
                 return Json(new { examorder = "", examcode = "" });

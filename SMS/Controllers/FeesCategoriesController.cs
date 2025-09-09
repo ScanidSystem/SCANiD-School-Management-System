@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2010.CustomUI;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Models.Database.Fees;
 using SMS.Models.Database.Masters;
@@ -14,27 +16,25 @@ namespace SMS.Controllers
 {
     public class FeesCategoriesController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public FeesCategoriesController(IConfiguration configuration, IMapper mapper)
+        public FeesCategoriesController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
         {
-            var _context = GetContext();
+           
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            ViewBag.FeeAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
-            {
-                Name = s.accountname,
-                Value = s.accountname,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname");
 
             var FeeCategories = new List<ValuePairModel>();
             var categories = _context.FeeCategories.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).ToList();
@@ -99,7 +99,6 @@ namespace SMS.Controllers
 
         private List<FeeCategoryViewModel> GetCategories(FeesCategorySearchModel searchModel)
         {
-            var _context = GetContext();
             if (!string.IsNullOrEmpty(searchModel.AccountName) || !string.IsNullOrEmpty(searchModel.FeeCategory))
             {
                 return _mapper.Map<List<FeeCategoryViewModel>>(_context.FeeCategories.Where(a => a.isactive == true
@@ -110,37 +109,27 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<FeeCategoryViewModel>>(_context.FeeCategories.Where(m => m.isactive == true && m.accountname == GetFeesAccount()).OrderBy(o => o.accountname).ToList());
+                return _mapper.Map<List<FeeCategoryViewModel>>(_context.FeeCategories.Where(m => m.isactive == true).OrderByDescending(o => o.accountname).ToList());
             }
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-            var _context = GetContext();
             var model = new FeeCategoryViewModel();
-            model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
-            {
-                Name = s.accountname,
-                Value = s.accountname,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname");
             return View(model);
         }
 
         [HttpPost]
         public IActionResult Create(FeeCategoryViewModel model)
         {
-            var _context = GetContext();
             if (ModelState.IsValid)
             {
                 if (_context.FeeCategories.Where(s => s.isactive == true && s.feecategory.ToLower() == model.feecategory.ToLower() && s.accountname.ToLower() == model.accountname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Fee Category with same category name and accounts already exists";
-                    model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-                    {
-                        Name = s.accountname,
-                        Value = s.accountname,
-                    }).OrderBy(a => a.Name).ToList();
+                     ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname");
                     return View(model);
                 }
                 model.isactive = true;
@@ -153,11 +142,7 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "New Fee Category created successfully";
                 return RedirectToAction("all");
             }
-            model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.accountname,
-                Value = s.accountname,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname");
             return View(model);
         }
 
@@ -165,30 +150,20 @@ namespace SMS.Controllers
         [Route("feescategories/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
             var model = _mapper.Map<FeeCategoryViewModel>(_context.FeeCategories.Where(s => s.id == id).FirstOrDefault());
-            model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
-            {
-                Name = s.accountname,
-                Value = s.accountname,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname",model.accountname);
             return View(model);
         }
 
         [HttpPost]
         public IActionResult Edit(FeeCategoryViewModel model)
         {
-            var _context = GetContext();
             if (ModelState.IsValid)
             {
                 if (_context.FeeCategories.Where(s => s.isactive == true && s.id != model.id && s.accountname.ToLower() == model.accountname.ToLower() && s.feecategory.ToLower() == model.feecategory.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Fee Category with same category name and accounts already exists";
-                    model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-                    {
-                        Name = s.accountname,
-                        Value = s.accountname,
-                    }).OrderBy(a => a.Name).ToList();
+                    ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname", model.accountname);
                     return View(model);
                 }
                 model.lastupdatedon = DateTime.Now;
@@ -198,11 +173,7 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "Fee Category record updated successfully";
                 return RedirectToAction("all");
             }
-            model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.accountname,
-                Value = s.accountname,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname", model.accountname);
             return View(model);
         }
 

@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Exams All";
-    ViewBag.url = "All";
+    ViewBag.detail = "Index";
 }
 
 <!-- Student Table Area Start Here -->
@@ -12,7 +12,7 @@
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
-                    @Html.DropDownList("txtExams", new SelectList(ViewBag.Exams, "Value", "Name"), "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })
+                    @Html.DropDownList("txtExams",  ViewBag.Exams as SelectList ,"-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })
                 </div>
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
                     @Html.DropDownList("txtStandards", new SelectList(ViewBag.Standards, "Value", "Name"), "-- SELECT STANDARD --", new { id = "txtStandards", @class = "select2" })

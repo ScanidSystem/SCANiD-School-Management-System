@@ -41,7 +41,7 @@ namespace SMS.Controllers
 
         public IActionResult Index()
         {
-            ViewBag.Standards = _context.FeesStandards.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
+            ViewBag.Standards = _context.FeesStandard.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,

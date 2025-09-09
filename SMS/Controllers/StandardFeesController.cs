@@ -15,11 +15,13 @@ namespace SMS.Controllers
     {
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        private readonly SMSAppDBContext _context;
 
         public StandardFeesController(SMSAppDBContext context, IConfiguration configuration, IMapper mapper)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
@@ -79,14 +81,14 @@ namespace SMS.Controllers
 
         private List<FeesStandardViewModel> GetAccounts(FeesSearchModel searchModel)
         {
-            var _context = GetContext();
+            ;
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.Account))
             {
-                return _mapper.Map<List<FeesStandardViewModel>>(_context.FeesStandards.Where(a => a.accountname == searchModel.Account && a.isactive == true).OrderBy(o => o.accountname).ToList());
+                return _mapper.Map<List<FeesStandardViewModel>>(_context.FeesStandard.Where(a => a.accountname == searchModel.Account && a.isactive == true).OrderBy(o => o.accountname).ToList());
             }
             else
             {
-                return _mapper.Map<List<FeesStandardViewModel>>(_context.FeesStandards.Where(m => m.isactive == true).OrderBy(o => o.accountname).ToList());
+                return _mapper.Map<List<FeesStandardViewModel>>(_context.FeesStandard.Where(m => m.isactive == true).OrderBy(o => o.accountname).ToList());
             }
         }
 
@@ -101,8 +103,8 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
-                if (_context.FeesStandards.Where(s => s.isactive == true && s.accountname.ToLower() == model.accountname.ToLower() && s.std == model.std).FirstOrDefault() != null)
+                ;
+                if (_context.FeesStandard.Where(s => s.isactive == true && s.accountname.ToLower() == model.accountname.ToLower() && s.std == model.std).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Standard Fees with same account and standard already exists";
                     model.standards = GetStandards();
@@ -114,7 +116,7 @@ namespace SMS.Controllers
                 model.lastupdatedon = DateTime.Now;
                 model.createdby = GetUsername();
                 model.lastupdatedby = GetUsername();
-                _context.FeesStandards.Add(_mapper.Map<FeesStandardModel>(model));
+                _context.FeesStandard.Add(_mapper.Map<FeesStandardModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Standard Fees created successfully";
                 return RedirectToAction("all");
@@ -128,8 +130,8 @@ namespace SMS.Controllers
         [Route("standardfees/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
-            var model = _mapper.Map<FeesStandardViewModel>(_context.FeesStandards.Where(s => s.id == id).FirstOrDefault());
+            ;
+            var model = _mapper.Map<FeesStandardViewModel>(_context.FeesStandard.Where(s => s.id == id).FirstOrDefault());
             model.standards = GetStandards();
             model.feesaccounts = GetFeesAccounts();
             return View(model);
@@ -140,8 +142,8 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
-                if (_context.FeesStandards.Where(s => s.isactive == true && s.id != model.id && s.accountname.ToLower() == model.accountname.ToLower() && s.std == model.std).FirstOrDefault() != null)
+                ;
+                if (_context.FeesStandard.Where(s => s.isactive == true && s.id != model.id && s.accountname.ToLower() == model.accountname.ToLower() && s.std == model.std).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Standard Fees with same account and standard already exists";
                     model.standards = GetStandards();
@@ -150,7 +152,7 @@ namespace SMS.Controllers
                 }
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
-                _context.FeesStandards.Update(_mapper.Map<FeesStandardModel>(model));
+                _context.FeesStandard.Update(_mapper.Map<FeesStandardModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Standard Fees record updated successfully";
                 return RedirectToAction("all");
@@ -162,7 +164,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
+            ;
             return _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -172,7 +174,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetFeesAccounts()
         {
-            var _context = GetContext();
+            ;
             return _context.FeesAccounts.Where(s => s.isactive == true && s.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.accountname,

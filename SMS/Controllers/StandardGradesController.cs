@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.ViewModels.Exams;
 using SMS.Models.ViewModels.Helpers;
@@ -8,13 +9,15 @@ namespace SMS.Controllers
 {
     public class StandardGradesController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public StandardGradesController(IConfiguration configuration, IMapper mapper)
+        public StandardGradesController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
+            this._context = context;
+            this._configuration = configuration;
+            this._mapper = mapper;
         }
 
         public IActionResult All()
@@ -30,17 +33,15 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetGrades()
         {
-            var _context = GetContext();
             return _context.Grades.Where(a => a.isactive == true && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
-                Name = s.grade,
+                Name = s.grade??string.Empty,
                 Value = s.id.ToString(),
             }).OrderBy(a => a.Name).ToList();
         }
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -94,7 +95,7 @@ namespace SMS.Controllers
 
         private List<StandardGradeViewModel> GetGrades(int Grade, int Standard)
         {
-            var _context = GetContext();
+           
             var records = new List<StandardGradeViewModel>();
             if (Grade > 0 || Standard > 0)
             {
@@ -136,7 +137,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.StandardGrades.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() && s.grade == model.grade
                     && s.standard == model.standard).FirstOrDefault() != null)
                 {
@@ -165,7 +166,7 @@ namespace SMS.Controllers
         [Route("standardgrades/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            var _context = GetContext();
+           
             var model = _mapper.Map<StandardGradeViewModel>(_context.StandardGrades.Where(s => s.id == id).FirstOrDefault());
             model.grades = GetGrades();
             model.standards = GetStandards();
@@ -177,7 +178,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var _context = GetContext();
+               
                 if (_context.StandardGrades.Where(s => s.isactive == true && s.id != model.id
                 && s.academicyear == GetAcademicYear() && s.grade == model.grade
                     && s.standard == model.standard).FirstOrDefault() != null)

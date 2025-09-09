@@ -537,7 +537,6 @@ namespace SMS.Controllers
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
-            var _context = GetContext();
             var students = _context.IdCards.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
             //model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
@@ -661,7 +660,6 @@ namespace SMS.Controllers
 
         private List<IdCardDataModel> GetStudents(StudentSearchModel searchModel)
         {
-            var _context = GetContext();
             if (!string.IsNullOrEmpty(searchModel.JobId))
             {
                 var jobdetails = _context.IdCardJobs.Where(j => j.jobname == searchModel.JobId).Select(j => j.studentid).ToList();
@@ -699,7 +697,7 @@ namespace SMS.Controllers
 
         public IActionResult ImageSettings()
         {
-            var _context = GetContext();
+         
             var model = _mapper.Map<IdCardImageSettingsViewModel>(_context.IdCardImageSettings.FirstOrDefault());
             if (model == null) model = new IdCardImageSettingsViewModel();
             if (TempData["SuccessMessage"] != null)
@@ -722,7 +720,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult ImageSettings(IdCardImageSettingsViewModel model)
         {
-            var _context = GetContext();
+           
             if (model.id == 0)
             {
                 model.isactive = true;
@@ -758,7 +756,7 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult ExportToStudents()
         {
-            var _context = GetContext();
+          
             var records = _mapper.Map<List<StudentModel>>(_context.IdCards.Where(i => i.academicyear == GetAcademicYear() && i.photopath != null && i.photopath != ""
                          && i.cardid != null && i.cardid != ""));
             var recordsAffected = 0;

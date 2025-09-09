@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
@@ -11,11 +12,13 @@ namespace SMS.Controllers
 {
     public class WorkingDaysController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public WorkingDaysController(IConfiguration configuration, IMapper mapper)
+        public WorkingDaysController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
+            this._context = context; 
             _configuration = configuration;
             _mapper = mapper;
         }
@@ -33,7 +36,6 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -82,7 +84,7 @@ namespace SMS.Controllers
 
         private List<WorkingDayViewModel> GetWorkingDays(string Standard)
         {
-            var _context = GetContext();
+           
             if (!string.IsNullOrEmpty(Standard))
             {
                 var workingDays = new List<WorkingDayViewModel>();
@@ -148,7 +150,7 @@ namespace SMS.Controllers
         {
             if (model != null && model.Count > 0)
             {
-                var _context = GetContext();
+               
                 foreach (var workingDay in model)
                 {
                     var entry = _context.WorkingDays.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() &&

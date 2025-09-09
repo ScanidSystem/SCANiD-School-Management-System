@@ -17,19 +17,18 @@ namespace SMS.Controllers
 {
     public class FeesHeadsController : BaseController
     {
-        readonly IConfiguration _configuration;
+        private readonly SMSAppDBContext _context;
         readonly IMapper _mapper;
-        readonly IStudentFeesDBService dBService;
-        public FeesHeadsController(IConfiguration configuration, IMapper mapper, IStudentFeesDBService _dBService)
+        //readonly IStudentFeesDBService dBService;IStudentFeesDBService _dBService
+        public FeesHeadsController(IMapper mapper, SMSAppDBContext context)
         {
-            _configuration = configuration;
-            _mapper = mapper;
-            dBService = _dBService;
+            this._context = context;
+            this._mapper = mapper;
+            // dBService = _dBService;
         }
 
         public IActionResult Index()
         {
-            var _context = GetContext();
             var FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {
                 Name = s.accountname,
@@ -104,7 +103,6 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(AccountName))
             {
-                var _context = GetContext();
                 if (!string.IsNullOrEmpty(FeeCategory))
                 {
                     return _mapper.Map<List<FeesHeaderViewModel>>(_context.FeesHeaders.Where(h => h.accountname == AccountName && h.feecategory == FeeCategory).ToList());
@@ -186,7 +184,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Account))
             {
-                var _context = GetContext();
+                
                 var Categories = _context.FeeCategories.Where(s => s.isactive == true && s.accountname == Account).Select(s =>
                 new ValuePairModel
                 {
@@ -202,7 +200,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Category) && !string.IsNullOrEmpty(Header) && !string.IsNullOrEmpty(Months))
             {
-                var _context = GetContext();
+                
                 try
                 {
                     var months = Months.Split(",");
@@ -247,7 +245,7 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Header))
             {
-                var _context = GetContext();
+                
                 var header = _context.FeesHeaders.Where(f => f.fee_header == Header).FirstOrDefault();
                 if (header != null)
                 {
@@ -271,22 +269,22 @@ namespace SMS.Controllers
 
         private void AddFeeParticularColum(string Header)
         {
-            dBService.AddFeeParticularColum(Header);
+           // dBService.AddFeeParticularColum(Header);
         }
 
         private void AddStudetFeeCoulmn(string Header)
         {
-            dBService.AddStudetFeeCoulmn(Header);
+           // dBService.AddStudetFeeCoulmn(Header);
         }
 
         private void RemoveFeeParticularColum(string Header)
         {
-            dBService.RemoveFeeParticularColum(Header);
+           // dBService.RemoveFeeParticularColum(Header);
         }
 
         private void RemoveStudetFeeCoulmn(string Header)
         {
-            dBService.RemoveStudetFeeCoulmn(Header);
+            //dBService.RemoveStudetFeeCoulmn(Header);
         }
     }
 }

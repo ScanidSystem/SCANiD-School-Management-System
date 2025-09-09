@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SMS.Models.Database.Masters
 {
-    [Table("FeesAccounts")]
+    [Table("FeesAccount")]
     public class FeesAccountModel
     {
         [Key]

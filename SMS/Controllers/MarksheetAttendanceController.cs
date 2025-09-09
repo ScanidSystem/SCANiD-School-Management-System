@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
 using Microsoft.AspNetCore.Mvc;
+using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
@@ -13,13 +14,15 @@ namespace SMS.Controllers
 {
     public class MarksheetAttendanceController : BaseController
     {
+        private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
 
-        public MarksheetAttendanceController(IConfiguration configuration, IMapper mapper)
+        public MarksheetAttendanceController(IConfiguration configuration, IMapper mapper,SMSAppDBContext context)
         {
             _configuration = configuration;
             _mapper = mapper;
+            _context = context;
         }
 
         public IActionResult All()
@@ -35,7 +38,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetStandards()
         {
-            var _context = GetContext();
+           
             return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std,
@@ -45,7 +48,7 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-            var _context = GetContext();
+           
             return _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -99,7 +102,7 @@ namespace SMS.Controllers
 
         private List<MarksheetAttendanceViewModel> GetAttendancess(int Standard, int Division)
         {
-            var _context = GetContext();
+           
             if (Standard > 0 && Division > 0)
             {
                 var std = GetStandards().Where(s => s.Value == Standard.ToString()).FirstOrDefault();
@@ -179,7 +182,7 @@ namespace SMS.Controllers
         {
             if (model != null && model.Count > 0)
             {
-                var _context = GetContext();
+               
                 foreach (var attendance in model)
                 {
                     var entry = _context.MarksheetAttendances.Where(s => s.isactive == true && s.academicyear == GetAcademicYear() &&
