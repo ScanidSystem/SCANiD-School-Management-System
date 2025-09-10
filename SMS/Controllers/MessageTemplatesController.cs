@@ -60,7 +60,6 @@ namespace SMS.Controllers
             }
 
 
-
             //total number of rows count 
             recordsTotal = entities.Count();
             //Paging   
@@ -72,8 +71,7 @@ namespace SMS.Controllers
 
         private List<MessageTemplateViewModel> GetSetings()
         {
-             
-            return _mapper.Map<List<MessageTemplateViewModel>>(_context.MessageTemplates.Where(m => m.isactive == true).OrderBy(o => o.lastupdatedon).ToList());
+            return _mapper.Map<List<MessageTemplateViewModel>>(_context.MessageTemplates.Where(m => m.isactive == true).OrderByDescending(o => o.lastupdatedon).ToList());
         }
 
         [HttpGet]

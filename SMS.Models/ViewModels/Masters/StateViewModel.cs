@@ -20,6 +20,8 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Country")]
         public int countryid { get; set; }
 
+        [NotMapped]
+        public string? CountryName { get; set; }
         [Display(Name = "Description")]
         [MaxLength(50)]
         public string? description { get; set; }

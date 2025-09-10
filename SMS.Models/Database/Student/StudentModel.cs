@@ -21,7 +21,7 @@ namespace SMS.Models.Database.Student
         public string? std { get; set; }
         public string? div { get; set; }
         public string rollno { get; set; }
-
+        public int CountryId { get; set; }
         public string? grno { get; set; }
         public string? gender { get; set; }
         public string? dob { get; set; }

@@ -528,5 +528,18 @@ namespace SMS.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+
+
+        [HttpPost]
+        public JsonResult GetState(int id)
+        {
+            if (id > 0)
+            {
+                // You should fetch states based on the country id
+                var filteredStates = _context.States.Where(x => x.isactive == true && x.CountryId == id).ToList();
+                return Json(filteredStates);
+            }
+            return Json("");
+        }
     }
 }

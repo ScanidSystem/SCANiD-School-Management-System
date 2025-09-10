@@ -26,6 +26,7 @@
             <table id="tblStates" class="table display data-table text-nowrap text-center">
                 <thead>
                     <tr>
+                        <th>Country </th>
                         <th>STATE</th>
                         <th>DESCRIPTION</th>
                         <th>Actions</th>
@@ -64,14 +65,15 @@
                     "visible": false,
                     "searchable": false
                 },
-                { "orderable": true, "targets": [0, 1] }
+                { "orderable": true, "targets": [0, 3] }
                 ],
             "columns": [
+                { "data": "countryName", "name": "countryName", "autoWidth": true },
                 { "data": "state", "name": "state", "autoWidth": true },
                 { "data": "description", "name": "description", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
+                        var links = "<div>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/states/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"
@@ -100,6 +102,7 @@
             console.log(result);
             if (result == "success") {
                 jQuery("#delete-success-modal").modal('show');
+               window.location.href="/All";
                 Reset();
             }
             else {

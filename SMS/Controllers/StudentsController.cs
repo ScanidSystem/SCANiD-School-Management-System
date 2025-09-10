@@ -4,10 +4,12 @@ using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using SMS.EF;
 using SMS.Models.Database.IdCards;
+using SMS.Models.Database.Masters;
 using SMS.Models.Database.Student;
 using SMS.Models.Lookups;
 using SMS.Models.SearchModels;
@@ -15,6 +17,7 @@ using SMS.Models.ViewModels.Generic;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Student;
 using System.Data;
+using System.Dynamic;
 using System.Globalization;
 
 namespace SMS.Controllers
@@ -196,6 +199,8 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
             var model = getStudentMasters(new StudentViewModel() { whatsapp = true, sms = true });
             return View(model);
         }
@@ -523,12 +528,12 @@ namespace SMS.Controllers
                 Name = s.std,
                 Value = s.std,
             }).OrderBy(a => a.Name).ToList();
-            model.nationalitylist = _context.Students.Where(s => !string.IsNullOrEmpty(s.nationality)).Select(s =>
-            new ValuePairModel
-            {
-                Name = s.nationality,
-                Value = s.nationality,
-            }).OrderBy(a => a.Name).Distinct().ToList();
+            //model.nationalitylist = _context.Students.Where(s => !string.IsNullOrEmpty(s.nationality)).Select(s =>
+            //new ValuePairModel
+            //{
+            //    Name = s.nationality,
+            //    Value = s.nationality,
+            //}).OrderBy(a => a.Name).Distinct().ToList();
             model.houselist = _context.Houses.Where(s => s.isactive == true).Select(s =>
             new ValuePairModel
             {
@@ -548,6 +553,7 @@ namespace SMS.Controllers
         {
             return View();
         }
+
 
         [HttpPost]
         public IActionResult Import(ExcelImportModel model)
@@ -758,6 +764,7 @@ namespace SMS.Controllers
 
             return View();
         }
+
 
     }
 }

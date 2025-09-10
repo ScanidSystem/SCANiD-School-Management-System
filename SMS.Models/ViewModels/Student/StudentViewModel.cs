@@ -202,6 +202,10 @@ namespace SMS.Models.ViewModels.Student
         [Display(Name = "Nationality")]
         [MaxLength(500)]
         public string? nationality { get; set; }
+
+        [Display(Name = "Country")]
+        public int CountryId { get; set; }
+
         [Display(Name = "Last School")]
         [MaxLength(500)]
         public string? lastschool { get; set; }

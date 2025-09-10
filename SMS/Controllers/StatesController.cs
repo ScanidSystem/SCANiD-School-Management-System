@@ -88,7 +88,26 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<StateViewModel>>(_context.States.Where(m => m.isactive == true).OrderBy(o => o.state).ToList());
+                var query = (from std in _context.States
+                             join country in _context.countries
+                             on std.CountryId equals country.Id
+                             select new
+                             StateViewModel
+                             {
+                                 id=std.id,
+                                countryid=country.Id,
+                                CountryName=country.CountryName??string.Empty,
+                                state=std.state,
+                                createdby=std.createdby,
+                                createdon=std.createdon,
+                                description=std.description,
+                                isactive=std.isactive,
+                                lastupdatedby=std.lastupdatedby,
+                                lastupdatedon=std.lastupdatedon,
+                               
+                             }).ToList();
+                return query;
+               // return _mapper.Map<List<StateViewModel>>(_context.States.Where(m => m.isactive == true).OrderBy(o => o.state).ToList());
             }
         }
 
@@ -104,7 +123,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-               
                 if (_context.States.Where(s => s.isactive == true && s.state.ToLower() == model.state.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "State entry with same name already exists";
@@ -127,8 +145,8 @@ namespace SMS.Controllers
         [Route("states/edit/{id}")]
         public IActionResult Edit(int id)
         {
-           
             var model = _mapper.Map<StateViewModel>(_context.States.Where(s => s.id == id).FirstOrDefault());
+            ViewBag.countries = new SelectList(_context.countries.Where(c => c.isactive == true), "Id", "CountryName",model.countryid);
             return View(model);
         }
 
@@ -150,6 +168,7 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "State record updated successfully";
                 return RedirectToAction("all");
             }
+            ViewBag.countries = new SelectList(_context.countries.Where(c => c.isactive == true), "Id", "CountryName", model.countryid);
             return View(model);
         }
     }
