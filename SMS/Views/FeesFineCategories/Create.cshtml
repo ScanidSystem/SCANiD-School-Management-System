@@ -1,32 +1,14 @@
 ﻿@model FineCategoryViewModel
 
 @{
-    ViewData["Title"] = "New Fine Category";
+    ViewData["Title"] = "Add New Fine Category";
+    ViewBag.url = "Index";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Fine Categories</h3>
-    <ul>
-        <li>
-            <a href="/feesfinecategories/all">All Fine Categories</a>
-        </li>
-        <li>New Fine Category</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Fine Category Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("create", "feesfinecategories", FormMethod.Post, new { }))
         {
             <div class="row">

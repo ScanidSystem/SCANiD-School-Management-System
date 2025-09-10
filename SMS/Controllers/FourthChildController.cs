@@ -2,6 +2,7 @@
 using DocumentFormat.OpenXml.Office2019.Drawing.Model3D;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Models.Database.Fees;
 using SMS.Models.Database.Student;
@@ -30,11 +31,7 @@ namespace SMS.Controllers
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            ViewBag.Standards = _context.FeesStandard.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.std,
-                Value = s.std,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.Standards = new SelectList(_context.FeesStandard.Where(a => a.isactive == true).ToList(), "std", "std");
             return View();
         }
 
@@ -112,11 +109,8 @@ namespace SMS.Controllers
         {
              
             var model = new FourthChildViewModel();
-            model.stds = _context.FeesStandard.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.std,
-                Value = s.std,
-            }).OrderBy(a => a.Name).ToList();
+            ViewBag.stds = new SelectList(_context.FeesStandard.Where(a => a.isactive == true).ToList(), "id", "std");
+          
             model.particulars = new List<ValuePairModel>();
             return View(model);
         }

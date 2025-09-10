@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Student Freeship";
-    ViewBag.index = "Index";
+    ViewBag.detail = "Index";
 }
 
 <!-- Admit Form Area Start Here -->
@@ -33,31 +33,27 @@
             </div>
             <div class="col-xl-12 col-lg-24 col-12 form-group">
                 <div class="row">
-                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
                         <label>
                             Studet Name
                         </label>
                         @Html.TextBox("txtStudent","",new{ disabled="disabled", @class="form-control", autocomplete="off", id ="txtStudent" })
                     </div>
-                    <div class="col-xl-6 col-lg-12 col-12 form-group">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
                         <label>
                             Fees Account
                         </label>
                         @Html.TextBox("txtFeesAccount","",new{ disabled="disabled", @class="form-control", autocomplete="off", id ="txtFeesAccount" })
                     </div>
-                </div>
-            </div>
-            <div class="col-xl-12 col-lg-24 col-12 form-group">
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12 col-12 form-group">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
                         <label>
                             Freeship Type
                         </label>
-                        @Html.DropDownList("ddlFreeships", new SelectList(ViewBag.FreeshipTypes, "Value", "Name"),"-- SELECT FREESHIP TYPE --" , new{id="ddlFreeships", @class="select2", autocomplete="off" })
+                        @Html.DropDownList("ddlFreeships", new SelectList(ViewBag.FreeshipTypes, "Value", "Name"), "-- SELECT FREESHIP TYPE --", new { id = "ddlFreeships", @class = "select2", autocomplete = "off" })
                     </div>
+
                 </div>
             </div>
-
         </div>
         <div class="heading-layout1">
             <div class="item-title">
