@@ -23,7 +23,16 @@ namespace SMS.Models.ViewModels.Notifications
         public string? username { get; set; }
         [Display(Name = "Password")]
         [MaxLength(50)]
+        [DataType(DataType.Password)]
+        [RegularExpression(RegExpression.Password,ErrorMessage =RegExpression.PasswordError)]
         public string? password { get; set; }
+
+        [DataType(DataType.Password)]
+        [Display(Name = "Confirm Password")]
+        [MaxLength(50)]
+        [Compare("password",ErrorMessage = "Passwords are not matching")]
+        public string? Confirmpassword {  get; set; }
+
         [Display(Name = "Default Provider")]
         public bool defaultsender { get; set; }
         [Display(Name = "Authrization Code")]

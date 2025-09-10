@@ -169,13 +169,13 @@ namespace SMS.Controllers
                             }
                         }
                         break;
-                    case Lookup_TableTypes.FeesStandards:
+                    case Lookup_TableTypes.FeesStandard:
                         {
-                            var model = _context.FeesStandards.Where(a => a.id == id && a.isactive == true).FirstOrDefault();
+                            var model = _context.FeesStandard.Where(a => a.id == id && a.isactive == true).FirstOrDefault();
                             if (model != null)
                             {
                                 model.isactive = false;
-                                _context.FeesStandards.Update(model);
+                                _context.FeesStandard.Update(model);
                                 _context.SaveChanges();
                             }
                         }

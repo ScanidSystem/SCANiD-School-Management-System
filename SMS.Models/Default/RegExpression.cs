@@ -39,7 +39,7 @@
     public const string PhoneNumberError = "Invalid Phone Number";
     public const string YearError = "Invalid Year Format (e.g., 2023-2024)";
     public const string ZipCodeError = "Invalid Zip Code";
-    public const string PasswordError = "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character.";
+    public const string PasswordError = "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character.(e.g.,Scanid@123)";
     public const string DateError = "Invalid Date Format (YYYY-MM-DD)";
     public const string pinError = "Invalid Pin Code";
     public const string IndianPhoneNumberError = "Invalid Indian Phone Number";

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.Drawing;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models.Database.Bus;
@@ -378,7 +379,6 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult StudentAbsentism()
         {
-            var model = new StudentGroupAbsentViewModel();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
@@ -387,23 +387,10 @@ namespace SMS.Controllers
             {
                 ViewBag.ErrorMessage = TempData["ErrorMessage"].ToString();
             }
-           
-            model.shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.shiftname,
-                Value = s.shiftname,
-            }).OrderBy(a => a.Name).ToList();
-            model.stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.std,
-                Value = s.std,
-            }).OrderBy(a => a.Name).ToList();
-            model.divs = _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.div,
-                Value = s.div,
-            }).OrderBy(a => a.Name).ToList();
-            return View(model);
+            ViewBag.shifts = new SelectList(_context.Shifts.Where(a => a.isactive == true).ToList(), "shiftname", "shiftname");
+            ViewBag.stds = new SelectList(_context.Standards.Where(a => a.isactive == true).ToList(), "std", "std");
+            ViewBag.divs=new SelectList(_context.Divisions.Where(a => a.isactive == true).ToList(), "div", "div");
+            return View();
         }
 
         [HttpPost]
@@ -412,7 +399,6 @@ namespace SMS.Controllers
             var students = _notificationDBService.GetAbsentStudent(model.shift, model.std, model.div, DateTime.Now, GetAcademicYear());
             if (students.Any())
             {
-               
                 var absentmessage = "Your Child Name: ****** STD: ****** DIV: ****** is absent today.Principal,******";
                 var messageTemplate = _context.MessageTemplates.Where(m => m.isactive == true && m.smstext.Contains(absentmessage)).FirstOrDefault();
                 if (messageTemplate == null)
@@ -470,7 +456,6 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult BusNotification(BusNotificationViewModel model)
         {
-           
             var busStudents = new List<BusStudentModel>();
             if (model.section == "ALL")
             {

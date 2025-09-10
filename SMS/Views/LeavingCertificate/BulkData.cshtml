@@ -2,10 +2,8 @@
 
 @{
     ViewBag.Title = "Leaving Certificate Bulk Data Update";
-    ViewBag.detail = "Index";
+    ViewBag.url = "Index";
 }
-
-
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
@@ -16,52 +14,48 @@
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            <label></label><br />
-                            <div style="margin-top:10px;">
-                                @Html.CheckBoxFor(m => m.dobupdate, new{ @id="smscheckbox", @class="", style="width:25px;height: 25px;vertical-align:middle"  })
-                                &nbsp;@Html.LabelFor(m => m.dobupdate, new { @class="" })
-                            </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.progress, new { @class = "requiredlabel" })
+                            @Html.TextBoxFor(m => m.progress, new { @class = "form-control", maxlength = "200", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.progress, string.Empty, new { @class = "required" })
                         </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.conduct, new { @class = "requiredlabel" })
+                            @Html.TextBoxFor(m => m.conduct, new { @class = "form-control", maxlength = "200", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.conduct, string.Empty, new { @class = "required" })
+                        </div>
+                        
                     </div>
                     <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.progress, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.progress, new{  @class="form-control", maxlength="200", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.progress,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.conduct, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.conduct, new{  @class="form-control", maxlength="200", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.conduct,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.reasonofleaving, new { @class="requiredlabel" })
                             @Html.TextBoxFor(m => m.reasonofleaving, new{ @class="form-control", maxlength="200", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.reasonofleaving,string.Empty,new{ @class="required" })
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.remark, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.remark, new{ @class="form-control", maxlength="200", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.remark,string.Empty,new{ @class="required" })
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.remark, new { @class = "requiredlabel" })
+                            @Html.TextBoxFor(m => m.remark, new { @class = "form-control", maxlength = "200", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.remark, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.stdofstudying, new { @class = "requiredlabel" })
+                            @Html.TextBoxFor(m => m.stdofstudying, new { @class = "form-control", maxlength = "200", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.stdofstudying, string.Empty, new { @class = "required" })
                         </div>
                     </div>
+                   
                     <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.stdofstudying, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.stdofstudying, new{  @class="form-control", maxlength="200", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.stdofstudying,string.Empty,new{ @class="required" })
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            <label></label><br />
+                            <div style="margin-top:10px;">
+                                @Html.CheckBoxFor(m => m.dobupdate, new { @id = "smscheckbox", @class = "", style = "width:25px;height: 25px;vertical-align:middle" })
+                                &nbsp;@Html.LabelFor(m => m.dobupdate, new { @class = "" })
+                            </div>
                         </div>
                     </div>
                 </div>

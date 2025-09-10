@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title= "New Whatsapp Setting";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 
 <!-- Admit Form Area Start Here -->
@@ -11,63 +11,52 @@
         @using (Html.BeginForm("create", "whatsappsettings", FormMethod.Post, new { }))
         {
             <div class="row">
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.provider, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.provider, new SelectList(Model.whatsappproviders, "Value", "Name"),"Select Whatsapp Provider" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.provider,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.provider, new { @class="requiredlabel" })
+                    @Html.DropDownListFor(m => m.provider, new SelectList(Model.whatsappproviders, "Value", "Name"),"Select Whatsapp Provider" , new{ @class="select2", autocomplete="off" })
+                    @Html.ValidationMessageFor(m => m.provider,string.Empty,new{ @class="required" })
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.url, new { @class="" })
-                            @Html.TextBoxFor(m => m.url, new{ @class="form-control", maxlength="500", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.url,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.url, new { @class = "" })
+                    @Html.TextBoxFor(m => m.url, new { @class = "form-control", maxlength = "500", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.url, string.Empty, new { @class = "required" })
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.username, new { @class="" })
-                            @Html.TextBoxFor(m => m.username, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.username,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.password, new { @class="" })
-                            @Html.TextBoxFor(m => m.password, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.password,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.username, new { @class = "" })
+                    @Html.TextBoxFor(m => m.username, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.username, string.Empty, new { @class = "required" })
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.authrization, new { @class="" })
-                            @Html.TextBoxFor(m => m.authrization, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.authrization,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.namespacecode, new { @class="" })
-                            @Html.TextBoxFor(m => m.namespacecode, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.namespacecode,string.Empty,new{ @class="required" })
-                        </div>
+            </div>
+               <div class="row">
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                        @Html.LabelFor(m => m.password, new { @class="" })
+                        @Html.TextBoxFor(m => m.password, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.password,string.Empty,new{ @class="required" })
                     </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.Confirmpassword, new { @class = "" })
+                    @Html.TextBoxFor(m => m.Confirmpassword, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Confirmpassword, string.Empty, new { @class = "required" })
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group" style="display:flex;align-items:center;">
-                            @Html.LabelFor(m => m.defaultsender, new { @class="", style="display:none;" })
-                            <label>
-                                @Html.CheckBoxFor(m => m.defaultsender, new{ @class="form-control", style="height:30px;" })
-                                &nbsp;Default Whatsapp Provider
-                            </label>
-                        </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    @Html.LabelFor(m => m.authrization, new { @class = "" })
+                    @Html.TextBoxFor(m => m.authrization, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.authrization, string.Empty, new { @class = "required" })
+                </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
+                        @Html.LabelFor(m => m.namespacecode, new { @class="" })
+                        @Html.TextBoxFor(m => m.namespacecode, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.namespacecode,string.Empty,new{ @class="required" })
                     </div>
-                </div>
+                    <div class="col-xl-4 col-lg-4 col-4 form-group" style="display:flex;align-items:center;">
+                        @Html.LabelFor(m => m.defaultsender, new { @class = "", style = "display:none;" })
+                        <label>
+                            @Html.CheckBoxFor(m => m.defaultsender, new { @class = "form-control", style = "height:30px;" })
+                            &nbsp;Default Whatsapp Provider
+                        </label>
+                    </div>
             </div>
             <div class="row">
                 <div class="col-12 form-group mg-t-8">

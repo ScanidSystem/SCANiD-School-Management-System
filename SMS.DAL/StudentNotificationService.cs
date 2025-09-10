@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
 using SMS.Models.Database.Student;
@@ -15,6 +16,11 @@ namespace SMS.DAL
 {
     public class StudentNotificationService : BaseDBService, IStudentNotificationService
     {
+        private readonly string connectionstring;
+        public StudentNotificationService(IConfiguration  configuration) 
+        {
+            connectionstring=configuration.GetConnectionString("SMSAppDBContext");
+        }
         public List<StudentViewModel> GetAbsentStudent(string shift, string standard, string division, DateTime date, string academicyear)
         {
             var students = new List<StudentViewModel>();

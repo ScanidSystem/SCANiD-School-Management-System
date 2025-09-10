@@ -49,24 +49,21 @@
                 </div>
 
             </div>
-               
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.entityid, new { @class="" })
-                            @Html.TextBoxFor(m => m.entityid, new{ @class="form-control", maxlength="100", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.entityid,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group" style="display:flex;align-items:center;">
-                            @Html.LabelFor(m => m.isactivesms, new { @class="", style="display:none;" })
-                            <label>
-                                @Html.CheckBoxFor(m => m.isactivesms, new{ @class="form-control", style="height:30px;" })
-                                &nbsp;Default SMS Provider
-                            </label>
-                        </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
+                        @Html.LabelFor(m => m.entityid, new { @class="" })
+                        @Html.TextBoxFor(m => m.entityid, new{ @class="form-control", maxlength="100", autocomplete="off" })
+                        @Html.ValidationMessageFor(m => m.entityid,string.Empty,new{ @class="required" })
                     </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                        @Html.LabelFor(m => m.isactivesms, new { @class="", style="display:none;" })
+                        <label>
+                            @Html.CheckBoxFor(m => m.isactivesms, new{ @class="form-control", style="height:30px;" })
+                            &nbsp;Default SMS Provider
+                        </label>
+                    </div>
+                </div>
               
-            </div>
             <div class="row">
                 <div class="col-12 form-group mg-t-8">
                     <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>

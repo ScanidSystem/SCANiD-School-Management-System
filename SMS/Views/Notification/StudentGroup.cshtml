@@ -1,7 +1,7 @@
 ﻿@model StudentGroupNotificationViewModel
 @{
    ViewBag.Title = "Student Group Notification";
-    ViewBag.url = "All";
+    ViewBag.detail = "Index";
 }
 
 <!-- Admit Form Area Start Here -->
@@ -12,27 +12,26 @@
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.shift, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.shift, new SelectList(Model.shifts, "Value", "Name"),"-- SELECT SHIFT --" , new{id="txtShift", @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.shift,string.Empty,new{ @class="required" })
                         </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.std, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"), "-- SELECT STANDARD --", new { id = "txtStandard", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.std, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.div, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"), "-- SELECT DIVISION --", new { id = "txtDivision", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.div, string.Empty, new { @class = "required" })
+                        </div>
+
+
                     </div>
                 </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"-- SELECT STANDARD --" , new{id="txtStandard", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"),"-- SELECT DIVISION --" , new{id="txtDivision", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
-                </div>
+              
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-12 col-lg-12 col-12 form-group">

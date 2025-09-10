@@ -2,73 +2,51 @@
 
 @{
     ViewData["Title"] = "New Freeship Rule";
+    ViewBag.url="Index";
 }
-
-
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Freeship Rule</h3>
-    <ul>
-        <li>
-            <a href="/home/dashboard">Home</a>
-        </li>
-        <li>New Freeship Rule</li>
-    </ul>
-</div>
-
-
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Create Freeship Rule Record</h3>
-            </div>
-
-        </div>
-        
         @using (Html.BeginForm("Create", "freeshiprules", FormMethod.Post, new { id ="freeshipruleform"}))
         {
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-3 col-lg-3 col-3 form-group">
                             @Html.LabelFor(m => m.rulename, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.rulename, new SelectList(Model.FreeshipRules, "Value", "Name"),"-- SELECT FREEESHIP RULE --" , new{ id="ddlrules", @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.rulename,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-3 col-lg-3 col-3 form-group">
                             @Html.LabelFor(m => m.percent, new { @class="requiredlabel" })
                             @Html.TextBoxFor(m => m.percent, new{ @class="form-control numberonlybox", maxlength="2", autocomplete="off", id ="txtPercent" })
                             @Html.ValidationMessageFor(m => m.percent,string.Empty,new{ @class="required" })
                         </div>
+                        <div class="col-xl-3 col-lg-3 col-3 form-group">
+                            @Html.LabelFor(m => m.accountname, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.accountname, new SelectList(Model.FeesAccounts, "Value", "Name"), "-- SELECT FEES ACCOUNT --", new { id = "ddlaccounts", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.accountname, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-3 col-lg-3 col-3 form-group">
+                            @Html.LabelFor(m => m.feecategory, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.feecategory, new SelectList(Model.FeesCategories, "Value", "Name"), "-- SELECT FEES CATEGORY --", new { id = "ddlcategories", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.feecategory, string.Empty, new { @class = "required" })
+                        </div>
 
                     </div>
                 </div>
+              
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.accountname, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.accountname, new SelectList(Model.FeesAccounts, "Value", "Name"),"-- SELECT FEES ACCOUNT --" , new{ id="ddlaccounts", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.accountname,string.Empty,new{ @class="required" })
-                        </div>
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.feecategory, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.feecategory, new SelectList(Model.FeesCategories, "Value", "Name"),"-- SELECT FEES CATEGORY --" , new{id="ddlcategories", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.feecategory,string.Empty,new{ @class="required" })
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-12 col-lg-24 col-12 form-group">
-                    <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-12 form-group">
-                            <div>
-                                @Html.LabelFor(m => m.feeheadername, new { @class="requiredlabel" })
-                                <label style="margin-left:10px;"><input type="checkbox" id="selectallchekbox" /> SELECT ALL HEADERS</label>
-                            </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                           
                             @Html.DropDownListFor(m => m.feeheadername, new SelectList(Model.FeesHeaders, "Value", "Name"),"" , new{id="ddlheaders", multiple="multiple", @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.feeheadername,string.Empty,new{ @class="required" })
                             @Html.HiddenFor(m => m.feeheadername, new{ id ="hiddenFeeHeader"})
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
+                            @Html.LabelFor(m => m.feeheadername, new { @class = "requiredlabel" })
+                            <label style="margin-left:10px;"><input type="checkbox" id="selectallchekbox" /> SELECT ALL HEADERS</label>
                         </div>
                     </div>
                 </div>
