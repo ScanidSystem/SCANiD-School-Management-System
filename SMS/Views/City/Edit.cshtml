@@ -1,0 +1,45 @@
+﻿@model CityViewModel
+@{
+    ViewBag.Title = "Edit City";
+    ViewBag.index = "Index";
+}
+
+<div class="card height-auto">
+    <div class="card-body">
+        @using (Html.BeginForm("Edit", "City", FormMethod.Post))
+        {
+           @Html.HiddenFor(x=>x.Id)
+            @Html.HiddenFor(x => x.isactive)
+            @Html.HiddenFor(x => x.createdon)
+            @Html.HiddenFor(x => x.createdby)
+            <div class="row">
+                <div class="col-xl-12 col-lg-24 col-12 form-group">
+                    <div class="row">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.CountryId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.CountryId, ViewBag.country as SelectList, "--select country--", new { @class = "form-control select2 ", Id = "Countrylst" })
+                            @Html.ValidationMessageFor(m => m.CountryId, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.StateId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.StateId, ViewBag.state as SelectList, "--select country--", new { @class = "form-control select2", Id = "StateId" })
+                            @Html.ValidationMessageFor(m => m.StateId, string.Empty, new { @class = "required" })
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            @Html.LabelFor(m => m.CityName, new { @class = "" })
+                            @Html.TextBoxFor(m => m.CityName, new { @class = "form-control", maxlength = "50", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.CityName, string.Empty, new { @class = "required" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Update</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script src="~/js/site.js"></script>

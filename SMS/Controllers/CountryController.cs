@@ -37,16 +37,12 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Create(CountryViewModel model)
         {
-            
             if (ModelState.IsValid)
             {
-                CountryModel country = new CountryModel();
-                country.CountryName = model.CountryName;
-                country.CountryCode = model.CountryCode;
-                country.createdby = GetUsername();
-                country.isactive = true;
-                country.createdon = DateTime.Now;
-                _context.countries.Add(country);
+                model.createdby = GetUsername();
+                model.isactive = true;
+                model.createdon = DateTime.Now;
+                _context.countries.Add(_mapper.Map<CountryModel>(model));
                 _context.SaveChanges();
                 return RedirectToAction("Index");
             }
@@ -56,18 +52,12 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Edit(int id)
         {
-            
-            var query = _context.countries.Where(x=>x.Id==id).FirstOrDefault();
-            //var query = _context.countries.Select(q => new
-            //CountryViewModel
-            //{
-            //    Id = q.Id,
-            //    CountryName = q.CountryName,
-            //    CountryCode = q.CountryCode,
-            //});.Where(x => x.Id == id).FirstOrDefault();
-
-
-            return View(query);
+            if (id > 0)
+            {
+                var query = _context.countries.Where(x => x.Id == id && x.isactive == true).FirstOrDefault();
+                return View(_mapper.Map<CountryViewModel>(query));
+            }
+            return View(new CountryViewModel());
         }
 
         [HttpPost]
@@ -76,13 +66,11 @@ namespace SMS.Controllers
             
             if (ModelState.IsValid)
             {
-                var data = _context.countries.FirstOrDefault(x => x.Id == model.Id);
-                if (data != null)
+                if (model != null)
                 {
-                    data.CountryName = model.CountryName;
-                    data.CountryCode = model.CountryCode;
-                    data.lastupdatedby = HttpContext.Session.GetString("UserName");
-                    data.lastupdatedon = DateTime.Now;
+                    model.lastupdatedby = HttpContext.Session.GetString("UserName");
+                    model.lastupdatedon = DateTime.Now;
+                    _context.countries.Update(_mapper.Map<CountryModel>(model));
                     _context.SaveChanges();
                 }
                 return RedirectToAction("Index");

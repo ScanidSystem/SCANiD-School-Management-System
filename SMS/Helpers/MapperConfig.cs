@@ -174,6 +174,10 @@ SchoolUdiSeModel>().ReverseMap();
             CreateMap<ExamMasterViewModel,
 ExamsMasterModel>().ReverseMap();
             CreateMap<ExamModel, ExamViewModel>().ReverseMap();
+
+            CreateMap<CityModel, CityViewModel>().ReverseMap();
+            CreateMap<CountryModel, CountryViewModel>().ReverseMap();
+            CreateMap<OrganizationMasterModel, OrganizationViewModel>().ReverseMap();
         }
 
     }

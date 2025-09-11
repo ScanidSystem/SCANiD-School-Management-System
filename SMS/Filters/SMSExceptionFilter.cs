@@ -11,15 +11,22 @@ namespace SMS.Filters
 {
     public class SMSExceptionFilter : ExceptionFilterAttribute
     {
+        private readonly SMSAppDBContext _context;
+       public SMSExceptionFilter(SMSAppDBContext context)
+        {
+            this._context = context;
+        }
+
         public override void OnException(ExceptionContext context)
         {
-         
+
+          
             var school = string.Empty;
             if (context.HttpContext.User.Identity.IsAuthenticated)
                 school = context.HttpContext.User.Claims.Where(i => i.Type == ClaimTypes.Locality).FirstOrDefault().Value;
             if (!string.IsNullOrEmpty(school))
             {
-                var _context = DBContextFactory.Create(school);
+               // var _context = DBContextFactory.Create(school);
                 var username = string.Empty;
                 if (context.HttpContext != null && context.HttpContext.User != null && context.HttpContext.User.Claims.Where(i => i.Type == ClaimTypes.Name).FirstOrDefault() != null)
                 {

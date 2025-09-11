@@ -82,7 +82,7 @@ namespace SMS.Models.ViewModels.Student
         public string? address { get; set; }
         [Display(Name = "City")]
         [MaxLength(100)]
-        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
+        //[RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? city { get; set; }
         [MaxLength(100)]
         [RegularExpression(RegExpression.pin, ErrorMessage = RegExpression.pinError)]

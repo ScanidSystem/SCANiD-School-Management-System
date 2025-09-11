@@ -10,12 +10,12 @@ namespace SMS.Controllers
     public class OrganizationMasterController : BaseController
     {
         private readonly SMSAppDBContext _context;
-        private readonly IMapper mapper;
+        private readonly IMapper _mapper;
         readonly IConfiguration _configuration;
-        public OrganizationMasterController(IMapper _mapper, IConfiguration configuration,SMSAppDBContext context)
+        public OrganizationMasterController(IMapper mapper, IConfiguration configuration,SMSAppDBContext context)
         {
             _context = context;
-            this.mapper = _mapper;
+            this._mapper = mapper;
             _configuration = configuration;
         }
 
@@ -38,20 +38,12 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                 
-                int nextId = (_context.organizationMaster.Max(x => (int?)x.Id) ?? 0) + 1; // get the number of existing records
-
-                OrganizationMasterModel Orgmaster = new OrganizationMasterModel
-                {
-                    Name = model.Name,
-                    Code = model.Code + nextId, // appending the count+1 to ensure uniqueness
-                    isactive = true,
-                    createdby = GetUsername(),
-                    createdon = DateTime.Now,
-                    lastupdatedby = GetUsername(),
-                    lastupdatedon = DateTime.Now
-                };
-
-                _context.organizationMaster.Add(Orgmaster);
+               var nextId = (_context.organizationMaster.Max(x => (int?)x.Id) ?? 0) + 1; // get the number of existing records
+                model.Code = model.Code +string.Format("D5")+ nextId; // appending the count+1 to ensure uniqueness
+                model.isactive = true;
+                model.createdby = GetUsername();
+                model.createdon = DateTime.Now;
+                _context.organizationMaster.Add(_mapper.Map<OrganizationMasterModel>(model));
                 _context.SaveChanges();
 
                 return RedirectToAction(nameof(Index));
@@ -112,23 +104,11 @@ namespace SMS.Controllers
             
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.NameSearch))
             {
-                return mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(a => a.Name == searchModel.NameSearch && a.isactive == true).OrderByDescending(o => o.Name).ToList());
+                return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(a => a.Name == searchModel.NameSearch && a.isactive == true).OrderByDescending(o => o.Name).ToList());
             }
             else
             {
-                return _context.organizationMaster.Select(x => new
-                OrganizationViewModel
-                { 
-                    Id=x.Id,
-                    Name= x.Name,
-                    Code= x.Code,
-                    createdby=x.createdby,
-                    createdon=x.createdon,
-                    isactive=x.isactive,
-                    lastupdatedby=x.lastupdatedby,
-                    lastupdatedon=x.lastupdatedon,
-                }).Where(x=>x.isactive==true).ToList();
-               // return mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(m => m.isactive == true).OrderByDescending(o => o.Name).ToList());
+              return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(m => m.isactive == true).OrderByDescending(o => o.Name).ToList());
             }
         }
 

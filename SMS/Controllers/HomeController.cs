@@ -541,5 +541,16 @@ namespace SMS.Controllers
             }
             return Json("");
         }
+
+        [HttpPost]
+        public JsonResult GetCityName(int id)
+        {
+            if (id > 0)
+            {
+                var query = _context.cityModels.Where(x => x.isactive == true && x.StateId == id).ToList();
+                return Json(query);
+            }
+            return Json("");
+        }
     }
 }

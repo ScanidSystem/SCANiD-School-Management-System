@@ -200,7 +200,8 @@ namespace SMS.Controllers
         public IActionResult Create()
         {
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
-            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName");
             var model = getStudentMasters(new StudentViewModel() { whatsapp = true, sms = true });
             return View(model);
         }

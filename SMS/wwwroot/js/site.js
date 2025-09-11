@@ -18,7 +18,7 @@
 
                 // Clear existing options
                 $stateDropdown.empty();
-
+               
                 // Optional: Add default "Select" option
                 $stateDropdown.append($('<option></option>').val('').html('-- Select State --'));
 
@@ -34,4 +34,29 @@
             }
         });
     });
+
+
+//$("#StateId").on('change', function () {
+//    $.ajax({
+//        url: '/Home/GetCityName/',
+//        data: { Id: $('#StateId').val() },
+//        type: 'Post',
+//        //contentType: 'application/json',
+//        dataType: 'json',
+//        success: function (result) {
+//            let $cityname = $("#CityId");
+//            $cityname.empty();
+//            $cityname.append($('<option></option>').val('').html('-- Select City --'));
+//            $.each(result, function (i, city) {
+//                debugger;
+//                $cityname.append($('<option></option>').val(city.id).html(city.cityName));
+//            });
+
+//        },
+//        error: function () {
+//            alert("Something wrong");
+//        }
+//    });
+//});
+
 
