@@ -21,7 +21,9 @@ namespace SMS.Models.Database.Student
         public string? std { get; set; }
         public string? div { get; set; }
         public string rollno { get; set; }
-        public int CountryId { get; set; }
+        public int? CountryId { get; set; }
+        public int? StateId { get; set; }
+        public int? CityId { get; set; }
         public string? grno { get; set; }
         public string? gender { get; set; }
         public string? dob { get; set; }
@@ -31,10 +33,7 @@ namespace SMS.Models.Database.Student
         public string? category { get; set; }
 
         public string? address { get; set; }
-        public string? city { get; set; }
         public string? pin { get; set; }
-        public string? state { get; set; }
-
         public string? fathername { get; set; }
         public string? mothername { get; set; }
         public string? mobile { get; set; }
@@ -102,6 +101,7 @@ namespace SMS.Models.Database.Student
         public string? stdstudyinginwords { get; set; }
         public string? webphotopath { get; set; }
         public bool? isfourthchild { get; set; }
+       
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

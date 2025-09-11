@@ -5813,7 +5813,7 @@ namespace SMS.Controllers
                     trpt.rollno = student.rollno;
                     trpt.grno = student.grno;
                     trpt.studentname = student.fullname;
-                    trpt.std = student.state;
+                    trpt.std = student.StateId.ToString();
                     trpt.div = student.div;
 
                     foreach (var examSubject in examSubjects)
@@ -5966,7 +5966,7 @@ namespace SMS.Controllers
                     trpt.rollno = student.rollno;
                     trpt.grno = student.grno;
                     trpt.studentname = student.fullname;
-                    trpt.std = student.state;
+                    trpt.std = student.StateId.ToString();
                     trpt.div = student.div;
 
                     foreach (var examSubject in examSubjects)

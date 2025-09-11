@@ -140,23 +140,17 @@
                             @Html.ValidationMessageFor(m => m.CountryId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.state, new { @class = "" })
-                            @Html.DropDownListFor(m => m.state, ViewBag.state as SelectList, "Select State", new { @class = "select2", autocomplete = "off",Id="StateId" })
-                            @Html.ValidationMessageFor(m => m.state, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.StateId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.StateId, ViewBag.state as SelectList, "Select State", new { @class = "select2", autocomplete = "off", Id = "StateId" })
+                            @Html.ValidationMessageFor(m => m.StateId, string.Empty, new { @class = "required" })
 
                         </div>
 
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.city, new { @class = "" })
-                            @Html.DropDownListFor(t => t.city, ViewBag.city as SelectList, "select city", new { @class = "form-control select2", Id = "CityId", autocomplete = "off", maxlength = "25" })
-                            @Html.ValidationMessageFor(m => m.city, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.CityId, new { @class = "" })
+                            @Html.DropDownListFor(t => t.CityId, ViewBag.city as SelectList, "select city", new { @class = "form-control select2", Id = "CityId", autocomplete = "off", maxlength = "25" })
+                            @Html.ValidationMessageFor(m => m.CityId, string.Empty, new { @class = "required" })
                         </div>
-                        @* <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.city, new { @class = "" })
-                            @Html.TextBoxFor(t => t.city, new { @class = "form-control", autocomplete = "off", maxlength = "25" })
-                            @Html.ValidationMessageFor(m => m.city, string.Empty, new { @class = "required" })
-                        </div>
- *@
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.placeofbirth, new { @class = "" })
                             @Html.TextBoxFor(m => m.placeofbirth, new { @class = "form-control", maxlength = "40", autocomplete = "off" })

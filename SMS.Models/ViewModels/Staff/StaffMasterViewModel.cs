@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -64,17 +65,21 @@ namespace SMS.Models.ViewModels.Staff
         [Required]
         [MaxLength(200)]
         public string? address { get; set; }
-        [Display(Name = "City")]
-        [Required]
-        [MaxLength(50)]
-        public string? city { get; set; }
+        
         [Display(Name = "Pin")]
         [Required]
         [MaxLength(7)]
         public string? pin { get; set; }
-        [Display(Name = "State")]
         [Required]
-        public string? state { get; set; }
+        [Display(Name ="Country")]
+        public int CountryId { get; set; }
+        [Required]
+        [Display(Name = "State")]
+        public int StateId { get; set; }
+        [Required]
+        [Display(Name = "City")]
+        public int CityId { get; set; }
+      
         [Display(Name = "Mobile")]
         [Required, MaxLength(10)]
         [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]

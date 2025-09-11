@@ -554,6 +554,9 @@
                                     <a href="/states/all" class="nav-link"><i class="fas fa-angle-right"></i>States</a>
                                 </li>
                                 <li class="nav-item">
+                                    <a href="/City/Index" class="nav-link"><i class="fas fa-angle-right"></i>City</a>
+                                </li>
+                                <li class="nav-item">
                                     <a href="/OrganizationMaster/Index" class="nav-link"><i class="fas fa-angle-right"></i>Organization</a>
                                 </li>
                               
@@ -1163,15 +1166,11 @@
     }
 
     <script>
-           jQuery(document).ready(function() {
-            jQuery('.navbar-toggler').on('click', function () {
-                debugger;
-                alert("Hello");
-
-                const target = $($(this).data('target'));
-                target.collapse('toggle'); // Toggles the collapse
-            });
+                document.querySelector('.sidebar-toggle-mobile').addEventListener('click', () => {
+          document.querySelector('.sidebar').classList.toggle('.sidebar-menu-content ');
         });
+
+
 
 
         jQuery(document).ready(function () {

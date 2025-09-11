@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Masters;
@@ -155,6 +156,9 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName");
             return View(GetMasters(new StaffMasterViewModel()));
         }
 
@@ -214,6 +218,9 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "Staff entry created successfully";
                 return RedirectToAction("all");
             }
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
             return View(GetMasters(model));
         }
 
@@ -223,6 +230,9 @@ namespace SMS.Controllers
         {
             
             var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
             if (model != null)
             {
                 if (!string.IsNullOrEmpty(model.isclassteacher) && model.isclassteacher == "Yes")
@@ -268,6 +278,9 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "Staff record updated successfully";
                 return RedirectToAction("all");
             }
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
             return View(GetMasters(model));
         }
 

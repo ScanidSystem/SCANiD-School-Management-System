@@ -146,18 +146,17 @@
                             @Html.TextAreaFor(t => t.address,new{ @class="textarea form-control", style="height:100px;", maxlength="300", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.address,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-3 col-lg-6 col-12 form-group">
+                        @* <div class="col-xl-3 col-lg-6 col-12 form-group">
                             @Html.LabelFor(m => m.city, new { @class="" })
                             @Html.TextBoxFor(t => t.city,new{ @class="form-control", autocomplete="off",  maxlength="25"})
                             @Html.ValidationMessageFor(m => m.city,string.Empty,new{ @class="required" })
-
-                        </div>
-                        <div class="col-xl-3 col-lg-6 col-12 form-group">
+                        </div> 
+                         <div class="col-xl-3 col-lg-6 col-12 form-group">
                             @Html.LabelFor(m => m.state, new { @class="" })
                             @Html.DropDownListFor(m => m.state, new SelectList(Model.states, "Value", "Name"),"Select State" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.state,string.Empty,new{ @class="required" })
 
-                        </div>
+                        </div> *@
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.placeofbirth, new { @class="" })
                             @Html.TextBoxFor(m => m.placeofbirth, new{ @class="form-control", maxlength="40", autocomplete="off" })

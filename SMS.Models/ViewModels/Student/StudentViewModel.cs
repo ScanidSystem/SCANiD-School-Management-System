@@ -80,17 +80,9 @@ namespace SMS.Models.ViewModels.Student
         [Display(Name = "Address")]
         [MaxLength(500)]
         public string? address { get; set; }
-        [Display(Name = "City")]
-        [MaxLength(100)]
-        //[RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
-        public string? city { get; set; }
         [MaxLength(100)]
         [RegularExpression(RegExpression.pin, ErrorMessage = RegExpression.pinError)]
         public string? pin { get; set; }
-        [Display(Name = "State")]
-        [MaxLength(50)]
-        public string? state { get; set; }
-
         [MaxLength(200)]
         public string? fathername { get; set; }
         [Display(Name = "Mother Name")]
@@ -199,12 +191,20 @@ namespace SMS.Models.ViewModels.Student
         [Display(Name = "Mother Tongue")]
         [MaxLength(500)]
         public string? mothertongue { get; set; }
+     
         [Display(Name = "Nationality")]
         [MaxLength(500)]
         public string? nationality { get; set; }
 
+        [Required]
         [Display(Name = "Country")]
         public int CountryId { get; set; }
+
+        [Required]
+        [Display(Name ="State")]
+        public int StateId { get; set; }
+        [Display(Name = "City")]
+        public int CityId { get; set; }
 
         [Display(Name = "Last School")]
         [MaxLength(500)]

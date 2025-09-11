@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using SMS.EF;
 using SMS.Models.Database.IdCards;
 using SMS.Models.Database.Masters;
@@ -117,6 +118,7 @@ namespace SMS.Controllers
             }
             else
             {
+                var query = _context.Students.Where(x => x.isactive == true).ToList();
                 return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
             }
         }
@@ -251,6 +253,9 @@ namespace SMS.Controllers
                 return RedirectToAction("all");
             }
             model = getStudentMasters(model);
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName",model.CountryId);
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State",model.StateId);
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName",model.CityId);
             return View(model);
         }
 
@@ -272,7 +277,7 @@ namespace SMS.Controllers
         [Route("students/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            
+
             //var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
             //if (model != null)
             //{
@@ -280,6 +285,9 @@ namespace SMS.Controllers
             //        model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
             //    model = getStudentMasters(model);
             //}model
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName");
             return View();
         }
 
@@ -344,8 +352,8 @@ namespace SMS.Controllers
                     student.cardid = model.cardid;
                     student.uniformid = model.uniformid;
                     student.address = model.address;
-                    student.city = model.city;
-                    student.state = model.state;
+                    student.CityId = model.CityId;
+                    student.StateId = model.StateId;
                     student.cardid = model.cardid;
                     student.placeofbirth = model.placeofbirth;
                     student.birthtaluka = model.birthtaluka;
@@ -376,6 +384,9 @@ namespace SMS.Controllers
                     return RedirectToAction("all");
                 }
             }
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
             model = getStudentMasters(model);
             return View(model);
         }
@@ -635,9 +646,9 @@ namespace SMS.Controllers
                                     item.cardid = (!string.IsNullOrEmpty(item.cardid)) ? item.cardid : string.Empty;
                                     item.dob = (!string.IsNullOrEmpty(item.dob)) ? item.dob : string.Empty;
                                     item.address = (!string.IsNullOrEmpty(item.address)) ? item.address : string.Empty;
-                                    item.city = (!string.IsNullOrEmpty(item.city)) ? item.city : string.Empty;
+                                    item.StateId = (!string.IsNullOrEmpty(item.StateId.ToString())) ? item.CityId : 0;
                                     item.pin = (!string.IsNullOrEmpty(item.pin)) ? item.pin : string.Empty;
-                                    item.state = (!string.IsNullOrEmpty(item.state)) ? item.state : string.Empty;
+                                    item.StateId = (!string.IsNullOrEmpty(item.StateId.ToString())) ? item.StateId : 0;
 
                                     item.isactive = true;
                                     item.createdon = DateTime.Now;
@@ -656,8 +667,8 @@ namespace SMS.Controllers
                                     existingEntry.religion = item.religion;
                                     existingEntry.category = item.category;
                                     existingEntry.address = item.address;
-                                    existingEntry.city = item.city;
-                                    existingEntry.state = item.state;
+                                    existingEntry.CityId = item.CityId;
+                                    existingEntry.StateId = item.StateId;
                                     existingEntry.pin = item.pin;
                                     existingEntry.fathername = item.fathername;
                                     existingEntry.mothername = item.mothername;
@@ -726,9 +737,9 @@ namespace SMS.Controllers
                                     existingEntry.cardid = (!string.IsNullOrEmpty(item.cardid)) ? item.cardid : string.Empty;
                                     existingEntry.dob = (!string.IsNullOrEmpty(item.dob)) ? item.dob : string.Empty;
                                     existingEntry.address = (!string.IsNullOrEmpty(item.address)) ? item.address : string.Empty;
-                                    existingEntry.city = (!string.IsNullOrEmpty(item.city)) ? item.city : string.Empty;
+                                    existingEntry.CityId = (!string.IsNullOrEmpty(item.CityId.ToString())) ? item.CityId : 0;
                                     existingEntry.pin = (!string.IsNullOrEmpty(item.pin)) ? item.pin : string.Empty;
-                                    existingEntry.state = (!string.IsNullOrEmpty(item.state)) ? item.state : string.Empty;
+                                    existingEntry.StateId = (!string.IsNullOrEmpty(item.StateId.ToString())) ? item.StateId : 0;
                                     existingEntry.isactive = true;
                                     existingEntry.lastupdatedon = DateTime.Now;
                                     existingEntry.lastupdatedby = GetUsername();

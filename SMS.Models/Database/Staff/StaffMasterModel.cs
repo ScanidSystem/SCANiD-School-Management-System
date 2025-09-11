@@ -26,9 +26,10 @@ namespace SMS.Models.Database.Staff
         public string? religion { get; set; }
         public string? category { get; set; }
         public string? address { get; set; }
-        public string? city { get; set; }
         public string? pin { get; set; }
-        public string? state { get; set; }
+        public int? CountryId { get; set; }
+        public int? StateId { get; set; }
+        public int? CityId { get; set; }
         public string? mobile { get; set; }
         public string? password { get; set; }
         public string? passwordsalt { get; set; }
