@@ -348,12 +348,12 @@ namespace SMS.Controllers
                                                 var staff = _context.Staffs.Where(s => s.cardid == arrtext[0]).FirstOrDefault();
                                                 if (staff != null)
                                                 {
-                                                    arrtext2[0] = staff.fname;
-                                                    arrtext2[1] = staff.std;
-                                                    arrtext2[2] = staff.div;
-                                                    arrtext2[3] = staff.gender;
+                                                    arrtext2[0] = staff.fname ?? string.Empty;
+                                                    arrtext2[1] = staff.std ?? string.Empty;
+                                                    arrtext2[2] = staff.div ?? string.Empty;
+                                                    arrtext2[3] = staff.gender ?? string.Empty;
                                                     arrtext2[4] = staff.std + "-" + staff.div;
-                                                    arrtext2[5] = staff.shiftname;
+                                                    arrtext2[5] = staff.shiftname ?? string.Empty;
                                                 }
                                                 _attendanceDBService.AddStaffEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent,
@@ -372,12 +372,12 @@ namespace SMS.Controllers
                                                 var staff = _context.Staffs.Where(s => s.cardid == arrtext[0]).FirstOrDefault();
                                                 if (staff != null)
                                                 {
-                                                    arrtext2[0] = staff.fname;
-                                                    arrtext2[1] = staff.std;
-                                                    arrtext2[2] = staff.div;
-                                                    arrtext2[3] = staff.gender;
+                                                    arrtext2[0] = staff.fname ?? string.Empty;
+                                                    arrtext2[1] = staff.std ?? string.Empty;
+                                                    arrtext2[2] = staff.div ?? string.Empty;
+                                                    arrtext2[3] = staff.gender ?? string.Empty;
                                                     arrtext2[4] = staff.std + "-" + staff.div;
-                                                    arrtext2[5] = staff.shiftname;
+                                                    arrtext2[5] = staff.shiftname ?? string.Empty;
                                                 }
 
                                                 _attendanceDBService.AddStaffEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
@@ -398,12 +398,12 @@ namespace SMS.Controllers
                                                 var staff = _context.Staffs.Where(s => s.cardid == arrtext[0]).FirstOrDefault();
                                                 if (staff != null)
                                                 {
-                                                    arrtext2[0] = staff.fname;
-                                                    arrtext2[1] = staff.std;
-                                                    arrtext2[2] = staff.div;
-                                                    arrtext2[3] = staff.gender;
+                                                    arrtext2[0] = staff.fname??string.Empty;
+                                                    arrtext2[1] = staff.std ?? string.Empty;
+                                                    arrtext2[2] = staff.div ?? string.Empty;
+                                                    arrtext2[3] = staff.gender ?? string.Empty;
                                                     arrtext2[4] = staff.std + "-" + staff.div;
-                                                    arrtext2[5] = staff.shiftname;
+                                                    arrtext2[5] = staff.shiftname ?? string.Empty;
                                                 }
 
                                                 _attendanceDBService.AddStaffEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
@@ -423,12 +423,12 @@ namespace SMS.Controllers
                                                 var staff = _context.Staffs.Where(s => s.cardid == arrtext[0]).FirstOrDefault();
                                                 if (staff != null)
                                                 {
-                                                    arrtext2[0] = staff.fname;
-                                                    arrtext2[1] = staff.std;
-                                                    arrtext2[2] = staff.div;
-                                                    arrtext2[3] = staff.gender;
+                                                    arrtext2[0] = staff.fname ?? string.Empty;
+                                                    arrtext2[1] = staff.std ?? string.Empty;
+                                                    arrtext2[2] = staff.div ?? string.Empty;
+                                                    arrtext2[3] = staff.gender ?? string.Empty;
                                                     arrtext2[4] = staff.std + "-" + staff.div;
-                                                    arrtext2[5] = staff.shiftname;
+                                                    arrtext2[5] = staff.shiftname ?? string.Empty;
                                                 }
                                                 _attendanceDBService.AddStaffEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent4,

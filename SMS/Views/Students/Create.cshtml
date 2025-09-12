@@ -9,6 +9,7 @@
     <div class="card-body">
         @using (Html.BeginForm("Create", "Students", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
+            @Html.AntiForgeryToken()
             <div class="row">
                 <div class="col-xl-9 col-lg-18 col-12 form-group">
                     <div class="row">
@@ -33,14 +34,14 @@
                             @Html.ValidationMessageFor(m => m.mothername, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.std, new { @class = "requiredlabel" })
-                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"), "Select Standard", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.std, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.StandardId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.StandardId, ViewBag.Standard as SelectList, "Select Standard", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.StandardId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.div, new { @class = "requiredlabel" })
-                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"), "Select Division", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.div, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.DivisionId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.DivisionId, ViewBag.DivisionId as SelectList, "Select Division", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.DivisionId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.rollno, new { @class = "requiredlabel" })
@@ -53,14 +54,14 @@
                             @Html.ValidationMessageFor(m => m.grno, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.shiftname, new { @class = "requiredlabel" })
-                            @Html.DropDownListFor(m => m.shiftname, new SelectList(Model.shifts, "Value", "Name"), "Select Shift", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.shiftname, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.ShiftId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.ShiftId, ViewBag.Shift as SelectList, "Select Shift", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.ShiftId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.schoolsection, new { @class = "requiredlabel" })
-                            @Html.DropDownListFor(m => m.schoolsection, new SelectList(Model.sections, "Value", "Name"), "Select Section", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.schoolsection, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.schoolsectionId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.schoolsectionId, ViewBag.section as  SelectList, "Select Section", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.schoolsectionId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.gender, new { @class = "requiredlabel" })
@@ -74,14 +75,14 @@
                             @Html.ValidationMessageFor(m => m.dob, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.bloodgroup, new { @class = "" })
-                            @Html.DropDownListFor(m => m.bloodgroup, new SelectList(Model.bloodgroups, "Value", "Name"), "Select Blool Group", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.bloodgroup, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.BloodgroupId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.BloodgroupId, ViewBag.Bloodgroup as SelectList,"Select Blool Group", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.BloodgroupId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.religion, new { @class = "" })
-                            @Html.DropDownListFor(m => m.religion, new SelectList(Model.religions, "Value", "Name"), "Select Religion", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.religion, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.ReligionId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.ReligionId, ViewBag.Religion as SelectList, "Select Religion", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.ReligionId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.entrydate, new { @class = "" })
@@ -90,24 +91,24 @@
                             @Html.ValidationMessageFor(m => m.entrydate, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.admissiontype, new { @class = "" })
-                            @Html.DropDownListFor(m => m.admissiontype, new SelectList(Model.admissiontypes, "Value", "Name"), "Select Admission Type", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.admissiontype, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.AdminssionTypeId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.AdminssionTypeId, ViewBag.AdminssionType as SelectList, "Select Admission Type", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.AdminssionTypeId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.caste, new { @class = "" })
-                            @Html.DropDownListFor(m => m.caste, new SelectList(Model.castes, "Value", "Name"), "Select Caste", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.caste, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.CastId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.CastId, ViewBag.Cast as SelectList, "Select Caste", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.CastId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.subcaste, new { @class = "" })
-                            @Html.DropDownListFor(m => m.subcaste, new SelectList(Model.subcastes, "Value", "Name"), "Select Sub Caste", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.subcaste, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.SubCastId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.SubCastId,ViewBag.SubCast as SelectList, "Select Sub Caste", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.SubCastId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.category, new { @class = "" })
-                            @Html.DropDownListFor(m => m.category, new SelectList(Model.categories, "Value", "Name"), "Select Category", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.category, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.CategoryId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.CategoryId, ViewBag.Category as SelectList, "Select Category", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.CategoryId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.mobile, new { @class = "requiredlabel" })
@@ -167,15 +168,16 @@
                             @Html.ValidationMessageFor(m => m.birthdistrict, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.birthstate, new { @class = "" })
-                            @Html.DropDownListFor(m => m.birthstate, new SelectList(Model.states, "Value", "Name"), "Select State", new { @class = "select2", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.birthstate, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.BirthCountryId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.BirthCountryId, ViewBag.birthCountry as SelectList, "-- select country --", new { @class = "form-control select2", Id = "birthCountryId", maxlength = "40", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.BirthCountryId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
-                            @Html.LabelFor(m => m.birthcountry, new { @class = "" })
-                            @Html.TextBoxFor(m => m.birthcountry, new { @class = "form-control", maxlength = "40", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.birthcountry, string.Empty, new { @class = "required" })
+                            @Html.LabelFor(m => m.BirthStateId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.BirthStateId, ViewBag.birthState as SelectList, "Select State", new { @class = "select2", Id = "birthStateId", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.BirthStateId, string.Empty, new { @class = "required" })
                         </div>
+                      
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.mothertongue, new { @class = "" })
                             @Html.TextBoxFor(m => m.mothertongue, new { @class = "form-control", maxlength = "40", autocomplete = "off" })
@@ -290,6 +292,44 @@
 <script src="~/js/site.js"></script>
 
 <script type="text/javascript">
+
+    // $(document).ready(function(){
+    //         $('form').submit(function(e) {
+    //     e.preventDefault(); // Prevents default POST submission
+    //  });
+    // });
+
+ $("#birthCountryId").on('change', function () {
+        debugger; // Correct usage of debugger
+        $.ajax({
+            //url: '@Url.Action("GetState", "Home")', // Make sure controller is correct
+            url: '/Home/GetState/',
+            type: 'POST',
+            data: { Id: $(this).val() },
+            dataType: 'json',
+            success: function (result) {
+                // Get the dropdown
+                let $stateDropdown = $("#birthStateId");
+
+                // Clear existing options
+                $stateDropdown.empty();
+
+                // Optional: Add default "Select" option
+                $stateDropdown.append($('<option></option>').val('').html('-- Select State --'));
+
+                // Populate new options
+                $.each(result, function (i, state) {
+                    $stateDropdown.append(
+                        $('<option></option>').val(state.id).html(state.state)
+                    );
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error:", error);
+            }
+        });
+    });
+
     $("#StateId").on('change', function () {
        $.ajax({
            url: '/Home/GetCityName/',
@@ -313,6 +353,7 @@
        });
     });
 
+      
 
     function removeStudentPhoto()
     {

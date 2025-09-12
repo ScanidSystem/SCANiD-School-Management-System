@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Globalization;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -18,8 +19,10 @@ namespace SMS.Models.Database.Student
         public string? fname { get; set; }
         public string? mname { get; set; }
         public string? lname { get; set; }
-        public string? std { get; set; }
-        public string? div { get; set; }
+        public int? StandardId { get; set; }
+        public string std { get; set; }
+        public int? DivisionId { get; set; }
+        public string div { get; set; }
         public string rollno { get; set; }
         public int? CountryId { get; set; }
         public int? StateId { get; set; }
@@ -27,9 +30,15 @@ namespace SMS.Models.Database.Student
         public string? grno { get; set; }
         public string? gender { get; set; }
         public string? dob { get; set; }
+        public int? BloodgroupId { get; set; }
         public string? bloodgroup { get; set; }
+        public int? AdminssionTypeId { get; set; }
+        public int? CastId { get; set; }
+        public int? SubCastId { get; set; }
         public string? caste { get; set; }
+        public int? ReligionId { get; set; }
         public string? religion { get; set; }
+        public int? CategoryId { get; set; }
         public string? category { get; set; }
 
         public string? address { get; set; }
@@ -39,6 +48,7 @@ namespace SMS.Models.Database.Student
         public string? mobile { get; set; }
         public string? email { get; set; }
 
+        public int? ShiftId { get; set; }
         public string? shiftname { get; set; }
         public string? doa { get; set; }
         public string? photopath { get; set; }
@@ -49,7 +59,6 @@ namespace SMS.Models.Database.Student
         public bool? sms { get; set; }
         public bool? whatsapp { get; set; }
         public string? fullname { get; set; }
-
         public string? subcaste { get; set; }
         public string? contact2 { get; set; }
         public byte[]? photo { get; set; }
@@ -69,10 +78,11 @@ namespace SMS.Models.Database.Student
 
         public string? placeofbirth { get; set; }
         public string? birthtaluka { get; set; }
+        public int? BirthCountryId { get; set; }
+        public int? BirthStateId { get; set; }
         public string? birthdistrict { get; set; }
         public string? birthstate { get; set; }
         public string? birthcountry { get; set; }
-
         public string? mothertongue { get; set; }
         public string? nationality { get; set; }
         public string? lastschool { get; set; }
@@ -86,6 +96,7 @@ namespace SMS.Models.Database.Student
         public string? admissionstd { get; set; }
         public string? accountname { get; set; }
         public string? iqld { get; set; }
+        public int? schoolsectionId { get; set; }
         public string? schoolsection { get; set; }
         public string? leftstatus { get; set; }
         public string? academicyear { get; set; }
@@ -101,7 +112,6 @@ namespace SMS.Models.Database.Student
         public string? stdstudyinginwords { get; set; }
         public string? webphotopath { get; set; }
         public bool? isfourthchild { get; set; }
-       
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

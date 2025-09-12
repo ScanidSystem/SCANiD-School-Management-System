@@ -38,10 +38,12 @@ namespace SMS.Models.ViewModels.Student
         [Required]
         [Display(Name = "Standard")]
         [MaxLength(200)]
+        public int? StandardId { get; set; }
         public string? std { get; set; }
         [Required]
         [Display(Name = "Division")]
         [MaxLength(200)]
+        public int? DivisionId { get; set; }
         public string? div { get; set; }
         [Required]
         [Display(Name = "Roll No")]
@@ -63,18 +65,20 @@ namespace SMS.Models.ViewModels.Student
         public string? dob { get; set; }
         [Display(Name = "Blood Group")]
         [MaxLength(100)]
+        public int? BloodgroupId { get; set; }
         public string? bloodgroup { get; set; }
         [Display(Name = "Caste")]
-        [MaxLength(50)]
-        public string? caste { get; set; }
+        public int? CastId { get; set; }
+
         [Display(Name = "Sub Caste")]
-        [MaxLength(255)]
+        public int? SubCastId { get; set; }
+        public string? caste { get; set; }
         public string? subcaste { get; set; }
         [Display(Name = "Religion")]
-        [MaxLength(50)]
+        public int? ReligionId { get; set; }
         public string? religion { get; set; }
         [Display(Name = "Category")]
-        [MaxLength(50)]
+        public int? CategoryId { get; set; }
         public string? category { get; set; }
 
         [Display(Name = "Address")]
@@ -85,6 +89,8 @@ namespace SMS.Models.ViewModels.Student
         public string? pin { get; set; }
         [MaxLength(200)]
         public string? fathername { get; set; }
+
+       
         [Display(Name = "Mother Name")]
         [MaxLength(200)]
         [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
@@ -108,7 +114,7 @@ namespace SMS.Models.ViewModels.Student
 
         [Required]
         [Display(Name = "Shift Name")]
-        [MaxLength(200)]
+        public int? ShiftId { get; set; }
         public string? shiftname { get; set; }
         [MaxLength(200)]
         public string? doa { get; set; }
@@ -163,6 +169,7 @@ namespace SMS.Models.ViewModels.Student
         public string? otp { get; set; }
         [Display(Name = "Admission Type")]
         [MaxLength(500)]
+        public int AdminssionTypeId { get; set; }
         public string? admissiontype { get; set; }
         [Display(Name = "Subjects")]
         [MaxLength(500)]
@@ -181,11 +188,13 @@ namespace SMS.Models.ViewModels.Student
         [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? birthdistrict { get; set; }
         [Display(Name = "Birth State")]
-        [MaxLength(500)]
-        public string? birthstate { get; set; }
+        public int? BirthStateId { get; set; }
+     
         [Display(Name = "Birth Country")]
-        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [MaxLength(500)]
+        public int? BirthCountryId { get; set; }
+
+        public string? birthstate { get; set; }
         public string? birthcountry { get; set; }
         [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         [Display(Name = "Mother Tongue")]
@@ -198,13 +207,13 @@ namespace SMS.Models.ViewModels.Student
 
         [Required]
         [Display(Name = "Country")]
-        public int CountryId { get; set; }
+        public int? CountryId { get; set; }
 
         [Required]
         [Display(Name ="State")]
-        public int StateId { get; set; }
+        public int? StateId { get; set; }
         [Display(Name = "City")]
-        public int CityId { get; set; }
+        public int? CityId { get; set; }
 
         [Display(Name = "Last School")]
         [MaxLength(500)]
@@ -233,7 +242,7 @@ namespace SMS.Models.ViewModels.Student
         public string? iqld { get; set; }
         [Required]
         [Display(Name = "Section")]
-        [MaxLength(500)]
+        public int schoolsectionId { get; set; }
         public string? schoolsection { get; set; }
         [MaxLength(500)]
         public string? leftstatus { get; set; }
@@ -293,8 +302,7 @@ namespace SMS.Models.ViewModels.Student
         public List<ValuePairModel>? bloodgroups { get; set; }
         public List<ValuePairModel>? religions { get; set; }
         public List<ValuePairModel>? admissiontypes { get; set; }
-        public List<ValuePairModel>? castes { get; set; }
-        public List<ValuePairModel>? subcastes { get; set; }
+       
         public List<ValuePairModel>? categories { get; set; }
         public List<ValuePairModel>? states { get; set; }
 

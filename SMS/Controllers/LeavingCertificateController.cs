@@ -229,8 +229,8 @@ namespace SMS.Controllers
                 leavingCertificateViewModel.placeofbirth = studentmodel.placeofbirth;
                 leavingCertificateViewModel.birthtaluka = studentmodel.birthtaluka;
                 leavingCertificateViewModel.birthdistrict = studentmodel.birthdistrict;
-                leavingCertificateViewModel.birthstate = studentmodel.birthstate;
-                leavingCertificateViewModel.birthcountry = studentmodel.birthcountry;
+                leavingCertificateViewModel.birthstate = studentmodel.BirthStateId.ToString();
+                leavingCertificateViewModel.birthcountry = studentmodel.BirthCountryId.ToString();
                 leavingCertificateViewModel.mothertongue = studentmodel.mothertongue;
                 leavingCertificateViewModel.dobwords = studentmodel.dobwords;
                 leavingCertificateViewModel.accountname = studentmodel.accountname;
@@ -344,8 +344,8 @@ namespace SMS.Controllers
                             leavingCertificateViewModel.placeofbirth = studentmodel.placeofbirth;
                             leavingCertificateViewModel.birthtaluka = studentmodel.birthtaluka;
                             leavingCertificateViewModel.birthdistrict = studentmodel.birthdistrict;
-                            leavingCertificateViewModel.birthstate = studentmodel.birthstate;
-                            leavingCertificateViewModel.birthcountry = studentmodel.birthcountry;
+                            leavingCertificateViewModel.birthstate = studentmodel.BirthStateId.ToString();
+                            leavingCertificateViewModel.birthcountry = studentmodel.BirthCountryId.ToString();
                             leavingCertificateViewModel.mothertongue = studentmodel.mothertongue;
                             leavingCertificateViewModel.dobwords = studentmodel.dobwords;
                             leavingCertificateViewModel.accountname = studentmodel.accountname;

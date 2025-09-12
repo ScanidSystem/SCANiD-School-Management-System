@@ -14,6 +14,8 @@ namespace SMS.Models.Database.Staff
         [Key]
         public int id { get; set; }
         public string? fname { get; set; }
+
+        public int? DesignationId { get; set; }
         public string? designation { get; set; }
         public string? empcode { get; set; }
         public string? std { get; set; }
@@ -21,15 +23,23 @@ namespace SMS.Models.Database.Staff
         public string? isclassteacher { get; set; }
         public string? gender { get; set; }
         public string? dob { get; set; }
+        public int? BloodgroupId { get; set; }
         public string? bloodgroup { get; set; }
+        public int? CastId { get; set; }
         public string? caste { get; set; }
+
+        public int? ReligionId { get; set; }
         public string? religion { get; set; }
+
+        public int? CategoryId { get; set; }
         public string? category { get; set; }
         public string? address { get; set; }
         public string? pin { get; set; }
         public int? CountryId { get; set; }
         public int? StateId { get; set; }
         public int? CityId { get; set; }
+
+        public int? ShiftId { get; set; }
         public string? mobile { get; set; }
         public string? password { get; set; }
         public string? passwordsalt { get; set; }

@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "New Division Mapping";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
@@ -12,17 +12,17 @@
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.shiftname, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.shiftname, new SelectList(Model.sections, "Value", "Name"),"Select Section" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.shiftname,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.std, new SelectList(Model.standards, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
                         </div>
-                        <div class="col-xl-6 col-lg-12 col-12 form-group">
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
                             @Html.DropDownListFor(m => m.div, new SelectList(Model.divisions, "Value", "Name"),"Select Division" , new{ @class="select2", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })

@@ -4,6 +4,40 @@
 // Write your JavaScript code.
 
 
+//$("#birthCountryId").on('change', function () {
+//    debugger; // Correct usage of debugger
+//    $.ajax({
+//        //url: '@Url.Action("GetState", "Home")', // Make sure controller is correct
+//        url: '/Home/GetState/',
+//        type: 'POST',
+//        data: { Id: $(this).val() },
+//        dataType: 'json',
+//        success: function (result) {
+//            // Get the dropdown
+//            let $stateDropdown = $("#birthStateId");
+
+//            // Clear existing options
+//            $stateDropdown.empty();
+
+//            // Optional: Add default "Select" option
+//            $stateDropdown.append($('<option></option>').val('').html('-- Select State --'));
+
+//            // Populate new options
+//            $.each(result, function (i, state) {
+//                $stateDropdown.append(
+//                    $('<option></option>').val(state.id).html(state.state)
+//                );
+//            });
+//        },
+//        error: function (xhr, status, error) {
+//            console.error("AJAX Error:", error);
+//        }
+//    });
+//});
+
+
+
+
     $("#Countrylst").on('change', function () {
         debugger; // Correct usage of debugger
         $.ajax({
@@ -34,6 +68,8 @@
             }
         });
     });
+
+
 
 
 //$("#StateId").on('change', function () {

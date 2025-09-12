@@ -159,6 +159,12 @@ namespace SMS.Controllers
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName");
+            ViewBag.CategoryId = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category");
+            ViewBag.ReligionId= new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion");
+            ViewBag.DesignationId = new SelectList(_context.Designations.Where(x => x.isactive == true).ToList(), "id", "desig");
+            ViewBag.CastId = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste");
+            ViewBag.BloodgroupId = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp");
+            ViewBag.ShiftId = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname");
             return View(GetMasters(new StaffMasterViewModel()));
         }
 
@@ -221,6 +227,12 @@ namespace SMS.Controllers
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
+            ViewBag.CategoryId = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category",model.CategoryId);
+            ViewBag.ReligionId = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
+            ViewBag.DesignationId = new SelectList(_context.Designations.Where(x => x.isactive == true).ToList(), "id", "desig", model.DesignationId);
+            ViewBag.CastId = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
+            ViewBag.BloodgroupId = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
+            ViewBag.ShiftId = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname", model.ShiftId);
             return View(GetMasters(model));
         }
 
@@ -231,8 +243,6 @@ namespace SMS.Controllers
             
             var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
-            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
-            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
             if (model != null)
             {
                 if (!string.IsNullOrEmpty(model.isclassteacher) && model.isclassteacher == "Yes")
@@ -248,6 +258,15 @@ namespace SMS.Controllers
                     model.passwordsalt = salt;
                 }
             }
+           
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
+            ViewBag.CategoryId = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
+            ViewBag.ReligionId = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
+            ViewBag.DesignationId = new SelectList(_context.Designations.Where(x => x.isactive == true).ToList(), "id", "desig", model.DesignationId);
+            ViewBag.CastId = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
+            ViewBag.BloodgroupId = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
+            ViewBag.ShiftId = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname", model.ShiftId);
             return View(GetMasters(model));
         }
 
@@ -281,6 +300,12 @@ namespace SMS.Controllers
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
+            ViewBag.CategoryId = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
+            ViewBag.ReligionId = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
+            ViewBag.DesignationId = new SelectList(_context.Designations.Where(x => x.isactive == true).ToList(), "id", "desig", model.DesignationId);
+            ViewBag.CastId = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
+            ViewBag.BloodgroupId = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
+            ViewBag.ShiftId = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname", model.ShiftId);
             return View(GetMasters(model));
         }
 
@@ -313,36 +338,36 @@ namespace SMS.Controllers
                 Name = s.div,
                 Value = s.div,
             }).Distinct().OrderBy(a => a.Name).ToList();
-            model.Castes = _context.Castes.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.caste,
-                Value = s.caste,
-            }).Distinct().OrderBy(a => a.Name).ToList();
-            model.Categories = _context.Categories.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.category,
-                Value = s.category,
-            }).Distinct().OrderBy(a => a.Name).ToList();
-            model.Religions = _context.Religions.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.religion,
-                Value = s.religion,
-            }).Distinct().OrderBy(a => a.Name).ToList();
-            model.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.shiftname,
-                Value = s.shiftname,
-            }).Distinct().OrderBy(a => a.Name).ToList();
+            //model.Castes = _context.Castes.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.caste,
+            //    Value = s.caste,
+            //}).Distinct().OrderBy(a => a.Name).ToList();
+            //model.Categories = _context.Categories.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.category,
+            //    Value = s.category,
+            //}).Distinct().OrderBy(a => a.Name).ToList();
+            //model.Religions = _context.Religions.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.religion,
+            //    Value = s.religion,
+            //}).Distinct().OrderBy(a => a.Name).ToList();
+            //model.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.shiftname,
+            //    Value = s.shiftname,
+            //}).Distinct().OrderBy(a => a.Name).ToList();
             model.States = _context.States.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.state,
                 Value = s.state,
             }).Distinct().OrderBy(a => a.Name).ToList();
-            model.BloodGroups = _context.BloodGroups.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.bloodgrp,
-                Value = s.bloodgrp,
-            }).Distinct().OrderBy(a => a.Name).ToList();
+            //model.BloodGroups = _context.BloodGroups.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.bloodgrp,
+            //    Value = s.bloodgrp,
+            //}).Distinct().OrderBy(a => a.Name).ToList();
             model.InitialsList = new List<ValuePairModel>
             {
                new ValuePairModel{ Name = "Mr.", Value = "Mr."},
@@ -355,11 +380,11 @@ namespace SMS.Controllers
                    new ValuePairModel{ Name = Gender_Lookup.Female, Value = Gender_Code_Lookup.Female },
                     new ValuePairModel{ Name = Gender_Lookup.Male, Value = Gender_Code_Lookup.Male },
                 };
-            model.Designations = _context.Designations.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.desig,
-                Value = s.desig,
-            }).Distinct().OrderBy(a => a.Name).ToList();
+            //model.Designations = _context.Designations.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.desig,
+            //    Value = s.desig,
+            //}).Distinct().OrderBy(a => a.Name).ToList();
             model.Roles = _context.Roles.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.role,

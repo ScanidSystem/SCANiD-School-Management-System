@@ -17,12 +17,11 @@ namespace SMS.Models.ViewModels.Staff
         [Display(Name = "Full Name")]
         [Required]
         [MaxLength(50)]
-        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabets)]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? fname { get; set; }
         [Display(Name = "Designation")]
         [Required]
-        [MaxLength(50)]
-        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
+        public int? DesignationId { get; set; }
         public string? designation { get; set; }
         [Display(Name = "Employee Code")]
         [Required]
@@ -51,15 +50,18 @@ namespace SMS.Models.ViewModels.Staff
         [DataType(DataType.Date)]
         public string? dob { get; set; }
         [Display(Name = "Bloodgroup")]
-        [RegularExpression(RegExpression.BloodGroup, ErrorMessage = RegExpression.BloodGroupError)]
+        public int? BloodgroupId { get; set; }
         public string? bloodgroup { get; set; }
         [Display(Name = "Caste")]
-        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabets)]
+        public int? CastId { get; set; }
         public string? caste { get; set; }
         [Display(Name = "Religion")]
-        [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
+        public int? ReligionId { get; set; }
         public string? religion { get; set; }
+
+
         [Display(Name = "Category")]
+        public int? CategoryId { get; set; }
         public string? category { get; set; }
         [Display(Name = "Address")]
         [Required]
@@ -99,6 +101,7 @@ namespace SMS.Models.ViewModels.Staff
         public string? email { get; set; }
         [Display(Name = "Shift")]
         [Required]
+        public int? ShiftId { get; set; }
         public string? shiftname { get; set; }
         [Display(Name = "DOA")]
         public string? doa { get; set; }

@@ -90,8 +90,6 @@ namespace SMS.Controllers
                 }
             }
 
-
-
             //total number of rows count 
             recordsTotal = entities.Count();
             //Paging   
@@ -118,7 +116,6 @@ namespace SMS.Controllers
             }
             else
             {
-                var query = _context.Students.Where(x => x.isactive == true).ToList();
                 return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
             }
         }
@@ -201,14 +198,28 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
+            var country = _context.countries.Where(x => x.isactive == true).ToList();
+            ViewBag.country = new SelectList(country, "Id", "CountryName");
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName");
+            ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste");
+            ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste");
+            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName");
+            ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
+            ViewBag.Standard = new SelectList(_context.Standards.Where(x => x.isactive == true).ToList(), "id", "std");
+            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "id", "div");
+            ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname");
+            ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname");
+            ViewBag.Bloodgroup= new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp");
+            ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion");
+            ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype");
+            ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category");
             var model = getStudentMasters(new StudentViewModel() { whatsapp = true, sms = true });
             return View(model);
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Create(StudentViewModel model)
         {
             if (ModelState.IsValid)
@@ -229,7 +240,6 @@ namespace SMS.Controllers
                     model = getStudentMasters(model);
                     return View(model);
                 }
-
 
                 string photo = string.Empty;
                 if (model.StudentImage != null && model.StudentImage.Length > 0)
@@ -252,10 +262,23 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "New Student created successfully";
                 return RedirectToAction("all");
             }
+            var country = _context.countries.Where(x => x.isactive == true).ToList();
             model = getStudentMasters(model);
-            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName",model.CountryId);
+            ViewBag.country = new SelectList(country, "Id", "CountryName",model.CountryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State",model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName",model.CityId);
+            ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste",model.CastId);
+            ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste",model.SubCastId);
+            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName",model.BirthCountryId);
+            ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State",model.BirthStateId);
+            ViewBag.Standard = new SelectList(_context.Standards.Where(x => x.isactive == true).ToList(), "id", "std",model.StandardId);
+            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div",model.DivisionId);
+            ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname",model.ShiftId);
+            ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname",model.schoolsectionId);
+            ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp",model.BloodgroupId);
+            ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion",model.ReligionId);
+            ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype",model.AdminssionTypeId);
+            ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category",model.CategoryId);
             return View(model);
         }
 
@@ -285,9 +308,22 @@ namespace SMS.Controllers
             //        model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
             //    model = getStudentMasters(model);
             //}model
-            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
+            var country = _context.countries.Where(x => x.isactive == true).ToList();
+            ViewBag.country = new SelectList(country, "Id", "CountryName");
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName");
+            ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste");
+            ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste");
+            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName");
+            ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
+            ViewBag.Standard = new SelectList(_context.Standards.Where(x => x.isactive == true).ToList(), "id", "std");
+            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div");
+            ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname");
+            ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname");
+            ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp");
+            ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion");
+            ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype");
+            ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category");
             return View();
         }
 
@@ -358,8 +394,8 @@ namespace SMS.Controllers
                     student.placeofbirth = model.placeofbirth;
                     student.birthtaluka = model.birthtaluka;
                     student.birthdistrict = model.birthdistrict;
-                    student.birthstate = model.birthstate;
-                    student.birthcountry = model.birthcountry;
+                    student.BirthStateId = model.BirthStateId;
+                    student.BirthCountryId = model.BirthCountryId;
                     student.mothertongue = model.mothertongue;
                     student.nationality = model.nationality;
                     student.saralid = model.saralid;
@@ -384,9 +420,21 @@ namespace SMS.Controllers
                     return RedirectToAction("all");
                 }
             }
+            var country= _context.countries.Where(x => x.isactive == true).ToList();
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
+            ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
+            ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste", model.SubCastId);
+            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName",model.BirthCountryId);
+            ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.BirthStateId);
+            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div", model.DivisionId);
+            ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname",model.ShiftId);
+            ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname", model.schoolsectionId);
+            ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
+            ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
+            ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype", model.AdminssionTypeId);
+            ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
             model = getStudentMasters(model);
             return View(model);
         }
@@ -466,67 +514,42 @@ namespace SMS.Controllers
                 Name = s.year,
                 Value = s.year,
             }).OrderBy(a => a.Name).ToList();
-            model.stds = _context.Standards.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.std,
-                Value = s.std,
-            }).OrderBy(a => a.Name).ToList();
-            model.divs = _context.Divisions.Select(s => new ValuePairModel
-            {
-                Name = s.div,
-                Value = s.div,
-            }).OrderBy(a => a.Name).ToList();
-            model.shifts = _context.Shifts.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.shiftname,
-                Value = s.shiftname,
-            }).OrderBy(a => a.Name).ToList();
-            model.sections = _context.Sections.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.sectionname,
-                Value = s.sectionname,
-            }).OrderBy(a => a.Name).ToList();
+            //model.sections = _context.Sections.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.sectionname,
+            //    Value = s.sectionname,
+            //}).OrderBy(a => a.Name).ToList();
             model.genders = new List<ValuePairModel>
                 {
                     new ValuePairModel{ Name = Gender_Lookup.Female, Value = Gender_Code_Lookup.Female },
                     new ValuePairModel{ Name = Gender_Lookup.Male, Value = Gender_Code_Lookup.Male },
                 };
-            model.bloodgroups = _context.BloodGroups.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.bloodgrp,
-                Value = s.bloodgrp,
-            }).OrderBy(a => a.Name).ToList();
-            model.religions = _context.Religions.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.religion,
-                Value = s.religion,
-            }).OrderBy(a => a.Name).ToList();
-            model.admissiontypes = _context.AdmissionTypes.Where(s => s.isactive == true).Select(s =>
-            new ValuePairModel
-            {
-                Name = s.admissiontype,
-                Value = s.admissiontype,
-            }).OrderBy(a => a.Name).ToList();
-            model.castes = _context.Castes.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.caste,
-                Value = s.caste,
-            }).OrderBy(a => a.Name).ToList();
-            model.subcastes = _context.SubCastes.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.subcaste,
-                Value = s.subcaste,
-            }).OrderBy(a => a.Name).ToList();
-            model.categories = _context.Categories.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.category,
-                Value = s.category,
-            }).OrderBy(a => a.Name).ToList();
-            model.states = _context.States.Where(s => s.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.state,
-                Value = s.state,
-            }).OrderBy(a => a.Name).ToList();
+            //model.bloodgroups = _context.BloodGroups.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.bloodgrp,
+            //    Value = s.bloodgrp,
+            //}).OrderBy(a => a.Name).ToList();
+            //model.religions = _context.Religions.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.religion,
+            //    Value = s.religion,
+            //}).OrderBy(a => a.Name).ToList();
+            //model.admissiontypes = _context.AdmissionTypes.Where(s => s.isactive == true).Select(s =>
+            //new ValuePairModel
+            //{
+            //    Name = s.admissiontype,
+            //    Value = s.admissiontype,
+            //}).OrderBy(a => a.Name).ToList();
+            //model.categories = _context.Categories.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.category,
+            //    Value = s.category,
+            //}).OrderBy(a => a.Name).ToList();
+            //model.states = _context.States.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            //{
+            //    Name = s.state,
+            //    Value = s.state,
+            //}).OrderBy(a => a.Name).ToList();
             model.subjectslist = new List<ValuePairModel>();
             model.freeshiptypes = _context.FreeshipTypes.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
@@ -697,8 +720,8 @@ namespace SMS.Controllers
                                     existingEntry.placeofbirth = item.placeofbirth;
                                     existingEntry.birthtaluka = item.birthtaluka;
                                     existingEntry.birthdistrict = item.birthdistrict;
-                                    existingEntry.birthstate = item.birthstate;
-                                    existingEntry.birthcountry = item.birthcountry;
+                                    existingEntry.BirthStateId = item.BirthStateId;
+                                    existingEntry.BirthCountryId = item.BirthCountryId;
                                     existingEntry.mothertongue = item.mothertongue;
                                     existingEntry.nationality = item.nationality;
                                     existingEntry.lastschool = item.lastschool;
