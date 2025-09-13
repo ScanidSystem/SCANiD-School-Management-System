@@ -11,4 +11,9 @@ namespace SMS.Models.ViewModels.Helpers
         public string Name { get; set; }
         public string Value { get; set; }
     }
+    public class ValuePairModelId
+    {
+        public string? Name { get; set; }
+        public int Id { get; set; }
+    }
 }

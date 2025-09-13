@@ -14,14 +14,14 @@
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.std, new SelectList(Model.standards, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.StdId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.StdId, new SelectList(Model.standards, "Id", "Name"), "Select Standard", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.StdId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.promotedstd, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.promotedstd, new SelectList(Model.standards, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.promotedstd,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.promotedstdId, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.promotedstdId, new SelectList(Model.standards, "Id", "Name"), "Select Standard", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.promotedstdId, string.Empty, new { @class = "required" })
                         </div>
                     </div>
                 </div>

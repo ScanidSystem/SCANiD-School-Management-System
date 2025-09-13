@@ -42,5 +42,8 @@ namespace SMS.DAL.Interfaces
         StringBuilder GetFeesHeadersByStandard(string accountname, string std);
         void GetStudentsByAccountAndAcademicYear(ref FeeBalanceds _feesbalancds, string fullnameformat, string account, string academicyear, string std,
             string div);
+        DataTable GetStaffList();
+     
+
     }
 }

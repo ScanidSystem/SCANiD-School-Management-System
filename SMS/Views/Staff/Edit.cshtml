@@ -56,21 +56,21 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
                             @Html.LabelFor(m => m.mobile, new { @class = "requiredlabel" })
                             @Html.TextBoxFor(m => m.mobile, new { @class = "form-control numberonlybox", maxlength = "10", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.mobile, string.Empty, new { @class = "required" })
                         </div>
-                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                        <div class="col-xl-6 col-lg-6 col-6 form-group">
                             @Html.LabelFor(m => m.contact2, new { @class = "" })
                             @Html.TextBoxFor(m => m.contact2, new { @class = "form-control numberonlybox", maxlength = "10", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.contact2, string.Empty, new { @class = "required" })
                         </div>
-                        <div class="col-xl-4 col-lg-4 col-4 form-group">
-                            @Html.LabelFor(m => m.password, new { @class = "requiredlabel" })
-                            @Html.PasswordFor(m => m.password, new { @class = "form-control", maxlength = "10", autocomplete = "off" })
-                            @Html.ValidationMessageFor(m => m.password, string.Empty, new { @class = "required" })
-                        </div>
+                        @*<div class="col-xl-4 col-lg-4 col-4 form-group">
+                              @Html.LabelFor(m => m.password, new { @class = "requiredlabel" })
+                            @Html.PasswordFor(m => m.password, new { @class = "form-control", maxlength = "10", autocomplete = "off",@readonly="" })
+                           @Html.ValidationMessageFor(m => m.password, string.Empty, new { @class = "required" })
+                        </div> *@
                     </div>
                     <div class="row">
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
@@ -144,20 +144,21 @@
                     </div>
                     <div class="row">
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
-                            @Html.LabelFor(m => m.CountryId, new { @class = "requiredlabel" })
-                            @Html.DropDownListFor(m => m.CountryId, new SelectList(Model.States, "Value", "Name"), "Select State", new { @class = "select2", autocomplete = "off" })
+                            @Html.LabelFor(m => m.CountryId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.CountryId, ViewBag.country as SelectList, "Select Nationality", new { @class = "select2", autocomplete = "off", Id = "Countrylst" })
                             @Html.ValidationMessageFor(m => m.CountryId, string.Empty, new { @class = "required" })
                         </div>
 
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
-                            @Html.LabelFor(m => m.StateId, new { @class = "requiredlabel" })
-                            @Html.DropDownListFor(m => m.StateId, new SelectList(Model.States, "Value", "Name"), "Select State", new { @class = "select2", autocomplete = "off" })
+                            @Html.LabelFor(m => m.StateId, new { @class = "" })
+                            @Html.DropDownListFor(m => m.StateId, ViewBag.state as SelectList, "Select State", new { @class = "select2", autocomplete = "off", Id = "StateId" })
                             @Html.ValidationMessageFor(m => m.StateId, string.Empty, new { @class = "required" })
+
                         </div>
 
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
-                            @Html.LabelFor(m => m.CityId, new { @class = "requiredlabel" })
-                            @Html.TextBoxFor(m => m.CityId, new { @class = "form-control", maxlength = "50", autocomplete = "off" })
+                            @Html.LabelFor(m => m.CityId, new { @class = "" })
+                            @Html.DropDownListFor(t => t.CityId, ViewBag.city as SelectList, "select city", new { @class = "form-control select2", Id = "CityId", autocomplete = "off", maxlength = "25" })
                             @Html.ValidationMessageFor(m => m.CityId, string.Empty, new { @class = "required" })
                         </div>
 
@@ -207,8 +208,36 @@
     </div>
 </div>
 <!-- Admit Form Area End Here -->
-
+<script src="~/js/site.js"></script>
 <script>
+
+  $(document).ready(function(){
+
+     $("#StateId").on('change', function () {
+       $.ajax({
+           url: '/Home/GetCityName/',
+           data: { Id: $('#StateId').val() },
+           type: 'Post',
+           //contentType: 'application/json',
+           dataType: 'json',
+           success: function (result) {
+               let $cityname = $("#CityId");
+               $cityname.empty();
+               $cityname.append($('<option></option>').val('').html('-- Select City --'));
+               $.each(result, function (i, city) {
+                   debugger;
+                   $cityname.append($('<option></option>').val(city.id).html(city.cityName));
+               });
+
+           },
+           error: function () {
+               alert("Something wrong");
+           }
+       });
+    });
+    });
+
+
     function removeStudentPhoto() {
         jQuery("#imgStudentPhoto").src = "";
         jQuery("#StudentImage").val('');

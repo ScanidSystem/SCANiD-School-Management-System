@@ -11,18 +11,22 @@ namespace SMS.Models.ViewModels.StudentPromotion
     public class PromotedStandardViewModel
     {
         public int id { get; set; }
-        [Display(Name ="Standard")]
-        [Required]
-        public string std { get; set; }
+
         [Display(Name = "Promoted Standard")]
         [Required]
-        public string promotedstd { get; set; }
+        public int promotedstdId { get; set; }
+        public string? promotedstd { get; set; }
+
+        [Display(Name ="Standard")]
+        [Required]
+        public int StdId { get; set; }
+        public string? std { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
 
-        public List<ValuePairModel>? standards { get; set; }
+        public List<ValuePairModelId>? standards { get; set; }
     }
 }

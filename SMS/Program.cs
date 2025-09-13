@@ -108,6 +108,8 @@ builder.Services.AddAuthorization(options =>
         .Build());
 });
 
+builder.Services.AddControllers();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<SMSAppDBContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("SMSAppDBContext")
@@ -115,6 +117,12 @@ builder.Services.AddDbContext<SMSAppDBContext>(options => options.UseSqlServer(b
     {
         provideroptions.CommandTimeout(20);
     }));
+builder.Configuration
+    .SetBasePath(Directory.GetCurrentDirectory())
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
+builder.Services.AddAuthorization();
+
+
 builder.Services.AddScoped<IFeeParticularDBService, FeeParticularDBService>();
 builder.Services.AddScoped<IFeesDueDBService, FeesDueDBService>();
 builder.Services.AddScoped<IFeesPaymentDBService, FeesPaymentDBService>();
@@ -138,6 +146,10 @@ builder.Services.AddScoped<ICertificateReportService, CertificateReportService>(
 builder.Services.AddScoped<IMarksheetReportService, MarksheetReportService>();
 builder.Services.AddScoped<IResultService, ResultService>();
 builder.Services.AddScoped<IMarksheetDBReportService, MarksheetDBReportService>();
+builder.Services.AddScoped<IStudentPromoteStandard, StudentPromoteStandard>();
+#region Staff Master
+builder.Services.AddScoped<IStaffDBService, StaffDBService>();
+#endregion
 builder.Services.AddScoped<SMSExceptionFilter>();
 
 var app = builder.Build();
@@ -160,7 +172,7 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-
+app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Account}/{action=Login}/{id?}");

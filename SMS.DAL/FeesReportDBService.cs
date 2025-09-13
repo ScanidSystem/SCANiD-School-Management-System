@@ -677,5 +677,19 @@ namespace SMS.DAL
             con.Close();
         }
 
+        public DataTable GetStaffList()
+        {
+            SqlConnection con = new SqlConnection(_connectionString);
+            con.Open();
+            string query = "select * from staffmaster";
+            SqlCommand cmd = new SqlCommand(query, con);
+            SqlDataAdapter adap = new SqlDataAdapter(cmd);
+            DataTable dbtable = new DataTable();
+            adap.Fill(dbtable);
+            con.Close();
+            return dbtable;
+        }
+
+      
     }
 }

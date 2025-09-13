@@ -11,10 +11,10 @@
         <form class="mg-b-20">
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
-                    @Html.DropDownList("txtStandard",new SelectList(ViewBag.Standards, "Value", "Name"),"-- SELECT STANDARD --",new{  id="txtStandard", @class="select2" })
+                    @Html.DropDownList("txtStandard", new SelectList(ViewBag.Standards, "Value", "Name"), "-- SELECT STANDARD --", new { id = "txtStandard", @class = "select2" })
                 </div>
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
-                    @Html.DropDownList("txtPromotedStandard",new SelectList(ViewBag.PromotedStandards, "Value", "Name"),"-- SELECT  --",new{  id="txtPromotedStandard", @class="select2" })
+                    @Html.DropDownList("txtPromotedStandard", new SelectList(ViewBag.PromotedStandards, "Value", "Name"), "-- SELECT  --", new { id = "txtPromotedStandard", @class = "select2" })
                 </div>
                 <div class="col-1-xxxl col-xl-2 col-lg-3 col-12 form-group">
                     <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
@@ -25,12 +25,12 @@
             </div>
         </form>
         <div class="table-responsive">
-            <table id="tblPromotestandards" class="table display data-table text-nowrap">
+            <table id="tblPromotestandards" class="table table-borderless display">
                 <thead>
                     <tr>
                         <th>STANDARD</th>
                         <th>PROMOTED STANDARD</th>
-                        <th></th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
             </table>
@@ -51,7 +51,7 @@
             "order": [[0, "desc"]],
             "lengthMenu": [[10, 20, 50, 100], [10, 20, 50, 100]],
             "ajax": {
-                "url": "/promotestandard/Read",
+                "url": "/PromoteStandard/Read",
                 "datatype": "application/json",
                 "data": function (d) {
                     return jQuery.extend({}, d, {
@@ -74,7 +74,7 @@
                 { "data": "promotedstd", "name": "promotedstd", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
+                        var links = "<div >";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/promotestandard/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"

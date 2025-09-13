@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+
 using Microsoft.AspNetCore.Mvc;
+using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.Database.StudentPromotion;
@@ -7,6 +9,8 @@ using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.StudentPromotion;
+using System.Collections.Generic;
+using System.Data;
 
 namespace SMS.Controllers
 {
@@ -15,28 +19,29 @@ namespace SMS.Controllers
         private readonly SMSAppDBContext _context;
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
+        private readonly IStudentPromoteStandard _studentPromote;
 
-        public PromoteStandardController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
+        public PromoteStandardController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context,IStudentPromoteStandard studentPromote)
         {
             _configuration = configuration;
             _mapper = mapper;
             _context = context;
+            _studentPromote = studentPromote;
         }
 
         [HttpGet]
         public IActionResult All()
         {
-            //var _context = GetContext();
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            ViewBag.Standards = _context.PromotedStandards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            ViewBag.Standards = GetList().Select(s => new ValuePairModel
             {
                 Name = s.std,
                 Value = s.std,
             }).Distinct().OrderBy(a => a.Name).ToList();
-            ViewBag.PromotedStandards = _context.PromotedStandards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            ViewBag.PromotedStandards = GetList().Select(s => new ValuePairModel
             {
                 Name = s.promotedstd,
                 Value = s.promotedstd,
@@ -93,15 +98,42 @@ namespace SMS.Controllers
           
             if (!string.IsNullOrEmpty(searchModel.Standard) || !string.IsNullOrEmpty(searchModel.PromotedStandard))
             {
-                return _mapper.Map<List<PromotedStandardViewModel>>(_context.PromotedStandards.Where(x => (!string.IsNullOrWhiteSpace(searchModel.Standard) ? x.std == searchModel.Standard : x.std == x.std)
+                return _mapper.Map<List<PromotedStandardViewModel>>(GetList().Where(x => (!string.IsNullOrWhiteSpace(searchModel.Standard) ? x.std == searchModel.Standard : x.std == x.std)
                                                     && (!string.IsNullOrWhiteSpace(searchModel.PromotedStandard) ? x.promotedstd == searchModel.PromotedStandard : x.promotedstd == x.promotedstd)).ToList());
             }
             else
             {
-                return _mapper.Map<List<PromotedStandardViewModel>>(_context.PromotedStandards.Where(m => m.isactive == true).OrderBy(o => o.std).ToList());
+                return _mapper.Map<List<PromotedStandardViewModel>>(GetList());
+                //return _mapper.Map<List<PromotedStandardViewModel>>(_context.PromotedStandards.Where(m => m.isactive == true).OrderBy(o => o.std).ToList());
             }
         }
+        public List<PromotedStandardViewModel> GetList()
+        {
+            DataTable dt = _studentPromote.GetPromotedList();
+            List<PromotedStandardViewModel> promotedStudents = new List<PromotedStandardViewModel>();
 
+            foreach (DataRow row in dt.Rows)
+            {
+                promotedStudents.Add(new PromotedStandardViewModel
+                {
+                   id = Convert.ToInt32(row["ID"]),
+                   std = row["std"].ToString(),
+                   promotedstd = row["promotedstd"].ToString(),
+                   StdId = row["stdId"] != DBNull.Value ? Convert.ToInt32(row["stdId"]) : 0,
+                   promotedstdId = row["promotedstdId"] != DBNull.Value ? Convert.ToInt32(row["promotedstdId"]) : 0,
+                   createdon = row["createdon"] != DBNull.Value ? Convert.ToDateTime(row["createdon"]) : null,
+                   createdby = row["createdby"] != DBNull.Value ? row["createdby"].ToString() : null,
+                   lastupdatedby = row["lastupdatedby"].ToString(),
+                   lastupdatedon = row["lastupdatedon"] != DBNull.Value ? Convert.ToDateTime(row["lastupdatedon"]) : null,
+                   isactive = row["isactive"] != DBNull.Value ? Convert.ToBoolean(row["isactive"]) : null,
+                });
+                
+            }
+
+            return promotedStudents;
+        }
+
+       
         public IActionResult Create()
         {
             return View(new PromotedStandardViewModel { standards = getStadnadards() });
@@ -113,12 +145,12 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
               
-                if (_context.PromotedStandards.Where(s => s.std.ToLower() == model.std.ToLower() && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
-                {
-                    ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
-                    model.standards = getStadnadards();
-                    return View(model);
-                }
+                //if (_context.PromotedStandards.Where(s => s.StdId.ToLower() == model.StdId && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
+                //{
+                //    ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
+                //    model.standards = getStadnadards();
+                //    return View(model);
+                //}
                 model.isactive = true;
                 model.createdon = DateTime.Now;
                 model.lastupdatedon = DateTime.Now;
@@ -137,7 +169,7 @@ namespace SMS.Controllers
         [Route("promotestandard/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            
+            var query= _context.PromotedStandards.ToList();
             var model = _mapper.Map<PromotedStandardViewModel>(_context.PromotedStandards.Where(s => s.id == id).FirstOrDefault());
             model.standards = getStadnadards();
             return View(model);
@@ -149,12 +181,12 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                
-                if (_context.PromotedStandards.Where(s => s.id != model.id && s.std.ToLower() == model.std.ToLower() && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
-                {
-                    ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
-                    model.standards = getStadnadards();
-                    return View(model);
-                }
+                //if (_context.PromotedStandards.Where(s => s.id != model.id && s.std.ToLower() == model.std.ToLower() && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
+                //{
+                //    ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
+                //    model.standards = getStadnadards();
+                //    return View(model);
+                //}
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
                 _context.PromotedStandards.Update(_mapper.Map<PromotedStandardModel>(model));
@@ -166,12 +198,12 @@ namespace SMS.Controllers
             return View(model);
         }
 
-        private List<ValuePairModel> getStadnadards()
+        private List<ValuePairModelId> getStadnadards()
         {
-            return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            return _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModelId
             {
                 Name = s.std,
-                Value = s.std,
+                Id = s.id,
             }).OrderBy(a => a.Name).ToList();
         }
     }

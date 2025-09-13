@@ -75,13 +75,14 @@ namespace SMS.Models.ViewModels.Staff
         [Required]
         [Display(Name ="Country")]
         public int CountryId { get; set; }
+       
         [Required]
         [Display(Name = "State")]
         public int StateId { get; set; }
         [Required]
         [Display(Name = "City")]
         public int CityId { get; set; }
-      
+
         [Display(Name = "Mobile")]
         [Required, MaxLength(10)]
         [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
@@ -160,5 +161,15 @@ namespace SMS.Models.ViewModels.Staff
         public List<ValuePairModel>? Designations { get; set; }
         [NotMapped]
         public List<ValuePairModel>? Roles { get; set; }
+
+
+        [NotMapped]
+        public string? CountryName { get; set; }
+        [NotMapped]
+        public string? CityName { get; set; }
+        [NotMapped]
+        public string? stateName { get; set; }
+        [NotMapped]
+        public string? RoleName { get; set; }
     }
 }

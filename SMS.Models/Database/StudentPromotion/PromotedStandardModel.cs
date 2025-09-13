@@ -14,8 +14,10 @@ namespace SMS.Models.Database.StudentPromotion
     {
         [Key]
         public int id { get; set; }
-        public string std { get; set; }
-        public string promotedstd { get; set; }
+        public string? std { get; set; }
+        public string? promotedstd { get; set; }
+        public int? promotedstdId { get; set; }
+        public int? StdId { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

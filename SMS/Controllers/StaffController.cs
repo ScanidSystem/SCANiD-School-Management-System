@@ -1,6 +1,13 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Drawing.Diagrams;
+using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.IdentityModel.Tokens;
+using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Masters;
@@ -10,6 +17,7 @@ using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Staff;
+using System.Data;
 
 namespace SMS.Controllers
 {
@@ -18,12 +26,15 @@ namespace SMS.Controllers
         readonly IConfiguration _configuration;
         readonly IMapper _mapper;
         private readonly SMSAppDBContext _context;
+        private readonly IStaffDBService _staffDBService;
 
-        public StaffController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context)
+
+        public StaffController(IConfiguration configuration, IMapper mapper, SMSAppDBContext context, IStaffDBService staffDBService)
         {
             _configuration = configuration;
             _mapper = mapper;
             _context = context;
+            _staffDBService = staffDBService;
         }
 
         public IActionResult ResetPassword()
@@ -90,6 +101,7 @@ namespace SMS.Controllers
                 ViewBag.EmpCodes = new List<ValuePairModel>();
                 ViewBag.Designations = new List<ValuePairModel>();
             }
+          
             return View();
         }
 
@@ -136,6 +148,9 @@ namespace SMS.Controllers
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
+
+
+
         private List<StaffMasterViewModel> GetStaffs(StaffSearchModel searchModel)
         {
             
@@ -149,7 +164,8 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<StaffMasterViewModel>>(_context.Staffs.Where(m => m.isactive == true).OrderBy(o => o.empcode).ToList());
+                return GetStaff();
+                //return _mapper.Map<List<StaffMasterViewModel>>(_context.Staffs.Where(m => m.isactive == true).OrderBy(o => o.empcode).ToList());
             }
         }
 
@@ -241,7 +257,7 @@ namespace SMS.Controllers
         public IActionResult Edit(int id)
         {
             
-            var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
+            var model =GetStaff().Where(s => s.id == id).FirstOrDefault();
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
             if (model != null)
             {
@@ -259,9 +275,9 @@ namespace SMS.Controllers
                 }
             }
            
+            ViewBag.CategoryId = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
-            ViewBag.CategoryId = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
             ViewBag.ReligionId = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
             ViewBag.DesignationId = new SelectList(_context.Designations.Where(x => x.isactive == true).ToList(), "id", "desig", model.DesignationId);
             ViewBag.CastId = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
@@ -273,9 +289,10 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Edit(StaffMasterViewModel model)
         {
+            ModelState.Remove("password");
+            ModelState.Remove("passwordsalt");
             if (ModelState.IsValid)
             {
-                
                 if (_context.Staffs.Where(s => s.id != model.id && s.isactive == true && s.empcode.ToLower() == model.empcode.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Staff entry with same name already exists";
@@ -314,7 +331,7 @@ namespace SMS.Controllers
         public IActionResult View(int id)
         {
             
-            var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
+            var model = GetStaff().Where(x=>x.id == id).FirstOrDefault();
             if (model != null)
             {
                 if (!string.IsNullOrEmpty(model.isclassteacher) && model.isclassteacher == "Yes")
@@ -322,7 +339,7 @@ namespace SMS.Controllers
                 else
                     model.classteacher = false;
             }
-            return View(GetMasters(model));
+            return View(model);
         }
 
         public StaffMasterViewModel GetMasters(StaffMasterViewModel model)
@@ -392,6 +409,69 @@ namespace SMS.Controllers
             }).Distinct().OrderBy(a => a.Name).ToList();
             return model;
         }
+        
 
+        public List<StaffMasterViewModel> GetStaff()
+        {
+            DataTable dt= _staffDBService.GetStaffList();
+            var model = new List<StaffMasterViewModel>();
+            
+            foreach(DataRow row in dt.Rows)
+            {
+                model.Add(new StaffMasterViewModel
+                {
+                    id = Convert.ToInt32(row["ID"]),
+                   fname = string.IsNullOrEmpty(row["FNAME"].ToString()) ? null : row["FNAME"].ToString(),
+                   designation = string.IsNullOrEmpty(row["Designation"].ToString()) ? null : row["Designation"].ToString(),
+                   CountryName = string.IsNullOrEmpty(row["Country"].ToString()) ? null : row["Country"].ToString(),
+                   stateName = string.IsNullOrEmpty(row["State"].ToString()) ? null : row["State"].ToString(),
+                   CityName = string.IsNullOrEmpty(row["City"].ToString()) ? null : row["City"].ToString(),
+                   religion = string.IsNullOrEmpty(row["Religion"].ToString()) ? null : row["Religion"].ToString(),
+                   category = string.IsNullOrEmpty(row["Category"].ToString()) ? null : row["Category"].ToString(),
+                   bloodgroup = string.IsNullOrEmpty(row["BloodGroup"].ToString()) ? null : row["BloodGroup"].ToString(),
+                   shiftname = string.IsNullOrEmpty(row["Shift"].ToString()) ? null : row["Shift"].ToString(),
+                   caste = string.IsNullOrEmpty(row["Caste"].ToString()) ? null : row["Caste"].ToString(),
+                   subcaste = string.IsNullOrEmpty(row["SubCaste"].ToString()) ? null : row["SubCaste"].ToString(),
+                   RoleName = string.IsNullOrEmpty(row["RoleName"].ToString()) ? null : row["RoleName"].ToString(),
+                   doa = string.IsNullOrEmpty(row["DOA"].ToString()) ? null : row["DOA"].ToString(),
+                   empcode = string.IsNullOrEmpty(row["EMPCODE"].ToString()) ? null : row["EMPCODE"].ToString(),
+                   mobile = string.IsNullOrEmpty(row["MOBILE"].ToString()) ? null : row["MOBILE"].ToString(),
+                   email = string.IsNullOrEmpty(row["EMAIL"].ToString()) ? null : row["EMAIL"].ToString(),
+                   address = string.IsNullOrEmpty(row["ADDRESS"].ToString()) ? null : row["ADDRESS"].ToString(),
+                   pin = string.IsNullOrEmpty(row["PIN"].ToString()) ? null : row["PIN"].ToString(),
+                   cardid = string.IsNullOrEmpty(row["CARDID"].ToString()) ? null : row["CARDID"].ToString(),
+                   contact2 = string.IsNullOrEmpty(row["CONTACT2"].ToString()) ? null : row["CONTACT2"].ToString(),
+                   initials = string.IsNullOrEmpty(row["INITIALS"].ToString()) ? null : row["INITIALS"].ToString(),
+                   DesignationId = row["DesignationId"] != DBNull.Value ? Convert.ToInt32(row["DesignationId"]) : 0,
+                   CountryId = row["CountryId"] != DBNull.Value ? Convert.ToInt32(row["CountryId"]) : 0,
+                   StateId = row["StateId"] != DBNull.Value ? Convert.ToInt32(row["StateId"]) : 0,
+                   CityId = row["CityId"] != DBNull.Value ? Convert.ToInt32(row["CityId"]) : 0,
+                   ReligionId = row["ReligionId"] != DBNull.Value ? Convert.ToInt32(row["ReligionId"]) : 0,
+                   CategoryId = row["CategoryId"] != DBNull.Value ? Convert.ToInt32(row["CategoryId"]) : 0,
+                   BloodgroupId = row["BloodgroupId"] != DBNull.Value ? Convert.ToInt32(row["BloodgroupId"]) : 0,
+                   ShiftId = row["ShiftId"] != DBNull.Value ? Convert.ToInt32(row["ShiftId"]) : 0,
+                   CastId = row["CastId"] != DBNull.Value ? Convert.ToInt32(row["CastId"]) : 0,
+                   roleid = row["roleid"] != DBNull.Value ? Convert.ToInt32(row["roleid"]) : 0,
+                   dob = string.IsNullOrEmpty(row["DOB"].ToString()) ? null : row["DOB"].ToString(),
+                   dateofjoining = string.IsNullOrEmpty(row["dateofjoining"].ToString()) ? null : row["dateofjoining"].ToString(),
+                    dateofretirement = string.IsNullOrEmpty(row["dateofretirement"].ToString()) ? null : row["dateofretirement"].ToString(),
+                    isclassteacher = string.IsNullOrEmpty(row["ISCLASSTEACHER"].ToString()) ? null : row["ISCLASSTEACHER"].ToString(),
+                   gender = string.IsNullOrEmpty(row["gender"].ToString()) ? null : row["gender"].ToString(),
+                   createdon = row["createdon"] != DBNull.Value ? Convert.ToDateTime(row["createdon"]) : (DateTime?)null,
+                   lastupdatedon = row["lastupdatedon"] != DBNull.Value ? Convert.ToDateTime(row["lastupdatedon"]) : (DateTime?)null,
+                    createdby = string.IsNullOrEmpty(row["createdby"].ToString()) ? null : row["createdby"].ToString(),
+                    lastupdatedby = string.IsNullOrEmpty(row["lastupdatedby"].ToString()) ? null : row["lastupdatedby"].ToString(),
+                    isactive = row["isactive"] != DBNull.Value ? Convert.ToBoolean(row["isactive"]) : null,
+
+                });
+            }
+            return model;
+        }
+
+        public IActionResult Delete(int Id)
+        {
+           int i= _staffDBService.Delete("staffmaster", Id);
+            return RedirectToAction("All");
+        }
     }
 }

@@ -99,6 +99,7 @@
                         // content = content + '<label>DIV : ' + data.div + '</label>';
                         content = content + '<br/><label>DESIGNATION : ' + data.designation + '</label>';
                         content = content + '<br/><label>EMPCODE : ' + data.empcode + '</label>';
+                        content = content + '<br/><a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/staff/Delete/' + data.id + '"> <i class="fas fa-trash" ></i>&nbsp;View</a>';
                         content = content + '<br/><a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/staff/view/' + data.id + '"> <i class="fas fa-eye" ></i>&nbsp;View</a>';
                         content = content + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/staff/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         content = content + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';

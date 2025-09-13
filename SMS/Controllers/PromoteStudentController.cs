@@ -176,7 +176,6 @@ namespace SMS.Controllers
 
         public IActionResult CheckStandardMapping(string Standard, string PromotedStandard)
         {
-            
             var check = _context.PromotedStandards.Where(s => s.std == Standard && s.promotedstd == PromotedStandard && s.isactive == true).FirstOrDefault();
             if (check == null)
             {
