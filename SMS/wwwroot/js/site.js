@@ -71,6 +71,37 @@
 
 
 
+function Delete(Id) {
+    swal({
+        title: "Click OK if you want to delete the item",
+        text: "if click ok it will be deleted for parmanently",
+        icon: "warning",
+        buttons: true,
+        dangerMode: true
+    }).then((willDelete) => {
+        if (willDelete) {
+            $.ajax({
+                type: "Delete",
+                url: '/Home/Delete',
+                data: { Id: Id },
+                dataType:'jsone',
+                success: function (data) {
+                    if (data.success) {
+                        toastr.info(data.message);
+                        setTimeout(reloadPage, 3000);
+                    } else toastr.error(data.message);
+                }
+            });
+
+        }
+    });
+}
+    function reloadPage() {
+        window.location.reload();
+    }
+
+
+
 
 //$("#StateId").on('change', function () {
 //    $.ajax({

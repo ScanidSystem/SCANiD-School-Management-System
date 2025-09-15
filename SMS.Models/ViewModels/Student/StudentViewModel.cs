@@ -49,12 +49,12 @@ namespace SMS.Models.ViewModels.Student
         [Display(Name = "Roll No")]
         [MaxLength(5)]
         [RegularExpression(RegExpression.Numeric, ErrorMessage = RegExpression.NumericError)]
-        public string rollno { get; set; }
+        public string? rollno { get; set; }
         [Required]
         [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         [Display(Name = "GR No")]
         [MaxLength(200)]
-        public string grno { get; set; }
+        public string? grno { get; set; }
         [Required]
         [Display(Name = "Gender")]
         [MaxLength(10)]
@@ -319,5 +319,11 @@ namespace SMS.Models.ViewModels.Student
         public int bonafideid { get; set; }
         public int leavingcertificateid { get; set; }
         public int number {  get; set; }
+        [NotMapped]
+        public string? StateName { get; set; }
+        [NotMapped]
+        public string? CountryName { get; set; }
+        [NotMapped]
+        public string? CityName { get; set; }
     }
 }

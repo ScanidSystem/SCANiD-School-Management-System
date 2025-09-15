@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models.Database.IdCards;
 using SMS.Models.Database.Masters;
@@ -17,6 +18,7 @@ using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Generic;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Student;
+using System.Collections.Immutable;
 using System.Data;
 using System.Dynamic;
 using System.Globalization;
@@ -29,12 +31,14 @@ namespace SMS.Controllers
         private readonly SMSAppDBContext _context;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
+        private readonly IStudentMasterDbService _studentMasterDbService;
 
-        public StudentsController( SMSAppDBContext context ,IMapper mapper,IConfiguration configuration)
+        public StudentsController( SMSAppDBContext context ,IMapper mapper,IConfiguration configuration,IStudentMasterDbService studentMasterDbService)
         {
             _configuration = configuration;
             _mapper = mapper;
             _context = context;
+            _studentMasterDbService = studentMasterDbService;
         }
 
         public IActionResult All()
@@ -99,24 +103,48 @@ namespace SMS.Controllers
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
-        private List<StudentModel> GetStudents(StudentSearchModel searchModel)
+        //private List<StudentModel> GetStudents(StudentSearchModel searchModel)
+        //{
+
+        //    if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
+        //        || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
+        //    {
+        //        return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
+        //                                            && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
+        //                                            && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
+        //                                            && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
+        //                                            && (!string.IsNullOrEmpty(searchModel.FName) ? x.fname == searchModel.FName : x.fname == x.fname)
+        //                                            && (!string.IsNullOrEmpty(searchModel.MName) ? x.mname == searchModel.MName : x.mname == x.mname)
+        //                                            && (!string.IsNullOrEmpty(searchModel.LName) ? x.lname == searchModel.LName : x.lname == x.lname)
+        //                                            ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList();
+        //    }
+        //    else
+        //    {
+        //        //return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
+        //        return GetStudent().ToList();
+        //    }
+        //}
+
+
+        private List<StudentViewModel> GetStudents(StudentSearchModel searchModel)
         {
-            
+
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
             {
-                return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
+                return _mapper.Map<List<StudentViewModel>>(GetStudent().Where(x => x.academicyear == GetAcademicYear() && x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
                                                     && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
                                                     && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
                                                     && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
                                                     && (!string.IsNullOrEmpty(searchModel.FName) ? x.fname == searchModel.FName : x.fname == x.fname)
                                                     && (!string.IsNullOrEmpty(searchModel.MName) ? x.mname == searchModel.MName : x.mname == x.mname)
                                                     && (!string.IsNullOrEmpty(searchModel.LName) ? x.lname == searchModel.LName : x.lname == x.lname)
-                                                    ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList();
+                                                    ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList());
             }
             else
             {
-                return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
+                //return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
+                return GetStudent().ToList();
             }
         }
 
@@ -443,12 +471,10 @@ namespace SMS.Controllers
         [Route("students/view/{id}")]
         public IActionResult View(int id)
         {
-            
-            //var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
-            //if (model != null && !string.IsNullOrEmpty(model.photopath))
-                //model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
-                //model
-            return View();
+            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+            if (model != null && !string.IsNullOrEmpty(model.photopath))
+                model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+            return View(model);
         }
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
@@ -799,6 +825,15 @@ namespace SMS.Controllers
 
             return View();
         }
+
+
+        public List<StudentViewModel> GetStudent()
+        {
+            var allStudents = _studentMasterDbService.GetStudents().Where(x => x.isactive == true).ToList();
+            return allStudents;
+        }
+
+       
 
 
     }
