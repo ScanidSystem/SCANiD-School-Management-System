@@ -12,7 +12,7 @@ namespace SMS.DAL.Interfaces
 {
     public interface IStudentMasterDbService
     {
-        List<StudentViewModel> GetStudents();
+        List<StudentViewModel> GetStudents(string academicyear);
 
     }
 }

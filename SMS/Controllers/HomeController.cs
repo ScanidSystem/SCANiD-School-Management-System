@@ -1,6 +1,7 @@
 ﻿using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SMS.DAL;
 using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models;
@@ -20,13 +21,15 @@ namespace SMS.Controllers
         readonly IConfiguration _configuration;
         readonly IFeesReportDBService _reportDBService;
         private readonly SMSAppDBContext _context;
+        private readonly IStaffDBService _staffDBService;
 
-        public HomeController(ILogger<HomeController> logger, IConfiguration configuration, IFeesReportDBService reportDBService,SMSAppDBContext context)
+        public HomeController(ILogger<HomeController> logger, IConfiguration configuration, IFeesReportDBService reportDBService,SMSAppDBContext context, IStaffDBService staffDBService)
         {
             _logger = logger;
             _configuration = configuration;
             _reportDBService = reportDBService;
             _context = context;
+            _staffDBService = staffDBService;
         }
 
         public JsonResult GetFeeData()
@@ -552,5 +555,21 @@ namespace SMS.Controllers
             }
             return Json("");
         }
+
+        public async Task<IActionResult> Delete(int Id)
+        {
+            int result = await _staffDBService.DeleteAsync("staffmaster", Id);
+
+            if (result > 0)
+            {
+                return Json(new { success = true, message = "Data deleted successfully", icon = "success" });
+            }
+            else
+            {
+                return Json(new { success = false, message = "Failed to delete data", icon = "error" });
+            }
+        }
+
+
     }
 }

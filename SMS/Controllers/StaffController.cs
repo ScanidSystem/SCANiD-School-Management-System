@@ -6,6 +6,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
 using SMS.EF;
@@ -468,10 +469,13 @@ namespace SMS.Controllers
             return model;
         }
 
-        public IActionResult Delete(int Id)
-        {
-           int i= _staffDBService.Delete("staffmaster", Id);
-            return RedirectToAction("All");
-        }
+        //[HttpPost]
+        //public IActionResult Delete(int Id)
+        //{
+        //   int i= _staffDBService.Delete("staffmaster", Id);
+        //    return RedirectToAction("All");
+        //}
+
+
     }
 }

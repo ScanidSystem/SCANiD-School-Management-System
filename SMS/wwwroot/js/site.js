@@ -73,33 +73,46 @@
 
 function Delete(Id) {
     swal({
-        title: "Click OK if you want to delete the item",
-        text: "if click ok it will be deleted for parmanently",
+        title: "Are you sure?",
+        text: "If you click OK, the item will be deleted permanently!",
         icon: "warning",
         buttons: true,
-        dangerMode: true
+        dangerMode: true,
     }).then((willDelete) => {
         if (willDelete) {
-            $.ajax({
-                type: "Delete",
-                url: '/Home/Delete',
-                data: { Id: Id },
-                dataType:'jsone',
-                success: function (data) {
-                    if (data.success) {
-                        toastr.info(data.message);
-                        setTimeout(reloadPage, 3000);
-                    } else toastr.error(data.message);
-                }
-            });
+            $.ajax(
+                {
+                    url: '/Home/Delete',
+                    type: 'post',
+                    data: { Id: Id },
+                    success: function (data) {
+                        debugger;
+                        if (data.success) {
+                            setTimeout(reloadPage, 3000);
+                            toastr.options = {
+                                closeButton: true,
+                                progressBar: true,
+                                timeOut: 5000,
+                                extendedTimeOut: 1000
+                            };
+                            toastr.info(data.message);
 
+                        } else {
+                            toastr.error(data.message);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        toastr.error("An error occurred: " + error);
+                    }
+                });
         }
     });
 }
-    function reloadPage() {
-        window.location.reload();
-    }
 
+
+function reloadPage() {
+    window.location.reload();
+}
 
 
 

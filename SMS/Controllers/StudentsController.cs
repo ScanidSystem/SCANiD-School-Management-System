@@ -103,28 +103,6 @@ namespace SMS.Controllers
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
-        //private List<StudentModel> GetStudents(StudentSearchModel searchModel)
-        //{
-
-        //    if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
-        //        || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
-        //    {
-        //        return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
-        //                                            && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
-        //                                            && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
-        //                                            && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
-        //                                            && (!string.IsNullOrEmpty(searchModel.FName) ? x.fname == searchModel.FName : x.fname == x.fname)
-        //                                            && (!string.IsNullOrEmpty(searchModel.MName) ? x.mname == searchModel.MName : x.mname == x.mname)
-        //                                            && (!string.IsNullOrEmpty(searchModel.LName) ? x.lname == searchModel.LName : x.lname == x.lname)
-        //                                            ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList();
-        //    }
-        //    else
-        //    {
-        //        //return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
-        //        return GetStudent().ToList();
-        //    }
-        //}
-
 
         private List<StudentViewModel> GetStudents(StudentSearchModel searchModel)
         {
@@ -132,7 +110,7 @@ namespace SMS.Controllers
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
             {
-                return _mapper.Map<List<StudentViewModel>>(GetStudent().Where(x => x.academicyear == GetAcademicYear() && x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
+                return _mapper.Map<List<StudentViewModel>>(GetStudent().Where(x => x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
                                                     && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
                                                     && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
                                                     && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
@@ -143,7 +121,6 @@ namespace SMS.Controllers
             }
             else
             {
-                //return _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.isactive == true).OrderBy(s => s.std).ToList();
                 return GetStudent().ToList();
             }
         }
@@ -328,31 +305,35 @@ namespace SMS.Controllers
         [Route("students/edit/{id}")]
         public IActionResult Edit(int id)
         {
-
-            //var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
-            //if (model != null)
-            //{
-            //    if (!string.IsNullOrEmpty(model.photopath))
-            //        model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
-            //    model = getStudentMasters(model);
-            //}model
             var country = _context.countries.Where(x => x.isactive == true).ToList();
-            ViewBag.country = new SelectList(country, "Id", "CountryName");
-            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
-            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName");
-            ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste");
-            ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste");
-            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName");
-            ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State");
-            ViewBag.Standard = new SelectList(_context.Standards.Where(x => x.isactive == true).ToList(), "id", "std");
-            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div");
-            ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname");
-            ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname");
-            ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp");
-            ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion");
-            ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype");
-            ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category");
-            return View();
+            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+            if (model != null)
+            {
+                if (!string.IsNullOrEmpty(model.photopath))
+                    model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+                model = getStudentMasters(model);
+            }
+           
+            ViewBag.country = new SelectList(country, "Id", "CountryName",model.CountryId);
+            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State",model.StateId);
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName",model.CityId);
+            ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
+            ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste", model.SubCastId);
+            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName", model.birthcountry);
+            ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.BirthStateId);
+            ViewBag.Standard = new SelectList(_context.Standards.Where(x => x.isactive == true).ToList(), "id", "std", model.StandardId);
+            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div", model.DivisionId);
+            ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname", model.ShiftId);
+            ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname", model.schoolsectionId);
+            ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
+            ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
+            ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype", model.AdminssionTypeId);
+            ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
+            if (model == null)
+            {
+                return NotFound();
+            }
+            return View(model);
         }
 
         [HttpPost]
@@ -589,12 +570,7 @@ namespace SMS.Controllers
                 Name = s.std,
                 Value = s.std,
             }).OrderBy(a => a.Name).ToList();
-            //model.nationalitylist = _context.Students.Where(s => !string.IsNullOrEmpty(s.nationality)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.nationality,
-            //    Value = s.nationality,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
+          
             model.houselist = _context.Houses.Where(s => s.isactive == true).Select(s =>
             new ValuePairModel
             {
@@ -829,7 +805,8 @@ namespace SMS.Controllers
 
         public List<StudentViewModel> GetStudent()
         {
-            var allStudents = _studentMasterDbService.GetStudents().Where(x => x.isactive == true).ToList();
+            var academicyear = GetAcademicYear();
+            var allStudents = _studentMasterDbService.GetStudents(academicyear).ToList();
             return allStudents;
         }
 

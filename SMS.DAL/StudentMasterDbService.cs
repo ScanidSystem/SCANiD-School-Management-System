@@ -15,12 +15,12 @@ namespace SMS.DAL
 {
     public class StudentMasterDbService: IStudentMasterDbService
     {
-        private readonly  string _connectionString;
+       private readonly  string _connectionString;
        public StudentMasterDbService(IConfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("SMSAppDBContext");
         }
-        public List<StudentViewModel> GetStudents()
+        public List<StudentViewModel> GetStudents(string academicyear)
         {
             var students = new List<StudentViewModel>();
 
@@ -28,8 +28,9 @@ namespace SMS.DAL
             {
                 using (SqlCommand cmd = new SqlCommand("GetStudent", conn))
                 {
-                    cmd.CommandType = CommandType.StoredProcedure;
                     conn.Open();
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@academicyear", academicyear);
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
@@ -59,7 +60,7 @@ namespace SMS.DAL
                                birthcountry = string.IsNullOrEmpty(reader["BirthCountryName"].ToString()) ? null : reader["BirthCountryName"].ToString(),
                                birthstate = string.IsNullOrEmpty(reader["BirthStateName"].ToString()) ? null : reader["BirthStateName"].ToString(),
                                schoolsection = string.IsNullOrEmpty(reader["SchoolSelectionMaster"].ToString()) ? null : reader["SchoolSelectionMaster"].ToString(),
-                               rollno = string.IsNullOrEmpty(reader["ROLLNO"].ToString()) ? null : reader["ROLLNO"].ToString(),
+                               rollno = string.IsNullOrEmpty(reader["ROLLNO"].ToString()) ?(null): reader["ROLLNO"].ToString(),
                                grno = string.IsNullOrEmpty(reader["GRNO"].ToString()) ? null : reader["GRNO"].ToString(),
                                mobile = string.IsNullOrEmpty(reader["MOBILE"].ToString()) ? null : reader["MOBILE"].ToString(),
                                email = string.IsNullOrEmpty(reader["EMAIL"].ToString()) ? null : reader["EMAIL"].ToString(),
@@ -129,6 +130,7 @@ namespace SMS.DAL
                             });
                         }
                     }
+                    conn.Close();
                 }
             }
 

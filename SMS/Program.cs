@@ -117,11 +117,6 @@ builder.Services.AddDbContext<SMSAppDBContext>(options => options.UseSqlServer(b
     {
         provideroptions.CommandTimeout(20);
     }));
-builder.Configuration
-    .SetBasePath(Directory.GetCurrentDirectory())
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
-builder.Services.AddAuthorization();
-
 
 builder.Services.AddScoped<IFeeParticularDBService, FeeParticularDBService>();
 builder.Services.AddScoped<IFeesDueDBService, FeesDueDBService>();
@@ -151,7 +146,9 @@ builder.Services.AddScoped<IStudentPromoteStandard, StudentPromoteStandard>();
 builder.Services.AddScoped<IStaffDBService, StaffDBService>();
 #endregion
 builder.Services.AddScoped<SMSExceptionFilter>();
-
+#region
+builder.Services.AddScoped<IStudentMasterDbService, StudentMasterDbService>();
+#endregion
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

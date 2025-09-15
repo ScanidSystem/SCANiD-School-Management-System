@@ -12,6 +12,7 @@ namespace SMS.DAL.Interfaces
         DataTable GetStaffList();
         DataTable GetById(int id);
         DataTable Search(string q);
-        int Delete(string tblName, int id);
+        Task<int> DeleteAsync(string tblName, int id);
+        int  Delete(string tblName, int id);
     }
 }

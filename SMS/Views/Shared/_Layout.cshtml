@@ -38,11 +38,13 @@
     <link rel="stylesheet" href="/css/style.css">
     <!-- New Style CSS -->
     <link rel="stylesheet" href="/css/NewStyle.css">
+    <!--toastr css-->
+    <link href="~/css/toastr.min.css" rel="stylesheet" />
     <!-- jquery-->
     <script src="/js/jquery-3.3.1.min.js"></script>
     <!-- Modernize js -->
     <script src="/js/modernizr-3.6.0.min.js"></script>
-
+    <script src="~/js/sweetalert.min.js"></script>
 </head>
 <body>
 
@@ -309,7 +311,7 @@
                     <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
                        aria-expanded="false">
                         <div class="admin-title">
-                            <h5 class="item-title" id="lblUsername">@Context.User.Identity.Name</h5>
+                            <h5 class="item-title" id="lblUsername">@Context?.User?.Identity?.Name</h5>
                         </div>
                         <div class="admin-img">
                             <img src="/img/figure/admin.jpg" alt="Admin">
@@ -317,7 +319,7 @@
                     </a>
                     <div class="dropdown-menu dropdown-menu-right">
                         <div class="item-header">
-                            <h6 class="item-title" id="lblUsernameHeader">@Context.User.Identity.Name</h6>
+                            <h6 class="item-title" id="lblUsernameHeader">@@Context?.User?.Identity?.Name</h6>
                         </div>
                         <div class="item-content">
                             <ul class="settings-list">
@@ -1106,7 +1108,7 @@
     </footer>
     <!-- Footer Area End Here -->
     <!-- Plugins js -->
-
+    @RenderSection("scripts", required: false)
     <script src="/js/plugins.js"></script>
     <!-- Popper js -->
     <script src="/js/popper.min.js"></script>
@@ -1141,6 +1143,7 @@
     <script src="~/js/jquery.dirtyfields.js"></script>
     <script src="/js/moment.min.js"></script>
     <script src="/js/PDFLib.js"></script>
+    <script src="~/js/toastr.min.js"></script>
     @*<script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
@@ -1170,7 +1173,12 @@
           document.querySelector('.sidebar').classList.toggle('.sidebar-menu-content ');
         });
 
-
+        $(document).ready(function(){
+            $('.sidebar-toggle-mobile').on('click',function(){
+                $('.sidebar-toggle-mobile').toggleClass('active');
+                alert("Hello"); 
+            });
+        });
 
 
         jQuery(document).ready(function () {

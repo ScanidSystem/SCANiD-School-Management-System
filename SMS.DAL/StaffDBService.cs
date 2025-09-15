@@ -46,13 +46,6 @@ namespace SMS.DAL
 
         public int Delete(string tblName, int id)
         {
-            // Map short name "staff" to actual table name
-            //string tableName = tblName.ToLower() switch
-            //{
-            //    "staff" => "staffmaster",
-            //    _ => throw new ArgumentException("Invalid table name.")
-            //};
-
             int result = 0;
 
             using (SqlConnection con = new SqlConnection(_connectionString))
@@ -72,6 +65,20 @@ namespace SMS.DAL
 
             return result;
         }
+
+        public async Task<int> DeleteAsync(string tblName, int id)
+        {
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                string query = $"UPDATE [{tblName}] SET isactive = 0 WHERE ID = @Id";
+                var command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@Id", id);
+                await connection.OpenAsync();
+                return await command.ExecuteNonQueryAsync(); // returns number of rows affected
+            }
+        }
+
+
 
         public DataTable Search(string q)
         {
