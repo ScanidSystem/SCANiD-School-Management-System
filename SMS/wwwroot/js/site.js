@@ -72,13 +72,23 @@
 
 
 function Delete(Id, tblname) {
-
     swal({
         title: "Are you sure?",
-        text: "If you click OK, the item will be deleted permanently!",
+        text: "Please wait while we delete the item.",
         icon: "warning",
-        buttons: true,
+        buttons: {
+            cancel: "Cancel",
+            confirm: {
+                text: "OK",
+                value: true,
+                visible: true,
+                className: "",
+                closeModal: true
+            }
+        },
         dangerMode: true,
+        closeOnClickOutside: false,
+        closeOnEsc: false,
     }).then((willDelete) => {
         if (willDelete) {
             $.ajax(
