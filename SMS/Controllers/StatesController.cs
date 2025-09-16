@@ -88,15 +88,17 @@ namespace SMS.Controllers
             }
             else
             {
-                var query = (from std in _context.States
-                             join country in _context.countries
-                             on std.CountryId equals country.Id
+                var state = _context.States.Where(x => x.isactive == true).ToList();
+                var country = _context.countries.Where(x => x.isactive == true).ToList();
+                var query = (from std in state
+                             join countrys in country
+                             on std.CountryId equals countrys.Id
                              select new
                              StateViewModel
                              {
                                  id=std.id,
-                                countryid=country.Id,
-                                CountryName=country.CountryName??string.Empty,
+                                countryid= countrys.Id,
+                                CountryName= countrys.CountryName??string.Empty,
                                 state=std.state,
                                 createdby=std.createdby,
                                 createdon=std.createdon,

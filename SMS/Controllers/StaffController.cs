@@ -257,8 +257,8 @@ namespace SMS.Controllers
         [Route("staff/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            
-            var model =GetStaff().Where(s => s.id == id).FirstOrDefault();
+
+            var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
             if (model != null)
             {
@@ -267,7 +267,7 @@ namespace SMS.Controllers
                 else
                     model.classteacher = false;
 
-                if(string.IsNullOrEmpty(model.password))
+                if (string.IsNullOrEmpty(model.password))
                 {
                     string salt = PasswordHelper.GenerateSalt(70);
                     string pwdHashed = PasswordHelper.HashPassword("123", salt, 10101, 70);
@@ -275,7 +275,7 @@ namespace SMS.Controllers
                     model.passwordsalt = salt;
                 }
             }
-           
+
             ViewBag.CategoryId = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
@@ -331,8 +331,9 @@ namespace SMS.Controllers
         [Route("staff/view/{id}")]
         public IActionResult View(int id)
         {
-            
-            var model = GetStaff().Where(x=>x.id == id).FirstOrDefault();
+
+            //var model =_mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(x => x.id == id).FirstOrDefault());
+            var model = GetStaff().Where(x => x.id == id).FirstOrDefault();
             if (model != null)
             {
                 if (!string.IsNullOrEmpty(model.isclassteacher) && model.isclassteacher == "Yes")

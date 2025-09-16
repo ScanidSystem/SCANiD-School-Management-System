@@ -71,7 +71,8 @@
 
 
 
-function Delete(Id) {
+function Delete(Id, tblname) {
+
     swal({
         title: "Are you sure?",
         text: "If you click OK, the item will be deleted permanently!",
@@ -84,7 +85,7 @@ function Delete(Id) {
                 {
                     url: '/Home/Delete',
                     type: 'post',
-                    data: { Id: Id },
+                    data: { Id: Id, tbl: tblname },
                     success: function (data) {
                         debugger;
                         if (data.success) {

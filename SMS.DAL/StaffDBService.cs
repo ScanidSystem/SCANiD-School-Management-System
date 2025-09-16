@@ -70,11 +70,19 @@ namespace SMS.DAL
         {
             using (var connection = new SqlConnection(_connectionString))
             {
-                string query = $"UPDATE [{tblName}] SET isactive = 0 WHERE ID = @Id";
-                var command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Id", id);
-                await connection.OpenAsync();
-                return await command.ExecuteNonQueryAsync(); // returns number of rows affected
+                int count = 0;
+                if (!string.IsNullOrEmpty(tblName)==true)
+                {
+                    //connection.Open();
+                    string query = $"UPDATE [{tblName}] SET isactive = 0 WHERE ID = @Id";
+                    var command = new SqlCommand(query, connection);
+                    command.Parameters.AddWithValue("@Id", id);
+                    await connection.OpenAsync();
+                    count = await command.ExecuteNonQueryAsync(); // returns number of rows affected
+                    //connection.Close();
+                }
+                
+                return count;
             }
         }
 

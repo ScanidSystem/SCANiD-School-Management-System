@@ -555,19 +555,19 @@ namespace SMS.Controllers
             }
             return Json("");
         }
-
-        public async Task<IActionResult> Delete(int Id)
+        public async Task<IActionResult> Delete(int Id,string tbl)
         {
-            int result = await _staffDBService.DeleteAsync("staffmaster", Id);
+            int result = await _staffDBService.DeleteAsync(tbl, Id);
 
-            if (result > 0)
+            if (result > 0 )
             {
                 return Json(new { success = true, message = "Data deleted successfully", icon = "success" });
             }
-            else
+            if(result==0)
             {
                 return Json(new { success = false, message = "Failed to delete data", icon = "error" });
             }
+            return Json(new { sucess = "" });
         }
 
 

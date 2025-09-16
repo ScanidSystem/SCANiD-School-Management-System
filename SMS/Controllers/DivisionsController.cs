@@ -25,7 +25,6 @@ namespace SMS.Controllers
 
         public IActionResult All()
         {
-           
             if (TempData["SuccessMessage"] != null)
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();

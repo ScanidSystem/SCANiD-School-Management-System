@@ -8,21 +8,24 @@ namespace SMS.Models.Lookups
 {
     public class Lookup_TableTypes
     {
-        public const string AcademicYears = "AcademicYears";
+        public const string AcademicYears = "AcademicYear";
         public const string AdmissionTypes = "AdmissionTypes";
-        public const string BloodGroups = "BloodGroups";
-        public const string Castes = "Castes";
-        public const string Categories = "Categories";
+        public const string BloodGroups = "BloodGroup";
+        public const string Castes = "Caste";
+        public const string Categories = "Category";
         public const string Divisions = "Divisions";
+        public const string Div = "Div";
         public const string FreeshipTypes = "FreeshipTypes";
-        public const string Religions = "Religions";
+        public const string Religions = "Religion";
         public const string Sections = "Sections";
-        public const string Shifts = "Shifts";
+        public const string SchoolMaster = "SchoolSectionMaster";
+        public const string Shifts = "ShiftMaster";
         public const string Standards = "Standards";
+        public const string std = "std";
         public const string States = "States";
-        public const string SubCastes = "SubCastes";
+        public const string SubCastes = "SubCaste";
         public const string FeesStandard = "FeesStandard";
-        public const string House = "House";
+        public const string House = "houses";
         public const string PromotedStandards = "PromotedStandards";
         public const string DivisionMappings = "DivisionMappings";
         public const string FeesAccounts = "FeesAccounts";
@@ -42,9 +45,12 @@ namespace SMS.Models.Lookups
         public const string Right = "Right";
         public const string RoleRight = "RoleRight";
         public const string PTAMembers = "PTAMembers";
+        public const string PtaMaster = "ptamaster";
         public const string BusGroup = "BusGroup";
+        public const string BusGroupMaster = "BusGroupMaster";
         public const string BusNumber = "BusNumber";
         public const string BusStudent = "BusStudent";
+        public const string BusStudentMaster = "BusStudentMaster";
         public const string ReportSettings = "ReportSettings";
         public const string Subjects = "Subjects";
         public const string Exams = "Exams";
@@ -54,7 +60,12 @@ namespace SMS.Models.Lookups
         public const string WorkingDays = "WorkingDays";
         public const string Grade = "Grade";
         public const string StandardGrade = "StandardGrade";
+        public const string Country = "Country";
+        public const string City = "City";
+        public const string OrganizationMaster = "OrganizationMaster";
     }
+
+   
 
     public enum FeeCategoryTypes
     {

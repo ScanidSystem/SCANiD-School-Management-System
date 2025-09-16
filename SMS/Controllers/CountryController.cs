@@ -22,15 +22,12 @@ namespace SMS.Controllers
 
         public IActionResult Index()
         {
-            
-            var lst= _context.countries.Where(x=>x.isactive==true).ToList();
-            return View(lst);
+            return View();
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-            //var _context = GetContext();
             return View(new CountryViewModel());
         }
 
@@ -76,6 +73,58 @@ namespace SMS.Controllers
                 return RedirectToAction("Index");
             }
             return View();
+        }
+
+        [HttpPost]
+        public IActionResult Read(string draw, string start, int length)
+        {
+            // Sort Column Name  
+            var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
+            // Sort Column Direction ( asc ,desc)  
+            var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
+            // Search Value from (Search box)  
+            var searchValue = Request.Form["search[value]"].FirstOrDefault();
+
+            int skip = start != null ? Convert.ToInt32(start) : 0;
+            int recordsTotal = 0;
+
+            string q = (!string.IsNullOrEmpty(Request.Form["Country"])) ? Convert.ToString(Request.Form["Country"]).Trim() : string.Empty;
+        
+            var entities = GeCountry(q);
+
+            //Sorting  
+            if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
+            {
+                var sortValue = typeof(AcademicYearViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
+                    | System.Reflection.BindingFlags.Public);
+                if (sortValue != null)
+                {
+                    if (sortColumnDirection == "asc")
+                        entities = entities.OrderBy(c => sortValue.GetValue(c, null)).ToList();
+                    else
+                        entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
+                }
+            }
+
+            //total number of rows count 
+            recordsTotal = entities.Count();
+            //Paging   
+            var data = entities.Skip(skip).Take(length).ToList();
+
+            //Returning Json Data  
+            return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
+        }
+
+        private List<CountryViewModel> GeCountry(string q)
+        {
+            if (q != null && !string.IsNullOrEmpty(q))
+            {
+                return _mapper.Map<List<CountryViewModel>>(_context.countries.Where(x => x.isactive == true && (string.IsNullOrEmpty(q) || (x.CountryName != null && x.CountryName.Contains(q)))));
+            }
+            else
+            {
+                return _mapper.Map<List<CountryViewModel>>(_context.countries.Where(x => x.isactive == true).ToList());
+            }
         }
     }
 }

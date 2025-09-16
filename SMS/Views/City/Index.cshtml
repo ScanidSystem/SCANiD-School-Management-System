@@ -1,5 +1,4 @@
 ﻿
-
 @{
     ViewBag.Title="City";
     ViewBag.detail = "Index";
@@ -59,7 +58,7 @@
                     debugger;
                       var links = "<div>";
                       links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/city/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
-                      links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                      links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.City\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                       links = links + "</div>"
                       return links
                   }
