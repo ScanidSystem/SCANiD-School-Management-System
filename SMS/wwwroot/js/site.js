@@ -103,7 +103,7 @@ function Delete(Id, tblname) {
                             toastr.options = {
                                 closeButton: true,
                                 progressBar: true,
-                                timeOut: 5000,
+                                timeOut: 3000,
                                 extendedTimeOut: 1000
                             };
                             toastr.info(data.message);

@@ -177,7 +177,6 @@
                             @Html.DropDownListFor(m => m.BirthStateId, ViewBag.birthState as SelectList, "Select State", new { @class = "select2", Id = "birthStateId", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.BirthStateId, string.Empty, new { @class = "required" })
                         </div>
-                      
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.mothertongue, new { @class = "" })
                             @Html.TextBoxFor(m => m.mothertongue, new { @class = "form-control", maxlength = "40", autocomplete = "off" })
@@ -188,7 +187,7 @@
                             @Html.TextAreaFor(t => t.address, new {
                             @class = "form-control w-100",style = "height:100px; resize:none;", maxlength = "300",autocomplete = "off"})
                         @Html.ValidationMessageFor(m => m.address, string.Empty, new { @class = "text-danger" })
-                    </div>
+                         </div>
 
                     <div class="col-xl-4 col-lg-8 col-12 form-group">
                         @Html.LabelFor(m => m.sms, new { @class = "" }) <br />

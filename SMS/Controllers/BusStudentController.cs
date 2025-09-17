@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Models.Database.Bus;
 using SMS.Models.ViewModels.Bus;
 using SMS.Models.ViewModels.Helpers;
+using System.Collections.Immutable;
 
 namespace SMS.Controllers
 {
@@ -111,7 +113,7 @@ namespace SMS.Controllers
                || !string.IsNullOrEmpty(std) || !string.IsNullOrEmpty(div) || !string.IsNullOrEmpty(grno))
             {
                 return _mapper.Map<List<BusStudentViewModel>>(
-                       _context.BusStudents.Where(x => x.isactive == true
+                      GetBusList().Where(x => x.isactive == true
                        && x.academicyear == GetAcademicYear()
                        && (!string.IsNullOrEmpty(busnumber) ? x.busnumber == busnumber : x.busnumber == x.busnumber)
                        && (!string.IsNullOrEmpty(busgroup) ? x.busgroupname == busgroup : x.busgroupname == x.busgroupname)
@@ -123,40 +125,68 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<BusStudentViewModel>>(_context.BusStudents.Where(m => m.isactive == true).OrderBy(o => o.busnumber).ToList());
+                // return _mapper.Map<List<BusStudentViewModel>>(_context.BusStudents.Where(m => m.isactive == true).OrderBy(o => o.busnumber).ToList());
+               return GetBusList();
             }
+        }
+
+        public List<BusStudentViewModel> GetBusList()
+        {
+            var query = (from bsmst in _context.BusStudents.Where(x => x.isactive == true).ToList()
+                         join sec in _context.Sections.Where(x => x.isactive == true).ToList() on bsmst.SectionId equals sec.id into secGroup
+                         from sec in secGroup.DefaultIfEmpty()
+                         join stds in _context.Standards.Where(x => x.isactive == true).ToList() on bsmst.StanderdId equals stds.id into stdGroup
+                         from stds in stdGroup.DefaultIfEmpty()
+                         join divs in _context.Divisions.Where(x => x.isactive == true).ToList() on bsmst.DivisionId equals divs.id into divsGroup
+                         from divs in divsGroup.DefaultIfEmpty()
+                         join busno in _context.BusNumbers.Where(x => x.isactive == true).ToList() on bsmst.BusNumberId equals busno.id into busnoGroup
+                         from busno in busnoGroup.DefaultIfEmpty()
+                         join busgrp in _context.BusGroups.Where(x => x.isactive == true).ToList() on bsmst.BusGroupId equals busgrp.id into busgrpGroup
+                         from busgrp in busgrpGroup.DefaultIfEmpty()
+                         select new BusStudentViewModel
+                         {
+                             id = bsmst.id,
+                             studentname = bsmst.studentname,
+                             address = bsmst.address,
+                             mob = bsmst.mob,
+                             StanderdId = bsmst.StanderdId ?? 0,
+                             std = stds?.std,
+                             DivisionId = bsmst.DivisionId ?? 0,
+                             div = divs?.div,
+                             SectionId = bsmst.SectionId ?? 0,
+                             section = sec?.sectionname,
+                             cardid = bsmst.cardid,
+                             grno = bsmst.grno,
+                             mobile2 = bsmst.mobile2,
+                             rfid = bsmst.rfid,
+                             BusNumberId = bsmst.BusNumberId ?? 0,
+                             busnumber = busno?.busnumber,
+                             BusGroupId = bsmst.BusGroupId ?? 0,
+                             busgroupname = busgrp?.busgroupname,
+                             academicyear = bsmst.academicyear,
+                             isactive = bsmst.isactive,
+                             createdby = bsmst.createdby,
+                             createdon = bsmst.createdon ?? DateTime.MinValue,
+                             lastupdatedby = bsmst.lastupdatedby,
+                             lastupdatedon = bsmst.lastupdatedon
+                         }).Where(x => x.isactive == true).ToList();
+
+            return query;
+
         }
 
         [HttpGet]
         public IActionResult Create()
         {
             var model = new BusStudentViewModel();
-            model.busnumbers = _context.BusNumbers.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.busnumber,
-                Value = s.busnumber,
-            }).OrderBy(a => a.Name).ToList();
-            model.busgroups = _context.BusGroups.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.busgroupname,
-                Value = s.busgroupname,
-            }).OrderBy(a => a.Name).ToList();
-            model.sections = _context.Sections.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.sectionname,
-                Value = s.sectionname,
-            }).OrderBy(a => a.Name).ToList();
-            model.stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.std,
-                Value = s.std,
-            }).OrderBy(a => a.Name).ToList();
-            model.divs = _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            {
-                Name = s.div,
-                Value = s.div,
-            }).OrderBy(a => a.Name).ToList();
-            model.students = new List<ValuePairModel>();
+            ViewBag.Busnumber = new SelectList(_context.BusNumbers.Where(a => a.isactive == true), "id", "busnumber");
+            ViewBag.busgroups = new SelectList(_context.BusGroups.Where(a => a.isactive == true), "id", "busgroupname");
+            ViewBag.Sections = new SelectList(_context.Sections.Where(a => a.isactive == true), "id", "sectionname");
+            ViewBag.Standards = new SelectList(_context.Standards.Where(a => a.isactive == true), "id", "std");
+            ViewBag.Divisions = new SelectList(_context.Divisions.Where(a => a.isactive == true), "id", "div");
+            ViewBag.Student = new SelectList(_context.Students.Where(a => a.isactive == true), "Id", "fullname");
+
+            model.students = new List<ValuePairModelId>();
             model.academicyear = GetAcademicYear();
             return View(model);
         }
@@ -177,6 +207,12 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "Student added to Group / Number successfully.";
                 return RedirectToAction("all");
             }
+            ViewBag.Busnumber = new SelectList(_context.BusNumbers.Where(a => a.isactive == true), "id", "busnumber");
+            ViewBag.busgroups = new SelectList(_context.BusGroups.Where(a => a.isactive == true), "id", "busgroupname");
+            ViewBag.Sections = new SelectList(_context.Sections.Where(a => a.isactive == true), "id", "sectionname");
+            ViewBag.Standards = new SelectList(_context.Standards.Where(a => a.isactive == true), "id", "std");
+            ViewBag.Divisions = new SelectList(_context.Divisions.Where(a => a.isactive == true), "id", "div");
+            ViewBag.Student = new SelectList(_context.Students.Where(a => a.isactive == true), "Id", "fullname");
             return View(model);
         }
 
@@ -187,40 +223,21 @@ namespace SMS.Controllers
             var model = _mapper.Map<BusStudentViewModel>(_context.BusStudents.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
-                model.busnumbers = _context.BusNumbers.Where(a => a.isactive == true).Select(s => new ValuePairModel
-                {
-                    Name = s.busnumber,
-                    Value = s.busnumber,
-                }).OrderBy(a => a.Name).ToList();
-                model.busgroups = _context.BusGroups.Where(a => a.isactive == true).Select(s => new ValuePairModel
-                {
-                    Name = s.busgroupname,
-                    Value = s.busgroupname,
-                }).OrderBy(a => a.Name).ToList();
-                model.sections = _context.Sections.Where(a => a.isactive == true).Select(s => new ValuePairModel
-                {
-                    Name = s.sectionname,
-                    Value = s.sectionname,
-                }).OrderBy(a => a.Name).ToList();
-                model.stds = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
-                {
-                    Name = s.std,
-                    Value = s.std,
-                }).OrderBy(a => a.Name).ToList();
-                model.divs = _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
-                {
-                    Name = s.div,
-                    Value = s.div,
-                }).OrderBy(a => a.Name).ToList();
+                ViewBag.Busnumber = new SelectList(_context.BusNumbers.Where(a => a.isactive == true), "id", "busnumber",model.BusNumberId);
+                ViewBag.busgroups = new SelectList(_context.BusGroups.Where(a => a.isactive == true), "id", "busgroupname", model.BusGroupId);
+                ViewBag.Sections = new SelectList(_context.Sections.Where(a => a.isactive == true), "id", "sectionname", model.SectionId);
+                ViewBag.Standards = new SelectList(_context.Standards.Where(a => a.isactive == true), "id", "std", model.StanderdId);
+                ViewBag.Divisions = new SelectList(_context.Divisions.Where(a => a.isactive == true), "id", "div", model.DivisionId);
+                ViewBag.Student = new SelectList(_context.Students.Where(a => a.isactive == true), "Id", "fullname", model.studentname);
                 var students = _context.Students.Where(a => a.isactive == true && a.academicyear == GetAcademicYear()
-                                 && a.schoolsection == model.section && a.std == model.std && a.div == model.div);
-                model.students = students.Select(s => new ValuePairModel
+                                 && a.schoolsectionId == model.SectionId && a.StandardId == model.StanderdId && a.DivisionId == model.DivisionId);
+                model.students = students.Select(s => new ValuePairModelId
                 {
                     Name = s.grno + " - " + s.fullname,
-                    Value = s.Id.ToString(),
+                    Id = s.Id,
                 }).OrderBy(a => a.Name).ToList();
-                model.studentid = students.Where(a => a.grno == model.grno && a.schoolsection == model.section
-                                  && a.std == model.std && a.div == model.div).FirstOrDefault().Id;
+                model.studentid = students.Where(a => a.grno == model.grno && a.schoolsectionId == model.SectionId
+                                  && a.StandardId == model.StanderdId && a.DivisionId == model.DivisionId).FirstOrDefault().Id;
             }
             return View(model);
         }
@@ -240,9 +257,9 @@ namespace SMS.Controllers
             return View(model);
         }
 
-        public IActionResult GetStudentByStandardAndDivision(string Section, string Standard, string Division)
+        public IActionResult GetStudentByStandardAndDivision(int Section, int Standard, int Division)
         {
-            var names = _context.Students.Where(a => a.isactive == true && a.schoolsection == Section && a.std == Standard && a.div == Division && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
+            var names = _context.Students.Where(a => a.isactive == true && a.schoolsectionId == Section && a.StandardId == Standard && a.DivisionId == Division && a.academicyear == GetAcademicYear()).Select(s => new ValuePairModel
             {
                 Name = s.grno + " - " + s.fullname,
                 Value = s.Id.ToString(),

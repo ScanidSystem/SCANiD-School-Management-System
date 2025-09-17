@@ -85,7 +85,7 @@ namespace SMS.Controllers
             }
             else
             {
-                return _context.FourthChildMasters.Where(x => x.academicyear == GetAcademicYear()).OrderBy(s => s.std).ToList();
+                return _context.FourthChildMasters.Where(x => x.academicyear == GetAcademicYear() && x.isactive==true).OrderBy(s => s.std).ToList();
             }
         }
 

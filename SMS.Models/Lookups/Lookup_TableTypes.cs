@@ -28,19 +28,19 @@ namespace SMS.Models.Lookups
         public const string House = "houses";
         public const string PromotedStandards = "PromotedStandards";
         public const string DivisionMappings = "DivisionMappings";
-        public const string FeesAccounts = "FeesAccounts";
+        public const string FeesAccounts = "FeesAccount";
         public const string IdCardSettings = "IdCardSettings";
         public const string FeeCategory = "FeeCategory";
         public const string FeesFine = "FeesFine";
         public const string FeeAccountHeader = "FeeAccountHeader";
-        public const string FreeshipRule = "FreeshipRule";
+        public const string FreeshipRule = "FreeshipRules";
         public const string Staff = "Staff";
         public const string Designation = "Designation";
         public const string SMSSettings = "SMSSettings";
         public const string EmailSettings = "EmailSettings";
         public const string WhatsappSettings = "WhatsappSettings";
         public const string MessageTemplates = "MessageTemplates";
-        public const string FourthChild = "FourthChild";
+        public const string FourthChild = "fourthchildmaster";
         public const string Role = "Role";
         public const string Right = "Right";
         public const string RoleRight = "RoleRight";
@@ -63,6 +63,10 @@ namespace SMS.Models.Lookups
         public const string Country = "Country";
         public const string City = "City";
         public const string OrganizationMaster = "OrganizationMaster";
+        public const string Stdpromotion = "stdpromotion";
+        public const string Stddivmapping = "stddivmapping";
+        public const string Freshiptypes = "freshiptypes";
+        public const string FineCategory = "FineCategory";
     }
 
    

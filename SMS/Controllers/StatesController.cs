@@ -11,7 +11,7 @@ using SMS.Models.ViewModels.Masters;
 
 namespace SMS.Controllers
 {
-    public class StatesController : Controller
+    public class StatesController : BaseController
     {
         private readonly SMSAppDBContext _context;
         readonly IMapper _mapper;

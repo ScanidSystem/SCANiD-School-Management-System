@@ -12,7 +12,7 @@ namespace SMS.Models.ViewModels.Bus
         public int id { get; set; }
         [Display(Name = "Bus Group")]
         [Required]
-        [RegularExpression(RegExpression.VahicleNumber,ErrorMessage =RegExpression.VahicleNumberError)]
+        [RegularExpression(RegExpression.Alphanumeric,ErrorMessage =RegExpression.AlphanumericError)]
         public string busgroupname { get; set; }=string.Empty;
         [Display(Name = "Description")]
         public string? description { get; set; }

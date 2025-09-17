@@ -9,7 +9,7 @@
 <div class="card height-auto">
     <div class="card-body">
 
-        @using (Html.BeginForm("Create", "busstudent", FormMethod.Post, new { }))
+        @using (Html.BeginForm("Create", "busstudent", FormMethod.Post))
         {
             @Html.HiddenFor( m=> m.grno, new { id ="hiddenGR"})
             @Html.HiddenFor( m=> m.studentname, new { id ="hiddenStudentname"})
@@ -17,23 +17,23 @@
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.section, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.section, new SelectList(Model.sections, "Value", "Name"),"Select Section" , new{ id="ddlSection", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.section,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.SectionId, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.SectionId, ViewBag.Sections as SelectList, "Select Section", new { id = "ddlSection", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.SectionId,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{ id="ddlStandard", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.StanderdId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.StanderdId, ViewBag.Standards as SelectList, "Select Standard", new { id = "ddlStandard", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.StanderdId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"),"Select Division" , new{ id="ddlDivision", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.DivisionId, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.DivisionId, ViewBag.Divisions as SelectList, "Select Division", new { id = "ddlDivision", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.DivisionId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
                             @Html.LabelFor(m => m.studentid, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.studentid, new SelectList(Model.students, "Value", "Name"),"Select Student" , new{ id="ddlStudent", @class="select2", autocomplete="off" })
+                            @Html.DropDownListFor(m => m.studentid, ViewBag.Student as SelectList, "Select Student", new { id = "ddlStudent", @class = "select2", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.studentid,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
@@ -63,14 +63,14 @@
                             @Html.ValidationMessageFor(m => m.address,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.busgroupname, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.busgroupname, new SelectList(Model.busgroups, "Value", "Name"),"Select Bus Group" , new{ id="ddlBusGroup", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.busgroupname,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.BusGroupId, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.BusGroupId, ViewBag.busgroups as SelectList, "Select Bus Group", new { id = "ddlBusGroup", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.BusGroupId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
-                            @Html.LabelFor(m => m.busnumber, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.busnumber, new SelectList(Model.busnumbers, "Value", "Name"),"Select Bus Number" , new{ id="ddlBusNumber", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.busnumber,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.BusNumberId, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.BusNumberId,ViewBag.Busnumber as SelectList, "Select Bus Number", new { id = "ddlBusNumber", @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.BusNumberId, string.Empty, new { @class = "required" })
                         </div>
                     </div>
                 </div>
@@ -86,25 +86,29 @@
 </div>
 <!-- Admit Form Area End Here -->
 
-<script>
+ <script>
     $(document).ready(function () {
         // $("#editform").dirtyFields();
-    });
+    
 
     $("#ddlSection").on("change", function () {
         getstudents();
+         console.log($(this).val());
     });
 
     $("#ddlStandard").on("change", function () {
         getstudents();
+        console.log($(this).val());
     });
 
     $("#ddlDivision").on("change", function () {
         getstudents();
+         console.log($(this).val());
     });
 
 
     function getstudents() {
+        debugger;
         jQuery('#ddlStudent').empty();
         jQuery("#txtMobile").val('');
         jQuery("#txtoffice").val('');
@@ -121,7 +125,7 @@
                 });
             });
     }
-
+    });
     $("#ddlStudent").on("change", function () {
         getstudentdetails();
     });
@@ -141,7 +145,7 @@
             });
     }
 
-</script>
+</script> 
 <style>
     input[type="text"]:disabled {
         background-color: lightgray !important;

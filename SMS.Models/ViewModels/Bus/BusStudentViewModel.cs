@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -28,12 +29,15 @@ namespace SMS.Models.ViewModels.Bus
         public string? mob { get; set; }
         [Display(Name = "Standard")]
         [Required]
+        public int? StanderdId { get; set; }
         public string? std { get; set; }
         [Display(Name = "Division")]
         [Required]
+        public int? DivisionId { get; set; }
         public string? div { get; set; }
         [Display(Name = "Section")]
         [Required]
+        public int SectionId { get; set; }
         public string? section { get; set; }
         public string? sectionagain { get; set; }
         [Display(Name = "Card Id")]
@@ -47,10 +51,11 @@ namespace SMS.Models.ViewModels.Bus
         public string? rfid { get; set; }
         [Display(Name = "Bus Number")]
         [Required]
-        [RegularExpression(RegExpression.VahicleNumber, ErrorMessage = RegExpression.VahicleNumberError)]
+        public int BusNumberId { get; set; }
         public string? busnumber { get; set; }
         [Display(Name = "Bus Group")]
         [Required]
+        public int BusGroupId { get; set; }
         public string? busgroupname { get; set; }
         [Display(Name = "Academic Year")]
         [Required]
@@ -60,11 +65,13 @@ namespace SMS.Models.ViewModels.Bus
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
-        public List<ValuePairModel>? busnumbers { get; set; }
-        public List<ValuePairModel>? busgroups { get; set; }
-        public List<ValuePairModel>? sections { get; set; }
-        public List<ValuePairModel>? stds { get; set; }
-        public List<ValuePairModel>? divs { get; set; }
-        public List<ValuePairModel>? students { get; set; }
+        public List<ValuePairModelId>? busnumbers { get; set; }
+        public List<ValuePairModelId>? busgroups { get; set; }
+        public List<ValuePairModelId>? sections { get; set; }
+        public List<ValuePairModelId>? stds { get; set; }
+        public List<ValuePairModelId>? divs { get; set; }
+        public List<ValuePairModelId>? students { get; set; }
+
+        
     }
 }

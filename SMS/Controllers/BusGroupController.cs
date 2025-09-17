@@ -119,15 +119,10 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
                     return View(model);
                 }
-                BusGroupModel bus = new BusGroupModel();
-                bus.description = model.description;
-                bus.busgroupname = model.busgroupname;
-                bus.isactive = true;
-                bus.createdon = DateTime.Now;
-                bus.createdby= GetUsername();
-                bus.lastupdatedon = DateTime.Now;
-                bus.lastupdatedby= GetUsername();
-                _context.BusGroups.Add(bus);
+                model.isactive = true;
+                model.createdon = DateTime.Now;
+                model.createdby= GetUsername();
+                _context.BusGroups.Add(_mapper.Map<BusGroupModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Bus Group created successfully";
                 return RedirectToAction("all");
@@ -139,20 +134,7 @@ namespace SMS.Controllers
         [Route("busgroup/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            
-            var model = _context.BusGroups.Select(x =>
-                new BusGroupViewModel
-                {
-                    id = x.id,
-                    busgroupname = x.busgroupname,
-                    description = x.description,
-                    isactive = x.isactive,
-                    createdby = x.createdby,
-                    lastupdatedby = x.lastupdatedby,
-                    createdon = x.createdon,
-                    lastupdatedon = x.lastupdatedon,
-                }
-                ).Where(x => x.id == id).FirstOrDefault();
+            var model= _mapper.Map<BusGroupViewModel>(_context.BusGroups.Where(x=>x.id==id).FirstOrDefault());
             return View(model);
         }
 
@@ -161,22 +143,14 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-              
                 if (_context.BusGroups.Where(s => s.isactive == true && s.id != model.id && s.busgroupname.ToLower() == model.busgroupname.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
                     return View(model);
                 }
-                BusGroupModel bus = new BusGroupModel();
-                bus.id = model.id;
-                bus.description = model.description;
-                bus.busgroupname = model.busgroupname;
-                bus.isactive = true;
-                bus.createdon = DateTime.Now;
-                bus.createdby = GetUsername();
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
-                _context.Entry(bus).State= EntityState.Modified;
+                _context.BusGroups.Update(_mapper.Map<BusGroupModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Bus Group record updated successfully";
                 return RedirectToAction("all");
