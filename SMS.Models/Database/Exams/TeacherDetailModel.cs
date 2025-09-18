@@ -13,15 +13,24 @@ namespace SMS.Models.Database.Exams
     {
         [Key]
         public int id { get; set; }
-        public string? teachername { get; set; }
-        public string? designation { get; set; }
-        public string? std { get; set; }
-        public string? div { get; set; }
+        public int TeacherId { get; set; }
+        public int? DesignationId { get; set; }
+        public int? StanderdId { get; set; }
+        public int? DivisionId { get; set; }
         public string? academicyear { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+
+        [NotMapped]
+        public string? teachername { get; set; }
+        [NotMapped]
+        public string? designation { get; set; }
+        [NotMapped]
+        public string? std { get; set; }
+        [NotMapped]
+        public string? div { get; set; }
     }
 }

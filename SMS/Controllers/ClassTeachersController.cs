@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
@@ -7,6 +8,7 @@ using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Exams;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
+using System.Threading.Tasks.Dataflow;
 
 namespace SMS.Controllers
 {
@@ -45,7 +47,6 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDivisions()
         {
-           
             return _context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div,
@@ -116,50 +117,37 @@ namespace SMS.Controllers
         {
             if (!string.IsNullOrEmpty(Standard) || !string.IsNullOrEmpty(Division))
             {
-                return _mapper.Map<List<TeacherDetailViewModel>>(_context.TeacherDetails.Where(x => x.isactive == true
-                                                                && (!string.IsNullOrEmpty(Standard) ? x.std == Standard : x.std == x.std)
-                                                                && (!string.IsNullOrEmpty(Division) ? x.div == Division : x.div == x.div)
-                                                                && x.academicyear == GetAcademicYear()).OrderBy(o => o.std).ToList());
+                return _mapper.Map<List<TeacherDetailViewModel>>(GetList().Where(x => x.isactive == true).ToList());
+                                                                //&& (!string.IsNullOrEmpty(Standard) ? x.StanderdId == Standard : x.std == x.std)
+                                                                //&& (!string.IsNullOrEmpty(Division) ? x.div == Division : x.div == x.div)
+                                                                //&& x.academicyear == GetAcademicYear()).OrderBy(o => o.std).ToList());
             }
             else
             {
-                return _mapper.Map<List<TeacherDetailViewModel>>(_context.TeacherDetails.Where(m => m.isactive == true && m.academicyear == GetAcademicYear()).OrderBy(o => o.std).ToList());
+                return _mapper.Map<List<TeacherDetailViewModel>>(GetList().Where(m=> m.academicyear == GetAcademicYear()).OrderBy(o => o.id).ToList());
             }
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-            var model = new TeacherDetailViewModel();
-            model.teachernames = GetTeachers();
-            model.stds = GetStandards();
-            model.divs = GetDivisions();
-            model.designations = GetDisignations();
-            return View(model);
+            ViewBag.TeacherId = new SelectList(_context.Staffs.Where(a => a.isactive == true), "id", "FullName");
+            ViewBag.Standards = new SelectList(_context.Standards.Where(a => a.isactive == true), "id", "std");
+            ViewBag.Divisions = new SelectList(_context.Divisions.Where(a => a.isactive == true), "id", "div");
+            ViewBag.Designation= new SelectList(_context.Designations.Where(a => a.isactive == true), "id", "desig");
+            return View(new TeacherDetailViewModel());
         }
 
         [HttpPost]
         public IActionResult Create(TeacherDetailViewModel model)
         {
+            ModelState.Remove("teachername");
             if (ModelState.IsValid)
             {
-               
-                if (_context.TeacherDetails.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
-                 && s.std.ToLower() == model.std.ToLower() && s.div.ToLower() == model.div.ToLower()).FirstOrDefault() != null)
-                {
-                    ViewBag.ErrorMessage = "Class Teacher for same Standard and Division already exists.";
-                    model.teachernames = GetTeachers();
-                    model.stds = GetStandards();
-                    model.divs = GetDivisions();
-                    model.designations = GetDisignations();
-                    return View(model);
-                }
                 model.academicyear = GetAcademicYear();
                 model.isactive = true;
                 model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
                 model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.TeacherDetails.Add(_mapper.Map<TeacherDetailModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Class Teacher created successfully.";
@@ -176,15 +164,11 @@ namespace SMS.Controllers
         [Route("classteachers/edit/{id}")]
         public IActionResult Edit(int id)
         {
-           
             var model = _mapper.Map<TeacherDetailViewModel>(_context.TeacherDetails.Where(s => s.id == id).FirstOrDefault());
-            if (model != null)
-            {
-                model.teachernames = GetTeachers();
-                model.stds = GetStandards();
-                model.divs = GetDivisions();
-                model.designations = GetDisignations();
-            }
+            ViewBag.TeacherId = new SelectList(_context.Staffs.Where(a => a.isactive == true), "id", "FullName",model.TeacherId);
+            ViewBag.Standards = new SelectList(_context.Standards.Where(a => a.isactive == true), "id", "std",model.StanderdId);
+            ViewBag.Divisions = new SelectList(_context.Divisions.Where(a => a.isactive == true), "id", "div",model.DivisionId);
+            ViewBag.Designation = new SelectList(_context.Designations.Where(a => a.isactive == true), "id", "desig",model.DesignationId);
             return View(model);
         }
 
@@ -193,18 +177,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-               
-                if (_context.TeacherDetails.Where(s => s.isactive == true && s.id != model.id
-                    && s.academicyear == GetAcademicYear() &&
-                    s.std.ToLower() == model.std.ToLower() && s.div.ToLower() == model.div.ToLower()).FirstOrDefault() != null)
-                {
-                    ViewBag.ErrorMessage = "Class Teacher for same Standard and Division already exists.";
-                    model.teachernames = GetTeachers();
-                    model.stds = GetStandards();
-                    model.divs = GetDivisions();
-                    model.designations = GetDisignations();
-                    return View(model);
-                }
                 model.academicyear = GetAcademicYear();
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
@@ -213,11 +185,52 @@ namespace SMS.Controllers
                 TempData["SuccessMessage"] = "Class Teacher record updated successfully";
                 return RedirectToAction("all");
             }
-            model.teachernames = GetTeachers();
-            model.stds = GetStandards();
-            model.divs = GetDivisions();
-            model.designations = GetDisignations();
+            ViewBag.TeacherId = new SelectList(_context.Staffs.Where(a => a.isactive == true), "id", "FullName", model.TeacherId);
+            ViewBag.Standards = new SelectList(_context.Standards.Where(a => a.isactive == true), "id", "std", model.StanderdId);
+            ViewBag.Divisions = new SelectList(_context.Divisions.Where(a => a.isactive == true), "id", "div", model.DivisionId);
+            ViewBag.Designation = new SelectList(_context.Designations.Where(a => a.isactive == true), "id", "desig", model.DesignationId);
             return View(model);
+        }
+
+        public List<TeacherDetailViewModel> GetList()
+        {
+            var query = (from tech in _context.TeacherDetails
+                         where tech.isactive == true
+
+                         join divi in _context.Divisions.Where(x => x.isactive == true)
+                         on tech.DivisionId equals divi.id into diviGroup
+                         from divi in diviGroup.DefaultIfEmpty()
+
+                         join stds in _context.Standards.Where(x => x.isactive == true)
+                         on tech.StanderdId equals stds.id into stdsGroup
+                         from stds in stdsGroup.DefaultIfEmpty()
+
+                         join desig in _context.Designations.Where(x => x.isactive == true)
+                         on tech.DesignationId equals desig.id into desigGroup
+                         from desig in desigGroup.DefaultIfEmpty()
+
+                         join stf in _context.Staffs.Where(x => x.isactive == true)
+                         on tech.TeacherId equals stf.id into stfGroup
+                         from stf in stfGroup.DefaultIfEmpty()
+
+                         select new TeacherDetailViewModel
+                         {
+                             id = tech.id,
+                             TeacherId = tech.id,
+                             teachername = stf.FullName,
+                             StanderdId = stds.id,
+                             DivisionId = divi.id,
+                             DesignationId = desig.id,
+                             designation = desig.desig,
+                             div = divi.div,
+                             std = stds.std,
+                             academicyear=tech.academicyear,
+                             createdby=tech.createdby??"",
+                             createdon= tech.createdon,
+                             lastupdatedby=tech.lastupdatedby,
+                             lastupdatedon=tech.lastupdatedon
+                         }).ToList();
+            return query;
         }
     }
 }

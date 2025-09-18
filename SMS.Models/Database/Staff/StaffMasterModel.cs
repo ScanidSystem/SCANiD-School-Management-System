@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace SMS.Models.Database.Staff
 {
@@ -65,5 +66,15 @@ namespace SMS.Models.Database.Staff
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
 
+        [NotMapped]
+        public string FullName
+        {
+            get
+            {
+                // Avoid extra spaces if middle name is null/empty
+                return string.Join(" ", new[] { fname,"-",empcode }
+                    .Where(s => !string.IsNullOrWhiteSpace(s)));
+            }
+        }
     }
 }

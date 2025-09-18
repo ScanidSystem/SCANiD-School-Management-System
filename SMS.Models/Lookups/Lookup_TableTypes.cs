@@ -58,8 +58,8 @@ namespace SMS.Models.Lookups
         public const string ClassTeacher = "ClassTeacher";
         public const string SubjectTeacher = "SubjectTeacher";
         public const string WorkingDays = "WorkingDays";
-        public const string Grade = "Grade";
-        public const string StandardGrade = "StandardGrade";
+        public const string Grade = "grades";
+        public const string StandardGrade = "standardgrades";
         public const string Country = "Country";
         public const string City = "City";
         public const string OrganizationMaster = "OrganizationMaster";
@@ -67,6 +67,10 @@ namespace SMS.Models.Lookups
         public const string Stddivmapping = "stddivmapping";
         public const string Freshiptypes = "freshiptypes";
         public const string FineCategory = "FineCategory";
+        public const string Exammaster = "exammaster";
+        public const string SubjectMaster = "SubjectMaster";
+        public const string TeachersDetails = "TeachersDetails";
+        public const string Subjectteachersdetails = "subjectteachersdetails";
     }
 
    

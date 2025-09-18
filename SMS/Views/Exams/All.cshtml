@@ -47,7 +47,7 @@
     </div>
 </div>
 <!-- Student Table Area End Here -->
-
+<script src="~/js/jquery-3.3.1.min.js"></script>
 <script>
     $(document).ready(function () {
         $.noConflict();
@@ -89,7 +89,7 @@
         "render": function (data, type, row, meta) {
           var links = "<div style='text-align:right'>";
           links += '<a class="tablealinks" href="/exams/edit/' + row.id + '"> <i class="fas fa-edit"></i>&nbsp;Edit</a>';
-          links += '<a class="tablealinks" onclick="ConfirmDelete(' + row.id + ')" href="#"> <i class="fas fa-trash"></i>&nbsp;Delete</a>';
+          links += '<a class="tablealinks" onclick="Delete(' + row.id + ',\'@Lookup_TableTypes.Exams\')" href="#"> <i class="fas fa-trash"></i>&nbsp;Delete</a>';
           links += "</div>";
           return links;
         }
@@ -105,26 +105,7 @@
         }).DataTable();
     });
 
-    var deleteRow;
-    function ConfirmDelete(id) {
-        deleteRow = id;
-        jQuery("#delete-modal").modal('show');
-    }
-
-    function DeleteRecord() {
-        jQuery("#delete-modal").modal('hide');
-        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.Exams' }, function (result) {
-            console.log(result);
-            if (result == "success") {
-                jQuery("#delete-success-modal").modal('show');
-                Reset();
-            }
-            else {
-                jQuery("#delete-error-modal").modal('show');
-            }
-        });
-    }
-
+  
 
     var searchModel = {};
 

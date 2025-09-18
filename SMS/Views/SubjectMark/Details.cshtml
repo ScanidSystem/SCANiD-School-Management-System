@@ -185,7 +185,7 @@
         </div>
     </div>
 </div>
-
+<script src="~/js/jquery-3.3.1.min.js"></script>
 <script>
     $(document).ready(function () {
         $.noConflict();
@@ -256,7 +256,7 @@
                     "render": function (data, type, data, meta) {
                         var links = "<div style='text-align:right'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="openNewSubjectPopoup(' + data.id + ')" href="#"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.SubjectMaster\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"
                         return links
                     }

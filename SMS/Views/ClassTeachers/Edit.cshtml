@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Edit Class Teacher";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 
 
@@ -20,26 +20,26 @@
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.std, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"),"Select Standard" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.std,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.StanderdId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.StanderdId, ViewBag.Standards as SelectList, "Select Standard", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.StanderdId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.div, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"),"Select Division" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.div,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.DivisionId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.DivisionId, ViewBag.Divisions as SelectList, "Select Division", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.DivisionId, string.Empty, new { @class = "required" })
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.teachername, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.teachername, new SelectList(Model.teachernames, "Value", "Name"),"Select Teacher" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.teachername,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.TeacherId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.TeacherId, ViewBag.TeacherId as SelectList, "Select Teacher", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.TeacherId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-6 col-lg-6 col-6 form-group">
-                            @Html.LabelFor(m => m.designation, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.designation, new SelectList(Model.designations, "Value", "Name"),"Select Designation" , new{ @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.designation,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.DesignationId, new { @class = "requiredlabel" })
+                            @Html.DropDownListFor(m => m.DesignationId, ViewBag.Designation as SelectList, "Select Designation", new { @class = "select2", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.DesignationId, string.Empty, new { @class = "required" })
                         </div>
                     </div>
                 </div>

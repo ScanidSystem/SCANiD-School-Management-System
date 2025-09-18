@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.ViewModels.Student;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -31,6 +32,8 @@ namespace SMS.DAL.Interfaces
            ref string empcode, ref int isStudent);
         void GetStudentRfIdDetails(string cardid, string academicyear, ref int rfidcount, ref string section,
             ref string grno, ref int isStudent);
+
+        List<StudentViewModel> GetStudents(string academicyear);
         void ClearTempAttendance();
     }
 }

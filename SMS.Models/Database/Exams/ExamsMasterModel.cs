@@ -9,7 +9,7 @@ namespace SMS.Models.Database.Exams
     public class ExamsMasterModel
     {
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        //[DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
 
         [Required, MaxLength(200)]

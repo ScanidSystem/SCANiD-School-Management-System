@@ -594,6 +594,7 @@ namespace SMS.Controllers
             }
             else
             {
+             
                  students = _mapper.Map<List<StudentViewModel>>(_context.Students.Where(x => x.academicyear == GetAcademicYear()).OrderBy(s => s.std).ToList());
                 //students = new List<StudentViewModel>();
             }
@@ -647,6 +648,14 @@ namespace SMS.Controllers
                 return students.Where(s => s.ispresent == "No").ToList();
             }
         }
+
+        public List<StudentViewModel> GetStudent()
+        {
+            var academicyear = GetAcademicYear();
+            var allStudents = _attendanceDBService.GetStudents(academicyear).ToList();
+            return allStudents;
+        }
+
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {

@@ -45,7 +45,8 @@
     </div>
 </div>
 <!-- Student Table Area End Here -->
-
+<script src="~/js/site.js"></script>
+<script src="~/js/jquery-3.3.1.min.js"></script>
 <script>
     $(document).ready(function () {
         $.noConflict();
@@ -86,9 +87,8 @@
                         var links = "<div style='text-align:right'>";
                          links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subjects/preview/' + data.id + '"> <i class="fas fa-eye" ></i>&nbsp; Preview &nbsp;&nbsp;</a>';;
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subjects/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp; Edit &nbsp;&nbsp;</a>';
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp; Delete&nbsp;&nbsp;</a>';
+                       links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.Subjects\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"
-                           links = links + "</div>"
                         return links
                     }
                 },
@@ -106,29 +106,7 @@
         }).DataTable();
     });
 
-    var deleteRow;
-    function ConfirmDelete(id) {
-        deleteRow = id;
-        jQuery("#delete-modal").modal('show');
-    }
-
-        function DeleteRecord() {
-        jQuery("#delete-modal").modal('hide');
-
-        // Call SubjectsController soft delete
-        jQuery.post("/subjects/delete", { id: deleteRow }, function (result) {
-            console.log(result);
-            if (result == "success") {
-                jQuery("#delete-success-modal").modal('show');
-                Reset();
-            }
-            else {
-                jQuery("#delete-error-modal").modal('show');
-            }
-        });
-    }
-
-
+   
     var searchModel = {};
 
     function InitSearchModel() {

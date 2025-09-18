@@ -7,9 +7,8 @@
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        @using (Html.BeginForm("Create", "Students", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        @using (Html.BeginForm("Create", "students", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
-            @Html.AntiForgeryToken()
             <div class="row">
                 <div class="col-xl-9 col-lg-18 col-12 form-group">
                     <div class="row">
@@ -60,7 +59,7 @@
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.schoolsectionId, new { @class = "requiredlabel" })
-                            @Html.DropDownListFor(m => m.schoolsectionId, ViewBag.section as  SelectList, "Select Section", new { @class = "select2", autocomplete = "off" })
+                            @Html.DropDownListFor(m => m.schoolsectionId, ViewBag.section as SelectList, "Select Section", new { @class = "select2", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.schoolsectionId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
@@ -76,7 +75,7 @@
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.BloodgroupId, new { @class = "" })
-                            @Html.DropDownListFor(m => m.BloodgroupId, ViewBag.Bloodgroup as SelectList,"Select Blool Group", new { @class = "select2", autocomplete = "off" })
+                            @Html.DropDownListFor(m => m.BloodgroupId, ViewBag.Bloodgroup as SelectList, "Select Blool Group", new { @class = "select2", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.BloodgroupId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
@@ -102,7 +101,7 @@
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.SubCastId, new { @class = "" })
-                            @Html.DropDownListFor(m => m.SubCastId,ViewBag.SubCast as SelectList, "Select Sub Caste", new { @class = "select2", autocomplete = "off" })
+                            @Html.DropDownListFor(m => m.SubCastId, ViewBag.SubCast as SelectList, "Select Sub Caste", new { @class = "select2", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.SubCastId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
@@ -137,7 +136,7 @@
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
                             @Html.LabelFor(m => m.CountryId, new { @class = "" })
-                            @Html.DropDownListFor(m => m.CountryId, ViewBag.country as SelectList, "Select Nationality", new { @class = "select2", autocomplete = "off",Id="Countrylst" })
+                            @Html.DropDownListFor(m => m.CountryId, ViewBag.country as SelectList, "Select Nationality", new { @class = "select2", autocomplete = "off", Id = "Countrylst" })
                             @Html.ValidationMessageFor(m => m.CountryId, string.Empty, new { @class = "required" })
                         </div>
                         <div class="col-xl-4 col-lg-8 col-12 form-group">
@@ -187,7 +186,7 @@
                             @Html.TextAreaFor(t => t.address, new {
                             @class = "form-control w-100",style = "height:100px; resize:none;", maxlength = "300",autocomplete = "off"})
                         @Html.ValidationMessageFor(m => m.address, string.Empty, new { @class = "text-danger" })
-                         </div>
+                    </div>
 
                     <div class="col-xl-4 col-lg-8 col-12 form-group">
                         @Html.LabelFor(m => m.sms, new { @class = "" }) <br />
@@ -277,14 +276,16 @@
                 </div>
             </div>
         </div>
-           
-            <div class="row">
-                <div class="col-12 form-group mg-t-8">
-                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
-                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
-                </div>
+
+        <div class="row">
+            <div class="col-12 form-group mg-t-8">
+                <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
             </div>
-        }
+        </div>
+                }
+
+
     </div>
 </div>
 <!-- Admit Form Area End Here -->

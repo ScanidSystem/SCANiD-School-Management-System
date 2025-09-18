@@ -19,13 +19,9 @@ namespace SMS.Controllers
         {
             var currentYear = GetAcademicYear();
             var standards = _context.Standards.Where(s => s.isactive == true).ToList();
-            var exams = _context.Examsmaster
-                .Where(e => e.isactive == true && e.academicyear == currentYear)
-                .ToList();
+            var exams = _context.Examsmaster.Where(e => e.isactive == true && e.academicyear == currentYear).ToList();
 
-            var mappings = _context.ExamStdMapping
-                .Where(m => m.academicyear == currentYear)
-                .ToList();
+            var mappings = _context.ExamStdMapping.Where(m => m.academicyear == currentYear) .ToList();
 
             var model = new List<ExamStdMappingViewModel>();
 
@@ -43,7 +39,7 @@ namespace SMS.Controllers
                     {
                         ExamId = exam.id,
                         ExamName = exam.examname,
-                        IsSelected = mappings.Any(m => m.examid == exam.id && m.stdid == std.id)
+                        IsSelected = mappings.Any(m => m.ExamId == exam.id && m.StanderdId == std.id)
                     });
                 }
 
@@ -74,16 +70,17 @@ namespace SMS.Controllers
                     {
                         _context.ExamStdMapping.Add(new ExamStdMapping
                         {
-                            examid = exam.ExamId,
-                            stdid = row.StdId,
-                            academicyear = currentYear
+                            ExamId = exam.ExamId,
+                            StanderdId = row.StdId,
+                            academicyear = currentYear,
+                            createdby = GetUsername(),
+                            createdon = DateTime.Now
                         });
                     }
                 }
             }
 
             _context.SaveChanges();
-            TempData["SuccessMessage"] = "Mapping saved successfully!";
             TempData["SuccessMessage"] = "Mapping saved successfully";
             return RedirectToAction("All");
         }

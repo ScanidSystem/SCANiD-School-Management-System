@@ -12,7 +12,7 @@ using SMS.Models.ViewModels.Masters;
 
 namespace SMS.Controllers
 {
-    public class SubjectsController : Controller
+    public class SubjectsController : BaseController
     {
         private readonly SMSAppDBContext _context;
         private readonly IMapper _mapper;
