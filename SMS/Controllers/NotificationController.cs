@@ -512,8 +512,8 @@ namespace SMS.Controllers
                 var reachedSchoolMessage = "Dear Parents Your Child Name: ****** STD: ****** DIV: ***** has reached school at *****.Principal";
                 var leftSchoolMessage = "Dear Parents Your Child Name: ****** STD: ***** DIV: ***** has left the school at ***** .Principal";
 
-                var reachedMessageTemplate = _context.MessageTemplates.Where(a => a.isactive && a.smstext.Contains(reachedSchoolMessage)).FirstOrDefault();
-                var leftMessageTemplate = _context.MessageTemplates.Where(a => a.isactive && a.smstext.Contains(leftSchoolMessage)).FirstOrDefault();
+                var reachedMessageTemplate = _context.MessageTemplates.Where(a => a.isactive==true && a.smstext.Contains(reachedSchoolMessage)).FirstOrDefault();
+                var leftMessageTemplate = _context.MessageTemplates.Where(a => a.isactive == true && a.smstext.Contains(leftSchoolMessage)).FirstOrDefault();
                 if (reachedMessageTemplate == null || leftMessageTemplate == null)
                 {
                     TempData["ErrorMessage"] = "No message template is defined for present message, please contact administrator..";

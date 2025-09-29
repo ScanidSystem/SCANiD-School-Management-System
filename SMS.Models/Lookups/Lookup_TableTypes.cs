@@ -41,7 +41,7 @@ namespace SMS.Models.Lookups
         public const string WhatsappSettings = "WhatsappSettings";
         public const string MessageTemplates = "MessageTemplates";
         public const string FourthChild = "fourthchildmaster";
-        public const string Role = "Role";
+        public const string Role = "Roles";
         public const string Right = "Right";
         public const string RoleRight = "RoleRight";
         public const string PTAMembers = "PTAMembers";

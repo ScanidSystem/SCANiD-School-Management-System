@@ -88,7 +88,7 @@ namespace SMS.Controllers
                 if (sortValue != null)
                 {
                     if (sortColumnDirection == "asc")
-                        entities = entities.OrderBy(c => sortValue.GetValue(c, null)).ToList();
+                      entities = entities.OrderBy(c => sortValue.GetValue(c, null)).ToList();
                     else
                         entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
                 }
@@ -224,7 +224,6 @@ namespace SMS.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public IActionResult Create(StudentViewModel model)
         {
             if (ModelState.IsValid)
@@ -263,7 +262,7 @@ namespace SMS.Controllers
                 model.createdby = GetUsername();
                 model.createdon = DateTime.Now;
                 _context.Students.Add(_mapper.Map<StudentModel>(model));
-                _context.SaveChanges();
+               _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Student created successfully";
                 return RedirectToAction("all");
             }

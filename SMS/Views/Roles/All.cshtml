@@ -1,6 +1,6 @@
 ﻿@{
     ViewBag.Title = "Roles All";
-    ViewBag.detail = "All";
+    ViewBag.url = "Index";
 }
 
 
@@ -39,7 +39,7 @@
     </div>
 </div>
 <!-- Student Table Area End Here -->
-
+<script src="~/js/jquery-3.3.1.min.js"></script>
 <script>
     $(document).ready(function () {
         $.noConflict();
@@ -76,7 +76,7 @@
                     "render": function (data, type, data, meta) {
                         var links = "<div style='text-align:right'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/roles/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="ConfirmDelete(' + data.id + ')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.Role\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                         links = links + "</div>"
                         return links
                     }
@@ -90,27 +90,6 @@
             console.log('An error has been reported by DataTables: ', message);
         }).DataTable();
     });
-
-    var deleteRow;
-    function ConfirmDelete(id) {
-        deleteRow = id;
-        jQuery("#delete-modal").modal('show');
-    }
-
-    function DeleteRecord() {
-        jQuery("#delete-modal").modal('hide');
-        jQuery.post("/common/delete", { id: deleteRow, mastertype: '@Lookup_TableTypes.Role' }, function (result) {
-            console.log(result);
-            if (result == "success") {
-                jQuery("#delete-success-modal").modal('show');
-                Reset();
-            }
-            else {
-                jQuery("#delete-error-modal").modal('show');
-            }
-        });
-    }
-
 
     function downloadExcel() {
         jQuery("#loaderModelContent").html("Please wait downloading file.")

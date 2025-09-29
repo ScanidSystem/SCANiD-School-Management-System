@@ -164,6 +164,9 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Edit(MessageTemplateViewModel model)
         {
+            ModelState.Remove("outsms");
+            ModelState.Remove("insms");
+            ModelState.Remove("general");
             if (ModelState.IsValid)
             {
                  

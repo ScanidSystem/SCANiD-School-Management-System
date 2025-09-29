@@ -41,7 +41,7 @@ namespace SMS.Helpers
                 new Claim (ClaimTypes. Role, Role)
             };
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"] ?? ""));
 
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
@@ -66,7 +66,7 @@ namespace SMS.Helpers
                 new Claim (ClaimTypes. Role, Role)
             };
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]??""));
 
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
@@ -153,7 +153,7 @@ namespace SMS.Helpers
                 // Get the role using user's RoleId
                 var userRole = _context.Roles.FirstOrDefault(role => role.id == userdetail.RoleId);
 
-                if (userRole.isactive == false)
+                if (userRole?.isactive == false)
                 {
                     // Handle missing role
                     return "401 Unauthorized";
@@ -165,7 +165,7 @@ namespace SMS.Helpers
                 }
 
                 // Generate tokens
-                refere.newtoken = GenerateAccessRefreshToken(userdetail.username, userRole.role);
+                refere.newtoken = GenerateAccessRefreshToken(userdetail.username,userRole.role??"");
                 refere.newrefreshtoken = GenerateRefreshToken(userdetail.usercode);
                 
                 
