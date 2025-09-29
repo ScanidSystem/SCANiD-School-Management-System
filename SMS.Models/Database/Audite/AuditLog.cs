@@ -20,7 +20,7 @@ namespace SMS.Models.Database.Audite
         public string? NewValues { get; set; }  
         public string? UserId { get; set; }
         public DateTime? CreateDate { get; set; }
-        [NotMapped]
-        public Dictionary<string, object> KeyIds { get; } = new();
+        //[NotMapped]
+        //public Dictionary<string, object> KeyIds { get; } = new();
     }
 }

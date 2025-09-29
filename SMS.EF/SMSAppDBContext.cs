@@ -1,6 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
+using SMS.Models.AppGlobleFilter;
 using SMS.Models.Database.Attendance;
+using SMS.Models.Database.Audite;
 using SMS.Models.Database.Bus;
 using SMS.Models.Database.Certificates;
 using SMS.Models.Database.Exams;
@@ -14,6 +17,7 @@ using SMS.Models.Database.Staff;
 using SMS.Models.Database.Student;
 using SMS.Models.Database.StudentPromotion;
 using SMS.Models.Database.Users;
+using SMS.Models.IActiveInterface;
 using SMS.Models.Reports;
 using SMS.Models.ViewModels;
 using SMS.Models.ViewModels.Exams;
@@ -27,15 +31,21 @@ using System.Threading.Tasks;
 
 namespace SMS.EF
 {
-    public class SMSAppDBContext : DbContext
+    public partial class SMSAppDBContext : DbContext
     {
+       
         public SMSAppDBContext(DbContextOptions<SMSAppDBContext> options) : base(options)
         {
             this.ChangeTracker.LazyLoadingEnabled = false;
+          
         }
 
+
+       
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            //GlobalFilter.ApplyGlobalIsActiveFilter(modelBuilder);
+
             modelBuilder
              .Entity<UserModel>()
              .HasKey(d => d.usercode);
@@ -374,6 +384,23 @@ namespace SMS.EF
         public DbSet<OrganizationMasterModel> organizationMaster { get; set; }
         public DbSet<RefreshToken> RefreshToken { get; set; }
         public DbSet<ExamStdMapping> ExamStdMapping { get; set; }
+        public DbSet<AuditLog> AuditLog { get; set; }
+
+       
+
+
+
+        public override int SaveChanges()
+        {
+            if (!ChangeTracker.HasChanges())
+                return 0;
+            OnBeforeSaveChanges();
+            var result = base.SaveChanges();
+
+            //OnAfterSaveChanges(auditEntries);
+
+            return result;
+        }
     }
 }
 
