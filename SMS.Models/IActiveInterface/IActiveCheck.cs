@@ -10,4 +10,9 @@ namespace SMS.Models.IActiveInterface
     {
         bool isactive { get; set; }
     }
+
+    public interface AuditId
+    {
+        string? AuditKey { get; set; }
+    }
 }

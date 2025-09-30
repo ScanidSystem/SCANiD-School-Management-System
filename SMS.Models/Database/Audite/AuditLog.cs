@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Newtonsoft.Json;
+using SMS.Models.Database.Audite;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -13,6 +16,7 @@ namespace SMS.Models.Database.Audite
     {
         [Key]
         public int Id { get; set; }
+        public string? AuditKey { get; set; }
         public string? TableName { get; set; }
         public string? ActionType { get; set; }
         public int KeyId { get; set; }   // Primary key(s)
@@ -21,6 +25,10 @@ namespace SMS.Models.Database.Audite
         public string? UserId { get; set; }
         public DateTime? CreateDate { get; set; }
         //[NotMapped]
-        //public Dictionary<string, object> KeyIds { get; } = new();
+      
+        //public Dictionary<string, object> KeyIds { get; }
     }
 }
+
+
+

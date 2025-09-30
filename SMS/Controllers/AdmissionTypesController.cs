@@ -142,7 +142,8 @@ namespace SMS.Controllers
                 }
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
-                _context.AdmissionTypes.Update(_mapper.Map<AdmissionTypeModel>(model));
+               // _context.AdmissionTypes.Update(_mapper.Map<AdmissionTypeModel>(model));
+                _context.Entry(_mapper.Map<AdmissionTypeModel>(model)).State=Microsoft.EntityFrameworkCore.EntityState.Modified;
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Admission Type record updated successfully";
                 return RedirectToAction("all");

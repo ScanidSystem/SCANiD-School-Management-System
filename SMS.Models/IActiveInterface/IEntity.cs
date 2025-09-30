@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SMS.Models.IActiveInterface
 {
-    public interface IEntity:IActiveCheck
+    public interface IEntity:IActiveCheck, AuditId
     {
          DateTime? createdon { get; set; }
          string? createdby { get; set; }

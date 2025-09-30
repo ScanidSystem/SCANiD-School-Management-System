@@ -15,6 +15,7 @@ namespace SMS.Models.Database.Masters
     public class AdmissionTypeModel: IEntity
     {
         [Key]
+        
         public int id { get; set; }
         public string admissiontype { get; set; }
         public string? description { get; set; }
@@ -23,6 +24,8 @@ namespace SMS.Models.Database.Masters
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
-      
+        public string? AuditKey { get; set; }
+
+
     }
 }
