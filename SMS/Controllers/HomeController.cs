@@ -1,11 +1,15 @@
-﻿using DocumentFormat.OpenXml.Spreadsheet;
+﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SMS.DAL;
 using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models;
+using SMS.Models.Database.Audite;
 using SMS.Models.Lookups;
+using SMS.Models.ViewModels.Audit;
 using SMS.Models.ViewModels.Fees;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
@@ -22,6 +26,7 @@ namespace SMS.Controllers
         readonly IFeesReportDBService _reportDBService;
         private readonly SMSAppDBContext _context;
         private readonly IStaffDBService _staffDBService;
+ 
 
         public HomeController(ILogger<HomeController> logger, IConfiguration configuration, IFeesReportDBService reportDBService,SMSAppDBContext context, IStaffDBService staffDBService)
         {
@@ -569,6 +574,8 @@ namespace SMS.Controllers
             }
             return Json(new { sucess = "" });
         }
+
+
 
 
     }

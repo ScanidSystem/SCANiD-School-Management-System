@@ -2,6 +2,8 @@
     ViewBag.Title = "Admission Types All";
     ViewBag.detail = "Index";
 }
+
+
 <!-- Student Table Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
@@ -34,6 +36,40 @@
         </div>
     </div>
 </div>
+
+
+<div class="modal fade" id="auditLogModal" tabindex="-1" role="dialog" aria-labelledby="auditLogModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Audit Log</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+
+            </div>
+            <div class="modal-body" id="auditLogModalBody">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Action Type</th>
+                            <th>Old Value</th>
+                            <th>New Value</th>
+                            <th>User</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="Audittable">
+                       
+                    </tbody>
+
+                </table>
+
+               
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Student Table Area End Here -->
 <script src="~/js/site.js"></script>
 <script src="~/js/jquery-3.3.1.min.js"></script>
@@ -41,7 +77,7 @@
 <script>
     $(document).ready(function () {
         $.noConflict();
-
+        debugger;
         jQuery("#tblAdmissionTypes").DataTable({
             "processing": true, // for show progress bar
             "serverSide": true, // for process server side
@@ -70,11 +106,14 @@
             "columns": [
                 { "data": "admissiontype", "name": "admissiontype", "autoWidth": true },
                 { "data": "description", "name": "description", "autoWidth": true },
+                // { "data": "auditKey", "name": "auditKey", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:center'>";
+                        // alert(data.auditkey);
+                        var links = "<div>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/admissiontypes/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.AdmissionTypes\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.AdmissionTypes\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
                         links = links + "</div>"
                         return links
                     }
@@ -127,6 +166,7 @@
         jQuery("#txtAdmissionType").trigger('change');
         Search();
     }
+
 
 </script>
 

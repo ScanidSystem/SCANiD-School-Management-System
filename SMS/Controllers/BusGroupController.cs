@@ -88,16 +88,7 @@ namespace SMS.Controllers
             }
             else
             {
-               return _context.BusGroups.Select(x =>
-                new BusGroupViewModel
-                {   
-                    id=x.id,
-                    busgroupname = x.busgroupname ,
-                    description = x.description,
-                    isactive = x.isactive,
-                    
-                }
-                ).Where(x => x.isactive == true).ToList();
+               return _mapper.Map <List < BusGroupViewModel>> (_context.BusGroups.Where(x => x.isactive == true).ToList());
              
             }
         }
@@ -119,9 +110,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.createdby= GetUsername();
                 _context.BusGroups.Add(_mapper.Map<BusGroupModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Bus Group created successfully";

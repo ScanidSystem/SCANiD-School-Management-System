@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using SMS.Models.Database.Attendance;
+using SMS.Models.Database.Audite;
 using SMS.Models.Database.Bus;
 using SMS.Models.Database.Certificates;
 using SMS.Models.Database.Exams;
@@ -14,6 +15,7 @@ using SMS.Models.Database.StudentPromotion;
 using SMS.Models.Database.Users;
 using SMS.Models.Reports;
 using SMS.Models.ViewModels.Attendance;
+using SMS.Models.ViewModels.Audit;
 using SMS.Models.ViewModels.Bus;
 using SMS.Models.ViewModels.Certificates;
 using SMS.Models.ViewModels.Exams;
@@ -179,6 +181,8 @@ ExamsMasterModel>().ReverseMap();
             CreateMap<CountryModel, CountryViewModel>().ReverseMap();
             CreateMap<OrganizationMasterModel, OrganizationViewModel>().ReverseMap();
             CreateMap<BusGroupModel,BusGroupViewModel>().ReverseMap();
+            CreateMap<AuditLog, AuditLogViewModel>().ReverseMap();
+          
         }
 
     }

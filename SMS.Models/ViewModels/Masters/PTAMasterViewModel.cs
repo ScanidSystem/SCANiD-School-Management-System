@@ -54,6 +54,7 @@ namespace SMS.Models.ViewModels.Masters
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public string? AuditKey { get; set; }
         public List<ValuePairModel>? sections { get; set; }
         public List<ValuePairModel>? stds { get; set; }
         public List<ValuePairModel>? divs { get; set; }

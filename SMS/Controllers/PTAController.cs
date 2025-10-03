@@ -237,9 +237,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-              
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.PTAMembers.Update(_mapper.Map<PTAMasterModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "PTA Member record updated successfully";

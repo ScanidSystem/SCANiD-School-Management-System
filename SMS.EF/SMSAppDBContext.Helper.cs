@@ -2,20 +2,23 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using SMS.Models.Database.Audite;
 using SMS.Models.IActiveInterface;
 using SMS.Models.IdManager;
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
-
+using System.Data.Entity.Core.Metadata.Edm;
 using System.Linq;
-
+using System.Linq.Expressions;
 using System.Security.AccessControl;
 using System.Security.Claims;
 using System.Security.Principal;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
+
 
 
 namespace SMS.EF
@@ -23,14 +26,15 @@ namespace SMS.EF
     public partial class SMSAppDBContext
     {
       private readonly List<AuditLog> auditlist = new List<AuditLog>();
-      
+         string AuditLogId =null;
         private bool IsSystemField(string propertyName)
         {
             return new[]
             {
-                "createdon", "createdby", "lastupdatedon", "lastupdatedby","isactive","Id","id"
+                "createdon", "createdby", "lastupdatedon", "lastupdatedby","isactive","id","Id","AuditKey"
              }.Contains(propertyName, StringComparer.OrdinalIgnoreCase);
         }
+
         public void OnBeforeSaveChanges()
         {
             var modifiedEntities = ChangeTracker.Entries().Where(e => e.State == EntityState.Added || e.State == EntityState.Modified || e.State == EntityState.Deleted).ToList();
@@ -46,61 +50,64 @@ namespace SMS.EF
                 }
                 if (entry.State == EntityState.Modified)
                 {
-                    AuditLogAdd(entry,"",primaryKey);
+                    AuditLogAdd(entry, "", primaryKey);
                 }
             }
+
             AuditeSaveChanges(auditlist);
             base.SaveChanges();
         }
 
-        
+
+
+
 
 
         public void AuditLogAdd(EntityEntry modifiedEntity,string AuditId,int PrimaryId)
         {
             foreach (var property in modifiedEntity.OriginalValues.Properties)
             {
-              
+
+                if (property.Name == "AuditKey" && string.IsNullOrEmpty(AuditId))
+                {
+                    AuditLogId = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
+                    continue;
+                }
                 if (IsSystemField(property.Name))
                     continue;
-
-                if(property.Name== "AuditKey" && string.IsNullOrEmpty(AuditId))
-                {
-                    AuditId = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
-                    continue;
-                }
                 var originalValue = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
                 var currentValue = modifiedEntity.CurrentValues[property]?.ToString() ?? "null";
-                var Ids = modifiedEntity.Metadata.ToString();
-                if (originalValue != currentValue)
+              
+
+                if (modifiedEntity.State == EntityState.Added)
                 {
                     auditlist.Add(new AuditLog
                     {
                         TableName = modifiedEntity.Metadata.DisplayName(),
                         ActionType = modifiedEntity.State.ToString(),
                         KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
-                        AuditKey =  AuditId,
+                        AuditKey = AuditLogId,
                         OldValues = originalValue,
                         NewValues = currentValue,
                         UserId = "Admin" ?? "Unknown",
                         CreateDate = DateTime.UtcNow
                     });
                 }
-                else
+                if(modifiedEntity.State == EntityState.Modified)
                 {
-                   
-                    auditlist.Add(new AuditLog
-                    {
-                        TableName = modifiedEntity.Metadata.DisplayName(),
-                        ActionType = modifiedEntity.State.ToString(),
-                        KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
-                        AuditKey =  AuditId,
-                        OldValues = originalValue,
-                        NewValues = currentValue,
-                        UserId = "Admin" ?? "Unknown",
-                        CreateDate = DateTime.UtcNow
-                    });
+                        auditlist.Add(new AuditLog
+                        {
+                            TableName = modifiedEntity.Metadata.DisplayName(),
+                            ActionType = modifiedEntity.State.ToString(),
+                            KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
+                            AuditKey = AuditLogId,
+                            OldValues = originalValue,
+                            NewValues = currentValue,
+                            UserId = "Admin" ?? "Unknown",
+                            CreateDate = DateTime.UtcNow
+                        });
                 }
+                
             }
 
             //DeleteManager(modifiedEntity, "");
@@ -129,10 +136,10 @@ namespace SMS.EF
                 {
                     if (string.IsNullOrEmpty(entity.AuditKey))
                         entity.AuditKey = entity.GetNextValue();
+                    AuditLogId=entity.AuditKey;
                     AuditLogAdd(entityEntry, entity.AuditKey,0);
                    
-
-                    entity.createdby = "Admin"; ;
+                    entity.createdby = "Admin";
                     entity.createdon = DateTime.Now;
                     entity.isactive = true;
 

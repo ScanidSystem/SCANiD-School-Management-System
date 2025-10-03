@@ -386,11 +386,8 @@ namespace SMS.EF
         public DbSet<ExamStdMapping> ExamStdMapping { get; set; }
         public DbSet<AuditLog> AuditLog { get; set; }
 
-       
 
-
-
-        public override int SaveChanges()
+        public  override int SaveChanges()
         {
             if (!ChangeTracker.HasChanges())
                 return 0;

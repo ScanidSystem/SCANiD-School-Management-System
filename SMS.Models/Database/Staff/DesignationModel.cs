@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.IActiveInterface;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 namespace SMS.Models.Database.Staff
 {
     [Table("Designation")]
-    public class DesignationModel
+    public class DesignationModel:IEntity
     {
         [Key]
         public int id { get; set; }
@@ -20,5 +21,6 @@ namespace SMS.Models.Database.Staff
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public string? AuditKey { get; set; }
     }
 }
