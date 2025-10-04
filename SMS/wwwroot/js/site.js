@@ -35,7 +35,9 @@
 //    });
 //});
 
-
+$("#clonse").on('click', function () {
+    modal.hide();
+});
 
 
     $("#Countrylst").on('change', function () {

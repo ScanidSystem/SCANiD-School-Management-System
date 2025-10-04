@@ -312,7 +312,7 @@ namespace SMS.Controllers
                     model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
                 model = getStudentMasters(model);
             }
-           
+          
             ViewBag.country = new SelectList(country, "Id", "CountryName",model.CountryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State",model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName",model.CityId);

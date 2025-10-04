@@ -88,15 +88,14 @@ namespace SMS.Controllers
             }
             else
             {
-                var state = _context.States.Where(x => x.isactive == true).ToList();
-                var country = _context.countries.Where(x => x.isactive == true).ToList();
-                var query = (from std in state
-                             join countrys in country
+                var query = (from std in _context.States.Where(x => x.isactive == true).ToList()
+                             join countrys in _context.countries.Where(x => x.isactive == true).ToList()
                              on std.CountryId equals countrys.Id
                              select new
                              StateViewModel
                              {
-                                 id=std.id,
+                                id=std.id,
+                                AuditKey=std.AuditKey,
                                 countryid= countrys.Id,
                                 CountryName= countrys.CountryName??string.Empty,
                                 state=std.state,
@@ -106,6 +105,7 @@ namespace SMS.Controllers
                                 isactive=std.isactive,
                                 lastupdatedby=std.lastupdatedby,
                                 lastupdatedon=std.lastupdatedon,
+
                                
                              }).ToList();
                 return query;
@@ -130,11 +130,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "State entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                //model.createdby = GetUsername();
-                //model.lastupdatedby = GetUsername();
                 _context.States.Add(_mapper.Map<StateModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "State entry created successfully";

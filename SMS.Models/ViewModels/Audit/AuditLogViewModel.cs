@@ -16,6 +16,7 @@ namespace SMS.Models.ViewModels.Audit
         public string? ActionType { get; set; }
         public int KeyId { get; set; }   // Primary key(s)
         public string? OldValues { get; set; }
+        public string? ColumnName { get; set; }
         public string? NewValues { get; set; }
         public string? UserId { get; set; }
         public DateTime? CreateDate { get; set; }

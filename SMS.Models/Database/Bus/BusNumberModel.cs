@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.IActiveInterface;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 namespace SMS.Models.Database.Bus
 {
     [Table("busnumber")]
-    public class BusNumberModel
+    public class BusNumberModel:IEntity
     {
         public int id { get; set; }
         public string busnumber { get; set; }
@@ -18,5 +19,6 @@ namespace SMS.Models.Database.Bus
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public string? AuditKey { get; set; }
     }
 }

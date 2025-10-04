@@ -14,6 +14,7 @@ namespace SMS.Models.ViewModels.Masters
         public string schooludise { get; set; }
         public string academicyear { get; set; }
         public bool? isactive { get; set; }
+        public string? AuditKey { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }

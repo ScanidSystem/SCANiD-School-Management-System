@@ -10,6 +10,7 @@ namespace SMS.Models.ViewModels.Masters
     public class HouseViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         [Display(Name = "House")]

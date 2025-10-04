@@ -17,6 +17,7 @@ namespace SMS.Models.ViewModels.Masters
         public string CountryName { get; set; }
         [Display(Name = "Country Code")]
         public string CountryCode { get; set; }
+        public string? AuditKey { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

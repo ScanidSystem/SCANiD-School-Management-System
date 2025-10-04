@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.StudentPromotion
     public class StandardDivisionMappingViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Display(Name ="School Section")]
         [Required]
         public string shiftname { get; set; }

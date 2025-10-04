@@ -15,6 +15,7 @@ namespace SMS.Models.ViewModels.Student
     public class StudentViewModel
     {
         public int Id { get; set; }
+        public string? AuditKey { get; set; }
         [Display(Name = "Student Id")]
         [MaxLength(100)]
         [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]

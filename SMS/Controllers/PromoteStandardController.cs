@@ -151,11 +151,7 @@ namespace SMS.Controllers
                 //    model.standards = getStadnadards();
                 //    return View(model);
                 //}
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
+            
                 _context.PromotedStandards.Add(_mapper.Map<PromotedStandardModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New mapping for Standard and Promoted Standard created successfully";

@@ -35,6 +35,12 @@ namespace SMS.EF
              }.Contains(propertyName, StringComparer.OrdinalIgnoreCase);
         }
 
+        public string GetUserName()
+        {
+            return "Admin";
+        }
+
+
         public void OnBeforeSaveChanges()
         {
             var modifiedEntities = ChangeTracker.Entries().Where(e => e.State == EntityState.Added || e.State == EntityState.Modified || e.State == EntityState.Deleted).ToList();
@@ -46,10 +52,11 @@ namespace SMS.EF
                 int primaryKey = Convert.ToInt32(entry.Properties.FirstOrDefault(p => p.Metadata.IsPrimaryKey())?.CurrentValue?.ToString());
                 if (entry.State == EntityState.Added)
                 {
-                    DeleteManager(entry, "");
+                    DeleteManager(entry);
                 }
                 if (entry.State == EntityState.Modified)
                 {
+                    DeleteManager(entry);
                     AuditLogAdd(entry, "", primaryKey);
                 }
             }
@@ -57,11 +64,6 @@ namespace SMS.EF
             AuditeSaveChanges(auditlist);
             base.SaveChanges();
         }
-
-
-
-
-
 
         public void AuditLogAdd(EntityEntry modifiedEntity,string AuditId,int PrimaryId)
         {
@@ -77,7 +79,7 @@ namespace SMS.EF
                     continue;
                 var originalValue = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
                 var currentValue = modifiedEntity.CurrentValues[property]?.ToString() ?? "null";
-              
+                var columnName =string.IsNullOrEmpty(property.Name)?"Not define":property.Name;
 
                 if (modifiedEntity.State == EntityState.Added)
                 {
@@ -87,9 +89,10 @@ namespace SMS.EF
                         ActionType = modifiedEntity.State.ToString(),
                         KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
                         AuditKey = AuditLogId,
-                        OldValues = originalValue,
+                        ColumnName=columnName,
+                       // OldValues = originalValue,
                         NewValues = currentValue,
-                        UserId = "Admin" ?? "Unknown",
+                        UserId = GetUserName(),
                         CreateDate = DateTime.UtcNow
                     });
                 }
@@ -103,7 +106,8 @@ namespace SMS.EF
                             AuditKey = AuditLogId,
                             OldValues = originalValue,
                             NewValues = currentValue,
-                            UserId = "Admin" ?? "Unknown",
+                            ColumnName = columnName,
+                            UserId = GetUserName(),
                             CreateDate = DateTime.UtcNow
                         });
                 }
@@ -128,7 +132,7 @@ namespace SMS.EF
                 ex.Message.ToString();
             }
         }
-        private void DeleteManager(EntityEntry entityEntry, string UserId)
+        private void DeleteManager(EntityEntry entityEntry)
         {
             if (entityEntry.Entity is IEntity entity)
             {
@@ -139,7 +143,7 @@ namespace SMS.EF
                     AuditLogId=entity.AuditKey;
                     AuditLogAdd(entityEntry, entity.AuditKey,0);
                    
-                    entity.createdby = "Admin";
+                    entity.createdby = GetUserName();
                     entity.createdon = DateTime.Now;
                     entity.isactive = true;
 
@@ -147,7 +151,7 @@ namespace SMS.EF
                 else if (entityEntry.State ==EntityState.Modified)
                 {
                     entity.isactive = true;
-                    entity.lastupdatedby = UserId;
+                    entity.lastupdatedby = GetUserName();
                     entity.lastupdatedon = DateTime.Now;
                     entityEntry.Property(nameof(IEntity.createdon)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.createdby)).IsModified = false;

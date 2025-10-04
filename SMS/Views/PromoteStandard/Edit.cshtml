@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title= "Edit Standard Promotion";
-    ViewBag.url = "All";
+    ViewBag.url = "Index";
 }
 
 <!-- Admit Form Area Start Here -->
@@ -11,9 +11,7 @@
         @using (Html.BeginForm("Edit", "promotestandard", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)
-            @Html.HiddenFor(m => m.isactive)
-            @Html.HiddenFor(m => m.createdon)
-            @Html.HiddenFor(m => m.createdby)
+            @Html.HiddenFor(m => m.AuditKey)
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">

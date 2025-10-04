@@ -479,17 +479,17 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Audit Log</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-
-
+                    <button type="button" class="btn-close" id="clonse" data-bs-dismiss="modal">X</button>
             </div>
             <div class="modal-body" id="auditLogModalBody">
                 <table class="table table-bordered table-striped">
                     <thead>
                         <tr>
+                          <th>Table Name</th>
                             <th>Action Type</th>
-                            <th>Old Value</th>
+                            <th>Column Name</th>
                             <th>New Value</th>
+                            <th>Old Value</th>
                             <th>User</th>
                             <th>Date</th>
                         </tr>
@@ -1391,7 +1391,7 @@
                 }
             });
         }
-
+      
 
           function AuditLog(auditkey, tblName) {
             $.ajax({
@@ -1408,11 +1408,13 @@
 
                         var tbl = '';
                         $.each(data, function (index, item) {
+                            debugger;
                             tbl += '<tr>';
                              // tbl += '<td>' + item.keyId + '</td>';
                                // tbl += '<td>' + item.auditKey + '</td>';
-                               tbl += '<td>' + item.tableName + '</td>';
+                            tbl += '<td>' + item.tableName + '</td>';
                             tbl += '<td>' + item.actionType + '</td>';
+                            tbl+='<td>'+item.columnName+'</td>';
                             tbl += '<td>' + item.newValues + '</td>';
                             tbl += '<td>' + item.oldValues + '</td>';
 

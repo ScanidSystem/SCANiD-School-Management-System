@@ -111,11 +111,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Category entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.Categories.Add(_mapper.Map<CategoryModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Category entry created successfully";

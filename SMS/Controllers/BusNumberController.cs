@@ -103,11 +103,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Bus Number already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.BusNumbers.Add(_mapper.Map<BusNumberModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Bus Number created successfully";

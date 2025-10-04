@@ -146,6 +146,7 @@ namespace SMS.Controllers
                          select new BusStudentViewModel
                          {
                              id = bsmst.id,
+                             AuditKey=bsmst.AuditKey,
                              studentname = bsmst.studentname,
                              address = bsmst.address,
                              mob = bsmst.mob,
@@ -196,12 +197,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-             
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.BusStudents.Add(_mapper.Map<BusStudentModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Student added to Group / Number successfully.";
@@ -247,8 +242,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.BusStudents.Update(_mapper.Map<BusStudentModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Student added to Bus Group / Number successfully.";

@@ -19,6 +19,7 @@ namespace SMS.Models.ViewModels.Masters
         public string accountname { get; set; }
         [Display(Name = "Standard")]
         public string std { get; set; }
+        public string? AuditKey { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

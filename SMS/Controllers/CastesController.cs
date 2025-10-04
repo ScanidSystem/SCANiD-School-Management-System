@@ -112,10 +112,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Caste entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
                 model.lastupdatedby = GetUsername();
                 _context.Castes.Add(_mapper.Map<CasteModel>(model));
                 _context.SaveChanges();

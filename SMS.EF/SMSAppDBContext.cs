@@ -387,6 +387,12 @@ namespace SMS.EF
         public DbSet<AuditLog> AuditLog { get; set; }
 
 
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            OnBeforeSaveChanges();
+            return base.SaveChangesAsync(cancellationToken);
+        }
+
         public  override int SaveChanges()
         {
             if (!ChangeTracker.HasChanges())

@@ -111,11 +111,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Religion entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.Religions.Add(_mapper.Map<ReligionModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Religion entry created successfully";

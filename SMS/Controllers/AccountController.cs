@@ -251,7 +251,7 @@ namespace SMS.Controllers
             var token= GenerateAccessToken(result.UserName, result.RoleType);
             var referesh = GenerateRefreshToken(result.userkey);
             
-            if ((result.OrgIsActive ?? false) == false || result.userisactive == false || result.OrgIsActive == null || result.userisactive == null)
+            if ((result.OrgIsActive) == false || result.userisactive == false || result.userisactive == null)
             {
                 return Unauthorized(new
                 {

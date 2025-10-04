@@ -21,7 +21,7 @@ namespace SMS.Models.ViewModels.Masters
         [MaxLength(4)]
         [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabets)]
         public string? Code { get; set; }
-
+        public string? AuditKey { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

@@ -41,8 +41,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                model.isactive = true;
-                model.createdon = DateTime.Now;
                 _context.cityModels.Add(_mapper.Map<CityModel>(model));
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index");
@@ -131,29 +129,26 @@ namespace SMS.Controllers
 
         private List<CityViewModel> GetCityList()
         {
-           var country = _context.countries.Where(x=>x.isactive==true).ToList();    
-           var state =_context.States.Where(x=>x.isactive == true).ToList();    
-           var cityList = _context.cityModels.Where(x=>x.isactive == true).ToList();
-
-            var  query=    (from city in cityList 
-                 join st in state 
-                 on city.StateId equals st.id
-                 join cntry in country 
-                 on city.CountryId equals cntry.Id select new CityViewModel
-                 {
-                     Id = city.Id,
-                     CountryId = city.CountryId,
-                     StateId=city.StateId,
-                     CityName= city.CityName,
-                     CountryName= cntry.CountryName,
-                     StateName=st.state,
-                     createdby=city.createdby,
-                     isactive=city.isactive,
-                     createdon=city.createdon,
-                     lastupdatedby=city.lastupdatedby,
-                     lastupdatedon=city.lastupdatedon,
-                 }
-                ).ToList();
+            var  query=    (from city in _context.cityModels.Where(x => x.isactive == true).ToList()
+                            join st in _context.States.Where(x => x.isactive == true).ToList()
+                                on city.StateId equals st.id
+                                join cntry in _context.countries.Where(x => x.isactive == true).ToList()
+                                on city.CountryId equals cntry.Id select new CityViewModel
+                                {
+                                    Id = city.Id,
+                                    AuditKey=city.AuditKey,
+                                    CountryId = city.CountryId,
+                                    StateId=city.StateId,
+                                    CityName= city.CityName,
+                                    CountryName= cntry.CountryName,
+                                    StateName=st.state,
+                                    createdby=city.createdby,
+                                    isactive=city.isactive,
+                                    createdon=city.createdon,
+                                    lastupdatedby=city.lastupdatedby,
+                                    lastupdatedon=city.lastupdatedon,
+                                }
+                            ).ToList();
             return query;
         }
     }

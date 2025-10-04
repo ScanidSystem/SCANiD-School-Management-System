@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SMS.Models.ViewModels.Masters
 {
-    public class DivisionViewModel:IEntity
+    public class DivisionViewModel
     {
         public int id { get; set; }
         [Display(Name = "Division")]

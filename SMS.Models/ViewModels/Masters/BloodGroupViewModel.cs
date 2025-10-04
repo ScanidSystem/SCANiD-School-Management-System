@@ -19,6 +19,7 @@ namespace SMS.Models.ViewModels.Masters
         [MaxLength(50)]
         // [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
         public string? description { get; set; }
+        public string? AuditKey { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

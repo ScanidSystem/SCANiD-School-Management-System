@@ -98,6 +98,8 @@ namespace SMS.Models.ViewModels.Masters
         public bool enableemail { get; set; }
         //[Display(Name = "Bus No")]
         //public string? busnos { get; set; }
+        public string? AuditKey { get; set; }
+        public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }

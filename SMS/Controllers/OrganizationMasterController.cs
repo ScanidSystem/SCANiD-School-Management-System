@@ -40,9 +40,6 @@ namespace SMS.Controllers
                 
                var nextId = (_context.organizationMaster.Max(x => (int?)x.Id) ?? 0) + 1; // get the number of existing records
                 model.Code = model.Code +string.Format("D5")+ nextId; // appending the count+1 to ensure uniqueness
-                model.isactive = true;
-                model.createdby = GetUsername();
-                model.createdon = DateTime.Now;
                 _context.organizationMaster.Add(_mapper.Map<OrganizationMasterModel>(model));
                 _context.SaveChanges();
 

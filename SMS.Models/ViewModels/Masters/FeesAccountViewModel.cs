@@ -21,6 +21,7 @@ namespace SMS.Models.ViewModels.Masters
         [MaxLength(500)]
         [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string receiptname { get; set; }
+        public string? AuditKey { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

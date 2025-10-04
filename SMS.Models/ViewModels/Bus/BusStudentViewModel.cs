@@ -13,6 +13,8 @@ namespace SMS.Models.ViewModels.Bus
     {
         public int id { get; set; }
 
+        public string? AuditKey { get; set; }
+
         [RegularExpression(RegExpression.OnlyAlphabets,ErrorMessage =RegExpression.OnlyAlphabets)]
         public string studentname { get; set; }
         [Display(Name = "Student")]
