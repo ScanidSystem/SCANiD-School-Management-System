@@ -132,11 +132,7 @@ namespace SMS.Controllers
                      ViewBag.FeeAccounts = new SelectList(_context.FeesAccounts.Where(a => a.isactive == true).ToList(), "accountname", "accountname");
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
+            
                 _context.FeeCategories.Add(_mapper.Map<FeeCategoryModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Fee Category created successfully";

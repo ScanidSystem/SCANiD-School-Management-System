@@ -78,6 +78,7 @@
                         var links = "<div style='text-align:right'>";
                         links = links + '<a class="tablealinks"  href="/feesfinecategories/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks"  onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.FineCategory\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + '<a class="tablealinks" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.FineCategory\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
                         links = links + "</div>"
                         return links
                     }

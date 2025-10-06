@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Fees
     public class FineCategoryViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Display(Name = "Fine Amount")]
         [Required]
         [MaxLength(10)]

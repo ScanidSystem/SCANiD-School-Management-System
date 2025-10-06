@@ -122,6 +122,7 @@
             "columns": [
                 {
                     "render": function (data, type, data, meta) {
+                        debugger;
                         var onerror = "javascript:this.src='/img/default-photo.jpeg'";
                         var divwidth = jQuery("#divProfile").width();
                         var setwidth = "";
@@ -142,6 +143,9 @@
                         content = content + '<label>ROLL NO : ' + data.rollno + '</label>';
                         content = content + '<br/><a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/students/view/' + data.id + '"> <i class="fas fa-eye" ></i>&nbsp;View</a>';
                         content = content + ' | <a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/students/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                         content = content + '<a class="tablealinks" onclick="AuditLog('+ data.auditKey
+    + ',\'@Lookup_TableTypes.Studentmanster\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         content = content + '</div>'
                         return content;
                     }

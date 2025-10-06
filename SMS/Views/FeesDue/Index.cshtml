@@ -185,6 +185,8 @@
                         var details = "showdetails('" + data.grno + "', '" + data.studentname + "', '" + data.std + "', '" + data.div + "')";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/feesdue/sms/' + data.id + '"> <i class="fas fa-sms" ></i>&nbsp;SMS</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="' + details + '" href="#"> <i class="fas fa-info" ></i>&nbsp;DETAILS</a>';
+                        links = links + '<a class="tablealinks" onclick="AuditLog('+ data.auditKey + ',"Fees")" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         links = links + "</div>"
                         return links
                     }

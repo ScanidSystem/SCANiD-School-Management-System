@@ -126,6 +126,7 @@ namespace SMS.Controllers
                    lastupdatedby = row["lastupdatedby"].ToString(),
                    lastupdatedon = row["lastupdatedon"] != DBNull.Value ? Convert.ToDateTime(row["lastupdatedon"]) : null,
                    isactive = row["isactive"] != DBNull.Value ? Convert.ToBoolean(row["isactive"]) : null,
+                    AuditKey = row["AuditKey"]!=DBNull.Value? row["AuditKey"].ToString():null
                 });
                 
             }
