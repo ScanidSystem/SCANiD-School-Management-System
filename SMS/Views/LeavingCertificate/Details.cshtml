@@ -11,11 +11,7 @@
         @using (Html.BeginForm("details", "leavingcertificate", FormMethod.Post, new { }))
         {
             @Html.HiddenFor(a => a.id)
-            @Html.HiddenFor(a => a.createdon)
-            @Html.HiddenFor(a => a.createdby)
-            @Html.HiddenFor(a => a.lastupdatedon)
-            @Html.HiddenFor(a => a.lastupdatedby)
-
+            @Html.HiddenFor(a => a.AuditKey)
             @Html.HiddenFor(a => a.lcno)
             @Html.HiddenFor(a => a.cardid)
             @Html.HiddenFor(a => a.schoolsection)

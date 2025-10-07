@@ -141,6 +141,8 @@
                             links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="PrintBonafide(' + data.leavingcertificateid + ')" href="javascript:void(0)"> <i class="fas fa-print" ></i>&nbsp;Print</a>';
                         }
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/leavingcertificate/details/' + data.id + '"> <i class="fas fa-certificate" ></i>&nbsp;Certificate Details</a>';
+                       links = links + '<a class="tablealinks"  style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.LeavingCertificate\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         links = links + "</div>"
                         return links
                     }

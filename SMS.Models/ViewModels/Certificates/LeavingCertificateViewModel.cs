@@ -10,6 +10,8 @@ namespace SMS.Models.ViewModels.Certificates
     public class LeavingCertificateViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
+
         [Display(Name ="Leaving Certificate No.")]
         public string? lcno { get; set; }
         [Display(Name = "First Name")]

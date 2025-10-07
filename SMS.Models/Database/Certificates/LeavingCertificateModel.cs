@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.IActiveInterface;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,10 +10,12 @@ using System.Threading.Tasks;
 namespace SMS.Models.Database.Certificates
 {
     [Table("LeavingCertificate")]
-    public class LeavingCertificateModel
+    public class LeavingCertificateModel:IEntity
     {
         [Key]
         public int id { get; set; }
+        public string? AuditKey {  get; set; }
+
         public string? lcno { get; set; }
         public string? fname { get; set; }
         public string? mname { get; set; }
@@ -83,7 +86,7 @@ namespace SMS.Models.Database.Certificates
         public string? academicyear { get; set; }
         public string? stdstudying { get; set; }
         public string? lcstatus { get; set; }
-        public bool? isactive { get; set; }
+        public bool isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }

@@ -473,13 +473,16 @@
         </div>
     </div>
 
-   
-    <div class="modal fade" id="auditLogModal" tabindex="-1" role="dialog" aria-labelledby="auditLogModalLabel" aria-hidden="true">
+    <div class="modal fade" id="auditLogModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+     
+  @*   <div class="modal fade" id="auditLogModal" tabindex="-1" data-backdrop="static" role="dialog" aria-labelledby="auditLogModalLabel" aria-hidden="true"> *@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Audit Log</h5>
-                    <button type="button" class="btn-close" id="clonse" data-bs-dismiss="modal">X</button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
             </div>
             <div class="modal-body" id="auditLogModalBody">
                 <table class="table table-bordered table-striped">
@@ -1425,10 +1428,12 @@
 
                         // Inject rows into table
                         $('#Audittable').append(tbl);
+             var myModal = new bootstrap.Modal(document.getElementById('auditLogModal'), {
+              backdrop: 'static',
+              keyboard: false
+          });
+               myModal.show();
 
-                        // Show the Bootstrap 5 modal
-                        let modal = new bootstrap.Modal(document.getElementById('auditLogModal'));
-                        modal.show();
                     } else {
                         swal("No Data", "No audit log found for this record.", "info");
                     }
@@ -1440,76 +1445,6 @@
             });
         }
 
-
-
-        //    function AuditLog(auditkey, tblName)
-        //    {
-        //     console.log("AuditKey:", auditkey);
-        //     console.log("Table Name:", tblName);
-
-        //         $.ajax({
-        //     url: '/Home/Audit',
-        //     type: 'POST',
-        //     data: {
-        //         AuditKey: auditkey,
-        //         tbl: tblName
-        //     },
-        //      success: function (data) {
-        //         if (data.length > 0) {
-        //              let testModal = new bootstrap.Modal(document.getElementById('auditLogModal'));
-        //             testModal.show();
-        //             var tbl = '';
-        //             $.each(data, function(index, item) {
-        //                 tbl += '<tr>';
-        //                 tbl += '<td>' + item.actionType + '</td>';
-        //                 tbl += '<td>' + item.auditKey + '</td>';
-        //                 tbl += '<td>' + item.keyId + '</td>';
-        //                 tbl += '<td>' + item.newValues + '</td>';
-        //                 tbl += '<td>' + item.oldValues + '</td>';
-        //                 tbl += '<td>' + item.tableName + '</td>';
-        //                 tbl += '<td>' + item.userId + '</td>';
-        //                 tbl += '<td>' + item.createDate+ '</td>';
-        //                 tbl += '</tr>';
-        //                 // alert(item.actionType);
-
-        //             });
-        //             $("#Audittable").html(tbl);
-
-        //             let testModal = new bootstrap.Modal(document.getElementById('auditLogModal'));
-        //             testModal.show();
-
-        //         } else {
-
-        //         }
-        //      },
-        //         error: function (xhr, status, error) {
-        //             console.error("AuditLog error:", error);
-        //           }
-        //   });
-
-        // }
-
-
-
-
-      // function AuditLog(auditkey, tblName) {
-      //       $.ajax({
-      //           url: '/Home/audit',
-      //           type: 'POST',
-      //           data: {
-      //               AuditKey: auditkey,
-      //               tbl: tblName
-      //           },
-      //           success: function (html) {
-      //               $('#auditLogModalBody').html(html); // Inject HTML into modal body
-      //                 let modal = new bootstrap.Modal(document.getElementById('auditLogModal'));
-      //               modal.show();
-      //           },
-      //           error: function () {
-      //               swal("Error", "Failed to load audit log.", "error");
-      //           }
-      //       });
-      //   }
 
     </script>
 
