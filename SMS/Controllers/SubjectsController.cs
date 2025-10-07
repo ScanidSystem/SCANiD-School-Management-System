@@ -104,12 +104,7 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Subject with same name already exists";
                     return View(model);
                 }
-                model.acamdeicyear ="" /*GetAcademicYear()*/;
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                //model.createdby = GetUsername();
-               // model.lastupdatedby = GetUsername();
+                model.acamdeicyear =GetAcademicYear();
                 _context.Subjects.Add(_mapper.Map<SubjectModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Subject created successfully";
@@ -122,7 +117,6 @@ namespace SMS.Controllers
         [Route("subjects/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            
             var model = _mapper.Map<SubjectViewModel>(_context.Subjects.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }
@@ -140,9 +134,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Subject with same name already exists";
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-               // model.lastupdatedby = GetUsername();
-               // model.acamdeicyear = GetAcademicYear();
                 _context.Subjects.Update(_mapper.Map<SubjectModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Subject record updated successfully";

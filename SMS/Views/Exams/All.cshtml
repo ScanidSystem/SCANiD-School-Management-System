@@ -90,6 +90,8 @@
           var links = "<div style='text-align:right'>";
           links += '<a class="tablealinks" href="/exams/edit/' + row.id + '"> <i class="fas fa-edit"></i>&nbsp;Edit</a>';
           links += '<a class="tablealinks" onclick="Delete(' + row.id + ',\'@Lookup_TableTypes.Exams\')" href="#"> <i class="fas fa-trash"></i>&nbsp;Delete</a>';
+          links += '<a class="tablealinks"  style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.Subjects\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
           links += "</div>";
           return links;
         }

@@ -18,8 +18,8 @@ namespace SMS.Models.ViewModels.Exams
         [MaxLength(200)]
         [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string subject { get; set; }
-        
-       
+        public string? AuditKey { get; set; }
+
         [Display(Name = "Description")]
         public string? description { get; set; }
         public string? acamdeicyear { get; set; }

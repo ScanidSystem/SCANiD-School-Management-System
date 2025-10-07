@@ -66,7 +66,6 @@ namespace SMS.Controllers
 
         private List<ValuePairModel> GetDisignations()
         {
-           
             return new List<ValuePairModel>
             {
                 new ValuePairModel{ Name = "Class Teacher", Value = "Class Teacher" }
@@ -145,9 +144,6 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                 model.academicyear = GetAcademicYear();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.createdby = GetUsername();
                 _context.TeacherDetails.Add(_mapper.Map<TeacherDetailModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Class Teacher created successfully.";
@@ -178,8 +174,6 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                 model.academicyear = GetAcademicYear();
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.TeacherDetails.Update(_mapper.Map<TeacherDetailModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Class Teacher record updated successfully";
@@ -216,6 +210,7 @@ namespace SMS.Controllers
                          select new TeacherDetailViewModel
                          {
                              id = tech.id,
+                             AuditKey = tech.AuditKey,
                              TeacherId = tech.id,
                              teachername = stf.FullName,
                              StanderdId = stds.id,

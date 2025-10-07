@@ -65,6 +65,8 @@ namespace SMS.EF
             base.SaveChanges();
         }
 
+
+
         public void AuditLogAdd(EntityEntry modifiedEntity,string AuditId,int PrimaryId)
         {
             foreach (var property in modifiedEntity.OriginalValues.Properties)
@@ -75,7 +77,7 @@ namespace SMS.EF
                     AuditLogId = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
                     continue;
                 }
-                if (IsSystemField(property.Name))
+                    if (IsSystemField(property.Name))
                     continue;
                 var originalValue = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
                 var currentValue = modifiedEntity.CurrentValues[property]?.ToString() ?? "null";
@@ -150,9 +152,9 @@ namespace SMS.EF
                 }
                 else if (entityEntry.State ==EntityState.Modified)
                 {
-                    entity.isactive = true;
                     entity.lastupdatedby = GetUserName();
                     entity.lastupdatedon = DateTime.Now;
+                    entityEntry.Property(nameof(IEntity.isactive)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.createdon)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.createdby)).IsModified = false;
                 }

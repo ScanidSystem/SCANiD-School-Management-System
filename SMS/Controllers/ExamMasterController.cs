@@ -156,11 +156,6 @@ namespace SMS.Controllers
                 }
                 model.grandtotal = true;
                 model.academicyear = GetAcademicYear();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.Examsmaster.Add(_mapper.Map<ExamsMasterModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Exam created successfully";
@@ -202,9 +197,6 @@ namespace SMS.Controllers
                 }
                 model.examname = model.examname?.ToUpper();
                 model.academicyear = GetAcademicYear();
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
-
                 _context.Examsmaster.Update(_mapper.Map<ExamsMasterModel>(model));
                 _context.SaveChanges();
 

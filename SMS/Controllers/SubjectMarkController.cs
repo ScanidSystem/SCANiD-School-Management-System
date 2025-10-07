@@ -144,11 +144,6 @@ namespace SMS.Controllers
                 if (existinEntry != null)
                     return Json(new JsonResultModel { status = ResponseMessages.duplicate });
 
-                marksmodel.isactive = true;
-                marksmodel.createdby = GetUsername();
-                marksmodel.createdon = DateTime.Now;
-                marksmodel.lastupdatedby = GetUsername();
-                marksmodel.lastupdatedon = DateTime.Now;
                 marksmodel.check = 1;
                 marksmodel.academicyear = GetAcademicYear();
                 _context.SubjectMarks.Add(_mapper.Map<SubjectMarksModel>(marksmodel));

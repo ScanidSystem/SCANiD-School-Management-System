@@ -147,11 +147,6 @@ namespace SMS.Controllers
                     return View(model);
                 }
                 model.academicyear = GetAcademicYear();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.StandardGrades.Add(_mapper.Map<StandardGradeModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Grade for Standard created successfully.";
@@ -189,8 +184,6 @@ namespace SMS.Controllers
                     return View(model);
                 }
                 model.academicyear = GetAcademicYear();
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.StandardGrades.Update(_mapper.Map<StandardGradeModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Grade for Standard created successfully.";

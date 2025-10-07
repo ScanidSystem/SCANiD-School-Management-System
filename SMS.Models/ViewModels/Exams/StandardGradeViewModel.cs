@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Exams
     public class StandardGradeViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [Display(Name = "Minimum Marks")]
         public int minmarks { get; set; }

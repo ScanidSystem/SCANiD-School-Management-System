@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Fees
     public class FourthChildViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [Display(Name = "Standard")]
         public string std { get; set; }

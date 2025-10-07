@@ -169,12 +169,6 @@ namespace SMS.Controllers
 
                 model.grandtotal = true;
                 model.academicyear = GetAcademicYear();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
-
                 _context.Exams.Add(_mapper.Map<ExamModel>(model));
                 _context.SaveChanges();
 
