@@ -65,55 +65,82 @@ namespace SMS.EF
             base.SaveChanges();
         }
 
-
-
         public void AuditLogAdd(EntityEntry modifiedEntity,string AuditId,int PrimaryId)
         {
-            foreach (var property in modifiedEntity.OriginalValues.Properties)
+
+            if (modifiedEntity.State == EntityState.Added)
             {
-
-                if (property.Name == "AuditKey" && string.IsNullOrEmpty(AuditId))
+                foreach (var property in modifiedEntity.OriginalValues.Properties)
                 {
-                    AuditLogId = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
-                    continue;
-                }
+                    if (property.Name == "AuditKey" && string.IsNullOrEmpty(AuditId))
+                    {
+                        AuditLogId = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
+                        continue;
+                    }
                     if (IsSystemField(property.Name))
-                    continue;
-                var originalValue = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
-                var currentValue = modifiedEntity.CurrentValues[property]?.ToString() ?? "null";
-                var columnName =string.IsNullOrEmpty(property.Name)?"Not define":property.Name;
+                        continue;
+                    var originalValue = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
+                    var currentValue = modifiedEntity.CurrentValues[property]?.ToString() ?? "null";
+                    var columnName = string.IsNullOrEmpty(property.Name) ? "Not define" : property.Name;
 
-                if (modifiedEntity.State == EntityState.Added)
-                {
                     auditlist.Add(new AuditLog
                     {
                         TableName = modifiedEntity.Metadata.DisplayName(),
                         ActionType = modifiedEntity.State.ToString(),
                         KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
                         AuditKey = AuditLogId,
-                        ColumnName=columnName,
-                       // OldValues = originalValue,
+                        ColumnName = columnName,
+                        // OldValues = originalValue,
                         NewValues = currentValue,
                         UserId = GetUserName(),
                         CreateDate = DateTime.UtcNow
                     });
                 }
-                if(modifiedEntity.State == EntityState.Modified)
+            }
+
+            if (modifiedEntity.State == EntityState.Modified)
+            {
+                var dbValues = modifiedEntity.GetDatabaseValues();
+
+                if (dbValues != null)
                 {
-                        auditlist.Add(new AuditLog
+                    foreach (var prop in modifiedEntity.Properties)
+                    {
+
+                        if (prop.Metadata.Name == "AuditKey" && string.IsNullOrEmpty(AuditId))
                         {
-                            TableName = modifiedEntity.Metadata.DisplayName(),
-                            ActionType = modifiedEntity.State.ToString(),
-                            KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
-                            AuditKey = AuditLogId,
-                            OldValues = originalValue,
-                            NewValues = currentValue,
-                            ColumnName = columnName,
-                            UserId = GetUserName(),
-                            CreateDate = DateTime.UtcNow
-                        });
+                            // AuditLogId = modifiedEntity.OriginalValues[pr]?.ToString() ?? "null";
+                            AuditLogId = prop.CurrentValue?.ToString() ?? "null";
+                            continue;
+                        }
+                        if (IsSystemField(prop.Metadata.Name))
+                            continue;
+
+
+
+                        var propertyName = prop.Metadata.Name;
+
+                        var originalValue = dbValues[propertyName];     // Value from DB (before change)
+                        var currentValue = prop.CurrentValue;           // New value being saved
+
+                        // Compare values (considering nulls safely)
+                        if (!Equals(originalValue, currentValue))
+                        {
+                            auditlist.Add(new AuditLog
+                            { 
+                                OldValues= originalValue?.ToString(),
+                                NewValues=currentValue?.ToString(),
+                                ColumnName= propertyName ,
+                                AuditKey= AuditLogId,
+                                KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
+                                TableName = modifiedEntity.Metadata.DisplayName(),
+                                ActionType = modifiedEntity.State.ToString(),
+                                CreateDate = DateTime.UtcNow,
+                                UserId= GetUserName(),
+                            });
+                        }
+                    }
                 }
-                
             }
 
             //DeleteManager(modifiedEntity, "");

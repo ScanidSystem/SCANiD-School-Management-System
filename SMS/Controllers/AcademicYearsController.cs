@@ -88,7 +88,7 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<AcademicYearViewModel>>(_context.AcademicYears.Where(m => m.isactive == true).OrderBy(o => o.year).ToList());
+                return _mapper.Map<List<AcademicYearViewModel>>(_context.AcademicYears.Where(m => m.isactive == true).OrderByDescending(o => o.id).ToList());
             }
         }
 

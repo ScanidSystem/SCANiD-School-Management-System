@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.IActiveInterface;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -10,7 +11,7 @@ using System.Xml.Linq;
 namespace SMS.Models.Database.Staff
 {
     [Table("staffmaster")]
-    public class StaffMasterModel
+    public class StaffMasterModel:IEntity
     {
         [Key]
         public int id { get; set; }
@@ -39,7 +40,7 @@ namespace SMS.Models.Database.Staff
         public int? CountryId { get; set; }
         public int? StateId { get; set; }
         public int? CityId { get; set; }
-
+        public string? AuditKey { get; set; }
         public int? ShiftId { get; set; }
         public string? mobile { get; set; }
         public string? password { get; set; }
@@ -60,7 +61,7 @@ namespace SMS.Models.Database.Staff
         public string? dateofjoining { get; set; }
         public string? dateofretirement { get; set; }
         public byte[]? photo { get; set; }
-        public bool? isactive { get; set; }
+        public bool isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
