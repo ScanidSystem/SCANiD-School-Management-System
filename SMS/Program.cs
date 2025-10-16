@@ -1,21 +1,23 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authorization;
-using SMS.EF;
-using SMS.Filters;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using System.Text;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Net.Http.Headers;
-using System.IdentityModel.Tokens.Jwt;
 using Rotativa.AspNetCore;
 using SMS.DAL;
 using SMS.DAL.Interfaces;
-using SMS.Services.Interfaces;
-using SMS.Services;
+using SMS.EF;
+using SMS.Filters;
 using SMS.Helpers;
-using SMS.Notification;
+using SMS.Models.IActiveInterface;
 using SMS.Models.Lookups;
+using SMS.Models.ViewModels;
+using SMS.Notification;
+using SMS.Services;
+using SMS.Services.Interfaces;
+using System.IdentityModel.Tokens.Jwt;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -149,6 +151,7 @@ builder.Services.AddScoped<SMSExceptionFilter>();
 #region
 builder.Services.AddScoped<IStudentMasterDbService, StudentMasterDbService>();
 #endregion
+//builder.Services.AddHttpContextAccessor();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

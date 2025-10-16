@@ -385,7 +385,7 @@ namespace SMS.EF
         public DbSet<RefreshToken> RefreshToken { get; set; }
         public DbSet<ExamStdMapping> ExamStdMapping { get; set; }
         public DbSet<AuditLog> AuditLog { get; set; }
-
+        public DbSet<DriverMasterModel> driverMasters { get; set; }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {

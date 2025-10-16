@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 
 namespace SMS.Models.Database.Masters
 {
+    [Table("DriverMaster")]
     public class DriverMasterModel:IEntity
     {
         [Key]
