@@ -13,27 +13,40 @@ namespace SMS.Models.ViewModels.Masters
         public int Id { get; set; }
 
         [MaxLength(100)]
+        [Required]
+        [RegularExpression(RegExpression.Alphanumeric,ErrorMessage =RegExpression.AlphanumericError)]
         public string? Name { get; set; }
-
-        [MaxLength(11)]
+        [Required]
+        [MaxLength(10)]
+        [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? MobileNo { get; set; }
 
         [MaxLength(100)]
+        [RegularExpression(RegExpression.EmailId, ErrorMessage = RegExpression.EmailIdError)]
         public string? EmailId { get; set; }
 
-        [MaxLength(11)]
+        [Required]
+        [MaxLength(10)]
+        [RegularExpression(RegExpression.PenNo, ErrorMessage = RegExpression.PanNoError)]
         public string? PanNo { get; set; }
 
-        [MaxLength(11)]
+        [MaxLength(10)]
         public string? EmergencyContactNo { get; set; }
 
-        [MaxLength(15)]
+        [Required]
+        [MaxLength(12)]
+        [RegularExpression(RegExpression.AadharNumber, ErrorMessage = RegExpression.AadharNumberError)]
         public string? AadharNo { get; set; }
 
+        [Required]
         [Column(TypeName = "Date Of Birth")]
+        [DataType(DataType.Date)]
+        //[RegularExpression(RegExpression.DateRegex, ErrorMessage = RegExpression.DateError)]
         public DateTime? DOB { get; set; }
 
-        [MaxLength(20)]
+        [Required]
+        [MaxLength(15)]
+        [RegularExpression(RegExpression.LicenseNo, ErrorMessage = RegExpression.LicenseError)]
         public string? LicenceNo { get; set; }
 
         [Column(TypeName = "Licence Expire Date")]

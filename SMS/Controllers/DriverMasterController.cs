@@ -8,7 +8,7 @@ using SMS.Models.ViewModels.Masters;
 
 namespace SMS.Controllers
 {
-    public class DriverMasterController : Controller
+    public class DriverMasterController : BaseController
     {
 
         private readonly SMSAppDBContext _context;
@@ -30,18 +30,44 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            return View(new DriverMasterModel());
+            return View(new DriverMasterViewModel());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(DriverMasterModel model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(DriverMasterViewModel model)
         {
             if (ModelState.IsValid)
             {
-                _context.driverMasters.Add(model);
-               await _context.SaveChangesAsync();
+                _context.driverMasters.Add(_mapper.Map<DriverMasterModel>(model));
+                await _context.SaveChangesAsync();
+                return RedirectToAction("Index");
             }
             return View();
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int Id)
+        {
+            if(Id > 0)
+            {
+                var query =  _mapper.Map<DriverMasterViewModel>(_context.driverMasters.Where(x => x.Id ==Id).FirstOrDefault());
+                return View(query);
+            }
+            ModelState.AddModelError("", "Id Not Found");
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(DriverMasterViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.driverMasters.Update(_mapper.Map<DriverMasterModel>(model));
+                await _context.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+            return View(model);
         }
 
 

@@ -98,13 +98,14 @@ namespace SMS.Models.ViewModels.Masters
         public bool enableemail { get; set; }
         //[Display(Name = "Bus No")]
         //public string? busnos { get; set; }
+        public string? Whatsapp { get; set; }
         public string? AuditKey { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
-
+       
         public List<ValuePairModel>? states { get; set; }
         public string? weblogopath { get; set; }
         public string? webcardbackgroundpath { get; set; }

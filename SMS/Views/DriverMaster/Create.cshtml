@@ -1,0 +1,20 @@
+﻿@model DriverMasterViewModel
+@{
+    ViewBag.Title = "Add New Driver";
+    ViewBag.Index = "Index";
+}
+
+<div class="card">
+    <div class="card-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+          @Html.Partial("_CreateEditPartial.cshtml");
+            <div class="col-12 form-group mg-t-8">
+                <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+            </div>
+        }
+    </div>
+     </div>

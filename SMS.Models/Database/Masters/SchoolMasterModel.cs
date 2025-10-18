@@ -13,7 +13,7 @@ namespace SMS.Models.Database.Masters
     public class SchoolMasterModel:IEntity
     {
         [Key]
-        public int id { get; set; }
+        public int Id { get; set; }
         public string? AuditKey { get; set; }
         public string? schoolname { get; set; }
         public string? shortname { get; set; }
@@ -45,10 +45,54 @@ namespace SMS.Models.Database.Masters
         public bool? enablewhatsapp { get; set; }
         public bool? enableemail { get; set; }
         // public string? busnos { get; set; }
+        public string? Whatsapp { get; set; }
         public bool isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
     }
+
+
+    //[Table("SchoolMaster")]
+    //public class StudentMasterdata
+    //{
+    //    public int Id { get; set; }
+    //    public string? SchoolName { get; set; }
+    //    public string? ShortName { get; set; }
+    //    public string? Address { get; set; }
+    //    public string? City { get; set; }
+    //    public string? PIN { get; set; }
+    //    public string? State { get; set; }
+    //    public string? Phone { get; set; }
+    //    public string? Email { get; set; }
+    //    public string? WebAddress { get; set; }
+    //    public string? WeeklyOff1 { get; set; }
+    //    public string? WeeklyOff2 { get; set; }
+    //    public string? Senderid { get; set; }
+    //    public string? Logopath { get; set; }
+    //    public string? Smslimit { get; set; }
+    //    public string? Scanidcontact { get; set; }
+    //    public string? InChargecontact { get; set; }
+    //    public bool? Presentsms { get; set; }
+    //    public byte[]? Photo { get; set; }
+    //    public string? Senderemail { get; set; }
+    //    public string? Latitude { get; set; }
+    //    public string? Longtitude { get; set; }
+    //    public string? Schooludise { get; set; }
+    //    public string? Academicyear { get; set; }
+    //    public bool? Autobirthsms { get; set; }
+    //    public string? Whatsapp { get; set; }
+    //    public bool? Enableemail { get; set; }
+    //    public string? Principalsignpath { get; set; }
+    //    public string? Cardbackground { get; set; }
+    //    public string? Mobile { get; set; }
+    //    public bool? Enablewhatsapp { get; set; }
+    //    public string? AuditKey { get; set; }
+    //    public bool? Isactive { get; set; }
+    //    public DateTime? Createdon { get; set; }
+    //    public string? Createdby { get; set; }
+    //    public DateTime? Lastupdatedon { get; set; }
+    //    public string? Lastupdatedby { get; set; }
+    //}
 }

@@ -485,7 +485,7 @@
                     </button>
             </div>
             <div class="modal-body" id="auditLogModalBody">
-                <table class="table table-bordered table-striped">
+                    <table class="table table-bordered table-striped" id="tblAudittable">
                     <thead>
                         <tr>
                           <th>Table Name</th>
@@ -592,6 +592,9 @@
                                 </li>
                                 <li class="nav-item">
                                     <a href="/OrganizationMaster/Index" class="nav-link"><i class="fas fa-angle-right"></i>Organization</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="@Url.Action("Index","DriverMaster")" class="nav-link"><i class="fas fa-angle-right"></i>Driver Master</a>
                                 </li>
                               
                             </ul>
@@ -1413,8 +1416,6 @@
                         $.each(data, function (index, item) {
                             debugger;
                             tbl += '<tr>';
-                             // tbl += '<td>' + item.keyId + '</td>';
-                               // tbl += '<td>' + item.auditKey + '</td>';
                             tbl += '<td>' + item.tableName + '</td>';
                             tbl += '<td>' + item.actionType + '</td>';
                             tbl+='<td>'+item.columnName+'</td>';
@@ -1426,8 +1427,15 @@
                             tbl += '</tr>';
                         });
 
-                        // Inject rows into table
-                        $('#Audittable').append(tbl);
+                      
+                        $('#Audittable').DataTable().append(tbl);
+                        $('#Audittable').DataTable({
+                    responsive: true,
+                    autoWidth: false,
+                    pageLength: 10,
+                    order: [[6, 'desc']], // sort by createDate column (assuming it's 7th column = index 6)
+                });
+
              var myModal = new bootstrap.Modal(document.getElementById('auditLogModal'), {
               backdrop: 'static',
               keyboard: false

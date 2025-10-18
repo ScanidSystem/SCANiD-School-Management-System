@@ -53,8 +53,8 @@ namespace SMS.EF
 
             modelBuilder
             .Entity<SchoolMasterModel>()
-            .HasKey(d => d.id);
-            modelBuilder.Entity<SchoolMasterModel>().Property(x => x.id).ValueGeneratedOnAdd();
+            .HasKey(d => d.Id);
+            modelBuilder.Entity<SchoolMasterModel>().Property(x => x.Id).ValueGeneratedOnAdd();
 
             modelBuilder
             .Entity<StudentModel>()
@@ -309,6 +309,7 @@ namespace SMS.EF
 
         public DbSet<UserModel> Users { get; set; }
         public DbSet<SchoolMasterModel> Schools { get; set; }
+
         public DbSet<StudentModel> Students { get; set; }
         public DbSet<StandardModel> Standards { get; set; }
         public DbSet<DivisionModel> Divisions { get; set; }

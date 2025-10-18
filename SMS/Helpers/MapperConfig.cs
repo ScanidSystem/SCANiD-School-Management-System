@@ -182,6 +182,7 @@ ExamsMasterModel>().ReverseMap();
             CreateMap<OrganizationMasterModel, OrganizationViewModel>().ReverseMap();
             CreateMap<BusGroupModel,BusGroupViewModel>().ReverseMap();
             CreateMap<AuditLog, AuditLogViewModel>().ReverseMap();
+            CreateMap<DriverMasterModel, DriverMasterViewModel>().ReverseMap();
           
         }
 

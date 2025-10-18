@@ -1,0 +1,52 @@
+﻿@model DriverMasterViewModel
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="Name" class="requiredlabel"></label>
+        <input asp-for="Name" class="form-control" />
+        <span class="required" asp-validation-for="Name"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="MobileNo" class="requiredlabel"></label>
+        <input asp-for="MobileNo" class="form-control" />
+        <span class="text-danger" asp-validation-for="MobileNo"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="EmergencyContactNo"></label>
+        <input asp-for="EmergencyContactNo" class="form-control" />
+        <span class="text-danger" asp-validation-for="EmergencyContactNo"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="EmailId" class="requiredlabel"></label>
+        <input asp-for="EmailId" class="form-control" />
+        <span class="text-danger" asp-validation-for="EmailId"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="AadharNo" class="requiredlabel"></label>
+        <input asp-for="AadharNo" class="form-control" />
+        <span class="text-danger" asp-validation-for="AadharNo"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="PanNo" class="requiredlabel"></label>
+        <input asp-for="PanNo" class="form-control" />
+        <span class="text-danger" asp-validation-for="PanNo"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="DOB" class="requiredlabel"></label>
+        <input asp-for="DOB" class="form-control" />
+        <span class="text-danger" asp-validation-for="DOB"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="LicenceNo" class="requiredlabel"></label>
+        <input asp-for="LicenceNo" class="form-control" />
+        <span class="text-danger" asp-validation-for="LicenceNo"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="LicenceExpiry"></label>
+        <input asp-for="LicenceExpiry" class="form-control" />
+        <span class="text-danger" asp-validation-for="LicenceExpiry"></span>
+    </div>
+</div>

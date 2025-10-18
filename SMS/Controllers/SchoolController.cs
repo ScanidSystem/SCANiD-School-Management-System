@@ -103,10 +103,6 @@ namespace SMS.Controllers
             {
                 if (model.id == 0)
                 {
-                    model.createdby = GetUsername();
-                    model.createdon = DateTime.Now;
-                    model.lastupdatedon = DateTime.Now;
-                    model.lastupdatedby = GetUsername();
                     string logo = string.Empty;
                     if (model.SchooLogoImage != null && model.SchooLogoImage.Length > 0)
                     {
@@ -124,7 +120,7 @@ namespace SMS.Controllers
                 }
                 else
                 {
-                    var schoolmaster = _context.Schools.Where(m => m.id == model.id).FirstOrDefault();
+                    var schoolmaster = _context.Schools.Where(m => m.Id == model.id).FirstOrDefault();
                     if (schoolmaster != null)
                     {
                         schoolmaster.lastupdatedon = DateTime.Now;
