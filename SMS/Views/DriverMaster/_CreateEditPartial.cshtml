@@ -50,3 +50,86 @@
         <span class="text-danger" asp-validation-for="LicenceExpiry"></span>
     </div>
 </div>
+
+<h2>Any Accident</h2>
+<div class="row">
+
+    <div class="col-md-2">
+        @Html.RadioButtonFor(x => x.IsAccidental, true, new { @class = "accidental-radio", id = "accidentalYes" })
+        <label for="accidentalYes">Yes</label>
+    </div>
+    <div class="col-md-2">
+        @Html.RadioButtonFor(x => x.IsAccidental, false, new { @class = "accidental-radio", id = "accidentalNo" })
+        <label for="accidentalNo">No</label>
+    </div>
+</div>
+
+<div class="container" id="AccidentalId" style="display: none;">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="AccidentPlaceName" class="form-label"></label>
+                <input asp-for="AccidentPlaceName" class="form-control" />
+            </div>
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="AccidentDate" class="form-label"></label>
+                <input asp-for="AccidentDate" class="form-control" />
+            </div>  
+        </div>
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="StateId" class="form-label"></label>
+                @Html.DropDownListFor(x => x.StateId, ViewBag.State as SelectList,"--Select State--", new {@class="form-control"})
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="CityName" class="form-label"></label>
+                <input asp-for="CityName" class="form-control" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="CaseNo" class="form-label"></label>
+                <input asp-for="CaseNo" class="form-control" />
+            </div>
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="Act" class="form-label"></label>
+                <input asp-for="Act" class="form-control" />
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="~/js/jquery-3.3.1.min.js"></script>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        // Run once on page load
+        toggleCollapse();
+
+        // Attach change event
+        $("input[name='IsAccidental']").on("change", function () {
+            toggleCollapse();
+        });
+
+        function toggleCollapse() {
+            var value = $("input[name='IsAccidental']:checked").val();
+
+            if (value === "True") {
+                $('#AccidentalId').show();
+            } else {
+                $('#AccidentalId').hide();
+            }
+        }
+    });
+</script>
+
+
+
+
+
+
+

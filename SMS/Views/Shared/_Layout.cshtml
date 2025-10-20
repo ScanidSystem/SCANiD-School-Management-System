@@ -1397,9 +1397,9 @@
                 }
             });
         }
-      
 
-          function AuditLog(auditkey, tblName) {
+
+      function AuditLog(auditkey, tblName) {
             $.ajax({
                 url: '/Audit/Index',
                 type: 'get',
@@ -1416,6 +1416,8 @@
                         $.each(data, function (index, item) {
                             debugger;
                             tbl += '<tr>';
+                             // tbl += '<td>' + item.keyId + '</td>';
+                               // tbl += '<td>' + item.auditKey + '</td>';
                             tbl += '<td>' + item.tableName + '</td>';
                             tbl += '<td>' + item.actionType + '</td>';
                             tbl+='<td>'+item.columnName+'</td>';
@@ -1427,15 +1429,8 @@
                             tbl += '</tr>';
                         });
 
-                      
-                        $('#Audittable').DataTable().append(tbl);
-                        $('#Audittable').DataTable({
-                    responsive: true,
-                    autoWidth: false,
-                    pageLength: 10,
-                    order: [[6, 'desc']], // sort by createDate column (assuming it's 7th column = index 6)
-                });
-
+                        // Inject rows into table
+                        $('#Audittable').append(tbl);
              var myModal = new bootstrap.Modal(document.getElementById('auditLogModal'), {
               backdrop: 'static',
               keyboard: false

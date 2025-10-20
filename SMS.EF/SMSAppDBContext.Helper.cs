@@ -110,7 +110,7 @@ namespace SMS.EF
                         if (prop.Metadata.Name == "AuditKey" && string.IsNullOrEmpty(AuditId))
                         {
                             // AuditLogId = modifiedEntity.OriginalValues[pr]?.ToString() ?? "null";
-                            AuditLogId = prop.CurrentValue?.ToString() ?? "null";
+                            AuditLogId = prop.CurrentValue?.ToString() ?? "";
                             continue;
                         }
                         if (IsSystemField(prop.Metadata.Name))

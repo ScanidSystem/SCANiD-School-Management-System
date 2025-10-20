@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.IdentityModel.Tokens;
 using SMS.EF;
 using SMS.Models.Database.Masters;
@@ -30,6 +31,8 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
+         
             return View(new DriverMasterViewModel());
         }
 
@@ -43,6 +46,7 @@ namespace SMS.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index");
             }
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
             return View();
         }
 
@@ -52,6 +56,7 @@ namespace SMS.Controllers
             if(Id > 0)
             {
                 var query =  _mapper.Map<DriverMasterViewModel>(_context.driverMasters.Where(x => x.Id ==Id).FirstOrDefault());
+                ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state",query.StateId);
                 return View(query);
             }
             ModelState.AddModelError("", "Id Not Found");
@@ -67,6 +72,7 @@ namespace SMS.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index");
             }
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state", model.StateId);
             return View(model);
         }
 

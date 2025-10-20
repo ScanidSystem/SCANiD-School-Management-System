@@ -45,6 +45,11 @@ namespace SMS.EF
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             //GlobalFilter.ApplyGlobalIsActiveFilter(modelBuilder);
+            modelBuilder.Entity<OrganizationMasterModel>()
+            .HasMany(o => o.Users)
+            .WithOne(u => u.organizationMasterModels)
+            .HasForeignKey(u => u.org_Id)
+            .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder
              .Entity<UserModel>()

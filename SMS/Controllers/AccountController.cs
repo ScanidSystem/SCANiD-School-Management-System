@@ -7,6 +7,7 @@ using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -22,6 +23,7 @@ using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Staff;
 using SMS.Models.ViewModels.Users;
+using System.Data.Entity;
 using System.IdentityModel.Tokens.Jwt;
 using System.Reflection;
 using System.Security.Claims;
@@ -162,6 +164,8 @@ namespace SMS.Controllers
         //        return RedirectToAction("dashboard", "home");
         //    }
 
+
+
         [HttpPost]
         public IActionResult Login(UserViewModel model)
         {
@@ -220,50 +224,128 @@ namespace SMS.Controllers
         [HttpPost]
         [Route("APILogin")]
         [AllowAnonymous]
+        [HttpPost("api/login")]
         public IActionResult APILogin([FromBody] UserViewModel model)
         {
             if (model == null || string.IsNullOrEmpty(model.username) || string.IsNullOrEmpty(model.password))
             {
-                return Ok(new { StatusCodes.Status401Unauthorized, message = "User id and password is wrong" });
+                return Unauthorized(new { message = "User ID and password are required." });
             }
-           
-            var result = (from user in _appDBContext.Users
-                          join org in _appDBContext.organizationMaster
-                      on user.org_Id equals org.Id
-                          join role in _appDBContext.Roles
-                          on user.RoleId equals role.id
-                          where user.username == model.username && user.password == model.password // Compare with hashed password
-                          select new
-                          {
-                              userId = user.username,
-                              UserEmailId = user.emailid,
-                              usercontactNo = user.contact,
-                              UserName = user.personname,
-                              userisactive = user.isactive,
-                              OrgId = org.Id,
-                              OrganizationName = org.Name,
-                              OrgIsActive = org.isactive,
-                              RoleId = role.id,
-                              RoleType = role.role,
-                              userkey= user.usercode
 
-                          }).FirstOrDefault();
-            var token= GenerateAccessToken(result.UserName, result.RoleType);
-            var referesh = GenerateRefreshToken(result.userkey);
-            
-            if ((result.OrgIsActive) == false || result.userisactive == false || result.userisactive == null)
+            // Step 1: Find user with organization and role
+            var userWithDetails = (from user in _appDBContext.Users
+                                   join org in _appDBContext.organizationMaster
+                                       on user.org_Id equals org.Id
+                                   join role in _appDBContext.Roles
+                                       on user.RoleId equals role.id
+                                   where user.username == model.username
+                                   select new
+                                   {
+                                       user,
+                                       org,
+                                       role
+                                   }).FirstOrDefault();
+
+         
+            if (userWithDetails == null)
             {
-                return Unauthorized(new
-                {
-                    Message = "Contact the administrator"
-                });
+                return Unauthorized(new { message = "Invalid username or password." });
             }
-            if (result == null)
+
+  
+            if (userWithDetails.org.isactive == false || userWithDetails.user.isactive == false)
             {
-                return Ok(new { StatusCodes.Status401Unauthorized, message = "credentials are wrong" });
+                return Unauthorized(new { message = "User or organization is inactive. Contact admin." });
             }
-            return Ok(new { result,token, referesh, StatusCodes.Status200OK, message = "Login successfully" });
+
+          
+            var token = GenerateAccessToken(userWithDetails.user.personname, userWithDetails.role.role);
+            var refreshToken = GenerateRefreshToken(userWithDetails.user.usercode);
+
+         
+            var response = new
+            {
+                userId = userWithDetails.user.username,
+                userEmail = userWithDetails.user.emailid,
+                contactNo = userWithDetails.user.contact,
+                userName = userWithDetails.user.personname,
+                userIsActive = userWithDetails.user.isactive,
+                orgId = userWithDetails.org.Id,
+                orgName = userWithDetails.org.Name,
+                orgIsActive = userWithDetails.org.isactive,
+                roleId = userWithDetails.role.id,
+                roleType = userWithDetails.role.role,
+                userKey = userWithDetails.user.usercode
+            };
+
+           
+            HttpContext.Session.SetInt32("OrganisationId", userWithDetails.org.Id);
+            HttpContext.Session.SetInt32("UserId", userWithDetails.user.usercode);
+            HttpContext.Session.SetString("UserName", userWithDetails.user.personname);
+
+            return Ok(new
+            {
+                result = response,
+                token,
+                refreshToken,
+                message = "Login successful."
+            });
         }
+
+
+
+
+        //public IActionResult APILogin([FromBody] UserViewModel model)
+        //{
+        //    if (model == null || string.IsNullOrEmpty(model.username) || string.IsNullOrEmpty(model.password))
+        //    {
+        //        return Ok(new { StatusCodes.Status401Unauthorized, message = "User id and password is wrong" });
+        //    }
+
+        //    var result = (from user in _appDBContext.Users
+        //                  join org in _appDBContext.organizationMaster
+        //              on user.org_Id equals org.Id
+        //                  join role in _appDBContext.Roles
+        //                  on user.RoleId equals role.id
+        //                  where user.username == model.username && user.password == model.password // Compare with hashed password
+        //                  select new
+        //                  {
+        //                      userId = user.username,
+        //                      UserEmailId = user.emailid,
+        //                      usercontactNo = user.contact,
+        //                      UserName = user.personname,
+        //                      userisactive = user.isactive,
+        //                      OrgId = org.Id,
+        //                      OrganizationName = org.Name,
+        //                      OrgIsActive = org.isactive,
+        //                      RoleId = role.id,
+        //                      RoleType = role.role,
+        //                      userkey= user.usercode,
+
+
+        //                  }).FirstOrDefault();
+        //    var token= GenerateAccessToken(result.UserName, result.RoleType);
+        //    var referesh = GenerateRefreshToken(result.userkey);
+
+        //    if ((result.OrgIsActive) == false || result.userisactive == false || result.userisactive == null)
+        //    {
+        //        return Unauthorized(new
+        //        {
+        //            Message = "Contact the administrator"
+        //        });
+        //    }
+
+        //    if (result == null)
+        //    {
+        //        return Ok(new { StatusCodes.Status401Unauthorized, message = "credentials are wrong" });
+        //    }
+        //    HttpContext.Session.SetInt32("OrganisationId", result.OrgId);
+        //    HttpContext.Session.SetInt32("UserId", result.userkey);
+        //    HttpContext.Session.SetString("UserName", result.UserName);
+
+
+        //    return Ok(new { result,token, referesh, StatusCodes.Status200OK, message = "Login successfully" });
+        //}
 
 
         public string GenerateAccessToken(string username,string Role)
@@ -271,7 +353,7 @@ namespace SMS.Controllers
             var claims = new[]
             {
                 new Claim (ClaimTypes. Name, username),
-                new Claim (ClaimTypes. Role, Role)
+                new Claim (ClaimTypes. Role, Role),
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]));

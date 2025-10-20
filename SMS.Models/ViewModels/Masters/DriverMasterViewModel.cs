@@ -12,6 +12,7 @@ namespace SMS.Models.ViewModels.Masters
     {
         public int Id { get; set; }
 
+        public string? AuditKey { get; set; }
         [MaxLength(100)]
         [Required]
         [RegularExpression(RegExpression.Alphanumeric,ErrorMessage =RegExpression.AlphanumericError)]
@@ -31,6 +32,7 @@ namespace SMS.Models.ViewModels.Masters
         public string? PanNo { get; set; }
 
         [MaxLength(10)]
+        [Display(Name = "Emergency Contact No")]
         public string? EmergencyContactNo { get; set; }
 
         [Required]
@@ -39,7 +41,7 @@ namespace SMS.Models.ViewModels.Masters
         public string? AadharNo { get; set; }
 
         [Required]
-        [Column(TypeName = "Date Of Birth")]
+        [Display(Name = "Date Of Birth")]
         [DataType(DataType.Date)]
         //[RegularExpression(RegExpression.DateRegex, ErrorMessage = RegExpression.DateError)]
         public DateTime? DOB { get; set; }
@@ -49,10 +51,29 @@ namespace SMS.Models.ViewModels.Masters
         [RegularExpression(RegExpression.LicenseNo, ErrorMessage = RegExpression.LicenseError)]
         public string? LicenceNo { get; set; }
 
-        [Column(TypeName = "Licence Expire Date")]
+        [Display(Name = "Licence Expire Date")]
+        [DataType(DataType.Date)]
         public DateTime? LicenceExpiry { get; set; }
+         public bool IsAccidental {  get; set; }
 
-        public string? AuditKey { get; set; }
+        [Display(Name = "Accident Place Name")]
+        public string? AccidentPlaceName { get; set; }
+
+        [Display(Name = "Accident Date")]
+        [DataType(DataType.Date)]
+        public DateTime? AccidentDate { get; set; }
+        [Display(Name = "Accident State")]
+        public int? StateId { get; set; }
+        [Display(Name = "Accident District")]
+        public int? districtId { get; set; }
+
+        [Display(Name = "Accident City Name")]
+        public string? CityName { get; set; }
+        [Display(Name = "Accident Case Number")]
+        public string? CaseNo { get; set; }
+        [Display(Name = "Accident Act")]
+        public string? Act { get; set; }
+      
         public bool isactive { get; set; } = false;
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

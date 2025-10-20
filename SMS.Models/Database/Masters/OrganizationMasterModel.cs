@@ -1,4 +1,5 @@
-﻿using SMS.Models.IActiveInterface;
+﻿using SMS.Models.Database.Users;
+using SMS.Models.IActiveInterface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -27,6 +28,6 @@ namespace SMS.Models.Database.Masters
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
-
+        public ICollection<UserModel> Users { get; set; }
     }
 }

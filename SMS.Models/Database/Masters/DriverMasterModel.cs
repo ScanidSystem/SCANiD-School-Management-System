@@ -17,6 +17,7 @@ namespace SMS.Models.Database.Masters
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
 
+        public string? AuditKey { get; set; }
         [MaxLength(100)]
         public string? Name { get; set; }
 
@@ -43,8 +44,15 @@ namespace SMS.Models.Database.Masters
 
         [Column(TypeName = "date")]
         public DateTime? LicenceExpiry { get; set; }
+        public bool? IsAccidental { get; set; }
+        public string? AccidentPlaceName { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime? AccidentDate { get; set; }
+        public int? districtId { get; set; }
+        public string? CityName { get; set; }
+        public string? CaseNo { get; set; }
+        public string? Act { get; set; }
 
-        public string? AuditKey { get; set; }
         public bool isactive { get; set; } = false;
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
