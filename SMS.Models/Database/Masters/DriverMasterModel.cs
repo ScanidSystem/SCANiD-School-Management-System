@@ -53,6 +53,13 @@ namespace SMS.Models.Database.Masters
         public string? CaseNo { get; set; }
         public string? Act { get; set; }
 
+        public bool? PendingDisposeType { get; set; }
+        public bool? WhileLerrected { get; set; }
+        public Typeofpenishment? typeofpenishment { get; set; }
+        public string? Remark { get; set; }
+        [Display(Name = "Current Stage")]
+        public string? CurrentStage { get; set; }
+
         public bool isactive { get; set; } = false;
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
