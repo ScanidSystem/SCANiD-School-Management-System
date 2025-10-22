@@ -11,6 +11,7 @@ using SMS.Models.Database.Fees;
 using SMS.Models.Database.Generic;
 using SMS.Models.Database.IdCards;
 using SMS.Models.Database.Masters;
+using SMS.Models.Database.Menu;
 using SMS.Models.Database.Notifications;
 using SMS.Models.Database.RolesAndRights;
 using SMS.Models.Database.Staff;
@@ -310,6 +311,15 @@ namespace SMS.EF
     .Entity<LeavingCertificateModel>()
     .HasKey(d => d.id);
             modelBuilder.Entity<LeavingCertificateModel>().Property(x => x.id).ValueGeneratedOnAdd();
+
+            modelBuilder.Entity<MenuMasterModel>().HasKey(d => d.Id);
+            modelBuilder.Entity<MenuMasterModel>(). Property(x => x.Id).ValueGeneratedOnAdd();
+
+            modelBuilder.Entity<MenuMasterModel>()
+        .HasMany(m => m.Children)
+        .WithOne() // no navigation back to parent
+        .HasForeignKey(m => m.ParentId)
+        .OnDelete(DeleteBehavior.Restrict);
         }
 
         public DbSet<UserModel> Users { get; set; }
@@ -392,6 +402,7 @@ namespace SMS.EF
         public DbSet<ExamStdMapping> ExamStdMapping { get; set; }
         public DbSet<AuditLog> AuditLog { get; set; }
         public DbSet<DriverMasterModel> driverMasters { get; set; }
+        public DbSet<MenuMasterModel> menuMaster { get; set; }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {

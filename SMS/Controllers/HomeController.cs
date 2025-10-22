@@ -8,13 +8,16 @@ using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models;
 using SMS.Models.Database.Audite;
+using SMS.Models.Database.Menu;
 using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Audit;
 using SMS.Models.ViewModels.Fees;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
+using System.Data.Entity;
 using System.Diagnostics;
 using System.Globalization;
+using System.Threading.Tasks;
 
 namespace SMS.Controllers
 {
@@ -37,7 +40,7 @@ namespace SMS.Controllers
             _staffDBService = staffDBService;
         }
 
-        public JsonResult GetFeeData()
+        public async Task<JsonResult> GetFeeData()
         {
            
             var model = new MonthlyCollectionViewModel();
@@ -473,6 +476,7 @@ namespace SMS.Controllers
                 else
                     model.amountstring = model.amountstring + "," + "'" + item.amount + "'";
             }
+            GetMenuAsync();
             return Json(model);
         }
 
@@ -575,7 +579,37 @@ namespace SMS.Controllers
             return Json(new { sucess = "" });
         }
 
+        public  List<MenuMasterModel> GetMenuAsync()
+        {
 
+            var query = _context.menuMaster.ToList();
+            //var allMenus = await _context.menuMaster.ToListAsync();
+
+            var rootItems = query
+                .Where(m => m.ParentId == null)
+                .Select(m => new MenuMasterModel
+                {
+                    Id = m.Id,
+                    Title = m.Title,
+                    ControllerName = m.ControllerName,
+                    ActionName=m.ActionName,
+                    IconClass = m.IconClass,
+                    ParentId = m.ParentId,
+                    Children = query
+                        .Where(x => x.ParentId == m.Id)
+                        .Select(x => new MenuMasterModel
+                        {
+                            Id = m.Id,
+                            Title = m.Title,
+                            ControllerName = m.ControllerName,
+                            ActionName = m.ActionName,
+                            IconClass = m.IconClass,
+                            ParentId = m.ParentId,
+                        }).ToList()
+                }).ToList();
+
+            return rootItems;
+        }
 
 
     }
