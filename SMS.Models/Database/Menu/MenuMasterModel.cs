@@ -21,11 +21,11 @@ namespace SMS.Models.Database.Menu
         public string? ActionName { get; set; }
         public string? ControllerName { get; set; }
         public int? ParentId { get; set; }
+        public int? DisplayOrder {  get; set; }
         public bool isactive { get; set; } = false;
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
-        public List<MenuMasterModel> Children { get; set; } = new List<MenuMasterModel>();
     }
 }

@@ -315,11 +315,6 @@ namespace SMS.EF
             modelBuilder.Entity<MenuMasterModel>().HasKey(d => d.Id);
             modelBuilder.Entity<MenuMasterModel>(). Property(x => x.Id).ValueGeneratedOnAdd();
 
-            modelBuilder.Entity<MenuMasterModel>()
-        .HasMany(m => m.Children)
-        .WithOne() // no navigation back to parent
-        .HasForeignKey(m => m.ParentId)
-        .OnDelete(DeleteBehavior.Restrict);
         }
 
         public DbSet<UserModel> Users { get; set; }

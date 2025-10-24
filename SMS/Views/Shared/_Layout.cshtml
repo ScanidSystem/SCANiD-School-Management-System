@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -519,7 +521,9 @@
                     <li class="nav-item" id="lidashbboard" onclick="setactiveli('lidashbboard')">
                         <a href="/home/dashboard" class="nav-link"><i class="flaticon-dashboard"></i><span>Dashboard</span></a>
                     </li>
-                    @if (User.IsInRole(Rights_Lookup.Masters))
+                    @await Component.InvokeAsync("Menu")
+                
+                    @* @if (User.IsInRole(Rights_Lookup.Masters))
                     {
                         <li class="nav-item sidebar-nav-item " id="limaster" onclick="setactiveli('limaster')">
                             <a href="#" class="nav-link " onclick="setmenuselectn('master')"><i class="flaticon-menu-1"></i><span>Masters</span></a>
@@ -599,7 +603,7 @@
                               
                             </ul>
                         </li>
-                    }
+                    } *@
                     @if (User.IsInRole(Rights_Lookup.Attendance))
                     {
                         <li class="nav-item sidebar-nav-item" id="liattendance" onclick="setactiveli('liattendance')">
@@ -1255,8 +1259,12 @@
         function setactiveli(name) {
             localStorage.setItem('activepanel', name);
             resetactivemenu();
+
             if (name == "lidashbboard") {
                 jQuery("#lidashbboard").addClass("active");
+            }
+            else if(name=="Master"){
+                   jQuery("#limaster").addClass("active");
             }
             else if (name == "limaster") {
                 jQuery("#limaster").addClass("active");

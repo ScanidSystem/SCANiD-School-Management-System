@@ -7,6 +7,7 @@ using SMS.Models.Database.Exams;
 using SMS.Models.Database.Fees;
 using SMS.Models.Database.IdCards;
 using SMS.Models.Database.Masters;
+using SMS.Models.Database.Menu;
 using SMS.Models.Database.Notifications;
 using SMS.Models.Database.RolesAndRights;
 using SMS.Models.Database.Staff;
@@ -183,6 +184,7 @@ ExamsMasterModel>().ReverseMap();
             CreateMap<BusGroupModel,BusGroupViewModel>().ReverseMap();
             CreateMap<AuditLog, AuditLogViewModel>().ReverseMap();
             CreateMap<DriverMasterModel, DriverMasterViewModel>().ReverseMap();
+            CreateMap<MenuMasterModel, MenuMasterViewModel>().ReverseMap();
           
         }
 

@@ -476,7 +476,7 @@ namespace SMS.Controllers
                 else
                     model.amountstring = model.amountstring + "," + "'" + item.amount + "'";
             }
-            GetMenuAsync();
+         
             return Json(model);
         }
 
@@ -577,38 +577,6 @@ namespace SMS.Controllers
                 return Json(new { success = false, message = "Failed to delete data", icon = "error" });
             }
             return Json(new { sucess = "" });
-        }
-
-        public  List<MenuMasterModel> GetMenuAsync()
-        {
-
-            var query = _context.menuMaster.ToList();
-            //var allMenus = await _context.menuMaster.ToListAsync();
-
-            var rootItems = query
-                .Where(m => m.ParentId == null)
-                .Select(m => new MenuMasterModel
-                {
-                    Id = m.Id,
-                    Title = m.Title,
-                    ControllerName = m.ControllerName,
-                    ActionName=m.ActionName,
-                    IconClass = m.IconClass,
-                    ParentId = m.ParentId,
-                    Children = query
-                        .Where(x => x.ParentId == m.Id)
-                        .Select(x => new MenuMasterModel
-                        {
-                            Id = m.Id,
-                            Title = m.Title,
-                            ControllerName = m.ControllerName,
-                            ActionName = m.ActionName,
-                            IconClass = m.IconClass,
-                            ParentId = m.ParentId,
-                        }).ToList()
-                }).ToList();
-
-            return rootItems;
         }
 
 

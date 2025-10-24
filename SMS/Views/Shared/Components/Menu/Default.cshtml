@@ -1,0 +1,36 @@
+﻿@model IEnumerable<MenuMasterViewModel>
+
+
+
+
+@foreach (var item in Model)
+{
+
+     <li class="nav-item sidebar-nav-item " id="limaster" onclick="setactiveli('limaster')">
+                            <a href="#" class="nav-link " onclick="setmenuselectn('@item.Title')"><i class="@item.IconClass"></i><span>@item.Title</span></a>
+
+        @if (item.Children != null && item.Children.Any())
+        {
+            <ul class="nav sub-group-menu">
+                @foreach (var child in item.Children)
+                {
+                    <li class="nav-item">
+                        <a href="@Url.Action(child.ActionName, child.ControllerName)" class="nav-link">
+                            <i class="@child.IconClass"></i>@child.Title
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+    </li>
+}
+
+
+
+
+
+
+
+
+
+

@@ -74,6 +74,7 @@ namespace SMS.Models.Lookups
         public const string Studentmanster = "studentmaster";
         public const string LeavingCertificate = "LeavingCertificate";
         public const string DriverMaster = "DriverMaster";
+        public const string MenuMaster = "MenuMaster";
 
     }
 
