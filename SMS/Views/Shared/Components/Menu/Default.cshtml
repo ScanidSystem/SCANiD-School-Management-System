@@ -3,7 +3,7 @@
 
 
 
-@foreach (var item in Model)
+@* @foreach (var item in Model)
 {
 
      <li class="nav-item sidebar-nav-item " id="limaster" onclick="setactiveli('limaster')">
@@ -23,13 +23,66 @@
             </ul>
         }
     </li>
-}
+} *@
 
 
+    @foreach (var item in Model)
+    {
+        <li class="nav-item sidebar-nav-item" id="li-@item.Id">
+            <a href="#" class="nav-link parent-link" onclick="toggleMenu('@item.Id', event)">
+                <i class="@item.IconClass"></i>
+                <span>@item.Title</span>
+            </a>
+
+            @if (item.Children != null && item.Children.Any())
+            {
+                <ul class="nav sub-group-menu" id="submenu-@item.Id">
+                    @foreach (var child in item.Children)
+                    {
+                        <li class="nav-item">
+                            <a href="@Url.Action(child.ActionName, child.ControllerName)" class="nav-link">
+                                <i class="@child.IconClass"></i>@child.Title
+                            </a>
+                        </li>
+                    }
+                </ul>
+            }
+        </li>
+    }
 
 
+    <script type="text/javascript">
+            function toggleMenu(id, event) {
+        event.preventDefault(); // stop link from navigating
+
+        // remove active class from all parents
+        document.querySelectorAll('.sidebar-nav-item').forEach(li => {
+            if (li.id !== 'li-' + id) {
+                li.classList.remove('active');
+            }
+        });
+
+        // toggle active on the clicked one
+        const selected = document.getElementById('li-' + id);
+        selected.classList.toggle('active');
+    }
+
+    
+    </script>
 
 
+    <style>
+    .sub-group-menu {
+        display: none;
+        margin-left: 20px;
+    }
+
+    .nav-item.active > .sub-group-menu {
+        display: block;
+    }
+
+    
+    </style>
 
 
 

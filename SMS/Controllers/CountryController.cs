@@ -32,13 +32,11 @@ namespace SMS.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Create(CountryViewModel model)
         {
             if (ModelState.IsValid)
             {
-                model.createdby = GetUsername();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
                 _context.countries.Add(_mapper.Map<CountryModel>(model));
                 _context.SaveChanges();
                 return RedirectToAction("Index");

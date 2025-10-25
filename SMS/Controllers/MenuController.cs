@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SMS.EF;
+using SMS.Models.Database.Menu;
 using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Masters;
 
@@ -68,6 +70,57 @@ namespace SMS.Controllers
             
         }
 
+        [HttpGet]
+        public IActionResult Create()
+        {
+            ViewBag.MenuId = new SelectList(_context.menuMaster.Where(x => x.isactive == true && x.ParentId==null), "Id", "Title");
+            return View(new MenuMasterCreateViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(MenuMasterCreateViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                MenuMasterModel menuMaster = new MenuMasterModel()
+                {
+                    Id = model.Id,
+                    ParentId = model.ParentId,
+                    Title = model.Title,
+                    ControllerName = model.ControllerName,
+                    ActionName = model.ActionName,
+                    IconClass = model.IconClass,
+                    DisplayOrder = model.DisplayOrder,
+
+                };
+
+                _context.menuMaster.Add(menuMaster);
+                await _context.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+            return View(model);
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int Id)
+        {
+            var query=_mapper.Map<MenuMasterViewModel>(_context.menuMaster.Where(x=>x.Equals(Id)).ToList()); 
+            return View(query);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(MenuMasterViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.menuMaster.Update(_mapper.Map<MenuMasterModel>(model));
+                await _context.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+            return View();
+        }
 
 
     }

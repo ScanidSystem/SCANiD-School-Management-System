@@ -47,7 +47,7 @@ namespace SMS.MenuView
                             IconClass = x.IconClass,
                             ParentId = x.ParentId,
                             Children = new List<MenuMasterViewModel>() // Optional: recursive for deeper levels
-                        }).ToList()
+                        }).OrderBy(x=>x.DisplayOrder).ToList()
                 }).ToList();
 
             return rootItems;

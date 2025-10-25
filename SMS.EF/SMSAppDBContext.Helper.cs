@@ -26,7 +26,7 @@ namespace SMS.EF
     public partial class SMSAppDBContext
     {
       private readonly List<AuditLog> auditlist = new List<AuditLog>();
-         string AuditLogId =null;
+       
         private bool IsSystemField(string propertyName)
         {
             return new[]
@@ -72,11 +72,6 @@ namespace SMS.EF
             {
                 foreach (var property in modifiedEntity.OriginalValues.Properties)
                 {
-                    if (property.Name == "AuditKey" && string.IsNullOrEmpty(AuditId))
-                    {
-                        AuditLogId = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
-                        continue;
-                    }
                     if (IsSystemField(property.Name))
                         continue;
                     var originalValue = modifiedEntity.OriginalValues[property]?.ToString() ?? "null";
@@ -88,7 +83,7 @@ namespace SMS.EF
                         TableName = modifiedEntity.Metadata.DisplayName(),
                         ActionType = modifiedEntity.State.ToString(),
                         KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
-                        AuditKey = AuditLogId,
+                        AuditKey = AuditId,
                         ColumnName = columnName,
                         // OldValues = originalValue,
                         NewValues = currentValue,
@@ -104,46 +99,40 @@ namespace SMS.EF
 
                 if (dbValues != null)
                 {
+                  
+                    var auditKeyProperty = modifiedEntity.Properties
+                        .FirstOrDefault(p => p.Metadata.Name == "AuditKey");
+                    var AuditLogId = auditKeyProperty?.CurrentValue?.ToString() ?? "";
+
+                  
                     foreach (var prop in modifiedEntity.Properties)
                     {
-
-                        if (prop.Metadata.Name == "AuditKey" && string.IsNullOrEmpty(AuditId))
-                        {
-                            // AuditLogId = modifiedEntity.OriginalValues[pr]?.ToString() ?? "null";
-                            AuditLogId = prop.CurrentValue?.ToString() ?? "";
-                            continue;
-                        }
                         if (IsSystemField(prop.Metadata.Name))
                             continue;
 
-
-
                         var propertyName = prop.Metadata.Name;
+                        var originalValue = dbValues[propertyName];
+                        var currentValue = prop.CurrentValue;       
 
-                        var originalValue = dbValues[propertyName];     // Value from DB (before change)
-                        var currentValue = prop.CurrentValue;           // New value being saved
-
-                        // Compare values (considering nulls safely)
                         if (!Equals(originalValue, currentValue))
                         {
                             auditlist.Add(new AuditLog
-                            { 
-                                OldValues= originalValue?.ToString(),
-                                NewValues=currentValue?.ToString(),
-                                ColumnName= propertyName ,
-                                AuditKey= AuditLogId,
-                                KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
+                            {
+                                OldValues = originalValue?.ToString(),
+                                NewValues = currentValue?.ToString(),
+                                ColumnName = propertyName,
+                                AuditKey = AuditLogId,
+                                KeyId = Convert.ToInt32(PrimaryId),
                                 TableName = modifiedEntity.Metadata.DisplayName(),
                                 ActionType = modifiedEntity.State.ToString(),
                                 CreateDate = DateTime.UtcNow,
-                                UserId= GetUserName(),
+                                UserId = GetUserName(),
                             });
                         }
                     }
                 }
             }
 
-            //DeleteManager(modifiedEntity, "");
         }
         private void AuditeSaveChanges(List<AuditLog> auditLogs)
         {
@@ -169,7 +158,6 @@ namespace SMS.EF
                 {
                     if (string.IsNullOrEmpty(entity.AuditKey))
                         entity.AuditKey = entity.GetNextValue();
-                    AuditLogId=entity.AuditKey;
                     AuditLogAdd(entityEntry, entity.AuditKey,0);
                    
                     entity.createdby = GetUserName();

@@ -12,10 +12,13 @@ namespace SMS.Models.ViewModels.Masters
         [Key]
         public int Id { get; set; }
         [Required]
+        [MaxLength(50)]
         [Display(Name ="Country Name")]
-        [RegularExpression(RegExpression.OnlyAlphabets,ErrorMessage =RegExpression.OnlyAlphabets)]
+        [RegularExpression(RegExpression.OnlyAlphabets,ErrorMessage =RegExpression.OnlyAlphabetsError)]
         public string CountryName { get; set; }
         [Display(Name = "Country Code")]
+        [MaxLength(3)]
+        [RegularExpression(RegExpression.CountryCode, ErrorMessage = RegExpression.CountryCodeError)]
         public string CountryCode { get; set; }
         public string? AuditKey { get; set; }
         public bool? isactive { get; set; }

@@ -139,8 +139,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Section with same name already exists";
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.Sections.Update(_mapper.Map<SectionModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Section record updated successfully";

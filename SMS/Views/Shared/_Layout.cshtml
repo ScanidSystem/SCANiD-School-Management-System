@@ -604,7 +604,7 @@
                             </ul>
                         </li>
                     } *@
-                    @if (User.IsInRole(Rights_Lookup.Attendance))
+                   @*  @if (User.IsInRole(Rights_Lookup.Attendance))
                     {
                         <li class="nav-item sidebar-nav-item" id="liattendance" onclick="setactiveli('liattendance')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('attendance')"><i class="flaticon-back-arrow-circular-symbol"></i><span>Attendance</span></a>
@@ -635,8 +635,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Students))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Students))
                     {
                         <li class="nav-item sidebar-nav-item" id="listudent" onclick="setactiveli('listudent')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('students')"><i class="flaticon-classmates"></i><span>Students</span></a>
@@ -659,8 +659,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Student_Promotion))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Student_Promotion))
                     {
                         <li class="nav-item sidebar-nav-item" id="listudentpromotion" onclick="setactiveli('listudentpromotion')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('studentpromotion')">
@@ -684,8 +684,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Student_ID_Cards))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Student_ID_Cards))
                     {
                         <li class="nav-item sidebar-nav-item" id="liidcard" onclick="setactiveli('liidcard')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('idcard')"><i class="flaticon-open-book"></i><span>Student Id Cards</span></a>
@@ -714,8 +714,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Student_Fees))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Student_Fees))
                     {
                         <li class="nav-item sidebar-nav-item" id="lifees" onclick="setactiveli('lifees')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('fees')"><i class="flaticon-money"></i><span>Student Fees</span></a>
@@ -767,7 +767,7 @@
                                 </li>
                             </ul>
                         </li>
-                    }
+                    } *@
                     @if (User.IsInRole(Rights_Lookup.Exams))
                     {
                         <li class="nav-item sidebar-nav-item" id="liexams" onclick="setactiveli('liexams')">
@@ -1209,14 +1209,16 @@
     }
 
     <script>
-                document.querySelector('.sidebar-toggle-mobile').addEventListener('click', () => {
-          document.querySelector('.sidebar').classList.toggle('.sidebar-menu-content ');
-        });
+            //             document.querySelector('.sidebar-toggle-mobile').addEventListener('click', () => {
+            // document.querySelector('.sidebar').classList.toggle('sidebar-menu-content');
+        //});
+
+      
 
         $(document).ready(function(){
             $('.sidebar-toggle-mobile').on('click',function(){
                 $('.sidebar-toggle-mobile').toggleClass('active');
-                alert("Hello"); 
+               
             });
         });
 
@@ -1266,10 +1268,13 @@
             else if(name=="Master"){
                    jQuery("#limaster").addClass("active");
             }
+              else if(name=="Attendance"){
+                     jQuery("#liattendance").addClass("active");
+            }
             else if (name == "limaster") {
                 jQuery("#limaster").addClass("active");
             }
-            else if (name == "listudent") {
+              else if (name == "Students") {
                 jQuery("#listudent").addClass("active");
             }
             else if (name == "listudentpromotion") {
@@ -1455,7 +1460,13 @@
                 }
             });
         }
-
+        $(document).ready(function () {
+          $(".sidebar-toggle .item-link").on("click", function () {
+            $(".sidebar").toggleClass("collapsed");
+            $("body").toggleClass("sidebar-open");
+            $(this).toggleClass("active");
+          });
+        });
 
     </script>
 
@@ -1535,7 +1546,10 @@
         .h10{
             height: 54px;
         }
-        
+        .dataTables_filter {
+            display: none;
+        }
+
     </style>
 </body>
 </html>
