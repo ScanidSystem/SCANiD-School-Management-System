@@ -24,7 +24,7 @@ namespace SMS.MenuView
         }
         private  List<MenuMasterViewModel> GetMenuAsync()
         {
-            var query = _context.menuMaster.OrderBy(x=>x.DisplayOrder).ToList();
+            var query = _context.menuMaster.Where(x=>x.isactive==true).OrderBy(x=>x.DisplayOrder).ToList();
 
             var rootItems = query
                 .Where(m => m.ParentId == null)
@@ -36,8 +36,9 @@ namespace SMS.MenuView
                     ActionName = m.ActionName,
                     IconClass = m.IconClass,
                     ParentId = m.ParentId,
+                    isactive = m.isactive,
                     Children = query
-                        .Where(x => x.ParentId == m.Id)
+                        .Where(x => x.ParentId == m.Id && x.isactive==true)
                         .Select(x => new MenuMasterViewModel
                         {
                             Id = x.Id,
@@ -46,6 +47,7 @@ namespace SMS.MenuView
                             ActionName = x.ActionName,
                             IconClass = x.IconClass,
                             ParentId = x.ParentId,
+                            isactive = x.isactive,
                             Children = new List<MenuMasterViewModel>() // Optional: recursive for deeper levels
                         }).OrderBy(x=>x.DisplayOrder).ToList()
                 }).ToList();

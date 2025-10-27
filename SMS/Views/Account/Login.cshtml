@@ -51,15 +51,15 @@
                                             @Html.ValidationMessageFor(m => m.password, string.Empty, new { @class="required" })
                                         </div>
 
-                                        <div class="form-outline mb-4">
+                                      <div class="form-outline mb-4">
                                             @Html.DropDownListFor(m => m.academicyear, new SelectList(Model.academicyears, "Value", "Name"),"Select Academic Year" , new{ @class="form-control", autocomplete="off" })
                                             @Html.ValidationMessageFor(m => m.academicyear, string.Empty, new { @class="required" })
                                         </div>
 
-                                        <div class="form-outline mb-4">
+                                         @*  <div class="form-outline mb-4">
                                             @Html.DropDownListFor(m => m.school, new SelectList(Model.schools, "Value", "Name"),"Select School" , new{ @class="form-control", autocomplete="off" })
                                             @Html.ValidationMessageFor(m => m.school, string.Empty, new { @class="required" })
-                                        </div>
+                                        </div> *@
 
                                         <div class="text-center pt-1 mb-5 pb-1">
                                             <button onclick="loginclick()" class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="submit">

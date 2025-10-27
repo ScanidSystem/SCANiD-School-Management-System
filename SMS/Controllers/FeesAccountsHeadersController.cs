@@ -166,11 +166,6 @@ namespace SMS.Controllers
                     model.Headers = AccountHeaders.OrderBy(b => b.Name).ToList();
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.FeesAccountHeaders.Add(_mapper.Map<FeesAccountHeaderModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Fees Accounts Header created successfully";
@@ -247,8 +242,7 @@ namespace SMS.Controllers
                     model.Headers = AccountHeaders1.OrderBy(b => b.Name).ToList();
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
+            
                 _context.FeesAccountHeaders.Update(_mapper.Map<FeesAccountHeaderModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Fees Account Header record updated successfully";

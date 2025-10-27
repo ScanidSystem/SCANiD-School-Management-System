@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Exams
     public class SubjectTeacherDetailViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [Display(Name = "Teacher")]
         public int TeacheId { get; set; }

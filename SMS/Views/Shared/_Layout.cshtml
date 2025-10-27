@@ -768,7 +768,7 @@
                             </ul>
                         </li>
                     } *@
-                    @if (User.IsInRole(Rights_Lookup.Exams))
+                   @*  @if (User.IsInRole(Rights_Lookup.Exams))
                     {
                         <li class="nav-item sidebar-nav-item" id="liexams" onclick="setactiveli('liexams')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('exams')">
@@ -862,8 +862,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Results))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Results))
                     {
                         <li class="nav-item sidebar-nav-item" id="liresults" onclick="setactiveli('liresults')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('results')">
@@ -881,9 +881,9 @@
                                     </a>
                                 </li>
                             </ul>
-                        </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.BonafideCertificates))
+                        </li >
+                    }*@
+                   @*  @if (User.IsInRole(Rights_Lookup.BonafideCertificates))
                     {
                         <li class="nav-item sidebar-nav-item" id="libonafide" onclick="setactiveli('libonafide')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('bonafide')">
@@ -902,8 +902,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.LeavingCertificate))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.LeavingCertificate))
                     {
                         <li class="nav-item sidebar-nav-item" id="lileavingcertificate" onclick="setactiveli('lileavingcertificate')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('leavingcertificate')">
@@ -932,8 +932,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Staffs))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Staffs))
                     {
                         <li class="nav-item sidebar-nav-item" id="listaff" onclick="setactiveli('listaff')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('staff')">
@@ -960,8 +960,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Notifications))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Notifications))
                     {
                         <li class="nav-item sidebar-nav-item" id="linotification" onclick="setactiveli('linotification')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('notification')">
@@ -1069,8 +1069,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Access_Management))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Access_Management))
                     {
                         <li class="nav-item sidebar-nav-item" id="liaccessmanagement" onclick="setactiveli('liaccessmanagement')">
                             <a href="#" class="nav-link"><i class="flaticon-books"></i><span>Access Management</span></a>
@@ -1087,8 +1087,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.ApplicationSettings))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.ApplicationSettings))
                     {
                         <li class="nav-item sidebar-nav-item" id="liapplicationsettings" onclick="setactiveli('liapplicationsettings')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('applicationsettings')">
@@ -1102,7 +1102,7 @@
                                 </li>
                             </ul>
                         </li>
-                    }
+                    } *@
                 </ul>
             </div>
         </div>

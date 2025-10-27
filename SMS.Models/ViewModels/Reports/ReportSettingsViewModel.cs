@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Reports
     public class ReportSettingsViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Display(Name = "Report Name")]
         [Required]
         [MaxLength(200)]

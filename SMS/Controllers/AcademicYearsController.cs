@@ -108,11 +108,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Academic Year entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.AcademicYears.Add(_mapper.Map<AcademicYearModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Academic Year entry created successfully";
@@ -139,8 +134,7 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Academic Year entry with same name already exists";
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
+              
                 _context.AcademicYears.Update(_mapper.Map<AcademicYearModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Academic Year record updated successfully";

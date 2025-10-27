@@ -108,12 +108,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Grade with same name already exists";
                     return View(model);
                 }
-                model.academicyear = GetAcademicYear();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.Grades.Add(_mapper.Map<GradeModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Grade created successfully";
@@ -126,7 +120,6 @@ namespace SMS.Controllers
         [Route("grade/edit/{id}")]
         public IActionResult Edit(int id)
         {
-             
             var model = _mapper.Map<GradeViewModel>(_context.Grades.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }

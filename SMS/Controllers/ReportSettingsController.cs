@@ -110,11 +110,6 @@ namespace SMS.Controllers
                     model.reporttypes = GetReportTypes();
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.ReportSettings.Add(_mapper.Map<ReportSettingsModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Report Setting created successfully";
@@ -146,8 +141,6 @@ namespace SMS.Controllers
                     model.reporttypes = GetReportTypes();
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.ReportSettings.Update(_mapper.Map<ReportSettingsModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Report Setting updated successfully";

@@ -85,12 +85,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.WhatsappSettings.Add(_mapper.Map<WhatsappSettingModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Whatsapp Settings entry created successfully";
@@ -104,7 +98,6 @@ namespace SMS.Controllers
         [Route("whatsappsettings/edit/{id}")]
         public IActionResult Edit(int id)
         {
-            
             var model = _mapper.Map<WhatsappSettingViewModel>(_context.WhatsappSettings.Where(s => s.id == id).FirstOrDefault());
             if (model != null)
             {
@@ -118,9 +111,6 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.WhatsappSettings.Update(_mapper.Map<WhatsappSettingModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Whatsapp Settings record updated successfully";

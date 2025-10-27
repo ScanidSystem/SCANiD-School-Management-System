@@ -112,10 +112,6 @@ namespace SMS.Controllers
                     return View(model);
                 }
                 model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.Houses.Add(_mapper.Map<HouseModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New House created successfully";
@@ -128,7 +124,6 @@ namespace SMS.Controllers
         [Route("houses/edit/{id}")]
         public IActionResult Edit(int id)
         {
-       
             var model = _mapper.Map<HouseViewModel>(_context.Houses.Where(s => s.id == id).FirstOrDefault());
             return View(model);
         }

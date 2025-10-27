@@ -1,0 +1,21 @@
+﻿@model OrganizationViewModel
+
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        @Html.LabelFor(m => m.Name, new { @class = "requiredlabel" })
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", maxlength = "40", autocomplete = "off" })
+        @Html.ValidationMessageFor(m => m.Name, string.Empty, new { @class = "required" })
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        @Html.LabelFor(m => m.Code, new { @class = "requiredlabel" })
+        @Html.TextBoxFor(m => m.Code, new { @class = "form-control", maxlength = "10", autocomplete = "off" })
+        @Html.ValidationMessageFor(m => m.Code, string.Empty, new { @class = "required" })
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        @Html.LabelFor(m => m.Org_Type, new { @class = "requiredlabel" })
+        @Html.TextBoxFor(m => m.Org_Type, new { @class = "form-control", maxlength = "10", autocomplete = "off" })
+        @Html.ValidationMessageFor(m => m.Org_Type, string.Empty, new { @class = "required" })
+    </div>
+
+
+</div>

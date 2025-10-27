@@ -10,6 +10,7 @@ namespace SMS.Models.ViewModels.Exams
     public class GradeViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [Display(Name = "Grade")]
         [RegularExpression(RegExpression.Grade,ErrorMessage =RegExpression.GradeError)]

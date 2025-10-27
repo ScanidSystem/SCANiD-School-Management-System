@@ -12,6 +12,7 @@ namespace SMS.Models.ViewModels.IdCards
     public class IdCardSettingViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [Display(Name ="Standard")]
         public string? std { get; set; }
