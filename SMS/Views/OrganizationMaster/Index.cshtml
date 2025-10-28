@@ -14,7 +14,11 @@
                 <tr class="text-uppercase">
                  @*    <th> ID</th> *@
                     <th>Organization Name</th>
-                    <th>Organization Code</th>
+                    <th>Mobile No</th>
+                    <th>Email Id</th>
+                    <th>Registration No</th>
+                    <th>Url</th>
+                    
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -52,13 +56,17 @@
             "columns": [
                  //{ "data": "id", "name": "id", "autoWidth": true },
                 { "data": "name", "name": "name", "autoWidth": true },
-                { "data": "code", "name": "code", "autoWidth": true },
+                { "data": "contact_Person", "name": "contact_Person", "autoWidth": true },
+                { "data": "email", "name": "email", "autoWidth": true },
+                { "data": "registration_no", "name": "registration_no", "autoWidth": true },
+                { "data": "website", "name": "website", "autoWidth": true },
+
                 {
                     "render": function (data, type, data, meta) {
                         debugger;
 
                         var links = "<div style='text-align:center'>";
-                        links = links + '<a class="tablealinks" href="/OrganizationMaster/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                        // links = links + '<a class="tablealinks" href="/OrganizationMaster/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks"  onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.OrganizationMaster\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
                          links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.OrganizationMaster\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
 

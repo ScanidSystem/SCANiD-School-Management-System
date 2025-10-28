@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = " Add New User Detail";
+    ViewBag.detail = "Index";
+}
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="float-right">
+            <a href="@Url.Action("Create") " class="newlink"><i class="fa fa-plus"></i> &nbsp;New</a>
+        </div>
+        <table id="OrganizationId" class="table table-bordered table-striped hover text-nowrap">
+            <thead>
+                <tr class="text-uppercase">
+                    @*    <th> ID</th> *@
+                    <th> Name</th>
+                    <th>User Id</th>
+                    <th>Email Id</th>
+                    <th>Adhar No</th>
+                    <th>Url</th>
+
+                    <th>Actions</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

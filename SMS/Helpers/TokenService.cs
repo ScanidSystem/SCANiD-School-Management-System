@@ -137,7 +137,7 @@ namespace SMS.Helpers
             if (query!=null)
             {
                 // Get the user by usercode
-                var userdetail = _context.Users.FirstOrDefault(x => x.usercode == query.UserId);
+                var userdetail = _context.Users.FirstOrDefault(x => x.Id == query.UserId);
 
 
                 if (userdetail == null)
@@ -165,8 +165,8 @@ namespace SMS.Helpers
                 }
 
                 // Generate tokens
-                refere.newtoken = GenerateAccessRefreshToken(userdetail.username,userRole.role??"");
-                refere.newrefreshtoken = GenerateRefreshToken(userdetail.usercode);
+                refere.newtoken = GenerateAccessRefreshToken(userdetail.UserId,userRole.role??"");
+                refere.newrefreshtoken = GenerateRefreshToken(userdetail.Id);
                 
                 
             }

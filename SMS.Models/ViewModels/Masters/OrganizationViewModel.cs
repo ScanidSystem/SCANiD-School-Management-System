@@ -27,15 +27,38 @@ namespace SMS.Models.ViewModels.Masters
         [Required]
         public string? Org_Type { get; set; }
 
+        [MaxLength(22)]
         [Display(Name = "Registration No")]
         [Required]
         public string? Registration_no { get; set; }
+
         [Display(Name = "Gst No")]
         [Required]
-        [RegularExpression(RegExpression.gst)]
+        [MaxLength(15)]
+        [RegularExpression(RegExpression.GstNo,ErrorMessage=RegExpression.GstNoError)]
         public string? Tax_no { get; set; }
-        [Display(Name = "Address 1")]
-     
+
+        [Required]
+        [Display(Name = "Email Id ")]
+        [DataType(DataType.EmailAddress)]
+        public string? Email { get; set; }
+
+        [Display(Name = "TelePhone No ")]
+        [DataType(DataType.PhoneNumber)]
+        public string? Phone_no { get; set; }
+
+        [Required]
+        [MaxLength(10)]
+        [Display(Name = "Mobile No ")]
+        [DataType(DataType.PhoneNumber)]
+        public string? Contact_Person { get; set; }
+        [MaxLength(10)]
+        [Display(Name = "Alternate Mobile No ")]
+        [DataType(DataType.PhoneNumber)]
+        public string? Alternate_No { get; set; }
+
+
+        [Display(Name = "Address ")]
         public string? Address_Line1 { get; set; }
         [Display(Name = "Address 2 ")]
         public string? Address_Line2 { get; set; }
@@ -49,33 +72,18 @@ namespace SMS.Models.ViewModels.Masters
 
         [Display(Name = "Pincode ")]
         [DataType(DataType.PostalCode)]
+        [MaxLength(6)]
         public string? Pincode { get; set; }
 
-        [Display(Name = "Email Id ")]
-        [DataType(DataType.EmailAddress)]
-        public string? Email { get; set; }
-
-        [Display(Name = "Phone No ")]
-        [DataType(DataType.PhoneNumber)]
-        public string? Phone_no { get; set; }
 
         [Display(Name = "Web site Url ")]
         [DataType(DataType.Url)]
+        [MaxLength(150)]
         public string? Website { get; set; }
 
         [Display(Name = "Logo")]
         [DataType(DataType.ImageUrl)]
         public string? Logo_Path { get; set; }
-
-        [Required]
-        [Display(Name = "Mobile No ")]
-        [DataType(DataType.PhoneNumber)]
-        public string? Contact_Person { get; set; }
-        
-        [Display(Name = "Mobile No ")]
-        [DataType(DataType.PhoneNumber)]
-        public string? Alternate_No { get; set; }
-
         public bool Status { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

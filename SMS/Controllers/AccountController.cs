@@ -238,7 +238,7 @@ namespace SMS.Controllers
                                        on user.org_Id equals org.Id
                                    join role in _appDBContext.Roles
                                        on user.RoleId equals role.id
-                                   where user.username == model.username
+                                   where user.UserId == model.username
                                    select new
                                    {
                                        user,
@@ -260,12 +260,12 @@ namespace SMS.Controllers
 
           
             var token = GenerateAccessToken(userWithDetails.user.personname, userWithDetails.role.role);
-            var refreshToken = GenerateRefreshToken(userWithDetails.user.usercode);
+            var refreshToken = GenerateRefreshToken(userWithDetails.user.Id);
 
          
             var response = new
             {
-                userId = userWithDetails.user.username,
+                userId = userWithDetails.user.UserId,
                 userEmail = userWithDetails.user.emailid,
                 contactNo = userWithDetails.user.contact,
                 userName = userWithDetails.user.personname,
@@ -275,12 +275,12 @@ namespace SMS.Controllers
                 orgIsActive = userWithDetails.org.isactive,
                 roleId = userWithDetails.role.id,
                 roleType = userWithDetails.role.role,
-                userKey = userWithDetails.user.usercode
+                userKey = userWithDetails.user.Id
             };
 
            
             HttpContext.Session.SetInt32("OrganisationId", userWithDetails.org.Id);
-            HttpContext.Session.SetInt32("UserId", userWithDetails.user.usercode);
+            HttpContext.Session.SetInt32("UserId", userWithDetails.user.Id);
             HttpContext.Session.SetString("UserName", userWithDetails.user.personname);
 
             return Ok(new
@@ -434,7 +434,7 @@ namespace SMS.Controllers
             if (query != null)
             {
                 // Get the user by usercode
-                var userdetail = _appDBContext.Users.FirstOrDefault(x => x.usercode == query.UserId);
+                var userdetail = _appDBContext.Users.FirstOrDefault(x => x.Id == query.UserId);
 
 
                 if (userdetail == null)
@@ -451,7 +451,7 @@ namespace SMS.Controllers
                 // Get the role using user's RoleId
                 var userRole = _appDBContext.Roles.FirstOrDefault(role => role.id == userdetail.RoleId);
               //  bool? roleIsActive = string.IsNullOrEmpty(userRole.isactive)? (bool?)null: Convert.ToBoolean(userRole.isactive);
-                if (userRole.isactive == false)
+                if (userRole?.isactive == false)
                 {
                     // Handle missing role
                     return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });

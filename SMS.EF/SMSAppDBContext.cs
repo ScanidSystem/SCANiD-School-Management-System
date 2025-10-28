@@ -54,8 +54,8 @@ namespace SMS.EF
 
             modelBuilder
              .Entity<UserModel>()
-             .HasKey(d => d.usercode);
-            modelBuilder.Entity<UserModel>().Property(x => x.usercode).ValueGeneratedOnAdd();
+             .HasKey(d => d.Id);
+            modelBuilder.Entity<UserModel>().Property(x => x.Id).ValueGeneratedOnAdd();
 
             modelBuilder
             .Entity<SchoolMasterModel>()

@@ -185,6 +185,7 @@ ExamsMasterModel>().ReverseMap();
             CreateMap<AuditLog, AuditLogViewModel>().ReverseMap();
             CreateMap<DriverMasterModel, DriverMasterViewModel>().ReverseMap();
             CreateMap<MenuMasterModel, MenuMasterViewModel>().ReverseMap();
+            CreateMap<UserModel, UserDetailViewModel>().ReverseMap();
           
         }
 

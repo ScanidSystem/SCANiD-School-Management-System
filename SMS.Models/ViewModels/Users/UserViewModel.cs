@@ -10,7 +10,7 @@ namespace SMS.Models.ViewModels.Users
 {
     public class UserViewModel
     {
-        public int usercode { get; set; }
+        public int Id { get; set; }
         [Required]
         [MinLength(3, ErrorMessage = "Minimum 3 charachters needed")]
         [MaxLength(40, ErrorMessage = "Maximum 15 charachters allowed")]

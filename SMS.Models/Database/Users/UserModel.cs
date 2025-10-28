@@ -13,8 +13,8 @@ namespace SMS.Models.Database.Users
     public class UserModel
     {
         [Key]
-        public int usercode { get; set; }
-        public string? username { get; set; }
+        public int Id { get; set; }
+        public string? UserId { get; set; }
         public string? password { get; set; }
         public string? personname { get; set; }
         public string? contact { get; set; }
