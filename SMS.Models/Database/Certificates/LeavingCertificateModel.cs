@@ -15,7 +15,7 @@ namespace SMS.Models.Database.Certificates
         [Key]
         public int id { get; set; }
         public string? AuditKey {  get; set; }
-
+        public int? OrgId { get; set; }
         public string? lcno { get; set; }
         public string? fname { get; set; }
         public string? mname { get; set; }

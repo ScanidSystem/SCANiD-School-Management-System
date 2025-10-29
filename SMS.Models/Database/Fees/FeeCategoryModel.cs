@@ -16,6 +16,7 @@ namespace SMS.Models.Database.Fees
         public int id { get; set; }
 
         public string? AuditKey {  get; set; }
+        public int? OrgId { get; set; }
         public string feecategory { get; set; }
         public string accountname { get; set; }
         public bool isactive { get; set; }

@@ -16,6 +16,8 @@ namespace SMS.Models.Database.Menu
         //[DatabaseGenerated(DatabaseGeneratedOption.Identity)]   
         public int Id { get; set; }
         public string? AuditKey { get; set; }
+        [NotMapped]
+        public int? OrgId { get; set; }
         public string? Title { get; set; }
         public string? IconClass { get; set; }
         public string? ActionName { get; set; }

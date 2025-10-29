@@ -22,6 +22,7 @@ namespace SMS.Models.Database.Masters
       
         [Display(Name = "Organization Code")]
         public string? Code { get; set; }
+        public int? OrgId { get; set; }
         public string? AuditKey { get; set; }
         public string? Org_Type { get; set; }
         public string? Registration_no { get; set; }

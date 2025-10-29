@@ -15,6 +15,7 @@ namespace SMS.Models.Database.Exams
         [Key]
         public int id { get; set; }
         public string? AuditKey { get; set; }
+        public int? OrgId { get; set; }
         public int TeacheId { get; set; }
         [NotMapped]
         public string? teachername { get; set; }

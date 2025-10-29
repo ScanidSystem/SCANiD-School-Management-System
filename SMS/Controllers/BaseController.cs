@@ -30,6 +30,20 @@ namespace SMS.Controllers
         //}
 
 
+        public string? GetNewUserId()
+        {
+            var claim = User?.Claims.FirstOrDefault(x => x.Type == "UserId");
+          
+            return claim?.Value;
+
+        }
+
+        public string? GetOrganizationId()
+        {
+            var claim = User?.Claims.FirstOrDefault(x => x.Type == "OrgId");
+            return claim?.Value;
+        }
+
         public string GetFeesAccount()
         {
             return (HttpContext != null && HttpContext.Session != null && HttpContext.Session.Keys.Contains("Session_Fees_Account")) ? HttpContext.Session.GetString("Session_Fees_Account").ToString() : string.Empty;

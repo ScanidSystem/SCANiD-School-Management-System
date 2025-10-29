@@ -23,6 +23,7 @@ namespace SMS.Models.Database.Masters
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
         public string? AuditKey { get; set; }
-       
+        public int? OrgId { get; set; }
+
     }
 }

@@ -66,6 +66,7 @@ namespace SMS.Models.Database.Staff
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public int? OrgId { get; set; }
 
         [NotMapped]
         public string FullName

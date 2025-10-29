@@ -15,6 +15,7 @@ namespace SMS.Models.Database.Notifications
         [Key]
         public int id { get; set; }
         public string? AuditKey {  get; set; }
+        public int? OrgId { get; set; }
         public string provider { get; set; }
         public string? url { get; set; }
         public string? username { get; set; }

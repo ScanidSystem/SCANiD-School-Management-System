@@ -16,6 +16,7 @@ namespace SMS.Models.Database.Masters
         [Key]
         public int Id { get; set; }
         public string? CityName { get; set; }
+        public int? OrgId { get; set; }
         public string? AuditKey { get; set; }
         public int StateId { get; set; }
         public int CountryId { get; set; }

@@ -33,6 +33,18 @@ namespace SMS.Models.ViewModels.Users
     }
 
 
+    public class UserLogin
+    {
+        [Display(Name ="User Id")]
+        [Required]
+        public required string UserId { get; set; }
+        [Display(Name = "Password")]
+        [Required]
+        public required string Password { get; set; } 
+    }
+
+
+
     public class APIRefreshToken
     {
         public string oldtoken { get; set; }

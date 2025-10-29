@@ -52,47 +52,69 @@ namespace SMS.Controllers
           
         }
 
-        
-
         [HttpGet]
-        public IActionResult Login()
+        public ActionResult Login()
         {
+            return View();
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(UserLogin model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            // Normalize input
+            var userId = model.UserId?.Trim().ToLower();
+
+            // Find user (case-insensitive)
+            var user = _appDBContext.Users
+                .SingleOrDefault(u => u.UserId!=null &&u.UserId.ToLower() == userId && u.isactive);
+
+            if (user == null)
             {
-                try
-                {
-                    var schoolSettings = GetSchools();
-                    var AcademicYears = GetAcademicYears();
-                    var model = new UserViewModel() { username = "admin", password = "1" };
-                    model.academicyears = AcademicYears.Select(s => new ValuePairModel
-                    {
-                        Name = s.year,
-                        Value = s.year,
-                    }).OrderBy(a => a.Name).ToList();
-                    if (model.academicyears.Any())
-                    {
-                        model.academicyear = model.academicyears.Last().Value;
-                    }
-                    if (schoolSettings.Any())
-                    {
-                        model.schools = schoolSettings.Select(s => new ValuePairModel
-                        {
-                            Name = s.schoolname,
-                            Value = s.schoolname,
-                        }).OrderBy(a => a.Name).ToList();
-                        model.school = model.schools.First().Value;
-                    }
-                    return View(model);
-                }
-                catch (Exception ex)
-                {
-                    var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                    System.IO.File.WriteAllText(Path.Combine(FolderPath, DateTime.Now.ToString("yyyyMMddhhmmssfff") + ".txt"), ex.Message + " - " + ex.StackTrace);
-                    return View(new UserViewModel() { username = "admin", password = "1" });
-                }
+                ModelState.AddModelError("", "Invalid username or password.");
+                return View(model);
             }
 
+            // Verify password
+            var passwordHasher = new PasswordHasher<UserModel>();
+            var verification = passwordHasher.VerifyHashedPassword(user, user.password ?? string.Empty, model.Password);
 
+            if (verification == PasswordVerificationResult.Success)
+            {
+                var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.Name, user.personname ?? string.Empty),
+                        new Claim("UserId", user.UserId ?? string.Empty),
+                        new Claim("LoginId", user.Id.ToString()),
+                            new Claim("OrgId", (user.OrgId).ToString()),
+                            new Claim(ClaimTypes.GivenName,"2024-2025"),
+                    };
+
+                var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                var principal = new ClaimsPrincipal(identity);
+
+                // Optional: make login persistent
+                var authProps = new AuthenticationProperties
+                {
+                    IsPersistent = true,
+                    ExpiresUtc = DateTimeOffset.UtcNow.AddHours(2)
+                };
+
+                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProps);
+
+                return RedirectToAction("Dashboard", "Home");
+            }
+
+            // Invalid password
+            ModelState.AddModelError("", "Invalid username or password.");
+            return View(model);
         }
+
+
 
 
         //    public IActionResult Login(UserViewModel model)
@@ -166,59 +188,59 @@ namespace SMS.Controllers
 
 
 
-        [HttpPost]
-        public IActionResult Login(UserViewModel model)
-        {
-            //     🔓 Bypass actual user check
-            var staffRecord = _appDBContext.Staffs.FirstOrDefault();
-            //get first user as dummy
-            var user = _mapper.Map<StaffMasterViewModel>(staffRecord);
+        //[HttpPost]
+        //public IActionResult Login(UserViewModel model)
+        //{
+        //    //     🔓 Bypass actual user check
+        //    var staffRecord = _appDBContext.Staffs.FirstOrDefault();
+        //    //get first user as dummy
+        //    var user = _mapper.Map<StaffMasterViewModel>(staffRecord);
 
-            //    If no user exists at all, just fail safely
-            if (user == null)
-            {
-                ModelState.AddModelError("Login", "No users exist in database.");
-                return View(model);
-            }
+        //    //    If no user exists at all, just fail safely
+        //    if (user == null)
+        //    {
+        //        ModelState.AddModelError("Login", "No users exist in database.");
+        //        return View(model);
+        //    }
 
-            //    Skipping password check intentionally
-            //     🚫 Do NOT use this in production!
+        //    //    Skipping password check intentionally
+        //    //     🚫 Do NOT use this in production!
 
-            var claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.Name, user.mobile ?? "admin"),
-                new Claim(ClaimTypes.Email, string.IsNullOrEmpty(user.email) ? "" : user.email),
-                new Claim(ClaimTypes.GroupSid, user.id.ToString()),
-                new Claim(ClaimTypes.GivenName, model.academicyear ?? ""),
-                new Claim(ClaimTypes.SerialNumber, user.fname ?? ""),
-                new Claim(ClaimTypes.Locality, model.school ?? "")
-            };
+        //    var claims = new List<Claim>
+        //    {
+        //        new Claim(ClaimTypes.Name, user.mobile ?? "admin"),
+        //        new Claim(ClaimTypes.Email, string.IsNullOrEmpty(user.email) ? "" : user.email),
+        //        new Claim(ClaimTypes.GroupSid, user.id.ToString()),
+        //        new Claim(ClaimTypes.GivenName, model.academicyear ?? ""),
+        //        new Claim(ClaimTypes.SerialNumber, user.fname ?? ""),
+        //        new Claim(ClaimTypes.Locality, model.school ?? "")
+        //    };
 
-            var rights = _appDBContext.RoleAndRights
-                .Where(a => a.roleid == user.roleid && a.isactive == true);
+        //    var rights = _appDBContext.RoleAndRights
+        //        .Where(a => a.roleid == user.roleid && a.isactive == true);
 
-            foreach (var right in rights)
-            {
-                claims.Add(new Claim(ClaimTypes.Role, right.rightid.ToString()));
-            }
+        //    foreach (var right in rights)
+        //    {
+        //        claims.Add(new Claim(ClaimTypes.Role, right.rightid.ToString()));
+        //    }
 
-            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var authProperties = new AuthenticationProperties
-            {
-                AllowRefresh = false,
-                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60),
-                IsPersistent = false,
-                IssuedUtc = DateTime.Now
-            };
+        //    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        //    var authProperties = new AuthenticationProperties
+        //    {
+        //        AllowRefresh = false,
+        //        ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60),
+        //        IsPersistent = false,
+        //        IssuedUtc = DateTime.Now
+        //    };
 
-            var login = HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(claimsIdentity),
-                authProperties
-            );
+        //    var login = HttpContext.SignInAsync(
+        //        CookieAuthenticationDefaults.AuthenticationScheme,
+        //        new ClaimsPrincipal(claimsIdentity),
+        //        authProperties
+        //    );
 
-            return RedirectToAction("dashboard", "home");
-        }
+        //    return RedirectToAction("dashboard", "home");
+        //}
 
 
         [HttpPost]
@@ -235,7 +257,7 @@ namespace SMS.Controllers
             // Step 1: Find user with organization and role
             var userWithDetails = (from user in _appDBContext.Users
                                    join org in _appDBContext.organizationMaster
-                                       on user.org_Id equals org.Id
+                                       on user.OrgId equals org.Id
                                    join role in _appDBContext.Roles
                                        on user.RoleId equals role.id
                                    where user.UserId == model.username

@@ -12,6 +12,7 @@ namespace SMS.Models.IActiveInterface
          string? createdby { get; set; }
          DateTime? lastupdatedon { get; set; }
          string? lastupdatedby { get; set; }
+        int? OrgId { get; set; }
     
     }
 }

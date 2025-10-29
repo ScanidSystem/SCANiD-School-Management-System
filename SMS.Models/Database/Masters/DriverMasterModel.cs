@@ -18,6 +18,7 @@ namespace SMS.Models.Database.Masters
         public int Id { get; set; }
 
         public string? AuditKey { get; set; }
+        public int? OrgId { get; set; }
         [MaxLength(100)]
         public string? Name { get; set; }
 

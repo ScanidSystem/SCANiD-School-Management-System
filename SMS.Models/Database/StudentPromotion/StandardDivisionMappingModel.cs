@@ -23,5 +23,6 @@ namespace SMS.Models.Database.StudentPromotion
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public int? OrgId { get; set; }
     }
 }

@@ -16,6 +16,7 @@ namespace SMS.Models.Database.Bus
         public int id { get; set; }
         public string busgroupname { get; set; } = string.Empty;
         public string? description { get; set; }
+        public int? OrgId { get; set; }
         public bool isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

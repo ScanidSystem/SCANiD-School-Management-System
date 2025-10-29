@@ -35,10 +35,7 @@ namespace SMS.EF
              }.Contains(propertyName, StringComparer.OrdinalIgnoreCase);
         }
 
-        public string GetUserName()
-        {
-            return "Admin";
-        }
+
 
 
         public void OnBeforeSaveChanges()
@@ -163,12 +160,14 @@ namespace SMS.EF
                     entity.createdby = GetUserName();
                     entity.createdon = DateTime.Now;
                     entity.isactive = true;
+                    entity.OrgId= GetOrgId();
 
                 }
                 else if (entityEntry.State ==EntityState.Modified)
                 {
                     entity.lastupdatedby = GetUserName();
                     entity.lastupdatedon = DateTime.Now;
+                    entityEntry.Property(nameof(IEntity.OrgId)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.isactive)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.createdon)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.createdby)).IsModified = false;

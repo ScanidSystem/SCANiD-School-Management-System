@@ -13,6 +13,7 @@ namespace SMS.Models.Database.Exams
         //[DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
         public string? AuditKey { get; set; }
+        public int? OrgId { get; set; }
         [Required, MaxLength(200)]
         public string examname { get; set; }
 

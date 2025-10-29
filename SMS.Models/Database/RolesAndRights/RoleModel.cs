@@ -22,5 +22,6 @@ namespace SMS.Models.Database.RolesAndRights
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set;}
         public string? lastupdatedby { get; set; }
+        public int? OrgId { get; set; }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using SMS.Models.Database.Masters;
+using SMS.Models.IActiveInterface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -10,19 +11,21 @@ using System.Threading.Tasks;
 namespace SMS.Models.Database.Users
 {
     [Table("UserLogin")]
-    public class UserModel
+    public class UserModel:IEntity
     {
         [Key]
         public int Id { get; set; }
+        public string? AuditKey {  get; set; }
+        public int? OrgId { get; set; }
         public string? UserId { get; set; }
         public string? password { get; set; }
         public string? personname { get; set; }
         public string? contact { get; set; }
         public string? emailid { get; set; }
-        public int org_Id { get; set; }
+      
         public string? OrgnazationCode { get; set; }
-        public bool? isactive { get; set; }
-        public int RoleId { get; set; }
+        public bool isactive { get; set; }
+        public int? RoleId { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }

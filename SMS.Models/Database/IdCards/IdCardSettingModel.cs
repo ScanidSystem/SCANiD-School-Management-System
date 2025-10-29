@@ -15,6 +15,7 @@ namespace SMS.Models.Database.IdCards
         [Key]
         public int id { get; set; }
         public string? AuditKey {  get; set; }
+        public int? OrgId { get; set; }
         public string? std { get; set; }
         public string? backgroundimage { get; set; }
         public string? orientation { get; set; }

@@ -15,6 +15,7 @@ namespace SMS.Models.Database.Staff
         [Key]
         public int id { get; set; }
         public string? desig { get; set; }
+        public int? OrgId { get; set; }
         public string? description { get; set; }
         public bool isactive { get; set; }
         public DateTime? createdon { get; set; }

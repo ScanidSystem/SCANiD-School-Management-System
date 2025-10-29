@@ -16,6 +16,7 @@ namespace SMS.Models.Database.Masters
         public int id { get; set; }
         public string? AuditKey { get; set; }
         public string year { get; set; }
+        public int? OrgId { get; set; }
         public string? databasename { get; set; }
         public string? description { get; set; }
         public bool isactive { get; set; }

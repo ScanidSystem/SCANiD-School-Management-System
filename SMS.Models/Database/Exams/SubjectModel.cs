@@ -16,6 +16,7 @@ namespace SMS.Models.Database.Exams
         [Key]
         public int id { get; set; }
         public string? AuditKey { get; set; }
+        public int? OrgId { get; set; }
         public string subject { get; set; }
         public string? description { get; set; }
         public string? acamdeicyear { get; set; }

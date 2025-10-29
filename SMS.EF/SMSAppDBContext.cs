@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
+using SMS.DAL;
 using SMS.Models.AppGlobleFilter;
 using SMS.Models.Database.Attendance;
 using SMS.Models.Database.Audite;
@@ -25,8 +26,10 @@ using SMS.Models.ViewModels.Exams;
 using SMS.Models.ViewModels.IdCards;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Reflection.Emit;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -34,23 +37,36 @@ namespace SMS.EF
 {
     public partial class SMSAppDBContext : DbContext
     {
-       
+      
         public SMSAppDBContext(DbContextOptions<SMSAppDBContext> options) : base(options)
         {
             this.ChangeTracker.LazyLoadingEnabled = false;
-          
+           
+        }
+        
+        public string? GetUserId(ClaimsPrincipal access)
+        {
+            var claim = access.Claims.FirstOrDefault(x => x.Type == "OrgId");
+            return claim?.Value;
         }
 
+        public string? GetUserName()
+        {
+            return "Admin";
+        }
+        public int GetOrgId()
+        {
+            return  8;
+        }
 
-       
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             //GlobalFilter.ApplyGlobalIsActiveFilter(modelBuilder);
             modelBuilder.Entity<OrganizationMasterModel>()
-            .HasMany(o => o.Users)
-            .WithOne(u => u.organizationMasterModels)
-            .HasForeignKey(u => u.org_Id)
-            .OnDelete(DeleteBehavior.Cascade);
+           .HasMany(o => o.Users)
+           .WithOne(u => u.organizationMasterModels)
+           .HasForeignKey(u => u.OrgId)
+           .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder
              .Entity<UserModel>()
@@ -314,6 +330,8 @@ namespace SMS.EF
 
             modelBuilder.Entity<MenuMasterModel>().HasKey(d => d.Id);
             modelBuilder.Entity<MenuMasterModel>(). Property(x => x.Id).ValueGeneratedOnAdd();
+            modelBuilder.Entity<OrganizationMasterModel>().HasKey(d=>d.Id);
+            modelBuilder.Entity<OrganizationMasterModel>().Property(x => x.Id).ValueGeneratedOnAdd();
 
         }
 
@@ -398,7 +416,8 @@ namespace SMS.EF
         public DbSet<AuditLog> AuditLog { get; set; }
         public DbSet<DriverMasterModel> driverMasters { get; set; }
         public DbSet<MenuMasterModel> menuMaster { get; set; }
-
+     
+        
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             OnBeforeSaveChanges();

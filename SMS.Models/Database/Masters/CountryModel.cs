@@ -15,6 +15,7 @@ namespace SMS.Models.Database.Masters
         [Key]
         public int Id { get; set; }
         public string? AuditKey { get; set; }
+        public int? OrgId { get; set; }
         public string? CountryName { get; set; }
         public string? CountryCode { get; set; }
         public bool isactive { get; set; }

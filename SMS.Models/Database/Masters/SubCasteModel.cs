@@ -17,6 +17,7 @@ namespace SMS.Models.Database.Masters
         public string subcaste { get; set; }
         public string? description { get; set; }
         public string? AuditKey { get; set; }
+        public int? OrgId { get; set; }
         public bool isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }

@@ -17,6 +17,7 @@ namespace SMS.Models.Database.Student
         [Key]
         public int Id { get; set; }
         public string? AuditKey { get; set; }
+        public int? OrgId { get; set; }
         public string? studentid { get; set; }
         public string? fname { get; set; }
         public string? mname { get; set; }
