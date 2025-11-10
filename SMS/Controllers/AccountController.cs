@@ -33,7 +33,7 @@ using System.Text.RegularExpressions;
 
 namespace SMS.Controllers
 {
-    [ServiceFilter(typeof(SMSExceptionFilter))]
+   [ServiceFilter(typeof(SMSExceptionFilter))]
     public class AccountController : Controller
     {
         readonly IMapper _mapper;
@@ -90,8 +90,9 @@ namespace SMS.Controllers
                         new Claim(ClaimTypes.Name, user.personname ?? string.Empty),
                         new Claim("UserId", user.UserId ?? string.Empty),
                         new Claim("LoginId", user.Id.ToString()),
-                            new Claim("OrgId", (user.OrgId).ToString()),
-                            new Claim(ClaimTypes.GivenName,"2024-2025"),
+                        new Claim("OrgId", user.OrgId.ToString()),
+                        new Claim(ClaimTypes.GivenName,"2024-2025"),
+                        new Claim(ClaimTypes.Locality, "SurajLocality")
                     };
 
                 var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);

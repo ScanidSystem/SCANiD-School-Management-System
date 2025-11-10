@@ -4,6 +4,7 @@ using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
+using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Filters;
 using SMS.Helpers;
@@ -17,12 +18,10 @@ using System.Text.RegularExpressions;
 namespace SMS.Controllers
 {
     [Authorize(Policy = "MMECookieScheme")]
-    [ServiceFilter(typeof(SMSExceptionFilter))]
+   [ServiceFilter(typeof(SMSExceptionFilter))]
     public class BaseController : Controller
     {
-        public BaseController()
-        {
-        }
+        
 
         //public SMSAppDBContext GetContext()
         //{
@@ -62,7 +61,8 @@ namespace SMS.Controllers
         {
             if (User.Identity.IsAuthenticated)
             {
-                return User.Claims.Where(i => i.Type == ClaimTypes.Locality).FirstOrDefault().Value;
+               return User.Claims.Where(i => i.Type == ClaimTypes.Locality).FirstOrDefault().Value;
+                
             }
             return string.Empty;
         }

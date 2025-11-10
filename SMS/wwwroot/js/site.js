@@ -43,8 +43,8 @@ $("#clonse").on('click', function () {
     $("#Countrylst").on('change', function () {
         debugger; // Correct usage of debugger
         $.ajax({
-            //url: '@Url.Action("GetState", "Home")', // Make sure controller is correct
-            url:'/Home/GetState/',
+            url: '@Url.Action("GetState", "Home")', // Make sure controller is correct
+            //url:'/Home/GetState/',
             type: 'POST',
             data: { Id: $(this).val() },
             dataType: 'json',

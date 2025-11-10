@@ -3,6 +3,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Mvc.Razor.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
+using SMS.DAL.Interfaces;
 using SMS.EF;
 
 namespace SMS.Helpers
@@ -50,13 +51,13 @@ namespace SMS.Helpers
         //}
 
 
-        public static SMSAppDBContext Create(string connid)
-        {
-            //var connstr = ConfigurationManager.ConnectionStrings[""]?.ConnectionString;
-            var optionsbuilder = new DbContextOptionsBuilder<SMSAppDBContext>();
-            optionsbuilder.UseSqlServer("SMSAppDBContext");
-            return new SMSAppDBContext(optionsbuilder.Options);
+        //public static SMSAppDBContext Create(string connid)
+        //{
+        //    //var connstr = ConfigurationManager.ConnectionStrings[""]?.ConnectionString;
+        //    var optionsbuilder = new DbContextOptionsBuilder<SMSAppDBContext>();
+        //    optionsbuilder.UseSqlServer("SMSAppDBContext");
+        //    return new SMSAppDBContext(optionsbuilder.Options);
 
-        }
+        //}
     }
 }

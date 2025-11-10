@@ -106,11 +106,11 @@ namespace SMS.Controllers
             
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.NameSearch))
             {
-                return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(a => a.Name == searchModel.NameSearch && a.isactive == true).OrderByDescending(o => o.Name).ToList());
+                return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(a => a.Name == searchModel.NameSearch && a.isactive == true).OrderByDescending(o => o.Id).ToList());
             }
             else
             {
-              return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(m => m.isactive == true).OrderByDescending(o => o.Name).ToList());
+              return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(m => m.isactive == true).OrderByDescending(o => o.Id).ToList());
             }
         }
 

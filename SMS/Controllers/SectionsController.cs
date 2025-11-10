@@ -88,7 +88,7 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(m => m.isactive == true).OrderBy(o => o.sectionname).ToList());
+                return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(x=>x.isactive==true).OrderByDescending(o => o.id).ToList());
             }
         }
 
@@ -108,11 +108,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Section with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.Sections.Add(_mapper.Map<SectionModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Section created successfully";

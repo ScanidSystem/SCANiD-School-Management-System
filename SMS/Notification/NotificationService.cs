@@ -3,21 +3,34 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
+using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
 using System.Net;
 using System.Net.Mail;
+using System.Web.Mvc;
 
 namespace SMS.Notification
 {
     public class NotificationService : INotificationService
     {
+
+        private readonly IConfiguration _connectionString;
+        private readonly SMSAppDBContext _context;
+        //.GetConnectionString("SMSAppDBContext")
+        public NotificationService(IConfiguration configuration, SMSAppDBContext sMSAppDB)
+        {
+            _connectionString = configuration;
+            _context = sMSAppDB;
+           
+        }
+
         public NotificationResultModel StudentNotification(string schoolname, int studentid, string mobile, string alternamemobile,
             string email, string messagetemplate, string message, string sentby, string academicyear, string Log_Type = Notification_Log_Type.Student, int punchtype = 0)
         {
-            var _context = GetContext(schoolname);
+           // var _context = GetContext(schoolname);
             var schoolDetails = _context.Schools.FirstOrDefault();
             if (schoolDetails == null)
             {
@@ -100,7 +113,7 @@ namespace SMS.Notification
         {
             if (log_type == Notification_Log_Type.Student)
             {
-                var _context = GetContext(schoolname);
+               //var _context = GetContext(schoolname);
                 var student = _context.Students.Where(s => s.Id == studentid).FirstOrDefault();
                 if (student == null) { return; }
                 using (var context = _context)
@@ -177,7 +190,7 @@ namespace SMS.Notification
             }
             else if (log_type == Notification_Log_Type.Staff)
             {
-                var _context = GetContext(schoolname);
+               // var _context = GetContext(schoolname);
                 var teacher = _context.Staffs.Where(s => s.id == studentid).FirstOrDefault();
                 if (teacher == null) { return; }
                 using (var context = _context)
@@ -248,7 +261,7 @@ namespace SMS.Notification
             }
             else if (log_type == Notification_Log_Type.PTAMember)
             {
-                var _context = GetContext(schoolname);
+                //var _context = GetContext(schoolname);
                 var ptaMember = _context.PTAMembers.Where(s => s.id == studentid).FirstOrDefault();
                 if (ptaMember == null) { return; }
                 using (var context = _context)
@@ -319,7 +332,7 @@ namespace SMS.Notification
             }
             else if (log_type == Notification_Log_Type.BusStudent)
             {
-                var _context = GetContext(schoolname);
+               // var _context = GetContext(schoolname);
                 var busStudent = _context.BusStudents.Where(s => s.id == studentid).FirstOrDefault();
                 if (busStudent == null) { return; }
                 using (var context = _context)
@@ -390,14 +403,14 @@ namespace SMS.Notification
             }
         }
 
-        public SMSAppDBContext GetContext(string schoolname)
-        {
-            return DBContextFactory.Create(schoolname);
-        }
+        //public SMSAppDBContext GetContext(string schoolname)
+        //{
+        //    return DBContextFactory.Create(schoolname);
+        //}
 
         private NotificationResultModel PINNACLE_SMS(string schoolname, string phoneno, string message, string templateid)
         {
-            var _context = GetContext(schoolname);
+           // var _context = GetContext(schoolname);
             var smsProvider = _context.SmsSettings.Where(s => s.isactive == true && s.smsprovider == SMS_Provider_Lookup.PINNACLE).FirstOrDefault();
             if (smsProvider != null)
             {
@@ -433,13 +446,13 @@ namespace SMS.Notification
 
         private async Task<NotificationResultModel> SMS_COUNTRY_SMS(string schoolname, string phoneno, string message)
         {
-            var _context = GetContext(schoolname);
+            //var _context = GetContext(schoolname);
             var smsProvider = _context.SmsSettings.Where(s => s.isactive == true && s.smsprovider == SMS_Provider_Lookup.SMSCountry).FirstOrDefault();
             if (smsProvider != null)
             {
                 try
                 {
-                    var baseAddress = new Uri(smsProvider.smsurl);
+                    var baseAddress = new Uri(smsProvider.smsurl??string.Empty);
                     using (var httpClient = new HttpClient { BaseAddress = baseAddress })
                     {
                         using (var content = new StringContent("{  'Text': '" + message + "',  'Number': '" + phoneno + "',  'SenderId': '" + smsProvider.senderid + "',  'DRNotifyUrl': '',  'DRNotifyHttpMethod' : 'POST',  'Tool': 'API'}", System.Text.Encoding.Default, "application/json"))
@@ -463,7 +476,7 @@ namespace SMS.Notification
 
         private async Task<NotificationResultModel> NIMBUS_BIZ_SMS(string schoolname, string phoneno, string message, string templateid)
         {
-            var _context = GetContext(schoolname);
+            //var _context = GetContext(schoolname);
             var smsProvider = _context.SmsSettings.Where(s => s.isactive == true && s.smsprovider == SMS_Provider_Lookup.NimbusBizSMS).FirstOrDefault();
             if (smsProvider != null)
             {
@@ -503,7 +516,7 @@ namespace SMS.Notification
 
         private NotificationResultModel Email(string schoolname, string emailto, string message)
         {
-            var _context = GetContext(schoolname);
+           // var _context = GetContext(schoolname);
             var emailProvider = _context.EmailSettings.Where(s => s.isactive == true).FirstOrDefault();
             if (emailProvider != null)
             {
@@ -534,7 +547,7 @@ namespace SMS.Notification
 
         private async Task<NotificationResultModel> Whatsapp(string schoolname, string templatename, string message, string mobileno)
         {
-            var _context = GetContext(schoolname);
+           // var _context = GetContext(schoolname);
             var whatsappProvider = _context.WhatsappSettings.Where(s => s.isactive == true && s.defaultsender).FirstOrDefault();
             if (whatsappProvider != null)
             {

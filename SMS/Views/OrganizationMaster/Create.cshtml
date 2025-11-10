@@ -21,34 +21,66 @@
     </div>
 </div>
 
-<script src="~/js/site.js"></script>
-<script src="~/js/jquery-3.3.1.min.js"></script>
+@* <script src="~/js/site.js"></script>
+ *@<script src="~/js/jquery-3.3.1.min.js"></script>
 <script>
 
     $(document).ready(function(){
 
-     $("#StateId").on('change', function () {
-       $.ajax({
-           url: '/Home/GetCityName/',
-           data: { Id: $('#StateId').val() },
-           type: 'Post',
-           //contentType: 'application/json',
-           dataType: 'json',
-           success: function (result) {
-               let $cityname = $("#CityId");
-               $cityname.empty();
-               $cityname.append($('<option></option>').val('').html('-- Select City --'));
-               $.each(result, function (i, city) {
-                   debugger;
-                   $cityname.append($('<option></option>').val(city.id).html(city.cityName));
-               });
+     $("#Countrylst").on('change', function () {
+        debugger; // Correct usage of debugger
+        $.ajax({
+            url: '@Url.Action("GetState", "Home")', // Make sure controller is correct
+            //url:'/Home/GetState/',
+            type: 'POST',
+            data: { Id: $(this).val() },
+            dataType: 'json',
+            success: function (result) {
+                // Get the dropdown
+                let $stateDropdown = $("#StateId");
 
-           },
-           error: function () {
-               alert("Something wrong");
-           }
-       });
+                // Clear existing options
+                $stateDropdown.empty();
+
+                // Optional: Add default "Select" option
+                $stateDropdown.append($('<option></option>').val('').html('-- Select State --'));
+
+                // Populate new options
+                $.each(result, function (i, state) {
+                    $stateDropdown.append(
+                        $('<option></option>').val(state.id).html(state.state)
+                    );
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error:", error);
+            }
+        });
     });
+
+
+             $("#StateId").on('change', function () {
+               $.ajax({
+                   url: '/Home/GetCityName/',
+                   data: { Id: $('#StateId').val() },
+                   type: 'Post',
+                   //contentType: 'application/json',
+                   dataType: 'json',
+                   success: function (result) {
+                       let $cityname = $("#CityId");
+                       $cityname.empty();
+                       $cityname.append($('<option></option>').val('').html('-- Select City --'));
+                       $.each(result, function (i, city) {
+                           debugger;
+                           $cityname.append($('<option></option>').val(city.id).html(city.cityName));
+                       });
+
+                   },
+                   error: function () {
+                       alert("Something wrong");
+                   }
+               });
+            });
     });
 
 </script>

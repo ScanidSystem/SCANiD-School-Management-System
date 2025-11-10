@@ -31,7 +31,7 @@ namespace SMS.EF
         {
             return new[]
             {
-                "createdon", "createdby", "lastupdatedon", "lastupdatedby","isactive","id","Id","AuditKey"
+                "createdon", "createdby", "lastupdatedon", "lastupdatedby","isactive","id","Id","AuditKey","OrgId"
              }.Contains(propertyName, StringComparer.OrdinalIgnoreCase);
         }
 
@@ -160,7 +160,7 @@ namespace SMS.EF
                     entity.createdby = GetUserName();
                     entity.createdon = DateTime.Now;
                     entity.isactive = true;
-                    entity.OrgId= GetOrgId();
+                    entity.OrgId=Convert.ToInt32(GetOrgId());
 
                 }
                 else if (entityEntry.State ==EntityState.Modified)
@@ -171,6 +171,7 @@ namespace SMS.EF
                     entityEntry.Property(nameof(IEntity.isactive)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.createdon)).IsModified = false;
                     entityEntry.Property(nameof(IEntity.createdby)).IsModified = false;
+                    entityEntry.Property(nameof(IEntity.AuditKey)).IsModified = false;
                 }
                
             }

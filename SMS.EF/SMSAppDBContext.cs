@@ -2,7 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
 using SMS.DAL;
-using SMS.Models.AppGlobleFilter;
+using SMS.DAL.Interfaces;
+using SMS.EF.Filters;
 using SMS.Models.Database.Attendance;
 using SMS.Models.Database.Audite;
 using SMS.Models.Database.Bus;
@@ -28,46 +29,81 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection.Emit;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Mvc;
+using System.Web.Providers.Entities;
+
+
 
 namespace SMS.EF
 {
     public partial class SMSAppDBContext : DbContext
     {
-      
-        public SMSAppDBContext(DbContextOptions<SMSAppDBContext> options) : base(options)
+      private readonly ICurrentUserService _currentUserService;
+     
+        public SMSAppDBContext(DbContextOptions<SMSAppDBContext> options,ICurrentUserService currentUserService) : base(options)
         {
+          
             this.ChangeTracker.LazyLoadingEnabled = false;
-           
+            _currentUserService=currentUserService;
+         
         }
-        
-        public string? GetUserId(ClaimsPrincipal access)
+        public int CurrentOrgId { get; set; } = 0;
+        public string? GetUserId()
         {
-            var claim = access.Claims.FirstOrDefault(x => x.Type == "OrgId");
-            return claim?.Value;
-        }
+            return _currentUserService.UserId??string.Empty;
 
+        }
+       
         public string? GetUserName()
         {
-            return "Admin";
+            return _currentUserService.UserName ?? string.Empty;
+
         }
-        public int GetOrgId()
+        public string? GetOrgId()
         {
-            return  8;
+            return _currentUserService.OrgId;
+
         }
+     
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //GlobalFilter.ApplyGlobalIsActiveFilter(modelBuilder);
-            modelBuilder.Entity<OrganizationMasterModel>()
-           .HasMany(o => o.Users)
-           .WithOne(u => u.organizationMasterModels)
-           .HasForeignKey(u => u.OrgId)
-           .OnDelete(DeleteBehavior.Cascade);
 
+            ApplyFilters(modelBuilder);
+            //modelBuilder.Entity<UserModel>().HasQueryFilter(x => x.OrgId == _currentUserService.OrgIdNew);
+            // modelBuilder.ApplyOrgFilters(_currentUserService);
+            modelBuilder.Entity<HouseModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<DivisionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<StandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<ShiftModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<SectionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<CasteModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<SubCasteModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<CategoryModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BloodGroupModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<ReligionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<AdmissionTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<AcademicYearModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BusNumberModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BusStudentModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BusGroupModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PTAMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<DriverMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<DesignationModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            
+
+           
+
+            modelBuilder.Entity<OrganizationMasterModel>()
+         .HasMany(o => o.Users)
+         .WithOne(u => u.organizationMasterModels)
+         .HasForeignKey(u => u.OrgId)
+         .OnDelete(DeleteBehavior.Cascade);
             modelBuilder
              .Entity<UserModel>()
              .HasKey(d => d.Id);
@@ -329,11 +365,26 @@ namespace SMS.EF
             modelBuilder.Entity<LeavingCertificateModel>().Property(x => x.id).ValueGeneratedOnAdd();
 
             modelBuilder.Entity<MenuMasterModel>().HasKey(d => d.Id);
-            modelBuilder.Entity<MenuMasterModel>(). Property(x => x.Id).ValueGeneratedOnAdd();
-            modelBuilder.Entity<OrganizationMasterModel>().HasKey(d=>d.Id);
+            modelBuilder.Entity<MenuMasterModel>().Property(x => x.Id).ValueGeneratedOnAdd();
+            modelBuilder.Entity<OrganizationMasterModel>().HasKey(d => d.Id);
             modelBuilder.Entity<OrganizationMasterModel>().Property(x => x.Id).ValueGeneratedOnAdd();
 
         }
+
+       
+        private void ApplyFilters(ModelBuilder modelBuilder)
+        {
+            foreach (var entity in modelBuilder.Model.GetEntityTypes())
+            {
+                if (typeof(IActiveCheck).IsAssignableFrom(entity.ClrType))
+                {
+                    var parm = Expression.Parameter(entity.ClrType, "e");
+                    var filter = Expression.Lambda(Expression.Equal(Expression.Property(parm, nameof(IActiveCheck.isactive)), Expression.Constant(true)), parm);
+                    modelBuilder.Entity(entity.ClrType).HasQueryFilter(filter);
+                }
+            }
+        }
+      
 
         public DbSet<UserModel> Users { get; set; }
         public DbSet<SchoolMasterModel> Schools { get; set; }

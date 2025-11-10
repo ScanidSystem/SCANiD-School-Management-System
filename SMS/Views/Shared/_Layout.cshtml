@@ -1,4 +1,4 @@
-﻿
+﻿@inject IHttpContextAccessor HttpContextAccessor
 
 <!DOCTYPE html>
 <html lang="en">
@@ -313,7 +313,19 @@
                     <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
                        aria-expanded="false">
                         <div class="admin-title">
-                            <h5 class="item-title" id="lblUsername">@Context?.User?.Identity?.Name</h5>
+                            <h5 class="item-title" id="lblUsername"></h5>
+                            @if (HttpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false)
+                            {
+                                var fullName = HttpContextAccessor.HttpContext?.User?.Identity?.Name;
+                              
+                                <h5 class="item-title" id="lblUsername">@fullName</h5>
+                            }
+                            else
+                            {
+                                <span>Guest</span>
+                            }
+                            <h5 class="item-title" id="lblUsername"></h5>
+                            @*  <h5 class="item-title" id="lblUsername">@Context?.User?.Identity?.Name</h5> *@
                         </div>
                         <div class="admin-img">
                             <img src="/img/figure/admin.jpg" alt="Admin">
