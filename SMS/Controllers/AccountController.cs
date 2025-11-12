@@ -59,6 +59,7 @@ namespace SMS.Controllers
         }
 
 
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(UserLogin model)
@@ -66,182 +67,48 @@ namespace SMS.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Normalize input
             var userId = model.UserId?.Trim().ToLower();
 
-            // Find user (case-insensitive)
-            var user = _appDBContext.Users
-                .SingleOrDefault(u => u.UserId!=null &&u.UserId.ToLower() == userId && u.isactive);
+            var user =  _appDBContext.Users
+                .Where(u => u.UserId != null && u.UserId.ToLower() == userId && u.isactive).IgnoreQueryFilters().FirstOrDefault();
 
-            if (user == null)
+            if (user == null ||
+                new PasswordHasher<UserModel>().VerifyHashedPassword(user, user.password ?? string.Empty, model.Password)
+                != PasswordVerificationResult.Success)
             {
-                ModelState.AddModelError("", "Invalid username or password.");
+                ModelState.AddModelError(string.Empty, "The credentials you entered are not valid. Please try again.");
                 return View(model);
             }
 
-            // Verify password
-            var passwordHasher = new PasswordHasher<UserModel>();
-            var verification = passwordHasher.VerifyHashedPassword(user, user.password ?? string.Empty, model.Password);
-
-            if (verification == PasswordVerificationResult.Success)
-            {
-                var claims = new List<Claim>
-                    {
-                        new Claim(ClaimTypes.Name, user.personname ?? string.Empty),
-                        new Claim("UserId", user.UserId ?? string.Empty),
-                        new Claim("LoginId", user.Id.ToString()),
-                        new Claim("OrgId", user.OrgId.ToString()),
-                        new Claim(ClaimTypes.GivenName,"2024-2025"),
-                        new Claim(ClaimTypes.Locality, "SurajLocality")
-                    };
-
-                var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                var principal = new ClaimsPrincipal(identity);
-
-                // Optional: make login persistent
-                var authProps = new AuthenticationProperties
+            var claims = new List<Claim>
                 {
-                    IsPersistent = true,
-                    ExpiresUtc = DateTimeOffset.UtcNow.AddHours(2)
+                    new Claim(ClaimTypes.Name, user.personname ?? string.Empty),
+                    new Claim("UserId", user.UserId ?? string.Empty),
+                    new Claim("LoginId", user.Id.ToString()),
+                    new Claim("OrgId", user.OrgId.ToString()),  
+                    new Claim(ClaimTypes.GivenName, user.Academicyear.ToString()),
+                    new Claim(ClaimTypes.Locality, "SurajLocality")
                 };
 
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProps);
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
 
-                return RedirectToAction("Dashboard", "Home");
-            }
+            var authProps = new AuthenticationProperties
+            {
+                IsPersistent = true, // persistent cookie
+                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30),
+                AllowRefresh = true,
+            };
+        
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProps);
 
-            // Invalid password
-            ModelState.AddModelError("", "Invalid username or password.");
-            return View(model);
+            return RedirectToAction("Dashboard", "Home");
         }
 
 
 
 
-        //    public IActionResult Login(UserViewModel model)
-        //    {
-        //        Dictionary<string, string> connections = new Dictionary<string, string>();
-        //        var schoolConnections = GetSchools();
-        //        if (schoolConnections.Any())
-        //        {
-        //            foreach (var connection in schoolConnections)
-        //            {
-        //                connections.Add(connection.schoolname, connection.dbconnection);
-        //            }
-        //        }
-
-        //        BaseDBService.connectionstring = schoolConnections
-        //            .Where(s => s.schoolname == model.school)
-        //            .FirstOrDefault()?.dbconnection;
-
-        //        DBContextFactory.SetConnectionString(connections);
-        //        var _context = DBContextFactory.Create(model.school);
-
-        //        // 🔓 Bypass actual user check
-        //        var staffRecord = _context.Staffs.FirstOrDefault(); // get first user as dummy
-        //        var user = _mapper.Map<StaffMasterViewModel>(staffRecord);
-
-        //        // If no user exists at all, just fail safely
-        //        if (user == null)
-        //        {
-        //            ModelState.AddModelError("Login", "No users exist in database.");
-        //            return View(model);
-        //        }
-
-        //        // Skipping password check intentionally
-        //        // 🚫 Do NOT use this in production!
-
-        //        var claims = new List<Claim>
-        //{
-        //    new Claim(ClaimTypes.Name, user.mobile ?? "admin"),
-        //    new Claim(ClaimTypes.Email, string.IsNullOrEmpty(user.email) ? "" : user.email),
-        //    new Claim(ClaimTypes.GroupSid, user.id.ToString()),
-        //    new Claim(ClaimTypes.GivenName, model.academicyear ?? ""),
-        //    new Claim(ClaimTypes.SerialNumber, user.fname ?? ""),
-        //    new Claim(ClaimTypes.Locality, model.school ?? "")
-        //};
-
-        //        var rights = _context.RoleAndRights
-        //            .Where(a => a.roleid == user.roleid && a.isactive == true);
-
-        //        foreach (var right in rights)
-        //        {
-        //            claims.Add(new Claim(ClaimTypes.Role, right.rightid.ToString()));
-        //        }
-
-        //        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        //        var authProperties = new AuthenticationProperties
-        //        {
-        //            AllowRefresh = false,
-        //            ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60),
-        //            IsPersistent = false,
-        //            IssuedUtc = DateTime.Now
-        //        };
-
-        //        var login = HttpContext.SignInAsync(
-        //            CookieAuthenticationDefaults.AuthenticationScheme,
-        //            new ClaimsPrincipal(claimsIdentity),
-        //            authProperties
-        //        );
-
-        //        return RedirectToAction("dashboard", "home");
-        //    }
-
-
-
-        //[HttpPost]
-        //public IActionResult Login(UserViewModel model)
-        //{
-        //    //     🔓 Bypass actual user check
-        //    var staffRecord = _appDBContext.Staffs.FirstOrDefault();
-        //    //get first user as dummy
-        //    var user = _mapper.Map<StaffMasterViewModel>(staffRecord);
-
-        //    //    If no user exists at all, just fail safely
-        //    if (user == null)
-        //    {
-        //        ModelState.AddModelError("Login", "No users exist in database.");
-        //        return View(model);
-        //    }
-
-        //    //    Skipping password check intentionally
-        //    //     🚫 Do NOT use this in production!
-
-        //    var claims = new List<Claim>
-        //    {
-        //        new Claim(ClaimTypes.Name, user.mobile ?? "admin"),
-        //        new Claim(ClaimTypes.Email, string.IsNullOrEmpty(user.email) ? "" : user.email),
-        //        new Claim(ClaimTypes.GroupSid, user.id.ToString()),
-        //        new Claim(ClaimTypes.GivenName, model.academicyear ?? ""),
-        //        new Claim(ClaimTypes.SerialNumber, user.fname ?? ""),
-        //        new Claim(ClaimTypes.Locality, model.school ?? "")
-        //    };
-
-        //    var rights = _appDBContext.RoleAndRights
-        //        .Where(a => a.roleid == user.roleid && a.isactive == true);
-
-        //    foreach (var right in rights)
-        //    {
-        //        claims.Add(new Claim(ClaimTypes.Role, right.rightid.ToString()));
-        //    }
-
-        //    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        //    var authProperties = new AuthenticationProperties
-        //    {
-        //        AllowRefresh = false,
-        //        ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60),
-        //        IsPersistent = false,
-        //        IssuedUtc = DateTime.Now
-        //    };
-
-        //    var login = HttpContext.SignInAsync(
-        //        CookieAuthenticationDefaults.AuthenticationScheme,
-        //        new ClaimsPrincipal(claimsIdentity),
-        //        authProperties
-        //    );
-
-        //    return RedirectToAction("dashboard", "home");
-        //}
+       
 
 
         [HttpPost]
@@ -502,6 +369,7 @@ namespace SMS.Controllers
             await HttpContext.SignOutAsync(
            CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Login", "Account");
+          
         }
 
         private List<SchoolSettingsViewModel> GetSchools()

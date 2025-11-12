@@ -22,7 +22,7 @@ namespace SMS.Models.Database.Users
         public string? personname { get; set; }
         public string? contact { get; set; }
         public string? emailid { get; set; }
-      
+        public string? Academicyear {  get; set; }
         public string? OrgnazationCode { get; set; }
         public bool isactive { get; set; }
         public int? RoleId { get; set; }

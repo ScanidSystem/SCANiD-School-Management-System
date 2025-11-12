@@ -25,23 +25,23 @@ namespace SMS.DAL
             _httpContextAccessor.HttpContext?.User?.Identity?.Name;
 
         public string? OrgId =>
-            _httpContextAccessor.HttpContext?.User?.FindFirst("OrgId")?.Value;
+      _httpContextAccessor.HttpContext?.User?.FindFirst("OrgId")?.Value;
 
         public int? OrgIdNew
         {
             get
             {
-                var httpContext = _httpContextAccessor.HttpContext;
+                var httpContext = _httpContextAccessor.HttpContext?.User?.FindFirst("OrgId")?.Value;
 
                 if (httpContext == null)
-                    return 0; // fallback if no request context
+                    return null; 
 
-                var orgIdValue = httpContext.User?.FindFirst("OrgId")?.Value;
+                var orgIdValue = _httpContextAccessor.HttpContext?.User?.FindFirst("OrgId")?.Value;
 
                 if (int.TryParse(orgIdValue, out var orgId))
                     return orgId;
 
-                return 0; // fallback if claim missing
+                return null;
             }
             set { }
         }

@@ -58,10 +58,11 @@ namespace SMS.EF
             return _currentUserService.UserId??string.Empty;
 
         }
+
        
-        public string? GetUserName()
+        public  string? GetUserName()
         {
-            return _currentUserService.UserName ?? string.Empty;
+            return  _currentUserService.UserName ?? string.Empty;
 
         }
         public string? GetOrgId()
@@ -95,9 +96,21 @@ namespace SMS.EF
             modelBuilder.Entity<PTAMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
             modelBuilder.Entity<DriverMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
             modelBuilder.Entity<DesignationModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            
+            modelBuilder.Entity<AdmissionTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<FreeshipTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<FeesAccountModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<FeesStandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PromotedDivModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PromotedStandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PromotionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<StandardDivisionMappingModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<StudentPromotionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<ApplicationSettingModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BonafideModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
 
-           
+            //modelBuilder.Entity<sta>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+
+
 
             modelBuilder.Entity<OrganizationMasterModel>()
          .HasMany(o => o.Users)

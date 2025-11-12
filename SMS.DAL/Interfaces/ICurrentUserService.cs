@@ -12,5 +12,7 @@ namespace SMS.DAL.Interfaces
         string? UserName { get; }
         string? OrgId { get; }
         int? OrgIdNew { get;  set; }
+     
+      
     }
 }

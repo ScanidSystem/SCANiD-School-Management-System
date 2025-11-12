@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -46,9 +47,12 @@ builder.Services.AddAuthentication(x =>
     {
         options.LoginPath = "/Account/Login/";
         options.AccessDeniedPath = "/Account/Forbidden/";
+        options.ExpireTimeSpan= TimeSpan.FromMinutes(30);
+        options.SlidingExpiration = true;
         options.Cookie.HttpOnly = true;
         options.Cookie.SecurePolicy = Microsoft.AspNetCore.Http.CookieSecurePolicy.SameAsRequest;
         options.Cookie.SameSite = Microsoft.AspNetCore.Http.SameSiteMode.Strict;
+
     })
        .AddJwtBearer(o =>
        {
@@ -171,6 +175,8 @@ builder.Services.AddScoped<IStudentMasterDbService, StudentMasterDbService>();
 #endregion
 builder.Services.AddHttpContextAccessor();
 
+
+
 var app = builder.Build();
 
 
@@ -192,14 +198,16 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.Use(async (context, next) =>
-{
-    var dbContext = context.RequestServices.GetRequiredService<SMSAppDBContext>();
-    var currentUser = context.RequestServices.GetRequiredService<ICurrentUserService>();
+//app.Use(async (context, next) =>
+//{
+//    var dbContext = context.RequestServices.GetRequiredService<SMSAppDBContext>();
+//    var currentUser = context.RequestServices.GetRequiredService<ICurrentUserService>();
 
-    dbContext.CurrentOrgId = currentUser.OrgIdNew??0; // safe now
-    await next();
-});
+//    dbContext.CurrentOrgId = currentUser.OrgIdNew??0; // safe now
+//    await next();
+//});
+
+
 
 
 
