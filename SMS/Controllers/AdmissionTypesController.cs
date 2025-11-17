@@ -109,11 +109,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Admission Type entry with same name already exists";
                     return View(model);
                 }
-                //model.isactive = true;
-                //model.createdon = DateTime.Now;
-                //model.lastupdatedon = DateTime.Now;
-                //model.createdby = GetUsername();
-                //model.lastupdatedby = GetUsername();
                 _context.AdmissionTypes.Add(_mapper.Map<AdmissionTypeModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Admission Type entry created successfully";

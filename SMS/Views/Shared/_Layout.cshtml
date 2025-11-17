@@ -301,18 +301,32 @@
                 </li>
             </ul>
             <ul class="navbar-nav">
+
+                @* <li class="navbar-item header-search-bar" style="display: flex; align-items: center;">
+                        <div style="display: flex; align-items: center;">
+                           <img id=""
+                                 src="~/img/rad.png"
+                                 alt="School Logo"
+                                 style="width: 70px; height: auto; margin-right: 8px;" />
+
+                           <label class="h4" id="" style="margin: 0;font-family:sans-serif">
+                                Radcliffe Group of School
+                            </label> 
+                        </div>
+                    </li> *@
                 <li class="navbar-item header-search-bar" style="display:flex;">
                     <div style="float:left;">
-                        <img id="schoollogoimage" src="/img/figure/admin.jpg" style="width:30px;margin-right:4px;" alt="school logo" />
+                      @*   <img id="schoollogoimage" src="/img/figure/admin.jpg" style="width:30px;margin-right:4px;" alt="school logo" /> *@
                         <label class="h4" id="divSchoolName" style="margin-top:10px;margin-right:5px;">
                            
                         </label>
                     </div>
-                </li>
+                </li> 
                 <li class="navbar-item dropdown header-admin">
                     <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
                        aria-expanded="false">
                         <div class="admin-title">
+                        
                             <h5 class="item-title" id="lblUsername"></h5>
                             @if (HttpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false)
                             {
@@ -324,11 +338,12 @@
                             {
                                 <span>Guest</span>
                             }
-                            <h5 class="item-title" id="lblUsername"></h5>
-                            @*  <h5 class="item-title" id="lblUsername">@Context?.User?.Identity?.Name</h5> *@
+                            @* <h5 class="item-title" id="lblUsername"></h5> 
+                            <h5 class="item-title" id="lblUsername">@Context?.User?.Identity?.Name</h5>*@
                         </div>
                         <div class="admin-img">
-                            <img src="/img/figure/admin.jpg" alt="Admin">
+                           <img src="~/img/boy.jpg" alt="Admin" style="width:55px;" />
+                           
                         </div>
                     </a>
                     <div class="dropdown-menu dropdown-menu-right">
@@ -1405,21 +1420,21 @@
                     jQuery("#lblUsernameHeader").text("");
                 }
 
-                if (result.school != "" && result.school != undefined) {
-                    jQuery("#divSchoolName").text(result.school);
-                    jQuery("#divSchoolName").text(result.school);
-                }
-                else {
-                    jQuery("#divSchoolName").text("");
-                    jQuery("#divSchoolName").text("");
-                }
+                // if (result.school != "" && result.school != undefined) {
+                //     jQuery("#divSchoolName").text(result.school);
+                //     jQuery("#divSchoolName").text(result.school);
+                // }
+                // else {
+                //     jQuery("#divSchoolName").text("");
+                //     jQuery("#divSchoolName").text("");
+                // }
 
-                if (result.schoologo != "" && result.schoologo != undefined) {
-                    jQuery("#schoollogoimage").attr("src", result.schoologo);
-                }
-                else {
-                    jQuery("#schoollogoimage").attr("src", "/img/figure/admin.jpg");
-                }
+                // if (result.schoologo != "" && result.schoologo != undefined) {
+                //     jQuery("#schoollogoimage").attr("src", result.schoologo);
+                // }
+                // else {
+                //     jQuery("#schoollogoimage").attr("src", "/img/figure/admin.jpg");
+                // }
             });
         }
 

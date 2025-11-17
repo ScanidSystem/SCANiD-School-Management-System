@@ -506,7 +506,27 @@ namespace SMS.Controllers
             return View();
         }
 
-     
+
+        public IActionResult Index()
+        {
+            return View(); 
+        }
+
+        [HttpGet]
+        public JsonResult GetTrafficData()
+        {
+            var data = new
+            {
+                labels = new[] { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul" },
+                visits = new[] { 50, 70, 60, 90, 120, 100, 140 },
+                pageViews = new[] { 80, 60, 90, 110, 130, 150, 170 },
+                currentdata = new[] { 90, 40, 100, 80, 120, 140, 180 },
+            };
+
+            return Json(data);
+        }
+
+
 
         //[HttpGet("APIdashboard")]
         //public IActionResult APIdashboard()

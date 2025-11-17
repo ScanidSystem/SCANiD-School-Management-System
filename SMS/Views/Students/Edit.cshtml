@@ -1,19 +1,19 @@
-﻿@model StudentViewModel
+﻿@model  StudentViewModel
 
 @{
     ViewBag.Title = "Edit Student";
     ViewBag.url = "Index";
 }
 
-
+@* new { id = "editform", enctype = "multipart/form-data" } *@
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        @using (Html.BeginForm("Edit", "Students", FormMethod.Post, new { id = "editform", enctype = "multipart/form-data" }))
+        @using (Html.BeginForm("Edit", "Students", FormMethod.Post))
         {
             @Html.HiddenFor(m => m.Id)
-            @Html.HiddenFor(m => m.AuditKey)
-        @*     @Html.HiddenFor(m => m.photopath,new { id ="hiddenPhotopath"})
+           @*  @Html.HiddenFor(m => m.AuditKey) *@
+        @*@Html.HiddenFor(m => m.photopath,new { id ="hiddenPhotopath"})
             @Html.HiddenFor(m => m.webphotopath,new { id ="hiddenWebphotopath"}) *@
             <div class="row">
                 <div class="col-xl-9 col-lg-18 col-12 form-group">

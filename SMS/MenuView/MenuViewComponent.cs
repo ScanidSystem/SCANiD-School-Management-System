@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SMS.EF;
 using SMS.Models.ViewModels.Masters;
 using System;
@@ -24,7 +25,7 @@ namespace SMS.MenuView
         }
         private  List<MenuMasterViewModel> GetMenuAsync()
         {
-            var query = _context.menuMaster.Where(x=>x.isactive==true).OrderBy(x=>x.DisplayOrder).ToList();
+            var query = _context.menuMaster.Where(x=>x.isactive==true).OrderBy(x=>x.DisplayOrder).IgnoreQueryFilters().ToList();
 
             var rootItems = query
                 .Where(m => m.ParentId == null)

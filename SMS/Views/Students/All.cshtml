@@ -80,6 +80,7 @@
         </div>
     </div>
 </div>
+
 <!-- Student Table Area End Here -->
 
 <script>
@@ -123,7 +124,9 @@
                 {
                     "render": function (data, type, data, meta) {
                         debugger;
-                        var onerror = "javascript:this.src='/img/default-photo.jpeg'";
+                        
+                         var onerror = "javascript:this.src='/img/default-photo.jpeg'";
+                        //var onerror = "javascript:this.src='/img/" + data.id + ".jpeg'" ;
                         var divwidth = jQuery("#divProfile").width();
                         var setwidth = "";
                         if (divwidth != undefined) { 
@@ -134,7 +137,7 @@
                             setwidth = "font-size:small;";
                         }
                         var content = "<div id='divProfile' style='text-align:center;width:100%'>";
-                        content = content + '<img class="photocirclestyle" onerror="' + onerror + '"  style="min-height:77px;" src="' + data.photopath + '" /> ';
+                        content = content + '<img class="photocirclestyle" onerror="' + onerror + '"  style="min-height:20px; width:20px" src="' + data.photopath + '" /> ';
                         // content = content + '<br/><a class="tablealinks" style = "font-size:large" href = "/students/view/' + data.id + '">' + data.fullname + ' </a>';
                         content = content + '<br/><label class="font-weight-bold" style = "' + setwidth + ';color: #080808";>' + data.fullname + ' </label>';
                         content = content + '<br/><label>STD : ' + data.std + '</label> | ';
