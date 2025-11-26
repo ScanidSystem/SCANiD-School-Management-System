@@ -9,6 +9,7 @@
     <div class="card-body">
         @using (Html.BeginForm("Create", "students", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
+            @Html.AntiForgeryToken()
             <div class="row">
                 <div class="col-xl-9 col-lg-18 col-12 form-group">
                     <div class="row">

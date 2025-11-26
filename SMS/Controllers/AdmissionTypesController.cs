@@ -104,7 +104,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.AdmissionTypes.Where(s => s.isactive == true && s.admissiontype.ToLower() == model.admissiontype.ToLower()).FirstOrDefault() != null)
+                if (_context.AdmissionTypes.Where(s => s.isactive == true && s.admissiontype.ToLower() == model.admissiontype.ToLower() && s.OrgId==Convert.ToInt32(_context.GetOrgId())).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Admission Type entry with same name already exists";
                     return View(model);

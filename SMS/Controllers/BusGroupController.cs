@@ -105,7 +105,7 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
               
-                if (_context.BusGroups.Where(s => s.isactive == true && s.busgroupname.ToLower() == model.busgroupname.ToLower()).FirstOrDefault() != null)
+                if (_context.BusGroups.Where(s => s.isactive == true && s.busgroupname.ToLower() == model.busgroupname.ToLower() && s.OrgId==Convert.ToInt32(_context.GetOrgId())).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bus Group with same name already exists";
                     return View(model);

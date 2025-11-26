@@ -103,7 +103,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.AcademicYears.Where(s => s.isactive == true && s.year.ToLower() == model.year.ToLower()).FirstOrDefault() != null)
+                if (_context.AcademicYears.Where(s => s.isactive == true && s.year.ToLower() == model.year.ToLower() && s.OrgId==Convert.ToInt32(_context.GetOrgId())).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Academic Year entry with same name already exists";
                     return View(model);

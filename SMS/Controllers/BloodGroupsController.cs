@@ -102,19 +102,19 @@ namespace SMS.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(BloodGroupViewModel model)
+        public async Task<IActionResult> Create(BloodGroupViewModel model)
         {
             if (ModelState.IsValid)
             {
                 
-                if (_context.BloodGroups.Where(s => s.isactive == true && s.bloodgrp.ToLower() == model.bloodgrp.ToLower()).FirstOrDefault() != null)
+                if (_context.BloodGroups.Where(s => s.isactive == true && s.bloodgrp.ToLower() == model.bloodgrp.ToLower()&& s.OrgId==Convert.ToInt32(_context.GetOrgId())).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bloodgroup entry with same name already exists";
                     return View(model);
                 }
            
                 _context.BloodGroups.Add(_mapper.Map<BloodGroupModel>(model));
-                _context.SaveChanges();
+              await _context.SaveChangesAsync();
                 TempData["SuccessMessage"] = "New Bloodgroup entry created successfully";
                 return RedirectToAction("all");
             }
@@ -131,7 +131,7 @@ namespace SMS.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(BloodGroupViewModel model)
+        public async Task<IActionResult> Edit(BloodGroupViewModel model)
         {
             if (ModelState.IsValid)
             {
@@ -144,7 +144,7 @@ namespace SMS.Controllers
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
                 _context.BloodGroups.Update(_mapper.Map<BloodGroupModel>(model));
-                _context.SaveChanges();
+               await _context.SaveChangesAsync();
                 TempData["SuccessMessage"] = "Bloodgroup record updated successfully";
                 return RedirectToAction("all");
             }

@@ -20,7 +20,16 @@ namespace SMS.DAL
         {
             _connectionString = configuration.GetConnectionString("SMSAppDBContext");
         }
-        public List<StudentViewModel> GetStudents(string academicyear)
+
+
+
+
+
+
+
+    
+
+        public List<StudentViewModel> GetStudents(string academicyear, int OrgId)
         {
             var students = new List<StudentViewModel>();
 
@@ -31,6 +40,7 @@ namespace SMS.DAL
                     conn.Open();
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@academicyear", academicyear);
+                    cmd.Parameters.AddWithValue("@OrgId", OrgId);
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
@@ -111,6 +121,9 @@ namespace SMS.DAL
                                 ShiftId = reader["ShiftId"] != DBNull.Value ? Convert.ToInt32(reader["ShiftId"]) : 0,
                                 CountryId = reader["CountryId"] != DBNull.Value ? Convert.ToInt32(reader["CountryId"]) : 0,
                                 StateId = reader["StateId"] != DBNull.Value ? Convert.ToInt32(reader["StateId"]) : 0,
+                                BloodgroupId = reader["BloodgroupId"] != DBNull.Value ? Convert.ToInt32(reader["BloodgroupId"]) : 0,
+                                ReligionId = reader["ReligionId"] != DBNull.Value ? Convert.ToInt32(reader["ReligionId"]) : 0,
+                                CategoryId = reader["CategoryId"] != DBNull.Value ? Convert.ToInt32(reader["CategoryId"]) : 0,
                                 AdminssionTypeId = reader["AdminssionTypeId"] != DBNull.Value ? Convert.ToInt32(reader["AdminssionTypeId"]) : 0,
                                 BirthCountryId = reader["BirthCountryId"] != DBNull.Value ? Convert.ToInt32(reader["BirthCountryId"]) : 0,
                                 BirthStateId = reader["BirthStateId"] != DBNull.Value ? Convert.ToInt32(reader["BirthStateId"]) : 0,
@@ -126,7 +139,7 @@ namespace SMS.DAL
                                 isactive = reader["isactive"] != DBNull.Value ? Convert.ToBoolean(reader["isactive"]) : null,
                                 sms = reader["Sms"] != DBNull.Value ? Convert.ToBoolean(reader["Sms"]) : false,
                                 isfourthchild = reader["isfourthchild"] != DBNull.Value ? Convert.ToBoolean(reader["isfourthchild"]) : false,
-                                AuditKey = string.IsNullOrEmpty(reader["AuditKey"].ToString())? null: reader["AuditKey"].ToString(),
+                                AuditKey = string.IsNullOrEmpty(reader["AuditKey"].ToString()) ? null : reader["AuditKey"].ToString(),
                             });
                         }
                     }
@@ -136,5 +149,11 @@ namespace SMS.DAL
 
             return students;
         }
+
+
+
+
+
+
     }
 }

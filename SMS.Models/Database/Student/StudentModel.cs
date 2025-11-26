@@ -95,6 +95,7 @@ namespace SMS.Models.Database.Student
         public string? lcno { get; set; }
         public string? conduct { get; set; }
         public string? remark { get; set; }
+        public int? HouseId { get; set; };
         public string? dobwords { get; set; }
         public string? admissionstd { get; set; }
         public string? accountname { get; set; }

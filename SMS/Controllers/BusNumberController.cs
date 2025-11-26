@@ -98,7 +98,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.BusNumbers.Where(s => s.isactive == true && s.busnumber.ToLower() == model.busnumber.ToLower()).FirstOrDefault() != null)
+                if (_context.BusNumbers.Where(s => s.isactive == true && s.busnumber.ToLower() == model.busnumber.ToLower()&& s.OrgId==_context.CurrentOrg()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Bus Number already exists";
                     return View(model);
