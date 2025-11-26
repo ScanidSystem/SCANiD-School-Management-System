@@ -59,7 +59,10 @@ namespace SMS.EF
             return _currentUserService.UserId??string.Empty;
 
         }
-
+        public int CurrentOrg()
+        {
+            return Convert.ToInt32(_currentUserService.OrgId); 
+        }
        
         public  string? GetUserName()
         {
@@ -68,65 +71,67 @@ namespace SMS.EF
         }
         public string? GetOrgId()
         {
+            CurrentOrgId=Convert.ToInt32(_currentUserService.OrgId);
             return _currentUserService.OrgId;
 
         }
 
-        private void SetTenantFilter<TEntity>(ModelBuilder builder)
-        where TEntity : class, IOrgId
-        {
-            builder.Entity<TEntity>()
-                   .HasQueryFilter(e => e.OrgId == CurrentOrgId);
-        }
+        //private void SetTenantFilter<TEntity>(ModelBuilder builder)
+        //where TEntity : class, IOrgId
+        //{
+        //    builder.Entity<TEntity>()
+        //           .HasQueryFilter(e => e.OrgId == CurrentOrgId);
+        //}
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
             ApplyFilters(modelBuilder);
             //modelBuilder.Entity<UserModel>().HasQueryFilter(x => x.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.ApplyOrgFilters(_currentUserService);
-            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
-            {
-                if (typeof(IOrgId)
-                    .IsAssignableFrom(entityType.ClrType))
-                {
-                    var method = typeof(SMSAppDBContext)
-                        .GetMethod(nameof(SetTenantFilter),  BindingFlags.NonPublic | BindingFlags.Instance).MakeGenericMethod(entityType.ClrType);
+          
 
-                    method.Invoke(this, new object[] { modelBuilder });
-                }
-            }
+            //foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            //{
+            //    if (typeof(IOrgId)
+            //        .IsAssignableFrom(entityType.ClrType))
+            //    {
+            //        var method = typeof(SMSAppDBContext)
+            //            .GetMethod(nameof(SetTenantFilter),  BindingFlags.NonPublic | BindingFlags.Instance).MakeGenericMethod(entityType.ClrType);
+
+            //        method.Invoke(this, new object[] { modelBuilder });
+            //    }
+            //}
 
 
 
-            //modelBuilder.Entity<HouseModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<DivisionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<StandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<ShiftModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<SectionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<CasteModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<SubCasteModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<CategoryModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<BloodGroupModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<ReligionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<AdmissionTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<AcademicYearModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<BusNumberModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<BusStudentModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<BusGroupModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<PTAMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<DriverMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<DesignationModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<AdmissionTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<FreeshipTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<FeesAccountModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<FeesStandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<PromotedDivModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<PromotedStandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<PromotionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<StandardDivisionMappingModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<StudentPromotionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<ApplicationSettingModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
-            //modelBuilder.Entity<BonafideModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<HouseModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<DivisionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<StandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<ShiftModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<SectionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<CasteModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<SubCasteModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<CategoryModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BloodGroupModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<ReligionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<AdmissionTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<AcademicYearModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BusNumberModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BusStudentModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BusGroupModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PTAMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<DriverMasterModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<DesignationModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<AdmissionTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<FreeshipTypeModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<FeesAccountModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<FeesStandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PromotedDivModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PromotedStandardModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<PromotionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<StandardDivisionMappingModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<StudentPromotionModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<ApplicationSettingModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
+            modelBuilder.Entity<BonafideModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
 
             //modelBuilder.Entity<sta>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
 
