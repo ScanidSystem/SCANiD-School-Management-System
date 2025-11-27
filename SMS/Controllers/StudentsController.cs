@@ -22,6 +22,7 @@ using System.Collections.Immutable;
 using System.Data;
 using System.Dynamic;
 using System.Globalization;
+using System.Threading.Tasks;
 using System.Threading.Tasks.Dataflow;
 
 namespace SMS.Controllers
@@ -52,7 +53,7 @@ namespace SMS.Controllers
             return View(model);
         }
 
-        public IActionResult Read(string draw, string start, int length)
+        public async Task<IActionResult> Read(string draw, string start, int length)
         {
             // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
@@ -75,7 +76,7 @@ namespace SMS.Controllers
                 LName = (!string.IsNullOrEmpty(Request.Form["LName"])) ? Convert.ToString(Request.Form["LName"]).Trim() : string.Empty,
             };
 
-            var entities = GetStudents(searchModel);
+            var entities = await GetStudents(searchModel);
             if (entities != null && entities.Count > 0)
             {
                 entities.ForEach(e => e.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + e.photopath);
@@ -105,24 +106,36 @@ namespace SMS.Controllers
         }
 
 
-        private List<StudentViewModel> GetStudents(StudentSearchModel searchModel)
+        private async Task<List<StudentViewModel>> GetStudents(StudentSearchModel searchModel)
         {
 
             if (!string.IsNullOrEmpty(searchModel.GrNo) || !string.IsNullOrEmpty(searchModel.RFID) || !string.IsNullOrEmpty(searchModel.Class) || !string.IsNullOrEmpty(searchModel.Division)
                 || !string.IsNullOrEmpty(searchModel.LName) || !string.IsNullOrEmpty(searchModel.MName) || !string.IsNullOrEmpty(searchModel.FName))
             {
-                return _mapper.Map<List<StudentViewModel>>(GetStudent().Where(x => x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
-                                                    && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
-                                                    && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
-                                                    && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
-                                                    && (!string.IsNullOrEmpty(searchModel.FName) ? x.fname == searchModel.FName : x.fname == x.fname)
-                                                    && (!string.IsNullOrEmpty(searchModel.MName) ? x.mname == searchModel.MName : x.mname == x.mname)
-                                                    && (!string.IsNullOrEmpty(searchModel.LName) ? x.lname == searchModel.LName : x.lname == x.lname)
-                                                    ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList());
+                var studentlist = _mapper.Map<List<StudentViewModel>>(await GetStudentList());
+               
+
+                //return _mapper.Map<List<StudentViewModel>>(GetStudent().Where(x => x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
+                //                                    && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
+                //                                    && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
+                //                                    && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
+                //                                    && (!string.IsNullOrEmpty(searchModel.FName) ? x.fname == searchModel.FName : x.fname == x.fname)
+                //                                    && (!string.IsNullOrEmpty(searchModel.MName) ? x.mname == searchModel.MName : x.mname == x.mname)
+                //                                    && (!string.IsNullOrEmpty(searchModel.LName) ? x.lname == searchModel.LName : x.lname == x.lname)
+                //                                    ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList());
+
+                return studentlist.Where(x => x.isactive == true && (!string.IsNullOrEmpty(searchModel.GrNo) ? x.grno == searchModel.GrNo : x.grno == x.grno)
+                                                      && (!string.IsNullOrEmpty(searchModel.Class) ? x.std == searchModel.Class : x.std == x.std)
+                                                      && (!string.IsNullOrEmpty(searchModel.RFID) ? x.cardid == searchModel.RFID : x.cardid == x.cardid)
+                                                      && (!string.IsNullOrEmpty(searchModel.Division) ? x.div == searchModel.Division : x.div == x.div)
+                                                      && (!string.IsNullOrEmpty(searchModel.FName) ? x.fname == searchModel.FName : x.fname == x.fname)
+                                                      && (!string.IsNullOrEmpty(searchModel.MName) ? x.mname == searchModel.MName : x.mname == x.mname)
+                                                      && (!string.IsNullOrEmpty(searchModel.LName) ? x.lname == searchModel.LName : x.lname == x.lname)
+                                                      ).OrderBy(s => s.std).ThenBy(s => s.div).ThenBy(s => s.rollno).ToList();
             }
             else
             {
-                return GetStudent().ToList();
+                return await GetStudentList();
             }
         }
 
@@ -381,7 +394,7 @@ namespace SMS.Controllers
             ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive), "id", "religion", model.ReligionId);
             ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive), "id", "admissiontype", model.AdminssionTypeId);
             ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive), "id", "category", model.CategoryId);
-
+            ViewBag.house = new SelectList(_context.Houses.Where(x => x.isactive == true).ToList(), "id", "house");
             // Load ViewBag from your existing function
             getStudentMasters(model);
         }
@@ -393,23 +406,24 @@ namespace SMS.Controllers
         private string AddStudentPhoto(IFormFile StudentImage)
         {
             var studentimage = Guid.NewGuid().ToString();
-            //var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["StudentsPhotoFolder"].ToString() + "\\" + GetSchoolName());
-          //  if (!System.IO.Directory.Exists(FolderPath)) System.IO.Directory.CreateDirectory(FolderPath);
-           // studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
-            //var storepath = Path.Combine(FolderPath, studentimage);
-            //using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
-            //{
-            //    StudentImage.CopyTo(fileStream);
-            //}
+            var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["StudentsPhotoFolder"].ToString() + "\\" + GetSchoolName());
+            if (!System.IO.Directory.Exists(FolderPath)) System.IO.Directory.CreateDirectory(FolderPath);
+            studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
+            var storepath = Path.Combine(FolderPath, studentimage);
+            using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
+            {
+                StudentImage.CopyTo(fileStream);
+            }
             return studentimage;
         }
 
         [HttpGet]
         [Route("students/edit/{id}")]
-        public IActionResult Edit(int id)
+        public async Task<IActionResult> Edit(int id)
         {
-            var country = _context.countries.Where(x => x.isactive == true).ToList();
-            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+
+            //var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
+            var model = _mapper.Map<StudentViewModel>(await GetStudentById(id));
             if (model != null)
             {
                 if (!string.IsNullOrEmpty(model.photopath))
@@ -417,21 +431,22 @@ namespace SMS.Controllers
                 model = getStudentMasters(model);
             }
           
-            ViewBag.country = new SelectList(country, "Id", "CountryName",model.CountryId);
+            ViewBag.country = new SelectList(_context.countries.ToList(), "Id", "CountryName",model.CountryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State",model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName",model.CityId);
             ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
             ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste", model.SubCastId);
-            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName", model.birthcountry);
+            ViewBag.birthCountry = new SelectList(_context.countries.ToList(), "Id", "CountryName", model.birthcountry);
             ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.BirthStateId);
             ViewBag.Standard = new SelectList(_context.Standards.Where(x => x.isactive == true).ToList(), "id", "std", model.StandardId);
-            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div", model.DivisionId);
+            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "id", "div", model.DivisionId);
             ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname", model.ShiftId);
             ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname", model.schoolsectionId);
             ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
             ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
             ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype", model.AdminssionTypeId);
             ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
+            ViewBag.house = new SelectList(_context.Houses.Where(x => x.isactive == true).ToList(), "id", "house");
             if (model == null)
             {
                 return NotFound();
@@ -439,61 +454,193 @@ namespace SMS.Controllers
             return View(model);
         }
 
+        // [HttpPost]
+        //public IActionResult Edit(StudentViewModel model)
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+
+        //        if (_context.Students.Where(s => s.Id != model.Id && s.grno.ToLower() == model.grno.ToLower() && s.schoolsection == model.schoolsection
+        //           && s.std == model.std && s.academicyear == model.academicyear).FirstOrDefault() != null)
+        //        {
+        //            ViewBag.ErrorMessage = "Same GR NO is already belongs to different student";
+        //            model = getStudentMasters(model);
+        //            return View(model);
+        //        }
+
+        //        if (_context.Students.Where(s => s.Id != model.Id && s.std == model.std && s.div == model.div
+        //            && s.rollno == model.rollno && s.academicyear == model.academicyear).FirstOrDefault() != null)
+        //        {
+        //            ViewBag.ErrorMessage = "Same Roll No is already belongs to different student in same std and division";
+        //            model = getStudentMasters(model);
+        //            return View(model);
+        //        }
+
+        //        model.fullname = model.lname + " " + model.fname + " " + model.mname;
+        //        var student = _context.Students.Where(m => m.Id == model.Id).FirstOrDefault();
+        //        if (student != null)
+        //        {
+        //            string photo = string.Empty;
+        //            if (model.StudentImage != null && model.StudentImage.Length > 0)
+        //            {
+        //                photo = AddStudentPhoto(model.StudentImage);
+        //                student.photopath = (!string.IsNullOrEmpty(photo)) ? photo : string.Empty;
+        //                //student.webphotopath = (!string.IsNullOrEmpty(photo)) ? Path.Combine(_configuration["StudentsPhotoPath"].ToString() + GetSchoolName() + "//", photo) : string.Empty;
+        //            }
+
+        //            student.isfourthchild = model.isfourthchild;
+        //            student.lname = model.lname;
+        //            student.fname = model.fname;
+        //            student.mname = model.mname;
+        //            student.fullname= model.fullname;
+        //            student.mothername = model.mothername;
+        //            student.std = model.std??"";
+        //            student.div = model.div??"";
+        //            student.rollno = model.rollno??"";
+        //            student.grno = model.grno;
+        //            student.shiftname = model.shiftname;
+        //            student.schoolsection = model.schoolsection;
+        //            student.gender = model.gender;
+        //            student.dob = model.dob;
+        //            student.bloodgroup = model.bloodgroup;
+        //            student.religion = model.religion;
+        //            student.entrydate = model.entrydate;
+        //            student.admissiontype = model.admissiontype;
+        //            student.caste = model.caste;
+        //            student.subcaste = model.subcaste;
+        //            student.category = model.category;
+        //            student.mobile = model.mobile;
+        //            student.contact2 = model.contact2;
+        //            student.email = model.email;
+        //            student.cardid = model.cardid;
+        //            student.uniformid = model.uniformid;
+        //            student.address = model.address;
+        //            student.CityId = model.CityId;
+        //            student.StateId = model.StateId;
+        //            student.cardid = model.cardid;
+        //            student.placeofbirth = model.placeofbirth;
+        //            student.birthtaluka = model.birthtaluka;
+        //            student.birthdistrict = model.birthdistrict;
+        //            student.BirthStateId = model.BirthStateId;
+        //            student.BirthCountryId = model.BirthCountryId;
+        //            student.mothertongue = model.mothertongue;
+        //            student.nationality = model.nationality;
+        //            student.saralid = model.saralid;
+        //            student.aadharcard = model.aadharcard;
+        //            student.studentid = model.studentid;
+        //            student.subjects = model.subjects;
+        //            student.freeshiptype = model.freeshiptype;
+        //            student.feesinstallment = model.feesinstallment;
+        //            student.ispromoted = model.ispromoted;
+        //            student.admissionstd = model.admissionstd;
+        //            student.lastschool = model.lastschool;
+        //            student.HouseId = model.HouseId??0;
+        //            student.accountname = model.accountname;
+        //            student.whatsapp = model.whatsapp;
+        //            student.sms = model.sms;
+        //            student.academicyear = model.academicyear;
+        //            student.lastupdatedby = GetUsername();
+        //            student.lastupdatedon = DateTime.Now;
+        //            _context.Students.Update(student);
+        //            _context.SaveChanges();
+        //            TempData["SuccessMessage"] = "Student record updated successfully";
+        //            return RedirectToAction("all");
+        //        }
+        //    }
+        //    var country= _context.countries.Where(x => x.isactive == true).ToList();
+        //    ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
+        //    ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
+        //    ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
+        //    ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
+        //    ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste", model.SubCastId);
+        //    ViewBag.birthCountry = new SelectList(country, "Id", "CountryName",model.BirthCountryId);
+        //    ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.BirthStateId);
+        //    ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div", model.DivisionId);
+        //    ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname",model.ShiftId);
+        //    ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname", model.schoolsectionId);
+        //    ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
+        //    ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
+        //    ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype", model.AdminssionTypeId);
+        //    ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
+        //    ViewBag.house = new SelectList(_context.Houses.Where(x => x.isactive == true).ToList(), "id", "house",model.HouseId);
+        //    model = getStudentMasters(model);
+        //    return View(model);
+        //}
+
         [HttpPost]
-        public IActionResult Edit(StudentViewModel model)
+        public async Task<IActionResult> Edit(StudentViewModel model)
         {
             if (ModelState.IsValid)
             {
-                
-                if (_context.Students.Where(s => s.Id != model.Id && s.grno.ToLower() == model.grno.ToLower() && s.schoolsection == model.schoolsection
-                   && s.std == model.std && s.academicyear == model.academicyear).FirstOrDefault() != null)
+                // checking  GR No duplicate
+                var isDuplicateGrNo = await _context.Students
+                    .AnyAsync(s =>
+                        s.Id != model.Id &&
+                        s.grno.ToLower() == model.grno.ToLower() &&
+                        s.schoolsection == model.schoolsection &&
+                        s.std == model.std &&
+                        s.academicyear == model.academicyear);
+
+                if (isDuplicateGrNo)
                 {
                     ViewBag.ErrorMessage = "Same GR NO is already belongs to different student";
                     model = getStudentMasters(model);
                     return View(model);
                 }
 
-                if (_context.Students.Where(s => s.Id != model.Id && s.std == model.std && s.div == model.div
-                    && s.rollno == model.rollno && s.academicyear == model.academicyear).FirstOrDefault() != null)
+                // checking  Roll no duplicate
+                var isDuplicateRollNo = await _context.Students
+                    .AnyAsync(s =>
+                        s.Id != model.Id &&
+                        s.std == model.std &&
+                        s.div == model.div &&
+                        s.rollno == model.rollno &&
+                        s.academicyear == model.academicyear);
+
+                if (isDuplicateRollNo)
                 {
                     ViewBag.ErrorMessage = "Same Roll No is already belongs to different student in same std and division";
                     model = getStudentMasters(model);
                     return View(model);
                 }
 
-                model.fullname = model.lname + " " + model.fname + " " + model.mname;
-                var student = _context.Students.Where(m => m.Id == model.Id).FirstOrDefault();
+             // student full name here
+                model.fullname = $"{model.lname} {model.fname} {model.mname}".Trim();
+
+             
+                var student = await _context.Students.FirstOrDefaultAsync(m => m.Id == model.Id);
+
                 if (student != null)
                 {
-                    string photo = string.Empty;
                     if (model.StudentImage != null && model.StudentImage.Length > 0)
                     {
-                        photo = AddStudentPhoto(model.StudentImage);
-                        student.photopath = (!string.IsNullOrEmpty(photo)) ? photo : string.Empty;
-                        //student.webphotopath = (!string.IsNullOrEmpty(photo)) ? Path.Combine(_configuration["StudentsPhotoPath"].ToString() + GetSchoolName() + "//", photo) : string.Empty;
+                        var photo = AddStudentPhoto(model.StudentImage);
+                        if (!string.IsNullOrEmpty(photo))
+                            student.photopath = photo;
                     }
 
+                
                     student.isfourthchild = model.isfourthchild;
                     student.lname = model.lname;
                     student.fname = model.fname;
                     student.mname = model.mname;
-                    student.fullname= model.fullname;
+                    student.fullname = model.fullname;
                     student.mothername = model.mothername;
-                    student.std = model.std;
-                    student.div = model.div;
-                    student.rollno = model.rollno;
+                    student.std = model.std ?? "";
+                    student.div = model.div ?? "";
+                    student.rollno = model.rollno ?? "";
                     student.grno = model.grno;
-                    student.shiftname = model.shiftname;
-                    student.schoolsection = model.schoolsection;
+                    student.ShiftId = model.ShiftId;
+                   student.schoolsectionId = model.schoolsectionId;
                     student.gender = model.gender;
                     student.dob = model.dob;
-                    student.bloodgroup = model.bloodgroup;
-                    student.religion = model.religion;
+                    student.BloodgroupId = model.BloodgroupId;
+                    student.ReligionId = model.ReligionId;
                     student.entrydate = model.entrydate;
-                    student.admissiontype = model.admissiontype;
-                    student.caste = model.caste;
-                    student.subcaste = model.subcaste;
-                    student.category = model.category;
+                    student.AdminssionTypeId = model.AdminssionTypeId;
+                    student.CastId = model.CastId;
+                    student.SubCastId = model.SubCastId;
+                    student.CategoryId = model.CategoryId;
                     student.mobile = model.mobile;
                     student.contact2 = model.contact2;
                     student.email = model.email;
@@ -502,14 +649,13 @@ namespace SMS.Controllers
                     student.address = model.address;
                     student.CityId = model.CityId;
                     student.StateId = model.StateId;
-                    student.cardid = model.cardid;
                     student.placeofbirth = model.placeofbirth;
                     student.birthtaluka = model.birthtaluka;
                     student.birthdistrict = model.birthdistrict;
                     student.BirthStateId = model.BirthStateId;
                     student.BirthCountryId = model.BirthCountryId;
                     student.mothertongue = model.mothertongue;
-                    student.nationality = model.nationality;
+                   
                     student.saralid = model.saralid;
                     student.aadharcard = model.aadharcard;
                     student.studentid = model.studentid;
@@ -519,47 +665,70 @@ namespace SMS.Controllers
                     student.ispromoted = model.ispromoted;
                     student.admissionstd = model.admissionstd;
                     student.lastschool = model.lastschool;
-                    student.house = model.house;
+                    student.HouseId = model.HouseId ?? 0;
                     student.accountname = model.accountname;
                     student.whatsapp = model.whatsapp;
                     student.sms = model.sms;
                     student.academicyear = model.academicyear;
+
                     student.lastupdatedby = GetUsername();
                     student.lastupdatedon = DateTime.Now;
+
                     _context.Students.Update(student);
-                    _context.SaveChanges();
+                    await _context.SaveChangesAsync();
+
                     TempData["SuccessMessage"] = "Student record updated successfully";
                     return RedirectToAction("all");
                 }
             }
-            var country= _context.countries.Where(x => x.isactive == true).ToList();
-            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
+
+          
+            var country = await _context.countries.Where(x => x.isactive).ToListAsync();
+            ViewBag.country = new SelectList(country, "Id", "CountryName", model.CountryId);
             ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.StateId);
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "CityName", model.CityId);
-            ViewBag.Cast = new SelectList(_context.Castes.Where(x => x.isactive == true).ToList(), "id", "caste", model.CastId);
-            ViewBag.SubCast = new SelectList(_context.SubCastes.Where(x => x.isactive == true).ToList(), "id", "subcaste", model.SubCastId);
-            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName",model.BirthCountryId);
+
+            ViewBag.Cast = new SelectList(await _context.Castes.Where(x => x.isactive).ToListAsync(), "id", "caste", model.CastId);
+            ViewBag.SubCast = new SelectList(await _context.SubCastes.Where(x => x.isactive).ToListAsync(), "id", "subcaste", model.SubCastId);
+
+            ViewBag.birthCountry = new SelectList(country, "Id", "CountryName", model.BirthCountryId);
             ViewBag.birthState = new SelectList(Enumerable.Empty<dynamic>(), "Id", "State", model.BirthStateId);
-            ViewBag.DivisionId = new SelectList(_context.Divisions.Where(x => x.isactive == true).ToList(), "ID", "div", model.DivisionId);
-            ViewBag.Shift = new SelectList(_context.Shifts.Where(x => x.isactive == true).ToList(), "id", "shiftname",model.ShiftId);
-            ViewBag.section = new SelectList(_context.Sections.Where(x => x.isactive == true).ToList(), "id", "sectionname", model.schoolsectionId);
-            ViewBag.Bloodgroup = new SelectList(_context.BloodGroups.Where(x => x.isactive == true).ToList(), "id", "bloodgrp", model.BloodgroupId);
-            ViewBag.Religion = new SelectList(_context.Religions.Where(x => x.isactive == true).ToList(), "id", "religion", model.ReligionId);
-            ViewBag.AdminssionType = new SelectList(_context.AdmissionTypes.Where(x => x.isactive == true).ToList(), "id", "admissiontype", model.AdminssionTypeId);
-            ViewBag.Category = new SelectList(_context.Categories.Where(x => x.isactive == true).ToList(), "id", "category", model.CategoryId);
+
+            ViewBag.DivisionId = new SelectList(await _context.Divisions.Where(x => x.isactive).ToListAsync(), "ID", "div", model.DivisionId);
+            ViewBag.Shift = new SelectList(await _context.Shifts.Where(x => x.isactive).ToListAsync(), "id", "shiftname", model.ShiftId);
+            ViewBag.section = new SelectList(await _context.Sections.Where(x => x.isactive).ToListAsync(), "id", "sectionname", model.schoolsectionId);
+            ViewBag.Bloodgroup = new SelectList(await _context.BloodGroups.Where(x => x.isactive).ToListAsync(), "id", "bloodgrp", model.BloodgroupId);
+            ViewBag.Religion = new SelectList(await _context.Religions.Where(x => x.isactive).ToListAsync(), "id", "religion", model.ReligionId);
+            ViewBag.AdminssionType = new SelectList(await _context.AdmissionTypes.Where(x => x.isactive).ToListAsync(), "id", "admissiontype", model.AdminssionTypeId);
+            ViewBag.Category = new SelectList(await _context.Categories.Where(x => x.isactive).ToListAsync(), "id", "category", model.CategoryId);
+            ViewBag.house = new SelectList(await _context.Houses.Where(x => x.isactive).ToListAsync(), "id", "house", model.HouseId);
+
             model = getStudentMasters(model);
             return View(model);
         }
+
+
+
+
+
 
         [HttpGet]
         [Route("students/view/{id}")]
         public async Task<IActionResult> View(int id)
         {
-            var query = await _context.Students.Where(x=>x.Id==id).FirstOrDefaultAsync();
-            var model = _mapper.Map<StudentViewModel>(_context.Students.Where(s => s.Id == id).FirstOrDefault());
-            if (model != null && !string.IsNullOrEmpty(model.photopath))
-                model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
-            return View(model);
+
+            if(id == 0)
+            {
+                ModelState.AddModelError("", "Id Not Found");
+            }
+            var model = _mapper.Map<StudentViewModel>(await GetStudentById(id));
+            if (model != null)
+            {
+                if (model != null && !string.IsNullOrEmpty(model.photopath))
+                    model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+                return View(model);
+            }
+            return View();
         }
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
@@ -846,7 +1015,7 @@ namespace SMS.Controllers
                                     existingEntry.leftstatus = item.leftstatus;
                                     existingEntry.academicyear = item.academicyear;
                                     existingEntry.stdstudying = item.stdstudying;
-                                    existingEntry.house = item.house;
+                                    existingEntry.HouseId = item.HouseId??0;
                                     existingEntry.feesinstallment = item.feesinstallment;
                                     existingEntry.uniformid = item.uniformid;
                                     existingEntry.stdstudyinginwords = item.stdstudyinginwords;
@@ -915,11 +1084,187 @@ namespace SMS.Controllers
         }
 
 
+        public async Task<StudentViewModel> GetStudentById(int Id)
+        {
+            var studentgetbyId = await (
+                from st in _context.Students
+                where st.isactive && st.OrgId == _context.CurrentOrg() && st.Id == Id
 
-       
+                join cat in _context.Categories
+                    on st.CategoryId equals cat.id into catJoin
+                from cat in catJoin.DefaultIfEmpty()
+
+                join std in _context.Standards
+                    on st.StandardId equals std.id into stdJoin
+                from std in stdJoin.DefaultIfEmpty()
+
+                join div in _context.Divisions
+                    on st.DivisionId equals div.id into divJoin
+                from div in divJoin.DefaultIfEmpty()
+
+                join bloodgrp in _context.BloodGroups
+                    on st.BloodgroupId equals bloodgrp.id into bloodJoin
+                from bloodgrp in bloodJoin.DefaultIfEmpty()
+
+                join cast in _context.Castes
+                    on st.CastId equals cast.id into castJoin
+                from cast in castJoin.DefaultIfEmpty()
+
+                join subcast in _context.SubCastes
+                    on st.SubCastId equals subcast.id into subJoin
+                from subcast in subJoin.DefaultIfEmpty()
+
+                join religion in _context.Religions
+                    on st.ReligionId equals religion.id into relJoin
+                from religion in relJoin.DefaultIfEmpty()
+
+                join country in _context.countries
+                    on st.CountryId equals country.Id into countryJoin
+                from country in countryJoin.DefaultIfEmpty()
+
+                join state in _context.States
+                    on st.StateId equals state.id into stateJoin
+                from state in stateJoin.DefaultIfEmpty()
+
+                join city in _context.cityModels
+                    on st.CityId equals city.Id into cityJoin
+                from city in cityJoin.DefaultIfEmpty()
+
+                join shift in _context.Shifts
+                    on st.ShiftId equals shift.id into shiftJoin
+                from shift in shiftJoin.DefaultIfEmpty()
+
+                join admissiontype in _context.AdmissionTypes
+                    on st.AdminssionTypeId equals admissiontype.id into admJoin
+                from admissiontype in admJoin.DefaultIfEmpty()
+
+                join birthcountry in _context.countries
+                    on st.BirthCountryId equals birthcountry.Id into bCountryJoin
+                from birthcountry in bCountryJoin.DefaultIfEmpty()
+
+                join birthstate in _context.States
+                    on st.BirthStateId equals birthstate.id into bStateJoin
+                from birthstate in bStateJoin.DefaultIfEmpty()
+
+                join schoolsectionmstr in _context.Sections
+                    on st.schoolsectionId equals schoolsectionmstr.id into secJoin
+                from schoolsectionmstr in secJoin.DefaultIfEmpty()
+
+                join house in _context.Houses
+                    on st.HouseId equals house.id into houseJoin
+                from house in houseJoin.DefaultIfEmpty()
+
+                select new StudentViewModel
+                {
+                    Id = st.Id,
+                    StandardId = st.StandardId ?? 0,
+                    DivisionId = st.DivisionId ?? 0,
+                    BloodgroupId = st.BloodgroupId ?? 0,
+                    CastId = st.CastId ?? 0,
+                    SubCastId = st.SubCastId ?? 0,
+                    ReligionId = st.ReligionId ?? 0,
+                    CategoryId = st.CategoryId ?? 0,
+                    ShiftId = st.ShiftId ?? 0,
+                    AdminssionTypeId = st.AdminssionTypeId ?? 0,
+                    BirthCountryId = st.BirthCountryId ?? 0,
+                    CountryId=st.CountryId??0,
+                    StateId =st.StateId??0,
+                    CityId=st.CityId??0,
+                    BirthStateId = st.BirthStateId ?? 0,
+                    schoolsectionId = st.schoolsectionId ?? 0,
+                    HouseId = st.HouseId ?? 0,
+                    house = house.house ?? "",
+                    studentid = st.studentid ?? "",
+                  
+                    fname = st.fname ?? "",
+                    lname = st.lname ?? "",
+                    mname = st.mname ?? "",
+                    fullname = st.fullname ?? "",
+                    category = cat.category ?? "",
+                    std = std.std ?? "",
+                    div = div.div ?? "",
+                    bloodgroup = bloodgrp.bloodgrp ?? "",
+                    caste = cast.caste ?? "",
+                    subcaste = subcast.subcaste ?? "",
+                    religion = religion.religion ?? "",
+                    CountryName = country.CountryName ?? "",
+                    StateName = state.state ?? "",
+                    CityName = city.CityName ?? "",
+                    shiftname = shift.shiftname ?? "",
+                    admissiontype = admissiontype.admissiontype ?? "",
+                    birthcountry = birthcountry.CountryName ?? "",
+                    schoolsection = schoolsectionmstr.sectionname ?? "",
+                    dob = st.dob,
+                    rollno = st.rollno ?? null,
+                    grno = st.grno,
+                    gender = st.gender,
+                    //subjectslist=st.subjects??"",
+                    email = st.email ?? null,
+                    dobwords = st.dobwords ?? null,
+                    address = st.address ?? "",
+                    pin = st.pin ?? "",
+                    fathername = st.fathername ?? "",
+                    mothername = st.mothername,
+                    mothertongue = st.mothertongue ?? "",
+                    doa = st.doa ?? "",
+                    photopath = st.photopath ?? "",
+                    cardid = st.cardid ?? "",
+                    validfrom = st.validfrom ?? "",
+                    validto = st.validto ?? "",
+                    sms = st.sms ?? false,
+                    contact2 = st.contact2 ?? "",
+                    mobile=st.mobile??"",
+                    aadharcard = st.aadharcard ?? "",
+                    bankname = st.bankname ?? "",
+                    bankacc = st.bankacc ?? "",
+                    cid = st.cid ?? "",
+                    fingerid = st.fingerid ?? "",
+                    freeshiptype = st.freeshiptype ?? "",
+                    status = st.status ?? "",
+                    otp = st.otp ?? "",
+                    subjects = st.subjects ?? "",
+                    placeofbirth = st.placeofbirth ?? "",
+                    birthtaluka = st.birthtaluka ?? "",
+                    libraryid = st.libraryid ?? "",
+                    uniformid = st.uniformid ?? "",
+                    lastschool = st.lastschool ?? "",
+                    progress = st.progress ?? "",
+                    dateofleaving = st.dateofleaving,
+                    lcno = st.lcno ?? "",
+                    conduct = st.conduct ?? "",
+                    remark = st.remark ?? "",
+                    admissionstd = st.admissionstd ?? "",
+                    iqld = st.iqld ?? "",
+                    academicyear = st.academicyear ?? "",
+                    stdstudying = st.stdstudying ?? "",
+                    ispromoted = st.ispromoted ?? "",
+                    saralid = st.saralid ?? "",
+                    reasonforleaving = st.reasonforleaving ?? "",
+                    feesinstallment = st.feesinstallment ?? "",
+                    digitaluniform = st.digitaluniform ?? "",
+                    childtracker = st.childtracker ?? "",
+                    entrydate = st.entrydate ?? "",
+                    digitalnotebook = st.digitalnotebook ?? "",
+                    stdstudyinginwords = st.stdstudyinginwords ?? "",
+                    webphotopath = st.webphotopath ?? "",
+                    whatsapp = st.whatsapp ?? false,
+                    isfourthchild = st.isfourthchild ?? false,
+                    OrgId = st.OrgId ?? 0,
+                    isactive = st.isactive,
+                    accountname=st.accountname??"",
+                    AuditKey=st.AuditKey??""
+                   
+                }
+            ).FirstOrDefaultAsync(x => x.isactive == true && x.OrgId == _context.CurrentOrg() && x.Id==Id);
+            //if (studentgetbyId == null)
+            //    throw new Exception("Student not found");
+
+            return studentgetbyId?? new StudentViewModel();
+        }
 
 
-        public async Task<IActionResult> GetStudent1()
+
+        public async Task<List<StudentViewModel>> GetStudentList()
         {
             var query = await (
                 from st in _context.Students
@@ -999,6 +1344,12 @@ namespace SMS.Controllers
                     ReligionId=st.ReligionId??0,
                     CategoryId=st.CategoryId??0,
                     ShiftId=st.ShiftId??0,
+                    AdminssionTypeId=st.AdminssionTypeId??0,
+                    BirthCountryId=st.BirthCountryId??0,
+                    BirthStateId=st.BirthStateId??0,
+                    schoolsectionId=st.schoolsectionId??0,
+                    HouseId=st.HouseId??0,
+                    house = house.house ?? "",
                     studentid = st.studentid??"",
                     fname = st.fname??"",
                     lname = st.lname??"",
@@ -1018,11 +1369,11 @@ namespace SMS.Controllers
                     admissiontype = admissiontype.admissiontype ?? "",
                     birthcountry = birthcountry.CountryName ?? "",
                     schoolsection = schoolsectionmstr.sectionname ?? "",
-                    house = house.house ?? "",
                     dob = st.dob,
                     rollno = st.rollno ??null,
                     grno = st.grno,
                     gender = st.gender,
+                    //subjectslist=st.subjects??"",
                     email = st.email ?? null,
                     dobwords = st.dobwords ?? null,
                     address = st.address ?? "",
@@ -1048,8 +1399,6 @@ namespace SMS.Controllers
                     subjects = st.subjects??"",
                     placeofbirth = st.placeofbirth ?? "",
                     birthtaluka = st.birthtaluka ?? "",
-                    BirthCountryId = st.BirthCountryId ?? 0,
-                    BirthStateId = st.BirthStateId ?? 0,
                     libraryid = st.libraryid ?? "",
                     uniformid = st.uniformid ?? "",
                     lastschool = st.lastschool ?? "",
@@ -1060,17 +1409,27 @@ namespace SMS.Controllers
                     remark = st.remark ?? "",
                     admissionstd = st.admissionstd ?? "",
                     iqld = st.iqld ?? "",
-                    schoolsectionId = st.schoolsectionId ?? 0,
                     academicyear = st.academicyear ?? "",
                     stdstudying = st.stdstudying ?? "",
                    ispromoted=st.ispromoted??"",
                    saralid=st.saralid??"",
-                
+                   reasonforleaving=st.reasonforleaving??"",
+                  feesinstallment=st.feesinstallment??"",
+                  digitaluniform=st.digitaluniform??"",
+                  childtracker=st.childtracker??"",
+                  entrydate=st.entrydate??"",
+                  digitalnotebook=st.digitalnotebook??"",
+                  stdstudyinginwords = st.stdstudyinginwords??"",
+                  webphotopath=st.webphotopath??"",
+                  whatsapp = st.whatsapp??false,
+                  isfourthchild=st.isfourthchild??false,
+                  OrgId=st.OrgId??0,
+                  isactive=st.isactive,
+                  AuditKey=st.AuditKey??""
+                } 
+            ).Where(x=>x.isactive==true && x.OrgId==_context.CurrentOrg()).ToListAsync();
 
-                }
-            ).ToListAsync();
-
-            return Ok(query);
+            return query;
         }
 
 

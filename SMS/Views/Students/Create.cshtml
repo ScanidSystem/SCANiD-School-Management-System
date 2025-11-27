@@ -5,11 +5,20 @@
     ViewBag.url = "Index";
 }
 <!-- Admit Form Area Start Here -->
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+
 <div class="card height-auto">
     <div class="card-body">
         @using (Html.BeginForm("Create", "students", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true)
             <div class="row">
                 <div class="col-xl-9 col-lg-18 col-12 form-group">
                     <div class="row">

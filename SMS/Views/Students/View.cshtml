@@ -14,9 +14,28 @@
             <div class="col-lg-4">
                 <div class="card">
                     <div class="card-header bg-transparent text-center">
+
+                        @if (!string.IsNullOrEmpty(Model.photopath))
+                        {
+                            <img class="photocirclestyle"
+                                 src="@Model.photopath"
+                                 alt="photo"
+                                 style="width:200px;height:200px;" />
+                        }
+                        else
+                        {
+                            <img class="photocirclestyle"
+                                 src="/img/default-photo.jpeg"
+                                 alt="photo"
+                                 style="width:200px;height:200px;" />
+                        }
+
+
+
                         @if (!string.IsNullOrEmpty(Model.photopath))
                         {
                             <img class="photocirclestyle" src="@Model.photopath" alt="photo" style="width:200px;height:200px;">
+                         @*    <img class="photocirclestyle" src="@Model.photopath" alt="photo" style="width:200px;height:200px;"> *@
                         }
                         else
                         {

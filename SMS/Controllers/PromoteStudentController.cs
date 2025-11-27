@@ -364,7 +364,7 @@ namespace SMS.Controllers
                                         schoolsection = studentdetails.schoolsection,
                                         academicyear = model.promotedacademicyear,
                                         stdstudying = studentdetails.stdstudying,
-                                        house = studentdetails.house,
+                                        house = studentdetails.HouseId.ToString(),
                                         feesinstallment = studentdetails.feesinstallment,
                                         isactive = studentdetails.isactive,
                                         createdby = GetUsername(),
