@@ -31,7 +31,7 @@ namespace SMS.EF
         {
             return new[]
             {
-                "createdon", "createdby", "lastupdatedon", "lastupdatedby","isactive","id","Id","AuditKey","OrgId"
+                "createdon", "createdby", "lastupdatedon", "lastupdatedby","isactive","id","Id","AuditKey","OrgId","academicyear","subjectCode"
              }.Contains(propertyName, StringComparer.OrdinalIgnoreCase);
         }
 
@@ -85,7 +85,7 @@ namespace SMS.EF
                         // OldValues = originalValue,
                         NewValues = currentValue,
                         UserId = GetUserName(),
-                        CreateDate = DateTime.UtcNow
+                        CreateDate = DateTime.Now   
                     });
                 }
             }
@@ -122,7 +122,7 @@ namespace SMS.EF
                                 KeyId = Convert.ToInt32(PrimaryId),
                                 TableName = modifiedEntity.Metadata.DisplayName(),
                                 ActionType = modifiedEntity.State.ToString(),
-                                CreateDate = DateTime.UtcNow,
+                                CreateDate = DateTime.Now,
                                 UserId = GetUserName(),
                             });
                         }

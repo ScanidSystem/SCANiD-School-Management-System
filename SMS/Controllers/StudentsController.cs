@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using DocumentFormat.OpenXml.InkML;
+using DocumentFormat.OpenXml.Office2010.CustomUI;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -34,13 +35,15 @@ namespace SMS.Controllers
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
         private readonly IStudentMasterDbService _studentMasterDbService;
+        private readonly IWebHostEnvironment _env;
 
-        public StudentsController( SMSAppDBContext context ,IMapper mapper,IConfiguration configuration,IStudentMasterDbService studentMasterDbService)
+        public StudentsController( SMSAppDBContext context ,IMapper mapper,IConfiguration configuration,IStudentMasterDbService studentMasterDbService, IWebHostEnvironment environment)
         {
             _configuration = configuration;
             _mapper = mapper;
             _context = context;
             _studentMasterDbService = studentMasterDbService;
+            _env = environment;
         }
 
         public IActionResult All()
@@ -347,11 +350,22 @@ namespace SMS.Controllers
             // Upload Photo
             if (model.StudentImage != null)
             {
-                var photoName = AddStudentPhoto(model.StudentImage);
+                //var photoName = AddStudentPhoto(model.StudentImage);
+                //model.photopath = photoName ?? string.Empty;
+                //model.webphotopath = string.IsNullOrEmpty(photoName)
+                //    ? string.Empty
+                //    : Path.Combine(_configuration["StudentsPhotoPath"], GetSchoolName(), photoName);
+
+
+                var photoName = SaveStudentImage(model.StudentImage);
                 model.photopath = photoName ?? string.Empty;
+
                 model.webphotopath = string.IsNullOrEmpty(photoName)
                     ? string.Empty
-                    : Path.Combine(_configuration["StudentsPhotoPath"], GetSchoolName(), photoName);
+                    : $"studentphotos/{GetSchoolName()}/{photoName}";
+
+
+
             }
             else
             {
@@ -399,6 +413,25 @@ namespace SMS.Controllers
             getStudentMasters(model);
         }
 
+        public string SaveStudentImage(IFormFile StudentImage)
+        {
+            var studentimage = Guid.NewGuid().ToString() + Path.GetExtension(StudentImage.FileName);
+
+            // Inject IWebHostEnvironment into the controller: _env
+            string schoolFolder = Path.Combine(_env.WebRootPath, "studentphotos", GetSchoolName());
+
+            if (!Directory.Exists(schoolFolder))
+                Directory.CreateDirectory(schoolFolder);
+
+            string filePath = Path.Combine(schoolFolder, studentimage);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                StudentImage.CopyTo(stream);
+            }
+
+            return studentimage;
+        }
 
 
 
@@ -406,7 +439,8 @@ namespace SMS.Controllers
         private string AddStudentPhoto(IFormFile StudentImage)
         {
             var studentimage = Guid.NewGuid().ToString();
-            var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["StudentsPhotoFolder"].ToString() + "\\" + GetSchoolName());
+            //var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["StudentsPhotoFolder"].ToString() + "\\" + GetSchoolName());
+            var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + "/studentphotos/" + "\\" + GetSchoolName());
             if (!System.IO.Directory.Exists(FolderPath)) System.IO.Directory.CreateDirectory(FolderPath);
             studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
             var storepath = Path.Combine(FolderPath, studentimage);
@@ -725,7 +759,9 @@ namespace SMS.Controllers
             if (model != null)
             {
                 if (model != null && !string.IsNullOrEmpty(model.photopath))
-                    model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
+                    model.webphotopath = $"{Request.Scheme}://{Request.Host}/studentphotos/{GetSchoolName()}/{model.photopath}";
+
+                //model.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + model.photopath;
                 return View(model);
             }
             return View();

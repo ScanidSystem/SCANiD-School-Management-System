@@ -176,6 +176,7 @@ namespace SMS.Models.ViewModels.Student
         //[MaxLength(500)]
         public string? subjects { get; set; }
 
+      
         [Display(Name = "Birth Place")]
        // [MaxLength(500)]
         [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
@@ -256,7 +257,7 @@ namespace SMS.Models.ViewModels.Student
         public string? stdstudying { get; set; }
         [Display(Name = "House")]
         //[MaxLength(500)]
-        public int? houseId { get; set; }
+        public int? HouseId { get; set; }
         [Display(Name = "Fee Installment")]
         //[MaxLength(500)]
         public string? feesinstallment { get; set; }
@@ -320,6 +321,8 @@ namespace SMS.Models.ViewModels.Student
         [Display(Name = "Student Photo")]
         public IFormFile? StudentImage { get; set; }
         public int bonafideid { get; set; }
+        [NotMapped]
+        public int? OrgId { get; set; }
         public int leavingcertificateid { get; set; }
         public int number {  get; set; }
         [NotMapped]

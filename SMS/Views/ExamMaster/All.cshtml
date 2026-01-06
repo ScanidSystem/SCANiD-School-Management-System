@@ -1,4 +1,6 @@
-﻿@{
+﻿
+
+@{
     ViewBag.Title = "Exam Master";
     ViewBag.detail = "all";
 }
@@ -13,7 +15,7 @@
             <div class="row gutters-8">
                 <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
                     @Html.DropDownList("txtStandard", ViewBag.Exams as SelectList, "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })
-                @*@Html.DropDownList("txtExams", new SelectList(ViewBag.Exams, "Value", "Name"), "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })*@                </div>
+                @*@Html.DropDownList("txtExams", new SelectList(ViewBag.Exams, "Value", "Name"), "-- SELECT EXAM --", new { id = "txtExams", @class = "select2" })*@</div>
 
 
                 <div class="col-1-xxxl col-xl-1 col-lg-1 col-3 form-group">
@@ -43,7 +45,9 @@
     </div>
 </div>
 <!-- Student Table Area End Here -->
+
 <script src="~/js/jquery-3.3.1.min.js"></script>
+<script src="~/js/site.js"></script>
 <script>
     var searchModel = {};
     var deleteRow;
@@ -60,6 +64,7 @@
                 "url": "/ExamMaster/Read",
                 "datatype": "json",
                 "type": "POST",
+                "dataSrc": "data",
                 "data": function (d) {
                     InitSearchModel();
                     return $.extend({}, d, {
@@ -73,11 +78,14 @@
                 { "data": "examname", "name": "examname", "autoWidth": true },
                 {
                     "render": function (data, type, row, meta) {
+                        debugger;
                         var links = "<div style='text-align:right'>";
-                        links += '<a class="tablealinks" href="/exammaster/preview/' + row.id + '"><i class="fas fa-eye"></i>&nbsp; Preview</a>';
-                        links += '<a class="tablealinks" href="/exammaster/edit/' + row.id + '"><i class="fas fa-edit"></i>&nbsp; Edit</a>';
-                        links += '<a class="tablealinks" onclick="Delete(' + row.id + ',\'@Lookup_TableTypes.Exammaster\')" href="#"><i class="fas fa-trash"></i>&nbsp; Delete</a>';
-                        links = links + '<a class="tablealinks"  style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.Subjects\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+                        links += '<a class="tablealinks" href="/ExamMaster/preview/' + row.id + '"><i class="fas fa-eye"></i>&nbsp; Preview</a>';
+                        links += '<a class="tablealinks" href="/ExamMaster/edit/' + row.id + '"><i class="fas fa-edit"></i>&nbsp; Edit</a>';
+                       // links += '<a class="tablealinks"  onclick="Delete(' + row.id + ',\'@Lookup_TableTypes.Exams\')" href="#"> <i class="fas fa-trash" ></i>';
+                     links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:2px" onclick="Delete(' + row.id + ',\'@Lookup_TableTypes.Exams\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+
+                        links += '<a class="tablealinks"  style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ row.auditKey + ',\'@Lookup_TableTypes.Exams\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
 
                         links += "</div>";
                         return links;
@@ -117,5 +125,6 @@
 <style>
     .dataTables_filter {
         display: none;
+
     }
 </style>

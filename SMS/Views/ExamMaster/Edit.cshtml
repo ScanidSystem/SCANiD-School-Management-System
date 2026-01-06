@@ -7,7 +7,7 @@
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        @using (Html.BeginForm("Edit", "Exammaster", FormMethod.Post, new { @id = "editform" }))
+        @using (Html.BeginForm("Edit","ExamMaster", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)
             @Html.HiddenFor(m => m.AuditKey)

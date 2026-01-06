@@ -82,7 +82,7 @@ namespace SMS.Controllers
             }
 
             recordsTotal = entities.Count();
-            var data = entities.Skip(skip).Take(length).ToList();
+            var data = entities.Skip(skip).Take(length).OrderByDescending(x=>x.id).ToList();
 
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
@@ -108,7 +108,7 @@ namespace SMS.Controllers
                         }
                     }
                 }
-                return records.OrderBy(o => o.standard).ThenBy(o => o.examname).ToList();
+                return records.OrderByDescending(o => o.id).ThenBy(o => o.examname).ToList();
             }
             else
             {
@@ -126,7 +126,7 @@ namespace SMS.Controllers
                         }
                     }
                 }
-                return records.OrderBy(o => o.standard).ThenBy(o => o.examname).ToList();
+                return records.OrderByDescending(o => o.id).ThenBy(o => o.examname).ToList();
             }
         }
 
@@ -167,8 +167,7 @@ namespace SMS.Controllers
         }
 
         [HttpGet]
-    
-        [Route("Examsmaster/edit/{id}")]
+       // [Route("Examsmaster/edit/{id}")]
         public IActionResult Edit(int id)
         {
              
@@ -180,7 +179,7 @@ namespace SMS.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(ExamMasterViewModel model)
+        public IActionResult Edit(ExamMasterViewModel  model)
         {
             if (ModelState.IsValid)
             {
@@ -225,7 +224,7 @@ namespace SMS.Controllers
 
 
         [HttpGet]
-        [Route("Examsmaster/preview/{id}")]
+        //[Route("Examsmaster/preview/{id}")]
         public IActionResult Preview(int id)
         {
              

@@ -23,10 +23,11 @@ namespace SMS.Models.Database.Student
         public string? mname { get; set; }
         public string? lname { get; set; }
         public int? StandardId { get; set; }
-        public string std { get; set; }
+        public string? std { get; set; }
         public int? DivisionId { get; set; }
-        public string div { get; set; }
-        public string rollno { get; set; }
+       
+        public string? div { get; set; }
+        public string? rollno { get; set; }
         public int? CountryId { get; set; }
         public int? StateId { get; set; }
         public int? CityId { get; set; }
@@ -95,7 +96,7 @@ namespace SMS.Models.Database.Student
         public string? lcno { get; set; }
         public string? conduct { get; set; }
         public string? remark { get; set; }
-        public int? HouseId { get; set; };
+        public int? HouseId { get; set; }
         public string? dobwords { get; set; }
         public string? admissionstd { get; set; }
         public string? accountname { get; set; }
@@ -105,7 +106,6 @@ namespace SMS.Models.Database.Student
         public string? leftstatus { get; set; }
         public string? academicyear { get; set; }
         public string? stdstudying { get; set; }
-        public string? house { get; set; }
         public string? feesinstallment { get; set; }
         public string? digitaluniform { get; set; }
         public string? digitalnotebook { get; set; }
