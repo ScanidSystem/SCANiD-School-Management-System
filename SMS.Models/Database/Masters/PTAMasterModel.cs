@@ -19,6 +19,11 @@ namespace SMS.Models.Database.Masters
         public string? mob { get; set; }
         public string? offno { get; set; }
         public string? childname { get; set; }
+
+        public int StdId { get; set; }
+        public int DivId { get; set; }
+        public int SectionId { get; set; }
+
         public string? std { get; set; }
         public string? div { get; set; }
         public string? section { get; set; }

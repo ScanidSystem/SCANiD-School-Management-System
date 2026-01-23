@@ -93,6 +93,7 @@ namespace SMS.Controllers
 
 
         public IActionResult dashboard()
+        
         {
           
             var Students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()).

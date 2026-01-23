@@ -20,6 +20,7 @@ namespace SMS.MenuView
         }
         public async Task<IViewComponentResult> InvokeAsync()
         {
+
             var menus =  GetMenuAsync();
             return View(menus);
         }

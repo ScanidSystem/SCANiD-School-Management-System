@@ -67,7 +67,7 @@ namespace SMS.Controllers
             return string.Empty;
         }
 
-        public string GetUsername()
+        public string   GetUsername()
         {
             if (User.Identity.IsAuthenticated)
             {

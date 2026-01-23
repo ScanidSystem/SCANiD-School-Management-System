@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.Database.StudentPromotion;
+using SMS.Models.ViewModels.Exams;
 using SMS.Models.ViewModels.Generic;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
@@ -26,9 +27,94 @@ namespace SMS.Controllers
             _mapper = mapper;
         }
 
-        public IActionResult Details()
+        [HttpGet]
+        public IActionResult All()
         {
-            var model = _mapper.Map<SchoolMasterViewModel>(_context.Schools.AsNoTracking().FirstOrDefault());
+            ViewBag.id = _context.Schools.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.Id.ToString(),
+                Value = s.Id.ToString()
+            }).OrderBy(a => a.Name).ToList();
+
+            ViewBag.SchoolName = _context.Schools.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.schoolname,
+                Value = s.schoolname,
+            }).OrderBy(a => a.Name).ToList();
+
+            return View();
+        }
+        public IActionResult Read(string draw, string start, int length)
+        {
+            int skip = start != null ? Convert.ToInt32(start) : 0;
+            int recordsTotal = 0;
+
+            // 🔍 Search Model
+            var searchModel = new SchoolMasterViewModel
+            {
+                schoolname = (!string.IsNullOrEmpty(Request.Form["SchoolName"]))
+                                ? Request.Form["SchoolName"].ToString().Trim()
+                                : string.Empty
+            };
+
+            // 🔹 Data fetch
+            var entities = GetSchools(searchModel);
+
+            recordsTotal = entities.Count();
+
+            var data = entities.Skip(skip).Take(length).ToList();
+
+            return Json(new
+            {
+                draw = draw,
+                recordsFiltered = recordsTotal,
+                recordsTotal = recordsTotal,
+                data = data
+            });
+        }
+
+        private List<SchoolMasterViewModel> GetSchools(SchoolMasterViewModel searchModel)
+        {
+            var query = _context.Schools
+                .Where(x => x.isactive == true)
+                .ToList();
+
+            // ✅ FILTER ONLY IF DROPDOWN SELECTED
+            if (!string.IsNullOrEmpty(searchModel.schoolname))
+            {
+                query = query
+                    .Where(x => x.schoolname == searchModel.schoolname)
+                    .ToList();
+            }
+
+            return query.Select(x => new SchoolMasterViewModel
+            {
+                id = x.Id,
+                schoolname = x.schoolname,
+                address = x.address
+            }).ToList();
+        }
+
+
+
+
+        public IActionResult Create()
+        {
+            
+            var model = new SchoolMasterViewModel();
+            model.states = _context.States.Where(s => s.isactive == true).Select(s => new ValuePairModel
+            {
+                Name = s.state,
+                Value = s.state,
+            }).OrderBy(a => a.Name).ToList();
+
+            return View(model);
+        }
+        [HttpGet]
+        public IActionResult Details(int id)
+        {
+            
+            var model = _mapper.Map<SchoolMasterViewModel>(_context.Schools.Where(x=>x.Id==id).AsNoTracking().FirstOrDefault());
             if (model == null)
             {
                 model = new SchoolMasterViewModel();
@@ -80,7 +166,17 @@ namespace SMS.Controllers
             }
 
             return uniqueFileName; // or return a relative path if needed
-        }   
+        }
+
+
+        //[HttpGet]
+        ////[Route("Examsmaster/preview/{id}")]
+        //public IActionResult Preview(int id)
+        //{
+
+        //    var model = _mapper.Map<SchoolMasterViewModel>(_context.Schools.Where(s => s.Id == id).FirstOrDefault());
+        //    return View("Preview", model);
+        //}
 
 
         //private string AddSchoolLogo(IFormFile StudentImage)
@@ -171,7 +267,7 @@ namespace SMS.Controllers
                 }
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "School details saved successfully.";
-                return RedirectToAction("details");
+                return RedirectToAction("All");
             }
             model.states = _context.States.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {

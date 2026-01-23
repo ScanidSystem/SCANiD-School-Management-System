@@ -32,12 +32,17 @@ namespace SMS.Models.ViewModels.Masters
         public string? childname { get; set; }
         [Display(Name = "Standard")]
         [Required]
+        public int StdId { get; set; }
+       
+       
         public string? std { get; set; }
         [Display(Name = "Division")]
         [Required]
+        public int DivId { get; set; }
         public string? div { get; set; }
         [Display(Name = "Section")]
         [Required]
+        public int SectionId { get; set; }
         public string? section { get; set; }
         [Display(Name = "Student")]
         [Required]

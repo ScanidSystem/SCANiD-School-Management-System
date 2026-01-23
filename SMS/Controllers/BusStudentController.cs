@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -112,9 +113,9 @@ namespace SMS.Controllers
             if (!string.IsNullOrEmpty(busnumber) || !string.IsNullOrEmpty(busgroup) || !string.IsNullOrEmpty(section)
                || !string.IsNullOrEmpty(std) || !string.IsNullOrEmpty(div) || !string.IsNullOrEmpty(grno))
             {
-                return _mapper.Map<List<BusStudentViewModel>>(
+                var data= _mapper.Map<List<BusStudentViewModel>>(
                       GetBusList().Where(x => x.isactive == true
-                       && x.academicyear == GetAcademicYear()
+                       //&& x.academicyear == GetAcademicYear()
                        && (!string.IsNullOrEmpty(busnumber) ? x.busnumber == busnumber : x.busnumber == x.busnumber)
                        && (!string.IsNullOrEmpty(busgroup) ? x.busgroupname == busgroup : x.busgroupname == x.busgroupname)
                        && (!string.IsNullOrEmpty(section) ? x.section == busgroup : x.section == x.section)
@@ -122,6 +123,8 @@ namespace SMS.Controllers
                        && (!string.IsNullOrEmpty(div) ? x.div == div : x.div == x.div)
                        && (!string.IsNullOrEmpty(grno) ? x.grno == grno : x.grno == x.grno)
                        ).OrderBy(o => o.busnumber).ToList());
+
+                return data;
             }
             else
             {

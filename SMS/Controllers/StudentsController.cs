@@ -1298,8 +1298,6 @@ namespace SMS.Controllers
             return studentgetbyId?? new StudentViewModel();
         }
 
-
-
         public async Task<List<StudentViewModel>> GetStudentList()
         {
             var query = await (
