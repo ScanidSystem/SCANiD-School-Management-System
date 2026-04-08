@@ -518,6 +518,8 @@ namespace SMS.Controllers
 
         [HttpGet]
         public IActionResult Student()
+        
+ 
         {
             var model = getSearchMasters(new StudentSearchModel());
             return View(model);
@@ -596,6 +598,20 @@ namespace SMS.Controllers
             {
              
                  students = _mapper.Map<List<StudentViewModel>>(_context.Students.Where(x => x.academicyear == GetAcademicYear()).OrderBy(s => s.std).ToList());
+                if (students !=null)
+                {
+                    foreach (var data in students)
+                    {
+                        data.shiftname = _context.Shifts.Where(x => x.id == data.ShiftId).Select(d => d.shiftname).FirstOrDefault();
+                        data.div = _context.Divisions.Where(x => x.id == data.DivisionId).Select(d => d.div).FirstOrDefault();
+                        data.std = _context.Standards.Where(x => x.id == data.StandardId).Select(d => d.std).FirstOrDefault();
+
+                    }
+                }
+                
+               
+
+
                 //students = new List<StudentViewModel>();
             }
             if (students.Any())
@@ -643,10 +659,8 @@ namespace SMS.Controllers
             {
                 return students.Where(s => s.ispresent == "No").ToList();
             }
-            else
-            {
-                return students.Where(s => s.ispresent == "No").ToList();
-            }
+
+            return students;
         }
 
         public List<StudentViewModel> GetStudent()
@@ -661,19 +675,19 @@ namespace SMS.Controllers
         {
            
             var students = _context.Students.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
-            model.Shifts = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname ?? string.Empty,
                 Value = s.shiftname ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
-            model.Classes = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.Classes = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std ?? string.Empty,
                 Value = s.std ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
-            model.Divisions = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.Divisions =_context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div ?? string.Empty,
                 Value = s.div ?? string.Empty,
@@ -711,7 +725,8 @@ namespace SMS.Controllers
             return Json(ResponseMessages.error);
         }
 
-        public IActionResult UpdateAttendance(string Students, string AttendanceDate, string InTime, string OutTime, string Reason)
+        [HttpPost]
+        public IActionResult UpdateAttendance(string? Students, string AttendanceDate, string InTime, string OutTime, string Reason)
         {
             if (!string.IsNullOrEmpty(Students) && !string.IsNullOrEmpty(InTime)
                 && !string.IsNullOrEmpty(OutTime) && !string.IsNullOrEmpty(Reason) && !string.IsNullOrEmpty(AttendanceDate))

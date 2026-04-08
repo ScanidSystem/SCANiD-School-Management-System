@@ -86,8 +86,12 @@ namespace SMS.Controllers
             {
                 return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(a => a.sectionname == searchModel.Section && a.isactive == true).OrderBy(o => o.sectionname).ToList());
             }
+
+
             else
             {
+               
+
                 return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(x=>x.isactive==true).OrderByDescending(o => o.id).ToList());
             }
         }

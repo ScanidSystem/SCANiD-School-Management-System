@@ -21,6 +21,7 @@ namespace SMS.Controllers
             _configuration = configuration;
             _mapper = mapper;
             _context = context;
+            //test
         }
 
         public IActionResult All()

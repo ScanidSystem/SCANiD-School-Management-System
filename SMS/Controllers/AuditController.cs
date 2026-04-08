@@ -21,6 +21,7 @@ namespace SMS.Controllers
             _context = context;
             _staffDBService = staffDBService;
         }
+
         public IActionResult Index(string AuditKey)
         {
             if (string.IsNullOrEmpty(AuditKey))

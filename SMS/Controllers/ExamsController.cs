@@ -33,7 +33,7 @@ namespace SMS.Controllers
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            var Exams = _context.Exams.Where(a => a.isactive == true).Distinct().ToList();
+            var Exams = _context.Examsmaster.Where(a => a.isactive == true).Distinct().ToList();
             ViewBag.Exams = new SelectList(Exams, "examname", "examname");
             ViewBag.Standards = GetStandards();
             ViewBag.Months = MonthHelper.GetMonths();

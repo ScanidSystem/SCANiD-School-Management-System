@@ -40,22 +40,33 @@ namespace SMS.Controllers
             }).OrderBy(a => a.Name).ToList();
         }
 
-            private List<ValuePairModel> GetExams()
+        private List<ValuePairModel> GetExams()
+        {
+            var list = new List<ValuePairModel>();
+
+            var records = _context.Exams.Where(s => s.isactive == true).ToList();
+            if (!records.Any())
+                return list;
+
+            var standards = GetStandards();
+            if (standards == null)
+                return list;
+
+            foreach (var record in records)
             {
-                var records = _context.Exams.Where(s => s.isactive == true);
-                if (records.Any())
+                var standard = standards
+                    .FirstOrDefault(s => s.Value == record.std?.ToString());
+
+                list.Add(new ValuePairModel
                 {
-                    var list = new List<ValuePairModel>();
-                    var standards = GetStandards();
-                    foreach (var record in records)
-                    {
-                        var standard = standards.Where(s => s.Value == record.std.ToString()).FirstOrDefault();
-                        list.Add(new ValuePairModel { Name = record.examname + " - " + standard.Name, Value = record.id.ToString() });
-                    }
-                    return list;
-                }
-                return new List<ValuePairModel>();
+                    Name = record.examname + " - " + (standard?.Name ?? "N/A"),
+                    Value = record.id.ToString()
+                });
             }
+
+            return list;
+        }
+
 
         public IActionResult Read(string draw, string start, int length)
         {

@@ -25,7 +25,7 @@ namespace SMS.Services
             }
             return string.Empty;
         }
-
+        
         public string GetFinalResult(string url, StudentReportCardViewModel model)
         {
             HttpClient client = new HttpClient();

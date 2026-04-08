@@ -84,7 +84,27 @@ namespace SMS.Controllers
 
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.State))
             {
-                return _mapper.Map<List<StateViewModel>>(_context.States.Where(a => a.state == searchModel.State && a.isactive == true).OrderBy(o => o.state).ToList());
+                var query = from std in _context.States.Where(x => x.isactive == true && x.state == searchModel.State)
+                            join countrys in _context.countries.Where(x => x.isactive == true)
+                            on std.CountryId equals countrys.Id into countryJoin
+                            from country in countryJoin.DefaultIfEmpty()  // LEFT JOIN
+                            select new StateViewModel
+                            {
+                                id = std.id,
+                                AuditKey = std.AuditKey,
+                                countryid = (int)std.CountryId,
+                                CountryName = country != null ? country.CountryName : string.Empty,
+                                state = std.state,
+                                createdby = std.createdby,
+                                createdon = std.createdon,
+                                description = std.description,
+                                isactive = std.isactive,
+                                lastupdatedby = std.lastupdatedby,
+                                lastupdatedon = std.lastupdatedon,
+                            };
+
+                 return query.OrderBy(o => o.state).ToList();
+                //_mapper.Map<List<StateViewModel>>(_context.States.Where(a => a.state == searchModel.State && a.isactive == true).OrderBy(o => o.state).ToList());
             }
             else
             {

@@ -4,6 +4,8 @@ using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Masters;
 using SMS.Models.ViewModels.Masters;
+using System.Data.Entity;
+using System.Threading.Tasks;
 
 namespace SMS.Controllers
 {
@@ -33,8 +35,14 @@ namespace SMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(CountryViewModel model)
+        public async Task<IActionResult> Create(CountryViewModel model)
         {
+            if ( _context.countries.Where(s => s.isactive == true && s.CountryCode == model.CountryCode).FirstOrDefault() != null)
+            {
+                    ViewBag.ErrorMessage = "Country entry with same name already exists";
+                    return View(model);
+            }
+            
             if (ModelState.IsValid)
             {
                 _context.countries.Add(_mapper.Map<CountryModel>(model));
