@@ -5,6 +5,8 @@ using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database;
 using SMS.Models.Database.Generic;
+using System;
+using System.Linq;
 using System.Security.Claims;
 
 namespace SMS.Filters

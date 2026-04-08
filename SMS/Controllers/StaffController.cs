@@ -3,10 +3,12 @@ using DocumentFormat.OpenXml.Drawing.Diagrams;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
 using SMS.EF;
@@ -18,7 +20,11 @@ using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Staff;
+using System;
+using System.Collections.Generic;
 using System.Data;
+using System.IO;
+using System.Linq;
 
 namespace SMS.Controllers
 {

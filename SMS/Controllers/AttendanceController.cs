@@ -519,7 +519,7 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Student()
         
-        
+ 
         {
             var model = getSearchMasters(new StudentSearchModel());
             return View(model);
@@ -725,7 +725,8 @@ namespace SMS.Controllers
             return Json(ResponseMessages.error);
         }
 
-        public IActionResult UpdateAttendance(string Students, string AttendanceDate, string InTime, string OutTime, string Reason)
+        [HttpPost]
+        public IActionResult UpdateAttendance(string? Students, string AttendanceDate, string InTime, string OutTime, string Reason)
         {
             if (!string.IsNullOrEmpty(Students) && !string.IsNullOrEmpty(InTime)
                 && !string.IsNullOrEmpty(OutTime) && !string.IsNullOrEmpty(Reason) && !string.IsNullOrEmpty(AttendanceDate))

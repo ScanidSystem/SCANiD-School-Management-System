@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using SMS.EF;
 using SMS.Models.Database.Notifications;
 using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Notifications;
+using System.Linq;
 
 namespace SMS.Controllers
 {

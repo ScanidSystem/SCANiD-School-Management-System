@@ -539,34 +539,34 @@ namespace SMS.Controllers
         {
             var students = _context.IdCards.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
-            //model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.cardid,
-            //    Value = s.cardid,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
+           // model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
+           // new ValuePairModel
+           // {
+           //     Name = s.cardid,
+           //     Value = s.cardid,
+           // }).OrderBy(a => a.Name).Distinct().ToList();
 
-            // model.FNames = students.Where(s => !string.IsNullOrEmpty(s.fname)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.fname,
-            //    Value = s.fname,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
+           // model.FNames = students.Where(s => !string.IsNullOrEmpty(s.fname)).Select(s =>
+           //new ValuePairModel
+           //{
+           //    Name = s.fname,
+           //    Value = s.fname,
+           //}).OrderBy(a => a.Name).Distinct().ToList();
 
 
-            // model.MNames = students.Where(s => !string.IsNullOrEmpty(s.mname)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.mname,
-            //    Value = s.mname,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
+           // model.MNames = students.Where(s => !string.IsNullOrEmpty(s.mname)).Select(s =>
+           //new ValuePairModel
+           //{
+           //    Name = s.mname,
+           //    Value = s.mname,
+           //}).OrderBy(a => a.Name).Distinct().ToList();
 
-            // model.LNames = students.Where(s => !string.IsNullOrEmpty(s.lname)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.lname,
-            //    Value = s.lname,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
+           // model.LNames = students.Where(s => !string.IsNullOrEmpty(s.lname)).Select(s =>
+           //new ValuePairModel
+           //{
+           //    Name = s.lname,
+           //    Value = s.lname,
+           //}).OrderBy(a => a.Name).Distinct().ToList();
 
             model.Classes = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.IdentityModel.Tokens;
@@ -6,6 +7,7 @@ using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
 using SMS.Models.ViewModels.Masters;
+using System.Threading.Tasks;
 
 namespace SMS.Controllers
 {

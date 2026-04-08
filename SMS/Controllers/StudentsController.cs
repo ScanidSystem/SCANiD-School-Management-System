@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
+using SMS.DataTransfer.Models.DataSetXsds.Certificates;
 using SMS.EF;
 using SMS.Models.Database.IdCards;
 using SMS.Models.Database.Masters;
@@ -145,18 +146,81 @@ namespace SMS.Controllers
 
         public IActionResult ExportToExcel(string div, string std)
         {
-            
+           // StudentViewModel
+                
             var students = _context.Students.Where(x => x.academicyear == GetAcademicYear() && x.std == std && x.div == div).ToList();
-            if (students != null && students.Count > 0)
+            var studentViewModels = _mapper.Map<List<StudentViewModel>>(students);
+
+            if (studentViewModels != null && studentViewModels.Count > 0)
             {
-                foreach (var student in students)
+                foreach (var student in studentViewModels)
                 {
+                    student.div = _context.Divisions.Where(x => x.id == student.DivisionId && x.isactive==true).Select(x => x.div).FirstOrDefault();
+                    student.caste = _context.Castes.Where(x => x.id == student.CastId && x.isactive==true).Select(x => x.caste).FirstOrDefault();
+                    student.CountryName = _context.countries.Where(x => x.Id == student.CountryId && x.isactive==true).Select(x => x.CountryName).FirstOrDefault();
+                    student.StateName = _context.States.Where(x => x.id == student.StateId && x.isactive==true).Select(x => x.state).FirstOrDefault();
+                    student.CityName = _context.cityModels .Where(x => x.Id == student.CityId && x.isactive==true).Select(x => x.CityName).FirstOrDefault();
+                    student.subcaste = _context.SubCastes.Where(x => x.id == student.SubCastId && x.isactive==true).Select(x => x.subcaste).FirstOrDefault();
+                    student.category = _context.Categories.Where(x => x.id == student.CategoryId && x.isactive==true).Select(x => x.category).FirstOrDefault();
+                    student.shiftname = _context.Shifts.Where(x => x.id == student.ShiftId && x.isactive==true).Select(x => x.shiftname).FirstOrDefault();
+                    student.std = _context.Standards.Where(x => x.id == student.StandardId && x.isactive==true).Select(x => x.std).FirstOrDefault();
+                    student.religion = _context.Religions.Where(x => x.id == student.ReligionId && x.isactive==true).Select(x => x.religion).FirstOrDefault();
+                    student.birthcountry = _context.countries.Where(x => x.Id == student.BirthCountryId && x.isactive==true).Select(x =>x.CountryName).FirstOrDefault();
+                    student.birthstate = _context.States.Where(x => x.id == student.BirthStateId && x.isactive==true).Select(x =>x.state).FirstOrDefault();
+                    student.bloodgroup = _context.BloodGroups.Where(x => x.id == student.BloodgroupId && x.isactive==true).Select(x =>x.bloodgrp).FirstOrDefault();
+                    student.schoolsection = _context.Sections.Where(x => x.id == student.schoolsectionId && x.isactive==true).Select(x =>x.sectionname).FirstOrDefault();
+                    student.fathername = student.fname; //_context.Students.Where(x => x.id == student.BloodgroupId && x.isactive==true).Select(x =>x.bloodgrp).FirstOrDefault();
+
+
+                    
                     student.fullname = student.lname + " " + student.fname + " " + student.mname;
                 }
             }
-            var dtTable = ToDataTable(students);
+            var dtTable = ToDataTable(studentViewModels);
             if (dtTable != null && dtTable.Rows.Count > 0)
             {
+
+                if (dtTable.Columns.Contains("DIVISIONID"))
+                    dtTable.Columns.Remove("DIVISIONID");
+                if (dtTable.Columns.Contains("STANDARDID"))
+                    dtTable.Columns.Remove("STANDARDID");
+                if (dtTable.Columns.Contains("CASTID"))
+                    dtTable.Columns.Remove("CASTID");
+                if (dtTable.Columns.Contains("SUBCASTID"))
+                    dtTable.Columns.Remove("SUBCASTID");
+                if (dtTable.Columns.Contains("RELIGIONID"))
+                    dtTable.Columns.Remove("RELIGIONID");
+                if (dtTable.Columns.Contains("CATEGORYID"))
+                    dtTable.Columns.Remove("CATEGORYID");
+                if (dtTable.Columns.Contains("SHIFTID"))
+                    dtTable.Columns.Remove("SHIFTID");
+                if (dtTable.Columns.Contains("BIRTHSTATEID"))
+                    dtTable.Columns.Remove("BIRTHSTATEID");
+                if (dtTable.Columns.Contains("COUNTRYID"))
+                    dtTable.Columns.Remove("COUNTRYID");
+                if (dtTable.Columns.Contains("STATEID"))
+                    dtTable.Columns.Remove("STATEID");
+                if (dtTable.Columns.Contains("CITYID"))
+                    dtTable.Columns.Remove("CITYID");
+                if (dtTable.Columns.Contains("SCHOOLSECTIONID"))
+                    dtTable.Columns.Remove("SCHOOLSECTIONID");
+                if (dtTable.Columns.Contains("BIRTHCOUNTRYID"))
+                    dtTable.Columns.Remove("BIRTHCOUNTRYID");
+                if (dtTable.Columns.Contains("BLOODGROUPID"))
+                    dtTable.Columns.Remove("BLOODGROUPID");
+                if (dtTable.Columns.Contains("ADMINSSIONTYPEID"))
+                    dtTable.Columns.Remove("ADMINSSIONTYPEID");
+                if (dtTable.Columns.Contains("BONAFIDEID"))
+                    dtTable.Columns.Remove("BONAFIDEID");
+                if (dtTable.Columns.Contains("STUDENTIMAGE"))
+                    dtTable.Columns.Remove("STUDENTIMAGE");
+                if (dtTable.Columns.Contains("LEAVINGCERTIFICATEID"))
+                    dtTable.Columns.Remove("LEAVINGCERTIFICATEID");
+                
+
+
+
+
                 if (dtTable.Columns.Contains("ID"))
                     dtTable.Columns.Remove("ID");
                 if (dtTable.Columns.Contains("STUDENTID"))
@@ -172,6 +236,7 @@ namespace SMS.Controllers
                 if (dtTable.Columns.Contains("LASTUPDATEDBY"))
                     dtTable.Columns.Remove("LASTUPDATEDBY");
 
+                
                 // 
                 if (dtTable.Columns.Contains("Photopath"))
                     dtTable.Columns.Remove("Photopath");
@@ -207,9 +272,20 @@ namespace SMS.Controllers
                     dtTable.Columns.Remove("webphotopath");
             }
             var fileBytes = ExportToCSVFileOpenXML(dtTable);
-            string fileName = "StudentMaster_Data_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
-            string path = Path.Combine(_configuration.GetSection("ExportAttachments").Value, fileName);
-            System.IO.File.WriteAllBytes(path, fileBytes);
+            //string fileName = "StudentMaster_Data_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
+            string fileName = "StudentMaster_Data_"
+                + DateTime.Now.ToString("yyyyMMddHHmmss")
+                + ".xlsx";
+
+            //string path = Path.Combine(_configuration.GetSection("ExportAttachments").Value, fileName);
+            string path = _configuration.GetSection("ExportAttachments").Value;
+            if (!Directory.Exists(path))
+            {
+                Directory.CreateDirectory(path);
+            }
+
+            string Fullpath = Path.Combine(path, fileName);
+            System.IO.File.WriteAllBytes(Fullpath, fileBytes);
             return Json(new ExportFileRespoonse { status = "success", file = fileName });
         }
 
