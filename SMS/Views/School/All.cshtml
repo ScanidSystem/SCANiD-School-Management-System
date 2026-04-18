@@ -77,14 +77,14 @@
                     InitSearchModel();
                     return $.extend({}, d, {
                         "school": searchModel.school,
-                       
+                        "sectionId": searchModel.sectionId
                     });
                 }
             },
             "columns": [
-                { "data": "id", "name": "Id", "autoWidth": true },
-                { "data": "schoolname", "name": "SchoolName", "autoWidth": true },
-                { "data": "address", "name": "Address", "autoWidth": true },
+                { "data": "id", "autoWidth": true },
+                { "data": "schoolname", "autoWidth": true },
+                { "data": "address", "autoWidth": true },
                 {
                     "render": function (data, type, row, meta) {
                         var links = "<div style='text-align:right'>";
@@ -125,7 +125,8 @@
     }
 
     function Reset() {
-        $("#txtSchool").prop('selectedIndex', 0).trigger('change');
+        $("#txtSection").val(null).trigger('change');
+        $("#txtStandard").val(null).trigger('change');
         Search();
     }
 </script>

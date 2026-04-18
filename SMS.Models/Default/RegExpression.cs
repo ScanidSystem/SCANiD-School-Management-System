@@ -9,9 +9,12 @@
     public const string Numeric = "^[0-9]*$";
     public const string DecimalNumber = @"^\d+(\.\d{1,2})?$";
     public const string Email = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-    public const string PhoneNumber = @"^\+?[0-9]\d{1,10}$";
+    public const string PhoneNumber = @"^(?:\+91[\-\s]?|91[\-\s]?|0)?(?!([6-9])\1{9})[6-9]\d{9}$";
+    public const string IndianLandlineNumber = @"^(?:\+91[\-\s]?|91[\-\s]?|0)?[1-5]\d{9,10}$";
+    public const string InternationalPhoneNumber = @"^\+(?:[0-9] ?){6,14}[0-9]$";
     public const string Year = @"^\d{4}-\d{4}$";
     public const string pin = @"^\d{6}$";
+    public const string pinCode = @"^(?!([0-9])\1{5})[1-9][0-9]{5}$";
     public const string IndianPhoneNumber = @"^(?:\+91|0)?[0-9]\d{9}$";
     public const string EmailId = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
     public const string ZipCode = @"^\d{5}(-\d{4})?$";

@@ -44,34 +44,79 @@ namespace SMS.Controllers
 
             return View();
         }
-        public IActionResult Read(string draw, string start, int length)
+
+        public IActionResult Read()
         {
+            var draw = Request.Form["draw"].FirstOrDefault();
+            var start = Request.Form["start"].FirstOrDefault();
+            var length = Request.Form["length"].FirstOrDefault();
+
             int skip = start != null ? Convert.ToInt32(start) : 0;
-            int recordsTotal = 0;
+            int pageSize = length != null ? Convert.ToInt32(length) : 10;
 
-            // 🔍 Search Model
-            var searchModel = new SchoolMasterViewModel
+            var school = Request.Form["school"].FirstOrDefault();
+            var sectionId = Request.Form["sectionId"].FirstOrDefault();
+
+            var query = _context.Schools.AsQueryable();
+
+            if (!string.IsNullOrEmpty(school))
             {
-                schoolname = (!string.IsNullOrEmpty(Request.Form["SchoolName"]))
-                                ? Request.Form["SchoolName"].ToString().Trim()
-                                : string.Empty
-            };
+                query = query.Where(x => x.schoolname == school);
+            }
 
-            // 🔹 Data fetch
-            var entities = GetSchools(searchModel);
+            if (!string.IsNullOrEmpty(sectionId))
+            {
+                query = query.Where(x => x.Id.ToString() == sectionId);
+            }
 
-            recordsTotal = entities.Count();
+            int recordsTotal = _context.Schools.Count();
+            int recordsFiltered = query.Count();
 
-            var data = entities.Skip(skip).Take(length).ToList();
+            var sortColumnIndex = Request.Form["order[0][column]"].FirstOrDefault();
+            var sortDirection = Request.Form["order[0][dir]"].FirstOrDefault();
+
+            var sortColumn = Request.Form[$"columns[{sortColumnIndex}][data]"].FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(sortColumn))
+            {
+                switch (sortColumn.ToLower())
+                {
+                    case "id":
+                        query = (sortDirection == "asc") ? query.OrderBy(x => x.Id) : query.OrderByDescending(x => x.Id);
+                        break;
+
+                    case "schoolname":
+                        query = (sortDirection == "asc") ? query.OrderBy(x => x.schoolname) : query.OrderByDescending(x => x.schoolname);
+                        break;
+
+                    case "address":
+                        query = (sortDirection == "asc") ? query.OrderBy(x => x.address) : query.OrderByDescending(x => x.address);
+                        break;
+
+                    default:
+                        query = query.OrderByDescending(x => x.Id);
+                        break;
+                }
+            }
+            else
+            {
+                query = query.OrderByDescending(x => x.Id);
+            }
+
+            var data = query
+                .Skip(skip)
+                .Take(pageSize)
+                .ToList();
 
             return Json(new
             {
                 draw = draw,
-                recordsFiltered = recordsTotal,
                 recordsTotal = recordsTotal,
+                recordsFiltered = recordsFiltered,
                 data = data
             });
         }
+
 
         private List<SchoolMasterViewModel> GetSchools(SchoolMasterViewModel searchModel)
         {
@@ -79,7 +124,6 @@ namespace SMS.Controllers
                 .Where(x => x.isactive == true)
                 .ToList();
 
-            // ✅ FILTER ONLY IF DROPDOWN SELECTED
             if (!string.IsNullOrEmpty(searchModel.schoolname))
             {
                 query = query
@@ -95,12 +139,8 @@ namespace SMS.Controllers
             }).ToList();
         }
 
-
-
-
         public IActionResult Create()
         {
-            
             var model = new SchoolMasterViewModel();
             model.states = _context.States.Where(s => s.isactive == true).Select(s => new ValuePairModel
             {
@@ -110,6 +150,7 @@ namespace SMS.Controllers
 
             return View(model);
         }
+
         [HttpGet]
         public IActionResult Details(int id)
         {

@@ -22,24 +22,40 @@
         this.value = value.slice(0, 10);
     });
 
-    // File validation (example: only PDF, max 2MB)
-    $(".file-upload").on("change", function () {
+    // File validation (example: only PDF,PNG,JPEG, max 2MB)
+    $(".only-file-upload").on("change", function () {
         var file = this.files[0];
-
         if (file) {
-            var allowedTypes = ["application/pdf"];
-            var maxSize = 2 * 1024 * 1024;
-
+            var allowedTypes = [
+                "application/pdf",
+                "image/png",
+                "image/jpeg"
+            ];
+            var maxSize = 2 * 1024 * 1024; // 2MB
             if (!allowedTypes.includes(file.type)) {
-                alert("Only PDF files allowed");
+                alert("Only PDF, PNG, and JPEG files are allowed");
                 this.value = "";
+                return;
             }
-
             if (file.size > maxSize) {
                 alert("File size must be less than 2MB");
                 this.value = "";
             }
         }
+    });
+
+    // Website URL handler (format + cleanup + auto https + safe + no duplication)
+    $(".only-website-url").on("input blur", function () {
+        let val = this.value || '';
+        val = val.replace(/[^a-zA-Z0-9:\/.\-?=&_%\s]/g, '');
+        val = val.trim();
+        val = val.replace(/^(https?:\/\/)+/i, '');
+        if (val.length > 0) {
+            this.value = "https://" + val;
+        } else {
+            this.value = "";
+        }
+
     });
 
     // Reset form + validation
