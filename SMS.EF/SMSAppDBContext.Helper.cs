@@ -163,17 +163,26 @@ namespace SMS.EF
                     entity.OrgId=Convert.ToInt32(GetOrgId());
 
                 }
-                else if (entityEntry.State ==EntityState.Modified)
+                else if (entityEntry.State == EntityState.Modified)
                 {
                     entity.lastupdatedby = GetUserName();
                     entity.lastupdatedon = DateTime.Now;
-                    entityEntry.Property(nameof(IEntity.OrgId)).IsModified = false;
-                    entityEntry.Property(nameof(IEntity.isactive)).IsModified = false;
-                    entityEntry.Property(nameof(IEntity.createdon)).IsModified = false;
-                    entityEntry.Property(nameof(IEntity.createdby)).IsModified = false;
-                    entityEntry.Property(nameof(IEntity.AuditKey)).IsModified = false;
+
+                    SetNotModifiedIfExists(entityEntry, nameof(IEntity.OrgId));
+                    SetNotModifiedIfExists(entityEntry, nameof(IEntity.isactive));
+                    SetNotModifiedIfExists(entityEntry, nameof(IEntity.createdon));
+                    SetNotModifiedIfExists(entityEntry, nameof(IEntity.createdby));
+                    SetNotModifiedIfExists(entityEntry, nameof(IEntity.AuditKey));
                 }
-               
+
+            }
+        }
+
+        private void SetNotModifiedIfExists(EntityEntry entityEntry, string propertyName)
+        {
+            if (entityEntry.Metadata.FindProperty(propertyName) != null)
+            {
+                entityEntry.Property(propertyName).IsModified = false;
             }
         }
 
