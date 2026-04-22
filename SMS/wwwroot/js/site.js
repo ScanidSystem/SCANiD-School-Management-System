@@ -43,7 +43,7 @@ $("#Countrylst").on('change', function () {
 function Delete(Id, tblname, lastupdatedon, lastupdatedby) {
     swal({
         title: "Are you sure?",
-        text: "Please wait while we delete the item.",
+        text: "If so, this may take a moment. Please wait...",
         icon: "warning",
         buttons: {
             cancel: "Cancel",

@@ -38,7 +38,7 @@
     public const string DateRegex = @"^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$";
     public const string CountryCode = @"^[+][0-9]{2}";
     public const string GstNo = @"^[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}[A-Za-z0-9]{1}Z[A-Za-z0-9]{1}$";
-
+    public const string DescriptionRegex = "^.{0,100}$";
 
     // Add more as needed errors messages, etc.
     public const string OnlyAlphabetsError = "Only Alphabets are allowed";
@@ -61,6 +61,7 @@
     public const string LicenseError = "Invalid License Number";
     public const string CountryCodeError = "Invalid Country Code (e.g +91)";
     public const string GstNoError = "Invalid GST No (e.g 27AAAPL1234C1Z5) ";
+    public const string DescriptionLength = "You reached max length";
 
 
 }

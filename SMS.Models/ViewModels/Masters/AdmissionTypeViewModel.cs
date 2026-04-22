@@ -18,6 +18,7 @@ namespace SMS.Models.ViewModels.Masters
         public string admissiontype { get; set; } = string.Empty;
         [Display(Name = "Description")]
         [MaxLength(100)]
+        [RegularExpression(RegExpression.DescriptionRegex, ErrorMessage =RegExpression.DescriptionLength)]
         public string? description { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

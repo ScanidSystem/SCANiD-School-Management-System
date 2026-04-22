@@ -84,6 +84,7 @@
                         var links = "<div style='text-align:center'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:4px" href="/academicyears/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:4px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.AcademicYears\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:4px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.AcademicYears\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
 
                         links = links + "</div>"
