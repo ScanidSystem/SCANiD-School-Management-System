@@ -46,6 +46,9 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Sr No")]
         public string? srno { get; set; }
         [Display(Name = "Description")]
+        [Required]
+        [RegularExpression(RegExpression.DescriptionRegex, ErrorMessage = RegExpression.DescriptionLength)]
+        [MaxLength(100)]
         public string? description { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
