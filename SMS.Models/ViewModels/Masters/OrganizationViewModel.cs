@@ -19,11 +19,11 @@ namespace SMS.Models.ViewModels.Masters
         [Required]
         [Display(Name = "Organization Code")]
         [MaxLength(4)]
-        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabets)]
+        [RegularExpression(RegExpression.OnlyAlphabets, ErrorMessage = RegExpression.OnlyAlphabetsError)]
         public string? Code { get; set; }
         public string? AuditKey { get; set; }
 
-        [Display(Name="Orgnization Type")]
+        [Display(Name="Organization Type")]
         [Required]
         public string? Org_Type { get; set; }
 
@@ -32,7 +32,7 @@ namespace SMS.Models.ViewModels.Masters
         [Required]
         public string? Registration_no { get; set; }
 
-        [Display(Name = "Gst No")]
+        [Display(Name = "GST No")]
         [Required]
         [MaxLength(15)]
         [RegularExpression(RegExpression.GstNo,ErrorMessage=RegExpression.GstNoError)]
@@ -70,13 +70,13 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Country ")]
         public int CountryId { get; set; }
 
-        [Display(Name = "Pincode ")]
+        [Display(Name = "Pin code ")]
         [DataType(DataType.PostalCode)]
         [MaxLength(6)]
         public string? Pincode { get; set; }
 
 
-        [Display(Name = "Web site Url ")]
+        [Display(Name = "Website Url ")]
         [DataType(DataType.Url)]
         [MaxLength(150)]
         public string? Website { get; set; }

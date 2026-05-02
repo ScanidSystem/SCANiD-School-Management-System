@@ -18,7 +18,7 @@
                     <div class="row">
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
                             @Html.LabelFor(m => m.religion, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.religion, new{ @class="form-control", maxlength="40", autocomplete="off" })
+                            @Html.TextBoxFor(m => m.religion, new { @class = "form-control only-text", maxlength = "40", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.religion,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">

@@ -55,7 +55,7 @@
     public const string AadharNumberError = "Invalid Aadhar Number (e.g., 1234 5678 9123)";
     public const string GradeError = "Invalid Grade should be A, B, C, D, or F (with optional + or -)";
     public const string PanNoError = "Invalid Pan Card Number (e.g,AAAAA1234A)";
-    public const string LicenseError = "Invalid License Number";
+    public const string LicenseError = "Invalid License Number (e.g, AA1212341234567)";
     public const string CountryCodeError = "Invalid Country Code (e.g +91)";
     public const string GstNoError = "Invalid GST No (e.g 27AAAPL1234C1Z5) ";
 

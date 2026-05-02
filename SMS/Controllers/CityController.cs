@@ -31,7 +31,7 @@ namespace SMS.Controllers
         public IActionResult Create()
         {
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
-            ViewBag.state= new SelectList(Enumerable.Empty<dynamic>(),"Id","StateName");
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
             return View(new CityViewModel());
         }
 
@@ -41,6 +41,7 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
+                model.OrgId = _context.CurrentOrg();
                 _context.cityModels.Add(_mapper.Map<CityModel>(model));
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index");
@@ -59,7 +60,7 @@ namespace SMS.Controllers
             {
                 var model = _mapper.Map<CityViewModel>(_context.cityModels.Where(s => s.Id == Id && s.isactive == true).FirstOrDefault());
                 ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
-                ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "StateName", model.StateId);
+                ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
                 return View(model);
             }
             return View(new CityViewModel());

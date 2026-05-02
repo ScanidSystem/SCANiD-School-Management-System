@@ -33,5 +33,6 @@ namespace SMS.Models.ViewModels.Masters
         public string? CountryName { get; set; }
         [NotMapped]
         public string? StateName { get; set; }
+        public int? OrgId { get; set; }
     }
 }

@@ -5,7 +5,7 @@
     });
 
     $(".only-number").on("input", function () {
-        this.value = this.value.replace(/\D/g, '');
+        this.value = this.value.replace(/\D/g, '').slice(0, 10);
     });
 
     $(".only-email").on("input", function () {
@@ -20,6 +20,24 @@
         let value = this.value.toUpperCase();
         value = value.replace(/[^A-Z0-9]/g, '');
         this.value = value.slice(0, 10);
+    });
+
+    $(".only-alpha-numeric").on("input", function () {
+        this.value = this.value.replace(/[^a-zA-Z0-9]/g, '');
+    });
+
+    $(".only-gst").on("input", function () {
+        let value = this.value.toUpperCase();
+        value = value.replace(/[^A-Z0-9]/g, '');
+        this.value = value.slice(0, 15);
+    });
+
+    $(".only-pincode").on("input", function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    $(".only-url").on("input", function () {
+        this.value = this.value.replace(/[^a-zA-Z0-9:/?.&=_\-]/g, '');
     });
 
     // File validation (example: only PDF, max 2MB)
