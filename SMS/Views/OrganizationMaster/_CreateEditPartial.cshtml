@@ -3,12 +3,12 @@
 <div class="row">
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Name, new { @class = "requiredlabel" })
-        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control only-text", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Name, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Code, new { @class = "requiredlabel" })
-        @Html.TextBoxFor(m => m.Code, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Code, new { @class = "form-control only-text", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Code, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
@@ -21,17 +21,17 @@
 <div class="row">
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Tax_no, new { @class = "requiredlabel" })
-        @Html.TextBoxFor(m => m.Tax_no, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Tax_no, new { @class = "form-control only-gst", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Tax_no, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Registration_no, new { @class = "requiredlabel" })
-        @Html.TextBoxFor(m => m.Registration_no, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Registration_no, new { @class = "form-control only-alpha-numeric", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Registration_no, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Email, new { @class = "requiredlabel" })
-        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control only-email", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Email, string.Empty, new { @class = "required" })
     </div>
 </div>
@@ -39,17 +39,17 @@
 <div class="row">
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Phone_no)
-        @Html.TextBoxFor(m => m.Phone_no, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Phone_no, new { @class = "form-control only-number", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Phone_no, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Contact_Person, new { @class = "requiredlabel" })
-        @Html.TextBoxFor(m => m.Contact_Person, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Contact_Person, new { @class = "form-control only-number", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Contact_Person, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Alternate_No)
-        @Html.TextBoxFor(m => m.Alternate_No, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Alternate_No, new { @class = "form-control only-number", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Alternate_No, string.Empty, new { @class = "required" })
     </div>
 </div>
@@ -57,7 +57,7 @@
 <div class="row">
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.CountryId, new { @class = "" })
-        @Html.DropDownListFor(m => m.CountryId, ViewBag.country as SelectList, "Select Nationality", new { @class = "select2", autocomplete = "off", Id = "Countrylst" })
+        @Html.DropDownListFor(m => m.CountryId, ViewBag.country as SelectList, "Select Country", new { @class = "select2", autocomplete = "off", Id = "Countrylst" })
         @Html.ValidationMessageFor(m => m.CountryId, string.Empty, new { @class = "required" })
     </div>
 
@@ -77,17 +77,17 @@
 <div class="row">
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Website)
-        @Html.TextBoxFor(m => m.Website, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Website, new { @class = "form-control only-url", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Website, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Pincode)
-        @Html.TextBoxFor(m => m.Pincode, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextBoxFor(m => m.Pincode, new { @class = "form-control only-pincode", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Pincode, string.Empty, new { @class = "required" })
     </div>
     <div class="col-xl-4 col-lg-4 col-4 form-group">
         @Html.LabelFor(m => m.Address_Line1)
-        @Html.TextAreaFor(m => m.Address_Line1, new { @class = "form-control", autocomplete = "off" })
+        @Html.TextAreaFor(m => m.Address_Line1, new { @class = "form-control ", autocomplete = "off" })
         @Html.ValidationMessageFor(m => m.Address_Line1, string.Empty, new { @class = "required" })
     </div>
     

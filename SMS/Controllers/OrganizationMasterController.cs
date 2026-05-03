@@ -30,7 +30,7 @@ namespace SMS.Controllers
         public IActionResult Create()
         {
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
-            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
             return View(new OrganizationViewModel());
         }
@@ -50,7 +50,7 @@ namespace SMS.Controllers
 
             }
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
-            ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
             ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
             return View();
         }
@@ -122,8 +122,9 @@ namespace SMS.Controllers
             {
                 var query =_mapper.Map< OrganizationViewModel>(_context.organizationMaster.Where(x => x.isactive == true && x.Id == Id).FirstOrDefault());
                 ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName",query?.CountryId);
-                ViewBag.state = new SelectList(Enumerable.Empty<dynamic>(), "Id", "state", query?.StateId);
-                ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name", query?.CityId);
+                ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
+                //ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name", query?.CityId);
+                ViewBag.city = new SelectList(_context.cityModels.Where(x => x.isactive == true), "Id", "CityName");
                 return View(query);
             }
             ModelState.AddModelError("Not found", "Not Found");
@@ -138,7 +139,7 @@ namespace SMS.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction("Index");
             }
-          
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
             return View(model);
         }
     }

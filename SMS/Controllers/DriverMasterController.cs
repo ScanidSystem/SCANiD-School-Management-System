@@ -100,7 +100,7 @@ namespace SMS.Controllers
             //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
-                var sortValue = typeof(AdmissionTypeViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
+                var sortValue = typeof(DriverMasterViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
                     | System.Reflection.BindingFlags.Public);
                 if (sortValue != null)
                 {

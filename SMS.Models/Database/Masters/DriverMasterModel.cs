@@ -66,5 +66,6 @@ namespace SMS.Models.Database.Masters
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public int? StateId { get; set; }
     }
 }

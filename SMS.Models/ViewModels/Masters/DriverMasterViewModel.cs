@@ -20,28 +20,32 @@ namespace SMS.Models.ViewModels.Masters
         [Required]
         [MaxLength(10)]
         [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
+        [Display(Name = "Mobile Number")]
         public string? MobileNo { get; set; }
 
         [MaxLength(100)]
         [RegularExpression(RegExpression.EmailId, ErrorMessage = RegExpression.EmailIdError)]
+        [Display(Name = "Email ID")]
         public string? EmailId { get; set; }
 
         [Required]
         [MaxLength(10)]
         [RegularExpression(RegExpression.PenNo, ErrorMessage = RegExpression.PanNoError)]
+        [Display(Name = "PAN Number")]
         public string? PanNo { get; set; }
 
         [MaxLength(10)]
-        [Display(Name = "Emergency Contact No")]
+        [Display(Name = "Emergency Contact Number")]
         public string? EmergencyContactNo { get; set; }
 
         [Required]
         [MaxLength(12)]
         [RegularExpression(RegExpression.AadharNumber, ErrorMessage = RegExpression.AadharNumberError)]
+        [Display(Name = "Aadhar Number")]
         public string? AadharNo { get; set; }
 
         [Required]
-        [Display(Name = "Date Of Birth")]
+        [Display(Name = "Date of Birth")]
         [DataType(DataType.Date)]
         //[RegularExpression(RegExpression.DateRegex, ErrorMessage = RegExpression.DateError)]
         public DateTime? DOB { get; set; }
@@ -49,9 +53,10 @@ namespace SMS.Models.ViewModels.Masters
         [Required]
         [MaxLength(15)]
         [RegularExpression(RegExpression.LicenseNo, ErrorMessage = RegExpression.LicenseError)]
+        [Display(Name = "Licence Number")]
         public string? LicenceNo { get; set; }
 
-        [Display(Name = "Licence Expire Date")]
+        [Display(Name = "Licence Expiry Date")]
         [DataType(DataType.Date)]
         public DateTime? LicenceExpiry { get; set; }
          public bool IsAccidental {  get; set; }
@@ -76,6 +81,7 @@ namespace SMS.Models.ViewModels.Masters
       
         public bool? PendingDisposeType{ get; set; }
         public bool? WhileLerrected { get; set; }
+        [Display(Name = "Punishment Type")]
         public Typeofpenishment? typeofpenishment { get; set; }
         public string? Remark { get; set; }
         [Display(Name="Current Stage")]

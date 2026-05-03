@@ -19,7 +19,7 @@
                         </div>
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.state, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.state, new{ @class="form-control", maxlength="60", autocomplete="off" })
+                            @Html.TextBoxFor(m => m.state, new{ @class="form-control only-text", maxlength="60", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.state,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
