@@ -40,10 +40,10 @@ $("#Countrylst").on('change', function () {
 
 
 
-function Delete(Id, tblname) {
+function Delete(Id, tblname, lastupdatedon, lastupdatedby) {
     swal({
         title: "Are you sure?",
-        text: "Please wait while we delete the item.",
+        text: "If so, this may take a moment. Please wait...",
         icon: "warning",
         buttons: {
             cancel: "Cancel",
@@ -64,7 +64,7 @@ function Delete(Id, tblname) {
                 {
                     url: '/Home/Delete',
                     type: 'post',
-                    data: { Id: Id, tbl: tblname },
+                    data: { Id: Id, tbl: tblname, lastupdatedon: lastupdatedon, lastupdatedby: lastupdatedby },
                     success: function (data) {
                         debugger;
                         if (data.success) {

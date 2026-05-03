@@ -35,17 +35,17 @@
             <div class="row">
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
                     @Html.LabelFor(m => m.webaddress, new { @class = "" })
-                    @Html.TextBoxFor(m => m.webaddress, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.TextBoxFor(m => m.webaddress, new { @class = "form-control only-website-url", maxlength = "100", autocomplete = "off" })
                     @Html.ValidationMessageFor(m => m.webaddress, string.Empty, new { @class = "required" })
                 </div>
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
                     @Html.LabelFor(m => m.phone, new { @class = "requiredlabel" })
-                    @Html.TextBoxFor(m => m.phone, new { @class = "form-control", maxlength = "10", autocomplete = "off" })
+                    @Html.TextBoxFor(m => m.phone, new { @class = "form-control only-number", maxlength = "10", autocomplete = "off" })
                     @Html.ValidationMessageFor(m => m.phone, string.Empty, new { @class = "required" })
                 </div>
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
                     @Html.LabelFor(m => m.mobile, new { @class = "requiredlabel" })
-                    @Html.TextBoxFor(m => m.mobile, new { @class = "form-control", maxlength = "10", autocomplete = "off" })
+                    @Html.TextBoxFor(m => m.mobile, new { @class = "form-control only-number", maxlength = "10", autocomplete = "off" })
                     @Html.ValidationMessageFor(m => m.mobile, string.Empty, new { @class = "required" })
                 </div>
 
@@ -53,17 +53,17 @@
             <div class="row">
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
                     @Html.LabelFor(m => m.scanidcontact, new { @class = "requiredlabel" })
-                    @Html.TextBoxFor(m => m.scanidcontact, new { @class = "form-control", maxlength = "50", autocomplete = "off" })
+                    @Html.TextBoxFor(m => m.scanidcontact, new { @class = "form-control only-number", maxlength = "50", autocomplete = "off" })
                     @Html.ValidationMessageFor(m => m.scanidcontact, string.Empty, new { @class = "required" })
                 </div>
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
                     @Html.LabelFor(m => m.inchargecontact, new { @class = "" })
-                    @Html.TextBoxFor(m => m.inchargecontact, new { @class = "form-control", maxlength = "50", autocomplete = "off" })
+                    @Html.TextBoxFor(m => m.inchargecontact, new { @class = "form-control only-number", maxlength = "50", autocomplete = "off" })
                     @Html.ValidationMessageFor(m => m.inchargecontact, string.Empty, new { @class = "required" })
                 </div>
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
                     @Html.LabelFor(m => m.smslimit, new { @class = "" })
-                    @Html.TextBoxFor(m => m.smslimit, new { @class = "form-control", maxlength = "100", autocomplete = "off" })
+                    @Html.TextBoxFor(m => m.smslimit, new { @class = "form-control only-number", maxlength = "100", autocomplete = "off" })
                     @Html.ValidationMessageFor(m => m.smslimit, string.Empty, new { @class = "required" })
                 </div>
             </div>
@@ -92,14 +92,14 @@
                 </div>
                 <div class="col-xl-6 col-lg-12 col-12 form-group">
                     @Html.LabelFor(m => m.pin, new { @class = "requiredlabel", style = "margin-top:10px;" })
-                    @Html.TextBoxFor(m => m.pin, new { @class = "form-control", maxlength = "7", autocomplete = "off" })
+                    @Html.TextBoxFor(m => m.pin, new { @class = "form-control only-number", maxlength = "7", autocomplete = "off" })
                     @Html.ValidationMessageFor(m => m.pin, string.Empty, new { @class = "required" })
                 </div>
             </div>
             <div class="row">
                 <div class="col-xl-6 col-lg-12 col-12 form-group">
                     @Html.LabelFor(m => m.logopath, new { @class = "" })
-                    @Html.TextBoxFor(m => m.SchooLogoImage, new { id = "SchooLogoImage", type = "file", accept = "image/*", onchange = "loadSchoolLogo(event)", @class = "form-control btn btn-outline-primary", style = "display:inline-block;" })
+                @Html.TextBoxFor(m => m.SchooLogoImage, new { id = "SchooLogoImage", type = "file", accept = ".pdf,.png,.jpg,.jpeg", onchange = "loadSchoolLogo(event)", @class = "form-control only-file-upload btn btn-outline-primary", style = "display:inline-block;" })
                     @if (string.IsNullOrEmpty(Model.logopath))
                     {
                         <div style="margin-top:15px;display:none;" id="SchoolImageDiv">
@@ -117,7 +117,7 @@
                 </div>
                 <div class="col-xl-6 col-lg-12 col-12 form-group">
                     @Html.LabelFor(m => m.cardbackground, new { @class = "" })
-                    @Html.TextBoxFor(m => m.IDCardBackgroundImage, new { id = "IDCardBackgroundImage", type = "file", accept = "image/*", onchange = "loadCardBackground(event)", @class = "form-control btn btn-outline-primary", style = "display:inline-block;" })
+                @Html.TextBoxFor(m => m.IDCardBackgroundImage, new { id = "IDCardBackgroundImage", type = "file", accept = ".pdf,.png,.jpg,.jpeg", onchange = "loadCardBackground(event)", @class = "form-control only-file-upload btn btn-outline-primary", style = "display:inline-block;" })
                     @if (string.IsNullOrEmpty(Model.cardbackground))
                     {
                         <div style="margin-top:15px;display:none;" id="CardBackgroundImageDiv">

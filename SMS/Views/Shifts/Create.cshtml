@@ -56,7 +56,7 @@
                         </div>
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.description, new { @class="" })
-                            @Html.TextBoxFor(m => m.description, new{ @class="form-control", maxlength="50", autocomplete="off" })
+                            @Html.TextBoxFor(m => m.description, new{ @class="form-control", maxlength="100", autocomplete="off" })
                             @Html.ValidationMessageFor(m => m.description,string.Empty,new{ @class="required" })
                         </div>
                     </div>
