@@ -10,6 +10,7 @@ using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.IdCards;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
+using Microsoft.Extensions.Configuration;
 
 namespace SMS.Controllers
 {

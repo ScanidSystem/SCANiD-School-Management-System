@@ -6,7 +6,7 @@
   },
   {
     "schoolname": "NewLord",
-    "dbconnection": "Server=SCANIDVM1\\SQLEXPRESS2022;Initial Catalog=SCANID_NewLordFees_25_26;MultipleActiveResultSets=true;User ID=sa;Password=NewPasswordHere123;TrustServerCertificate=true"
+    "dbconnection": "Server=DESKTOP-NP5V2P7\\MSSQLSERVER2022;Initial Catalog=SCANID_NewLordFees_25_26;MultipleActiveResultSets=true;User ID=sa;Password=123456;TrustServerCertificate=true"
   },
   {
     "schoolname": "OldBoys",
@@ -23,7 +23,7 @@
   {
 
     "schoolname": "karthika",
-    "dbconnection": "Server=DESKTOP-QD60FCP\\MSSQLSERVER2022;Initial Catalog=SCANID_KARTHIKA_NEW_ERP_2024_2025;MultipleActiveResultSets=true;User ID=sa;Password=123456;TrustServerCertificate=true"
+    "dbconnection": "Server=DESKTOP-NP5V2P7\\MSSQLSERVER2022;Initial Catalog=SCANID_KARTHIKA_NEW_ERP_2024_2025;MultipleActiveResultSets=true;User ID=sa;Password=123456;TrustServerCertificate=true"
 
 
   }

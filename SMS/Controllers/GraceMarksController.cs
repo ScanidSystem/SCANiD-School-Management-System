@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using SMS.EF;
 using SMS.Helpers;
@@ -8,6 +9,9 @@ using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Exams;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Student;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace SMS.Controllers
 {

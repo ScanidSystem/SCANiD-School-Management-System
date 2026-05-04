@@ -9,7 +9,10 @@ using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Attendance;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Services.Interfaces;
+using System.Collections.Generic;
+using System.Linq;
 using System.Security.AccessControl;
+using Microsoft.Extensions.Configuration;
 
 namespace SMS.Controllers
 {

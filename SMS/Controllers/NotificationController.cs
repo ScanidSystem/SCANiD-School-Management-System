@@ -15,6 +15,8 @@ using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Notifications;
 using SMS.Models.ViewModels.Student;
 using SMS.Notification;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace SMS.Controllers
 {

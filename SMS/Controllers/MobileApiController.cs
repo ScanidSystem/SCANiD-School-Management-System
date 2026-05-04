@@ -12,6 +12,7 @@ using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
 using SMS.Models.ViewModels.Users;
+using System.Linq;
 using System.Security.Claims;
 
 namespace SMS.Controllers

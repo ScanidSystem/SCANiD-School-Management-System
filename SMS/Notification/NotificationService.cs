@@ -7,8 +7,12 @@ using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
+using System;
+using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Net.Mail;
+using System.Threading.Tasks;
 
 namespace SMS.Notification
 {

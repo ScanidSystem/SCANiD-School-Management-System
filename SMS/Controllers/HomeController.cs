@@ -1,6 +1,8 @@
 ﻿using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using SMS.DAL;
 using SMS.DAL.Interfaces;
 using SMS.EF;
@@ -9,8 +11,12 @@ using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Fees;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace SMS.Controllers
 {

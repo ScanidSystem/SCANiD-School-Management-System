@@ -14,6 +14,7 @@ using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Student;
 using System.Data;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Microsoft.Extensions.Configuration;
 
 namespace SMS.Controllers
 {

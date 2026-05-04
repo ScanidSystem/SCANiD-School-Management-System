@@ -1,11 +1,16 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models.Database.Attendance;
 using SMS.Models.Database.Masters;
 using SMS.Models.ViewModels.Attendance;
 using SMS.Models.ViewModels.Masters;
+using Microsoft.Extensions.Configuration;
+using System.Linq;
+using System;
 
 namespace SMS.Controllers
 {

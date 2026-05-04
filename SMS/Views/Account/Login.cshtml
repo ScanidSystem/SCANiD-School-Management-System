@@ -33,11 +33,11 @@
                                     <form>
 
                                         @Html.AntiForgeryToken()
-                                        @if (ViewData.ModelState.ErrorCount > 0)
+                                       @*  @if (ViewData.ModelState.ErrorCount > 0)
                                         {
                                             @Html.ValidationMessage("Login", new { style = "text-align:center;display:block;width:100%;color:white;margin-bottom:10px;font-size:small;background-color:red;padding:10px;" })
                                             <br />
-                                        }
+                                        } *@
 
                                         <p>Please login to your account using your email address or mobile.</p>
 

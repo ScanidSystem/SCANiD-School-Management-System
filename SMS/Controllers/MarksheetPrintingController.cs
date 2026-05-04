@@ -11,6 +11,7 @@ using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Student;
 using SMS.Services.Interfaces;
 using System.Data;
+using System.Linq;
 
 namespace SMS.Controllers
 {

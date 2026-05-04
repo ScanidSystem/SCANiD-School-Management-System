@@ -1,10 +1,13 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Configuration;
 using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.ViewModels.Exams;
 using SMS.Models.ViewModels.Helpers;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace SMS.Controllers
 {

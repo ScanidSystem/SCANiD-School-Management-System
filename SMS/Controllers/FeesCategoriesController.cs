@@ -11,6 +11,7 @@ using SMS.Models.ViewModels;
 using SMS.Models.ViewModels.Fees;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
+using Microsoft.Extensions.Configuration;
 
 namespace SMS.Controllers
 {

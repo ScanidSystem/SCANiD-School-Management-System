@@ -4,6 +4,10 @@ using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.ViewModels.Exams;
 using SMS.Models.ViewModels.Helpers;
+using Microsoft.Extensions.Configuration;
+using System.Collections.Generic;
+using System.Linq;
+using System;
 
 namespace SMS.Controllers
 {

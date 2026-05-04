@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using SMS.EF;
 using SMS.Helpers;
 using SMS.Models.Database.Masters;

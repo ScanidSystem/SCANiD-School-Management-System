@@ -9,6 +9,7 @@ using SMS.Models.ViewModels;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.RolesAndRights;
+using Microsoft.Extensions.Configuration;
 
 namespace SMS.Controllers
 {

@@ -9,6 +9,7 @@ using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Notifications;
 using SMS.Services.Interfaces;
+using System.Linq;
 
 namespace SMS.Controllers
 {

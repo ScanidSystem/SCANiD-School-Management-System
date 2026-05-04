@@ -7,6 +7,7 @@ using SMS.Models.SearchModels;
 using SMS.Models.ViewModels;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
+using Microsoft.Extensions.Configuration;
 
 namespace SMS.Controllers
 {

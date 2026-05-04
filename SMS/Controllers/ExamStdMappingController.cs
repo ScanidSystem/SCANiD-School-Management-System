@@ -3,6 +3,8 @@ using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
 using SMS.Models.ViewModels.Exams;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace SMS.Controllers
 {

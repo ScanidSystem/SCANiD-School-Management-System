@@ -11,6 +11,7 @@ using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.StudentPromotion;
 using System.Collections.Generic;
 using System.Data;
+using Microsoft.Extensions.Configuration;
 
 namespace SMS.Controllers
 {
