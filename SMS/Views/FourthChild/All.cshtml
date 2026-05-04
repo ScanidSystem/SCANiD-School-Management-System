@@ -74,6 +74,8 @@
                         var links = "<div style='text-align:right'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/fourthchild/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.FourthChild\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                       links = links + '<a class="tablealinks" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.FourthChild\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         links = links + "</div>"
                         return links
                     }

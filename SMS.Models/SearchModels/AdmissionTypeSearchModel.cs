@@ -10,4 +10,9 @@ namespace SMS.Models.SearchModels
     {
         public string? AdmissionType { get; set; }
     }
+    public class DriverMasterSearchModel
+    {
+        public string? DriverMaster { get; set; }
+    }
+
 }

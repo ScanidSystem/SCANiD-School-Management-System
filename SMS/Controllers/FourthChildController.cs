@@ -137,11 +137,6 @@ namespace SMS.Controllers
                     return View(model);
                 }
                 model.academicyear = GetAcademicYear();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.FourthChildMasters.Add(_mapper.Map<FourthChildModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Fourth Child Master created successfully";

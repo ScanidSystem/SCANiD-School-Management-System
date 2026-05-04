@@ -9,7 +9,7 @@
     <div class="card-body">
         <div class="heading-layout1">
             <div class="item-title">
-                <h3>All Students Data - <span id="studCount" class="font-weight-bold" style="color: #fea801;"></span></h3>
+                <h3>No Of Records - <span id="studCount" class="font-weight-bold" style="color: #fea801;"></span></h3>
             </div>
             <div class="dropdown">
                 <div class="header-elements">
@@ -80,8 +80,9 @@
         </div>
     </div>
 </div>
-<!-- Student Table Area End Here -->
 
+<!-- Student Table Area End Here -->
+<script src="~/js/jquery-3.3.1.min.js"></script>
 <script>
     $(document).ready(function () {
 
@@ -122,7 +123,10 @@
             "columns": [
                 {
                     "render": function (data, type, data, meta) {
-                        var onerror = "javascript:this.src='/img/default-photo.jpeg'";
+                        debugger;
+                        
+                         var onerror = "javascript:this.src='/img/default-photo.jpeg'";
+                        //var onerror = "javascript:this.src='/img/" + data.id + ".jpeg'" ;
                         var divwidth = jQuery("#divProfile").width();
                         var setwidth = "";
                         if (divwidth != undefined) { 
@@ -133,7 +137,7 @@
                             setwidth = "font-size:small;";
                         }
                         var content = "<div id='divProfile' style='text-align:center;width:100%'>";
-                        content = content + '<img class="photocirclestyle" onerror="' + onerror + '"  style="min-height:77px;" src="' + data.photopath + '" /> ';
+                        content = content + '<img class="photocirclestyle" onerror="' + onerror + '"  style="min-height:20px; width:20px" src="' + data.photopath + '" /> ';
                         // content = content + '<br/><a class="tablealinks" style = "font-size:large" href = "/students/view/' + data.id + '">' + data.fullname + ' </a>';
                         content = content + '<br/><label class="font-weight-bold" style = "' + setwidth + ';color: #080808";>' + data.fullname + ' </label>';
                         content = content + '<br/><label>STD : ' + data.std + '</label> | ';
@@ -142,6 +146,9 @@
                         content = content + '<label>ROLL NO : ' + data.rollno + '</label>';
                         content = content + '<br/><a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/students/view/' + data.id + '"> <i class="fas fa-eye" ></i>&nbsp;View</a>';
                         content = content + ' | <a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/students/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                         content = content + '<a class="tablealinks" onclick="AuditLog('+ data.auditKey
+    + ',\'@Lookup_TableTypes.Studentmanster\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         content = content + '</div>'
                         return content;
                     }

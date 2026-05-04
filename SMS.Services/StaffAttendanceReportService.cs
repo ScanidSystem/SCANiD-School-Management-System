@@ -77,7 +77,7 @@ namespace SMS.Services
             HttpResponseMessage response = client.PostAsync(uri, data).GetAwaiter().GetResult();
             if (response.IsSuccessStatusCode)
             {
-                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result);
+                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result)!;
             }
             return string.Empty;
         }
@@ -100,7 +100,7 @@ namespace SMS.Services
             HttpResponseMessage response = client.PostAsync(uri, data).GetAwaiter().GetResult();
             if (response.IsSuccessStatusCode)
             {
-                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result);
+                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result)!;
             }
             return string.Empty;
         }
@@ -114,7 +114,7 @@ namespace SMS.Services
             HttpResponseMessage response = client.PostAsync(uri, data).GetAwaiter().GetResult();
             if (response.IsSuccessStatusCode)
             {
-                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result);
+                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result)!;
             }
             return string.Empty;
         }
@@ -136,7 +136,7 @@ namespace SMS.Services
             HttpResponseMessage response = client.PostAsync(uri, data).GetAwaiter().GetResult();
             if (response.IsSuccessStatusCode)
             {
-                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result);
+                return JsonConvert.DeserializeObject<string>(response.Content.ReadAsStringAsync().Result)!;
             }
             return string.Empty;
         }

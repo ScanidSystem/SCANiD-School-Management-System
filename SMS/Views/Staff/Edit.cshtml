@@ -10,9 +10,7 @@
         @using (Html.BeginForm("Edit", "Staff", FormMethod.Post, new { id = "editform", enctype = "multipart/form-data" }))
         {
             @Html.HiddenFor(m => m.id)
-            @Html.HiddenFor(m => m.isactive)
-            @Html.HiddenFor(m => m.createdby)
-            @Html.HiddenFor(m => m.createdon)
+            @Html.HiddenFor(m => m.AuditKey)
             @Html.HiddenFor(m => m.isclassteacher)
             @Html.HiddenFor(m => m.photopath,new { id ="hiddenPhotopath"})
             @Html.HiddenFor(m => m.webphotopath,new { id ="hiddenWebphotopath"})

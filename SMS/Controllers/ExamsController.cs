@@ -33,7 +33,7 @@ namespace SMS.Controllers
             {
                 ViewBag.SuccessMessage = TempData["SuccessMessage"].ToString();
             }
-            var Exams = _context.Exams.Where(a => a.isactive == true).Distinct().ToList();
+            var Exams = _context.Examsmaster.Where(a => a.isactive == true).Distinct().ToList();
             ViewBag.Exams = new SelectList(Exams, "examname", "examname");
             ViewBag.Standards = GetStandards();
             ViewBag.Months = MonthHelper.GetMonths();
@@ -169,12 +169,6 @@ namespace SMS.Controllers
 
                 model.grandtotal = true;
                 model.academicyear = GetAcademicYear();
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
-
                 _context.Exams.Add(_mapper.Map<ExamModel>(model));
                 _context.SaveChanges();
 

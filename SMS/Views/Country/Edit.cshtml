@@ -8,10 +8,9 @@
         @using (Html.BeginForm(null, null, FormMethod.Post))
         {
             @Html.HiddenFor(x=> x.Id)
-            @Html.HiddenFor(x => x.createdon)
-            @Html.HiddenFor(x => x.createdby)
-            @Html.HiddenFor(x => x.isactive)
-            @Html.Partial("_CreateEditPartial")
+            @Html.HiddenFor(x => x.AuditKey)
+         
+            @Html.Partial("_CreateEditPartial",Model)
           
             <div class="row mt-3">
                 <div class="col-12 form-group mg-t-8">

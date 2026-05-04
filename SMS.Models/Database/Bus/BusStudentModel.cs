@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.IActiveInterface;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,10 +10,11 @@ using System.Threading.Tasks;
 namespace SMS.Models.Database.Bus
 {
     [Table("BusStudentMaster")]
-    public class BusStudentModel
+    public class BusStudentModel:IEntity
     {
         [Key]
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         public string studentname { get; set; }
         public string? address { get; set; }
         public string? mob { get; set; }
@@ -38,5 +40,7 @@ namespace SMS.Models.Database.Bus
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public int? OrgId { get; set; }
+
     }
 }

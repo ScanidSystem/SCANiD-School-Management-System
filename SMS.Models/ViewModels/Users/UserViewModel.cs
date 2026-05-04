@@ -10,7 +10,7 @@ namespace SMS.Models.ViewModels.Users
 {
     public class UserViewModel
     {
-        public int usercode { get; set; }
+        public int Id { get; set; }
         [Required]
         [MinLength(3, ErrorMessage = "Minimum 3 charachters needed")]
         [MaxLength(40, ErrorMessage = "Maximum 15 charachters allowed")]
@@ -31,6 +31,18 @@ namespace SMS.Models.ViewModels.Users
         public string school { get; set; }
         public List<ValuePairModel>? schools { get; set; }
     }
+
+
+    public class UserLogin
+    {
+        [Display(Name ="User Id")]
+        [Required]
+        public required string UserId { get; set; }
+        [Display(Name = "Password")]
+        [Required]
+        public required string Password { get; set; } 
+    }
+
 
 
     public class APIRefreshToken

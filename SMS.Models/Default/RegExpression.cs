@@ -9,9 +9,12 @@
     public const string Numeric = "^[0-9]*$";
     public const string DecimalNumber = @"^\d+(\.\d{1,2})?$";
     public const string Email = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-    public const string PhoneNumber = @"^\+?[0-9]\d{1,10}$";
+    public const string PhoneNumber = @"^(?:\+91[\-\s]?|91[\-\s]?|0)?(?!([6-9])\1{9})[6-9]\d{9}$";
+    public const string IndianLandlineNumber = @"^(?:\+91[\-\s]?|91[\-\s]?|0)?[1-5]\d{9,10}$";
+    public const string InternationalPhoneNumber = @"^\+(?:[0-9] ?){6,14}[0-9]$";
     public const string Year = @"^\d{4}-\d{4}$";
     public const string pin = @"^\d{6}$";
+    public const string pinCode = @"^(?!([0-9])\1{5})[1-9][0-9]{5}$";
     public const string IndianPhoneNumber = @"^(?:\+91|0)?[0-9]\d{9}$";
     public const string EmailId = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
     public const string ZipCode = @"^\d{5}(-\d{4})?$";
@@ -28,9 +31,15 @@
     public const string HTMLTag = @"<[^>]+>";
     public const string BloodGroup=@"^(A|B|AB|O)[+-]$";
     public const string VahicleNumber=@"^[A-Za-z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$"; // Example: MH01AB1234
-    public const string AadharNumber=@"^\d{4}\s\d{4}\s\d{4}$"; // Example: 1234 5678 9123
+    public const string AadharNumber = @"^[0-9]{12}$"; // Example: 1234 5678 9123
     public const string Grade = @"^[A-F][+-]?$";
-   
+    public const string PenNo = @"^[A-Z]{5}[0-9]{4}[A-Z]{1}$";
+    public const string LicenseNo = @"^[A-Z]{2}[0-9]{13}$";
+    public const string DateRegex = @"^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\d{4}$";
+    public const string CountryCode = @"^[+][0-9]{2}";
+    public const string GstNo = @"^[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}[A-Za-z0-9]{1}Z[A-Za-z0-9]{1}$";
+    public const string DescriptionRegex = "^.{0,100}$";
+
     // Add more as needed errors messages, etc.
     public const string OnlyAlphabetsError = "Only Alphabets are allowed";
     public const string AlphanumericError = "Only Alphanumeric are allowed";
@@ -48,6 +57,11 @@
     public const string VahicleNumberError = "Invalid Vehicle Number (e.g., MH01AB1234)";
     public const string AadharNumberError = "Invalid Aadhar Number (e.g., 1234 5678 9123)";
     public const string GradeError = "Invalid Grade should be A, B, C, D, or F (with optional + or -)";
+    public const string PanNoError = "Invalid Pan Card Number (e.g,AAAAA1234A)";
+    public const string LicenseError = "Invalid License Number (e.g, AA1212341234567)";
+    public const string CountryCodeError = "Invalid Country Code (e.g +91)";
+    public const string GstNoError = "Invalid GST No (e.g 27AAAPL1234C1Z5) ";
+    public const string DescriptionLength = "You reached max length";
 
 
 }

@@ -33,12 +33,14 @@ namespace SMS.Controllers
         {
             // var _context = GetContext();
             var standardDivMappings = _context.StandardDivisionMappings.Where(s => s.isactive == true).ToList();
+
             ViewBag.AcademicYears = _context.AcademicYears.Where(y => y.isactive == true).Select(s =>
             new ValuePairModel
             {
                 Name = s.year,
                 Value = s.year,
             }).OrderBy(a => a.Name).Distinct().ToList();
+
             ViewBag.Sections = standardDivMappings.Select(s =>
             new ValuePairModel
             {
@@ -365,7 +367,7 @@ namespace SMS.Controllers
                                         schoolsection = studentdetails.schoolsection,
                                         academicyear = model.promotedacademicyear,
                                         stdstudying = studentdetails.stdstudying,
-                                        house = studentdetails.house,
+                                        house = studentdetails.HouseId.ToString(),
                                         feesinstallment = studentdetails.feesinstallment,
                                         isactive = studentdetails.isactive,
                                         createdby = GetUsername(),

@@ -1,0 +1,70 @@
+﻿@model UserDetailViewModel
+
+@{
+    ViewBag.Title = "Add New User";
+    ViewBag.index = "Index";
+}
+<div class="card height-auto">
+    <div class="card-body">
+        @using (Html.BeginForm("create", "UserDetail", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="personname" class="requiredlabel"></label>
+                    <input asp-for="personname" class="form-control" autocomplete="off" />
+                    <span class="text-danger" asp-validation-for="personname"></span>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="contact" class="requiredlabel"></label>
+                    <input asp-for="contact" class="form-control" autocomplete="off" />
+                    <span class="text-danger" asp-validation-for="contact"></span>
+                </div>
+
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="emailid" class="requiredlabel"></label>
+                    <input asp-for="emailid" class="form-control" autocomplete="off" />
+                    <span class="text-danger" asp-validation-for="emailid"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="UserId" class="requiredlabel"></label>
+                    <input asp-for="UserId" class="form-control" autocomplete="off" />
+                    <span class="text-danger" asp-validation-for="UserId"></span>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="Password" class="requiredlabel"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="off" />
+                    <span class="text-danger" asp-validation-for="Password"></span>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="ConfirmPassword" class="requiredlabel"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="off" />
+                    <span class="text-danger" asp-validation-for="ConfirmPassword"></span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="RoleId" class="requiredlabel"></label>
+                    @Html.DropDownListFor(model => model.RoleId, ViewBag.Role as SelectList, "-- select --", new { @class = "form-control select2", autocomplete = "off" })
+                    <span class="text-danger" asp-validation-for="RoleId"></span>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="OrgId" class="requiredlabel"></label>
+                    @Html.DropDownListFor(model => model.OrgId, ViewBag.Organization as SelectList, "-- select --", new { @class = "form-control select2", autocomplete = "off" })
+                    <span class="text-danger" asp-validation-for="OrgId"></span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>

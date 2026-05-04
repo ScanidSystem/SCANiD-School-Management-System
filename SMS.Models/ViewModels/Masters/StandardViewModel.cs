@@ -29,5 +29,6 @@ namespace SMS.Models.ViewModels.Masters
         public bool? Tick { get; set; }
         [NotMapped]
         public long totalfees { get; set; }
+        public string? AuditKey { get; set; }
     }
 }

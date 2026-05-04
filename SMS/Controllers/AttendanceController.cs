@@ -133,9 +133,9 @@ namespace SMS.Controllers
                                             {
                                                 arrtext2[0] = studentEntry.fullname ?? string.Empty;
                                                 arrtext2[1] = studentEntry.std ?? string.Empty;
-                                                arrtext2[2] = studentEntry.div ?? string.Empty;
+                                                arrtext2[2] = studentEntry.DivisionId.ToString() ??"";
                                                 arrtext2[3] = studentEntry.gender ?? string.Empty;
-                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
+                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.DivisionId;
                                                 arrtext2[5] = studentEntry.shiftname ?? string.Empty;
                                             }
 
@@ -167,7 +167,7 @@ namespace SMS.Controllers
                                             {
                                                 arrtext2[0] = studentEntry.fullname ?? string.Empty;
                                                 arrtext2[1] = studentEntry.std ?? string.Empty;
-                                                arrtext2[2] = studentEntry.div ?? string.Empty;
+                                                arrtext2[2] = studentEntry.DivisionId.ToString() ?? string.Empty;
                                                 arrtext2[3] = studentEntry.gender ?? string.Empty;
                                                 arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
                                                 arrtext2[5] = studentEntry.shiftname ?? string.Empty;
@@ -189,12 +189,12 @@ namespace SMS.Controllers
                                             var studentEntry = _context.Students.Where(s => s.cardid == arrtext[0] && s.academicyear == GetAcademicYear()).FirstOrDefault();
                                             if (studentEntry != null)
                                             {
-                                                arrtext2[0] = studentEntry.fullname;
+                                                arrtext2[0] = studentEntry.fullname??"";
                                                 arrtext2[1] = studentEntry.std;
-                                                arrtext2[2] = studentEntry.div;
-                                                arrtext2[3] = studentEntry.gender;
-                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
-                                                arrtext2[5] = studentEntry.shiftname;
+                                                arrtext2[2] = studentEntry.DivisionId.ToString()??"";
+                                                arrtext2[3] = studentEntry.gender??"";
+                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.DivisionId;
+                                                arrtext2[5] = studentEntry.shiftname??"";
                                             }
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                 Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent, isStudent, attstatus, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
@@ -211,12 +211,12 @@ namespace SMS.Controllers
                                             var studentEntry = _context.Students.Where(s => s.cardid == arrtext[0] && s.academicyear == GetAcademicYear()).FirstOrDefault();
                                             if (studentEntry != null)
                                             {
-                                                arrtext2[0] = studentEntry.fullname;
+                                                arrtext2[0] = studentEntry.fullname??"";
                                                 arrtext2[1] = studentEntry.std;
-                                                arrtext2[2] = studentEntry.div;
-                                                arrtext2[3] = studentEntry.gender;
-                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
-                                                arrtext2[5] = studentEntry.shiftname;
+                                                arrtext2[2] = studentEntry.DivisionId.ToString()??"";
+                                                arrtext2[3] = studentEntry.gender??"";
+                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.DivisionId;
+                                                arrtext2[5] = studentEntry.shiftname ?? "";
                                             }
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent2, isStudent, attstatus2, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
@@ -232,12 +232,12 @@ namespace SMS.Controllers
                                             var studentEntry = _context.Students.Where(s => s.cardid == arrtext[0] && s.academicyear == GetAcademicYear()).FirstOrDefault();
                                             if (studentEntry != null)
                                             {
-                                                arrtext2[0] = studentEntry.fullname;
+                                                arrtext2[0] = studentEntry.fullname??"";
                                                 arrtext2[1] = studentEntry.std;
-                                                arrtext2[2] = studentEntry.div;
-                                                arrtext2[3] = studentEntry.gender;
-                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
-                                                arrtext2[5] = studentEntry.shiftname;
+                                                arrtext2[2] = studentEntry.DivisionId.ToString()??"";
+                                                arrtext2[3] = studentEntry.gender??"";
+                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.DivisionId;
+                                                arrtext2[5] = studentEntry.shiftname ?? "";
                                             }
 
                                             //updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus3);
@@ -255,12 +255,12 @@ namespace SMS.Controllers
                                             var studentEntry = _context.Students.Where(s => s.cardid == arrtext[0] && s.academicyear == GetAcademicYear()).FirstOrDefault();
                                             if (studentEntry != null)
                                             {
-                                                arrtext2[0] = studentEntry.fullname;
+                                                arrtext2[0] = studentEntry.fullname??"";
                                                 arrtext2[1] = studentEntry.std;
-                                                arrtext2[2] = studentEntry.div;
-                                                arrtext2[3] = studentEntry.gender;
-                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.div;
-                                                arrtext2[5] = studentEntry.shiftname;
+                                                arrtext2[2] = studentEntry.DivisionId.ToString()??"";
+                                                arrtext2[3] = studentEntry.gender??"";
+                                                arrtext2[4] = studentEntry.std + "-" + studentEntry.DivisionId;
+                                                arrtext2[5] = studentEntry.shiftname ?? "";
                                             }
 
                                             //updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus4);
@@ -293,7 +293,7 @@ namespace SMS.Controllers
                                                 var staff = _context.Staffs.Where(s => s.cardid == arrtext[0]).FirstOrDefault();
                                                 if (staff != null)
                                                 {
-                                                    arrtext2[0] = staff.fname;
+                                                    arrtext2[0] = staff.fname ?? "";
                                                     arrtext2[1] = staff.std;
                                                     arrtext2[2] = staff.div;
                                                     arrtext2[3] = staff.gender;
@@ -521,6 +521,8 @@ namespace SMS.Controllers
 
         [HttpGet]
         public IActionResult Student()
+        
+ 
         {
             var model = getSearchMasters(new StudentSearchModel());
             return View(model);
@@ -599,6 +601,20 @@ namespace SMS.Controllers
             {
              
                  students = _mapper.Map<List<StudentViewModel>>(_context.Students.Where(x => x.academicyear == GetAcademicYear()).OrderBy(s => s.std).ToList());
+                if (students !=null)
+                {
+                    foreach (var data in students)
+                    {
+                        data.shiftname = _context.Shifts.Where(x => x.id == data.ShiftId).Select(d => d.shiftname).FirstOrDefault();
+                        data.div = _context.Divisions.Where(x => x.id == data.DivisionId).Select(d => d.div).FirstOrDefault();
+                        data.std = _context.Standards.Where(x => x.id == data.StandardId).Select(d => d.std).FirstOrDefault();
+
+                    }
+                }
+                
+               
+
+
                 //students = new List<StudentViewModel>();
             }
             if (students.Any())
@@ -646,10 +662,8 @@ namespace SMS.Controllers
             {
                 return students.Where(s => s.ispresent == "No").ToList();
             }
-            else
-            {
-                return students.Where(s => s.ispresent == "No").ToList();
-            }
+
+            return students;
         }
 
         public List<StudentViewModel> GetStudent()
@@ -664,19 +678,19 @@ namespace SMS.Controllers
         {
            
             var students = _context.Students.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
-            model.Shifts = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.shiftname ?? string.Empty,
                 Value = s.shiftname ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
-            model.Classes = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.Classes = _context.Standards.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.std ?? string.Empty,
                 Value = s.std ?? string.Empty,
             }).Distinct().OrderBy(a => a.Name).ToList();
 
-            model.Divisions = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
+            model.Divisions =_context.Divisions.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.div ?? string.Empty,
                 Value = s.div ?? string.Empty,
@@ -714,7 +728,8 @@ namespace SMS.Controllers
             return Json(ResponseMessages.error);
         }
 
-        public IActionResult UpdateAttendance(string Students, string AttendanceDate, string InTime, string OutTime, string Reason)
+        [HttpPost]
+        public IActionResult UpdateAttendance(string? Students, string AttendanceDate, string InTime, string OutTime, string Reason)
         {
             if (!string.IsNullOrEmpty(Students) && !string.IsNullOrEmpty(InTime)
                 && !string.IsNullOrEmpty(OutTime) && !string.IsNullOrEmpty(Reason) && !string.IsNullOrEmpty(AttendanceDate))

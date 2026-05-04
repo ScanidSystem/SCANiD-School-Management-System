@@ -10,6 +10,7 @@ namespace SMS.Models.ViewModels.RolesAndRights
     public class RoleViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [Display(Name = "Role")]
         [MaxLength(50)]

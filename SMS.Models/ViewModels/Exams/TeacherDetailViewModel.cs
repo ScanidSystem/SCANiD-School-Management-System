@@ -12,6 +12,7 @@ namespace SMS.Models.ViewModels.Exams
     public class TeacherDetailViewModel
     {
         public int id { get; set; }
+
         [Required]
         [Display(Name = "Teacher")]
         public int? TeacherId { get; set; }
@@ -29,6 +30,7 @@ namespace SMS.Models.ViewModels.Exams
         [Display(Name = "Division")]
         public int? DivisionId { get; set; }
         public string? div { get; set; }
+        public string? AuditKey { get; set; }
         public string? academicyear { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }

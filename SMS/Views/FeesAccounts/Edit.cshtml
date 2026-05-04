@@ -5,34 +5,15 @@
 }
 
 
-<!-- Breadcubs Area Start Here -->
-<div class="breadcrumbs-area">
-    <h3>Fees Accounts</h3>
-    <ul>
-        <li>
-            <a href="/feesaccounts/all">All Standard Fees Accounts</a>
-        </li>
-        <li>Edit Fees Account</li>
-    </ul>
-</div>
 
 
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
-            <div class="item-title">
-                <h3>Edit Fees Account Record</h3>
-            </div>
-
-        </div>
-
         @using (Html.BeginForm("Edit", "FeesAccounts", FormMethod.Post, new { }))
         {
             @Html.HiddenFor(m => m.id)
-            @Html.HiddenFor(m => m.isactive)
-            @Html.HiddenFor(m => m.createdon)
-            @Html.HiddenFor(m => m.createdby)
+            @Html.HiddenFor(m => m.AuditKey)
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">

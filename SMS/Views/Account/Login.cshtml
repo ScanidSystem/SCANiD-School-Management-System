@@ -1,13 +1,10 @@
-﻿@model UserViewModel
+﻿@model UserLogin
 
 @{
     ViewData["Title"] = "Login";
-    // Layout = "~/Views/Shared/_StaticLayout.cshtml";
     Layout = null;
 }
-
-<link rel="stylesheet" href="css/bootstrap.min.css">
-
+<link href="~/css/bootstrap.min.css" rel="stylesheet" />
 @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "login" }))
 {
     <section class="h-100 gradient-form" style="background-color: #eee;">
@@ -29,6 +26,7 @@
                                          style="width: 185px;" alt="logo">
                                         <h4 class="mt-1 mb-5 pb-1">We are The SCANiD Team</h4>
                                     </div>
+                                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
                                     <form>
 
@@ -42,27 +40,17 @@
                                         <p>Please login to your account using your email address or mobile.</p>
 
                                         <div class="form-outline mb-4">
-                                            @Html.TextBoxFor(t => t.username,new{ @class="form-control", placeholder="username", maxlength="40",autocomplete="off" })
-                                            @Html.ValidationMessageFor(m => m.username, string.Empty, new { @class="required" })
+                                            @Html.TextBoxFor(t => t.UserId,new{ @class="form-control", placeholder="username", maxlength="40",autocomplete="off" })
+                                            @Html.ValidationMessageFor(m => m.UserId, string.Empty, new { @class = "required" })
+                                        </div>
+                                        <div class="form-outline mb-4">
+                                            @Html.PasswordFor(t => t.Password,new{ @class="form-control", placeholder="password", maxlength="15"})
+                                            @Html.ValidationMessageFor(m => m.Password, string.Empty, new { @class="required" })
                                         </div>
 
-                                        <div class="form-outline mb-4">
-                                            @Html.PasswordFor(t => t.password,new{ @class="form-control", placeholder="password", maxlength="15"})
-                                            @Html.ValidationMessageFor(m => m.password, string.Empty, new { @class="required" })
-                                        </div>
-
-                                        <div class="form-outline mb-4">
-                                            @Html.DropDownListFor(m => m.academicyear, new SelectList(Model.academicyears, "Value", "Name"),"Select Academic Year" , new{ @class="form-control", autocomplete="off" })
-                                            @Html.ValidationMessageFor(m => m.academicyear, string.Empty, new { @class="required" })
-                                        </div>
-
-                                        <div class="form-outline mb-4">
-                                            @Html.DropDownListFor(m => m.school, new SelectList(Model.schools, "Value", "Name"),"Select School" , new{ @class="form-control", autocomplete="off" })
-                                            @Html.ValidationMessageFor(m => m.school, string.Empty, new { @class="required" })
-                                        </div>
 
                                         <div class="text-center pt-1 mb-5 pb-1">
-                                            <button onclick="loginclick()" class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="submit">
+                                            <button @* onclick="loginclick()" *@ class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="submit">
                                                 Log
                                                 in
                                             </button>
@@ -92,17 +80,10 @@
     </section>
 }
 
-<script src="js/jquery-3.3.1.min.js"></script>
+<script src="~/js/jquery-3.3.1.min.js"></script>
 <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
 
-<script>
-    function loginclick()
-    {
-        localStorage.setItem('activepanel', 'lidashbboard');
-        localStorage.setItem('activefeesaccount', '');
-    }
-</script>
 
 <style>
     body{

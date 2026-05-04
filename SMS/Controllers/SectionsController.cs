@@ -90,9 +90,13 @@ namespace SMS.Controllers
             {
                 return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(a => a.sectionname == searchModel.Section && a.isactive == true).OrderBy(o => o.sectionname).ToList());
             }
+
+
             else
             {
-                return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(m => m.isactive == true).OrderBy(o => o.sectionname).ToList());
+               
+
+                return _mapper.Map<List<SectionViewModel>>(_context.Sections.Where(x=>x.isactive==true).OrderByDescending(o => o.id).ToList());
             }
         }
 
@@ -107,16 +111,11 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.Sections.Where(s => s.isactive == true && s.sectionname.ToLower() == model.sectionname.ToLower()).FirstOrDefault() != null)
-                {
-                    ViewBag.ErrorMessage = "Section with same name already exists";
-                    return View(model);
-                }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
+                //if (_context.Sections.Where(s => s.isactive == true && s.sectionname.ToLower() == model.sectionname.ToLower() ).FirstOrDefault() != null)
+                //{
+                //    ViewBag.ErrorMessage = "Section with same name already exists";
+                //    return View(model);
+                //}
                 _context.Sections.Add(_mapper.Map<SectionModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Section created successfully";
@@ -138,13 +137,11 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.Sections.Where(s => s.isactive == true && s.id != model.id && s.sectionname.ToLower() == model.sectionname.ToLower()).FirstOrDefault() != null)
-                {
-                    ViewBag.ErrorMessage = "Section with same name already exists";
-                    return View(model);
-                }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
+                //if (_context.Sections.Where(s => s.isactive == true && s.id != model.id && s.sectionname.ToLower() == model.sectionname.ToLower()).FirstOrDefault() != null)
+                //{
+                //    ViewBag.ErrorMessage = "Section with same name already exists";
+                //    return View(model);
+                //}
                 _context.Sections.Update(_mapper.Map<SectionModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Section record updated successfully";

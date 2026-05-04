@@ -71,6 +71,7 @@
             "columnDefs":
                 [{
                     // "targets": [0],
+
                     "visible": false,
                     "searchable": false
                 },
@@ -84,10 +85,12 @@
     { "data": "description", "name": "description", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
+                        var links = "<div>";
                          links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subjects/preview/' + data.id + '"> <i class="fas fa-eye" ></i>&nbsp; Preview &nbsp;&nbsp;</a>';;
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subjects/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp; Edit &nbsp;&nbsp;</a>';
-                       links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.Subjects\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.Subjects\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                       links = links + '<a class="tablealinks"  style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.Subjects\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         links = links + "</div>"
                         return links
                     }

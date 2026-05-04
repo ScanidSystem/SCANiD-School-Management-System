@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Fees
     public class FeeCategoryViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Display(Name = "Fee Category")]
         [Required]
         [MaxLength(100)]

@@ -1,4 +1,6 @@
-﻿using DocumentFormat.OpenXml.Spreadsheet;
+﻿using AutoMapper;
+using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -7,15 +9,24 @@ using SMS.DAL;
 using SMS.DAL.Interfaces;
 using SMS.EF;
 using SMS.Models;
+using SMS.Models.Database.Audite;
+using SMS.Models.Database.Menu;
 using SMS.Models.Lookups;
+using SMS.Models.ViewModels.Audit;
 using SMS.Models.ViewModels.Fees;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
+<<<<<<< HEAD
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+=======
+using System.Data.Entity;
+using System.Diagnostics;
+using System.Globalization;
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using System.Threading.Tasks;
 
 namespace SMS.Controllers
@@ -28,6 +39,7 @@ namespace SMS.Controllers
         readonly IFeesReportDBService _reportDBService;
         private readonly SMSAppDBContext _context;
         private readonly IStaffDBService _staffDBService;
+ 
 
         public HomeController(ILogger<HomeController> logger, IConfiguration configuration, IFeesReportDBService reportDBService,SMSAppDBContext context, IStaffDBService staffDBService)
         {
@@ -38,446 +50,60 @@ namespace SMS.Controllers
             _staffDBService = staffDBService;
         }
 
-        public JsonResult GetFeeData()
+        public async Task<JsonResult> GetFeeData()
         {
-           
-            var model = new MonthlyCollectionViewModel();
-            model.academicyear = GetAcademicYear();
-            model.months = new List<MonthAndAmountViewModel>();
-            var details = _reportDBService.GetFeesDetailsByAcademicYear(GetAcademicYear());
-            var months = new string[12];
-            months[0] = "Apr";
-            months[1] = "May";
-            months[2] = "Jun";
-            months[3] = "July";
-            months[4] = "Aug";
-            months[5] = "Sep";
-            months[6] = "Oct";
-            months[7] = "Now";
-            months[8] = "Dec";
-            months[9] = "Jan";
-            months[10] = "Feb";
-            months[11] = "Mar";
-            foreach (var month in months)
-            {
-                if (month == "Jan")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "1").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Feb")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "2").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Mar")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "3").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Apr")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "4").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "May")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "5").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Jun")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "6").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "July")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "7").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Aug")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "8").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Sep")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "9").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Oct")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "10").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Now")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "11").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-                if (month == "Dec")
-                {
-                    if (details.Any())
-                    {
-                        var entry = details.Where(a => a.month == "12").FirstOrDefault();
-                        if (entry != null)
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = entry.amount,
-                                monthname = month,
-                            });
-                            model.total = model.total + Convert.ToDecimal(entry.amount);
-                        }
-                        else
-                        {
-                            model.months.Add(new MonthAndAmountViewModel
-                            {
-                                amount = "0",
-                                monthname = month,
-                            });
-                        }
-                    }
-                    else
-                    {
-                        model.months.Add(new MonthAndAmountViewModel
-                        {
-                            amount = "0",
-                            monthname = month,
-                        });
-                    }
-                }
-            }
-            var currentMonth = DateTime.Now.Month;
-            if (details.Any())
-            {
-                var entry = details.Where(m => m.month == currentMonth.ToString()).FirstOrDefault();
-                if (entry == null)
-                {
-                    model.lastmonth = "0";
-                }
-                else
-                {
-                    model.lastmonth = entry.amount;
-                }
-            }
-            else
-            {
-                model.lastmonth = "0";
-            }
-            foreach (var item in model.months)
-            {
-                if (string.IsNullOrEmpty(model.monthstring))
-                    model.monthstring = "'" + item.monthname + "'";
-                else
-                    model.monthstring = model.monthstring + "," + "'" + item.monthname + "'";
+            var academicYear = GetAcademicYear();
 
-                if (string.IsNullOrEmpty(model.amountstring))
-                    model.amountstring = "'" + item.amount + "'";
-                else
-                    model.amountstring = model.amountstring + "," + "'" + item.amount + "'";
+            // async call (your service must expose async method)
+            var details = await _reportDBService.GetFeesDetailsByAcademicYearAsync(academicYear);
+
+            var model = new MonthlyCollectionViewModel
+            {
+                academicyear = academicYear,
+                months = new List<MonthAndAmountViewModel>()
+            };
+
+            // Month number mapping (1,2,3...) to display text
+            var monthMap = new Dictionary<int, string>
+    {
+        {4, "Apr"}, {5, "May"}, {6, "Jun"}, {7, "July"}, {8, "Aug"},
+        {9, "Sep"}, {10, "Oct"}, {11, "Now"}, {12, "Dec"},
+        {1, "Jan"}, {2, "Feb"}, {3, "Mar"}
+    };
+
+            // Iterate in order
+            foreach (var kv in monthMap)
+            {
+                int monthNumber = kv.Key;
+                string monthName = kv.Value;
+
+                var entry = details?.FirstOrDefault(x => x.month == monthNumber.ToString());
+                string amount = entry?.amount ?? "0";
+
+                model.months.Add(new MonthAndAmountViewModel
+                {
+                    monthname = monthName,
+                    amount = amount
+                });
+
+                model.total += Convert.ToDecimal(amount);
             }
+
+            // Last month
+            int currentMonth = DateTime.Now.Month;
+            var lastEntry = details?.FirstOrDefault(x => x.month == currentMonth.ToString());
+            model.lastmonth = lastEntry?.amount ?? "0";
+
+            // Build chart strings
+            model.monthstring = string.Join(",", model.months.Select(m => $"'{m.monthname}'"));
+            model.amountstring = string.Join(",", model.months.Select(m => $"'{m.amount}'"));
+
             return Json(model);
         }
 
+
         public IActionResult dashboard()
+        
         {
           
             var Students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()).
@@ -503,7 +129,27 @@ namespace SMS.Controllers
             return View();
         }
 
-     
+
+        public IActionResult Index()
+        {
+            return View(); 
+        }
+
+        [HttpGet]
+        public JsonResult GetTrafficData()
+        {
+            var data = new
+            {
+                labels = new[] { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul" },
+                visits = new[] { 50, 70, 60, 90, 120, 100, 140 },
+                pageViews = new[] { 80, 60, 90, 110, 130, 150, 170 },
+                currentdata = new[] { 90, 40, 100, 80, 120, 140, 180 },
+            };
+
+            return Json(data);
+        }
+
+
 
         //[HttpGet("APIdashboard")]
         //public IActionResult APIdashboard()

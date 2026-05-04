@@ -112,11 +112,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Sub Caste entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.SubCastes.Add(_mapper.Map<SubCasteModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Sub Caste entry created successfully";

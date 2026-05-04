@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+<<<<<<< HEAD
     <Compile Remove="bin\**" />
     <Compile Remove="obj\**" />
     <Content Remove="bin\**" />
@@ -16,6 +17,12 @@
     <EntityDeploy Remove="bin\**" />
     <EntityDeploy Remove="obj\**" />
     <None Remove="bin\**" />
+=======
+    <Compile Remove="obj\**" />
+    <Content Remove="obj\**" />
+    <EmbeddedResource Remove="obj\**" />
+    <EntityDeploy Remove="obj\**" />
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
     <None Remove="obj\**" />
   </ItemGroup>
 
@@ -46,6 +53,86 @@
   </ItemGroup>
 
   <ItemGroup>
+<<<<<<< HEAD
+=======
+    <None Include="bin\Debug\net8.0\AutoMapper.dll" />
+    <None Include="bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll" />
+    <None Include="bin\Debug\net8.0\Azure.Core.dll" />
+    <None Include="bin\Debug\net8.0\Azure.Identity.dll" />
+    <None Include="bin\Debug\net8.0\DocumentFormat.OpenXml.dll" />
+    <None Include="bin\Debug\net8.0\EntityFramework.dll" />
+    <None Include="bin\Debug\net8.0\EntityFramework.DynamicFilters.dll" />
+    <None Include="bin\Debug\net8.0\EntityFramework.SqlServer.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AspNetCore.JsonPatch.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.AspNetCore.Razor.Language.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.CodeAnalysis.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.CodeAnalysis.Razor.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.DotNet.PlatformAbstractions.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Client.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.SqlServer.Server.dll" />
+    <None Include="bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll" />
+    <None Include="bin\Debug\net8.0\Newtonsoft.Json.Bson.dll" />
+    <None Include="bin\Debug\net8.0\Newtonsoft.Json.dll" />
+    <None Include="bin\Debug\net8.0\Rotativa.AspNetCore.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\unix\lib\netcoreapp3.0\System.Drawing.Common.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\unix\lib\netcoreapp3.1\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-x64\native\sni.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win-x86\native\sni.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\netcoreapp3.0\Microsoft.Win32.SystemEvents.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\netcoreapp3.0\System.Drawing.Common.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\netcoreapp3.0\System.Windows.Extensions.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\netcoreapp3.1\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\netstandard2.0\System.Runtime.Caching.dll" />
+    <None Include="bin\Debug\net8.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll" />
+    <None Include="bin\Debug\net8.0\SMS.DAL.dll" />
+    <None Include="bin\Debug\net8.0\SMS.DAL.pdb" />
+    <None Include="bin\Debug\net8.0\SMS.DataTransfer.Models.dll" />
+    <None Include="bin\Debug\net8.0\SMS.DataTransfer.Models.pdb" />
+    <None Include="bin\Debug\net8.0\SMS.dll" />
+    <None Include="bin\Debug\net8.0\SMS.EF.dll" />
+    <None Include="bin\Debug\net8.0\SMS.EF.pdb" />
+    <None Include="bin\Debug\net8.0\SMS.exe" />
+    <None Include="bin\Debug\net8.0\SMS.Models.dll" />
+    <None Include="bin\Debug\net8.0\SMS.Models.pdb" />
+    <None Include="bin\Debug\net8.0\SMS.pdb" />
+    <None Include="bin\Debug\net8.0\SMS.Services.dll" />
+    <None Include="bin\Debug\net8.0\SMS.Services.pdb" />
+    <None Include="bin\Debug\net8.0\System.CodeDom.dll" />
+    <None Include="bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll" />
+    <None Include="bin\Debug\net8.0\System.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net8.0\System.Drawing.Common.dll" />
+    <None Include="bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll" />
+    <None Include="bin\Debug\net8.0\System.IO.Packaging.dll" />
+    <None Include="bin\Debug\net8.0\System.Memory.Data.dll" />
+    <None Include="bin\Debug\net8.0\System.Runtime.Caching.dll" />
+    <None Include="bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll" />
+    <None Include="bin\Debug\net8.0\System.Security.Permissions.dll" />
+    <None Include="bin\Debug\net8.0\System.Windows.Extensions.dll" />
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
     <None Include="Views\IdCardData\ExportToStudentMaster.cshtml" />
   </ItemGroup>
 
@@ -74,6 +161,17 @@
 
   <ItemGroup>
     <Content Include=".config\dotnet-tools.json" />
+<<<<<<< HEAD
+=======
+    <Content Include="bin\Debug\net8.0\appsettings.Development.json" />
+    <Content Include="bin\Debug\net8.0\appsettings.json" />
+    <Content Include="bin\Debug\net8.0\Data\academicyears.json" />
+    <Content Include="bin\Debug\net8.0\Data\schools.json" />
+    <Content Include="bin\Debug\net8.0\SMS.deps.json" />
+    <Content Include="bin\Debug\net8.0\SMS.runtimeconfig.json" />
+    <Content Include="bin\Debug\net8.0\SMS.staticwebassets.endpoints.json" />
+    <Content Include="bin\Debug\net8.0\SMS.staticwebassets.runtime.json" />
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
   </ItemGroup>
 
   <ItemGroup>

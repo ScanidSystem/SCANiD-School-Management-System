@@ -51,7 +51,7 @@
         <div class="table-responsive">
             <table id="tblStudents" class="table display data-table text-nowrap">
                 <thead>
-                    <tr>
+                    <tr class="text-uppercase">
                         <th>CARD ID</th>
                         <th>STUDENT</th>
                         <th>GR NO</th>
@@ -145,6 +145,7 @@
                             links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="PrintBonafide(' + data.bonafideid + ')" href="javascript:void()"> <i class="fas fa-print" ></i>&nbsp;Print</a>';
                         }
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/bonafide/details/' + data.id + '"> <i class="fas fa-certificate" ></i>&nbsp;Certificate Details</a>';
+
                         links = links + "</div>"
                         return links
                     }

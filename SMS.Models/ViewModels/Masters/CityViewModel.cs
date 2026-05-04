@@ -22,7 +22,7 @@ namespace SMS.Models.ViewModels.Masters
         [Required]
         [Display(Name = "Country Name")]
         public int CountryId { get; set; }
-
+        public string? AuditKey { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
@@ -33,5 +33,6 @@ namespace SMS.Models.ViewModels.Masters
         public string? CountryName { get; set; }
         [NotMapped]
         public string? StateName { get; set; }
+        public int? OrgId { get; set; }
     }
 }

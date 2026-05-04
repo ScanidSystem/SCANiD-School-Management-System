@@ -10,6 +10,7 @@ namespace SMS.Models.ViewModels.Masters
     public class AcademicYearViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Display(Name = "Academic Year")]
         [Required]
         [MaxLength(10)]
@@ -25,5 +26,6 @@ namespace SMS.Models.ViewModels.Masters
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+       
     }
 }

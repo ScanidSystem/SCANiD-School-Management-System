@@ -1,0 +1,57 @@
+﻿@model MenuMasterCreateViewModel
+
+@{
+    ViewBag.Title = "Add New Menu";
+    ViewBag.Index = "Index";
+}
+<div class="card height-auto">
+    <div class="card-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            <label asp-for="Title" class="requiredlabel"></label>
+                            <input asp-for="Title" class="form-control" autocomplete="off" />
+                            <span class="text-danger" asp-validation-for="Title"></span>
+                        </div> 
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                            <label asp-for="ControllerName" class="col-form-label"></label>
+                            <input asp-for="ControllerName" class="form-control" autocomplete="off" />
+                            <span class="text-danger" asp-validation-for="ControllerName"></span>
+                        </div>
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="ActionName" class="col-form-label"></label>
+                            <input asp-for="ActionName" class="form-control" autocomplete="off" />
+                            <span class="text-danger" asp-validation-for="ActionName"></span>
+                    </div>
+            </div>
+
+            <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="ParentId" class="col-form-label"></label>
+                    @Html.DropDownListFor(x => x.ParentId, ViewBag.MenuId as SelectList, "--Select--", new { @class = "form-control"})
+                            <span class="text-danger" asp-validation-for="Title"></span>
+                        </div> 
+                        <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="DisplayOrder" class="col-form-label"></label>
+                            <input asp-for="DisplayOrder" class="form-control" autocomplete="off" />
+                            <span class="text-danger" asp-validation-for="DisplayOrder"></span>
+                        </div>
+                    <div class="col-xl-4 col-lg-4 col-4 form-group">
+                    <label asp-for="IconClass" class="col-form-label"></label>
+                            <input asp-for="IconClass" class="form-control" autocomplete="off" />
+                            <span class="text-danger" asp-validation-for="IconClass"></span>
+                    </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-12 form-group mg-t-8">
+                    <button type="reset" class="btn-fill-lg bg-blue-dark btn-hover-yellow">Reset</button>
+                    <button type="submit" class="btn-fill-lg btn-gradient-yellow btn-hover-bluedark" style="float:right;">Create</button>
+                </div>
+            </div>
+        }
+    </div>
+ </div>

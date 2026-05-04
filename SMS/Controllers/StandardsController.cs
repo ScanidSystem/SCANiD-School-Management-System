@@ -109,11 +109,7 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Standard with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
+              
                 _context.Standards.Add(_mapper.Map<StandardModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Standard created successfully";
@@ -140,8 +136,6 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Standard with same name already exists";
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.Standards.Update(_mapper.Map<StandardModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Standard record updated successfully";

@@ -25,7 +25,7 @@
         <div class="table-responsive">
             <table id="tblStandards" class="table display data-table text-nowrap">
                 <thead>
-                    <tr>
+                    <tr class="text-uppercase">
                         <th>STD</th>
                         <th>DESCRIPTION</th>
                         <th>Actions</th>
@@ -74,6 +74,8 @@
                         var links = "<div style='text-align:center'>";
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/standards/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
                         links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.std\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.std\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         links = links + "</div>"
                         return links
                     }

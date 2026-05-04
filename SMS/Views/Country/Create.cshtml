@@ -7,6 +7,7 @@
     <div class="card-body">
         @using (Html.BeginForm())
         {
+            @Html.AntiForgeryToken()
             @Html.Partial("_CreateEditPartial")
             <div class="row mt-3">
                 <div class="col-12 form-group mg-t-8">

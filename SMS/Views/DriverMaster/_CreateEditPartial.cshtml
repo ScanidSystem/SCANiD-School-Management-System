@@ -1,0 +1,219 @@
+﻿@model DriverMasterViewModel
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="Name" class="requiredlabel"></label>
+        <input asp-for="Name" class="form-control only-text" />
+        <span class="required" asp-validation-for="Name"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="MobileNo" class="requiredlabel"></label>
+        <input asp-for="MobileNo" class="form-control only-number" />
+        <span class="text-danger" asp-validation-for="MobileNo"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="EmergencyContactNo"></label>
+        <input asp-for="EmergencyContactNo" class="form-control only-number" />
+        <span class="text-danger" asp-validation-for="EmergencyContactNo"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="EmailId" class="requiredlabel"></label>
+        <input asp-for="EmailId" class="form-control only-email" />
+        <span class="text-danger" asp-validation-for="EmailId"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="AadharNo" class="requiredlabel"></label>
+        <input asp-for="AadharNo" class="form-control only-aadhar" />
+        <span class="text-danger" asp-validation-for="AadharNo"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="PanNo" class="requiredlabel"></label>
+        <input asp-for="PanNo" class="form-control only-pan" />
+        <span class="text-danger" asp-validation-for="PanNo"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="DOB" class="requiredlabel"></label>
+        <input asp-for="DOB" class="form-control" />
+        <span class="text-danger" asp-validation-for="DOB"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="LicenceNo" class="requiredlabel"></label>
+        <input asp-for="LicenceNo" class="form-control" />
+        <span class="text-danger" asp-validation-for="LicenceNo"></span>
+    </div>
+    <div class="col-xl-4 col-lg-4 col-4 form-group">
+        <label asp-for="LicenceExpiry"></label>
+        <input asp-for="LicenceExpiry" class="form-control" />
+        <span class="text-danger" asp-validation-for="LicenceExpiry"></span>
+    </div>
+</div>
+
+<h3>Any Accident ?</h3>
+<div class="row">
+
+    <div class="col-md-2">
+        @Html.RadioButtonFor(x => x.IsAccidental, true, new { @class = "accidental-radio", id = "accidentalYes" })
+        <label for="accidentalYes">Yes</label>
+    </div>
+    <div class="col-md-2">
+        @Html.RadioButtonFor(x => x.IsAccidental, false, new { @class = "accidental-radio", id = "accidentalNo" })
+        <label for="accidentalNo">No</label>
+    </div>
+</div>
+
+<div class="container" id="AccidentalId" style="display: none;">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="AccidentPlaceName" class="form-label"></label>
+                <input asp-for="AccidentPlaceName" class="form-control only-text" />
+            </div>
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="AccidentDate" class="form-label"></label>
+                <input asp-for="AccidentDate" class="form-control" />
+            </div>  
+        </div>
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="StateId" class="form-label"></label>
+                @Html.DropDownListFor(x => x.StateId, ViewBag.State as SelectList,"--Select State--", new {@class="form-control"})
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="CityName" class="form-label"></label>
+                <input asp-for="CityName" class="form-control only-text" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="CaseNo" class="form-label"></label>
+                <input asp-for="CaseNo" class="form-control only-alpha-numeric" />
+            </div>
+            <div class="col-xl-6 col-lg-6 col-6 form-group">
+                <label asp-for="Act" class="form-label"></label>
+                <input asp-for="Act" class="form-control only-alpha-numeric" />
+            </div>
+        </div>
+        <h3>Any Fine and Punishments</h3>
+        <div class="row">
+
+            <div class="col-md-2">
+                @Html.RadioButtonFor(x => x.PendingDisposeType, true, new { @class = "accidental-radio", id = "PendingYes" })
+                <label for="PendingYes">Pending</label>
+            </div>
+            <div class="col-md-2">
+                @Html.RadioButtonFor(x => x.PendingDisposeType, false, new { @class = "accidental-radio", id = "Dispose" })
+                <label for="Dispose">Disposed</label>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container" id="punishmentTypeId" style="display: none;">
+    <div class="panel-body">
+        <div class="row">
+
+            <div class="col-xl-4 col-lg-4 col-4 form-group">
+                <fieldset>
+                    <legend>White </legend>
+                   
+                        @Html.RadioButtonFor(x => x.WhileLerrected, true, new { @class = "accidental-radio" })
+                        <label>Yes</label>
+                  
+                 
+                        @Html.RadioButtonFor(x => x.WhileLerrected, false, new { @class = "accidental-radio" })
+                        <label>No</label>
+                
+                </fieldset>
+            </div>
+           
+            <div class="col-xl-4 col-lg-4 col-4 form-group">
+                <label asp-for="typeofpenishment" class="form-label"></label>
+                @Html.DropDownListFor(m => m.typeofpenishment, Html.GetEnumSelectList<Typeofpenishment>(), "-- Select --", new { @class = "form-control" })
+            </div>
+            <div class="col-xl-4 col-lg-4 col-4 form-group">
+                <label asp-for="Remark" class="form-label"></label>
+                <input asp-for="Remark" class="form-control" />
+            </div>
+
+        </div>
+       
+     
+
+    </div>
+</div>
+
+
+<div class="container" id="PendingCases" style="display: none;">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-xl-4 col-lg-4 col-4 form-group">
+                <label asp-for="CurrentStage" class="form-label"></label>
+                <input asp-for="CurrentStage" class="form-control" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/jquery-3.3.1.min.js"></script>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        // Run once on page load
+        toggleCollapse();
+
+        // Attach change event
+        $("input[name='IsAccidental']").on("change", function () {
+            toggleCollapse();
+        });
+
+        function toggleCollapse() {
+            var value = $("input[name='IsAccidental']:checked").val();
+
+            if (value === "True") {
+                $('#AccidentalId').show();
+            } else {
+                $('#AccidentalId').hide();
+            }
+        }
+        var _value = $("input[name='PendingDisposeType']:checked").val();
+        _value = _value == undefined || _value == null ? false : true;
+        if(_value) PendingandPenishment();
+           $("input[name='PendingDisposeType']").on("change", function () {
+            PendingandPenishment();
+        });
+
+        function PendingandPenishment(){
+               var value = $("input[name='PendingDisposeType']:checked").val();
+                if (value === "True") {
+                 $('#PendingCases').show();
+                 $('#punishmentTypeId').hide();
+            } else {
+                $('#punishmentTypeId').show();
+                  $('#PendingCases').hide();
+            }
+        }
+    });
+</script>
+
+
+<style>
+
+    legend {
+        background-color: gray;
+        color: white;
+        padding: 10px 20px;
+    }
+
+</style>
+
+
+
+

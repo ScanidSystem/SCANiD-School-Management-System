@@ -25,7 +25,7 @@
         <div class=" table table-responsive">
             <table id="tblAcademicYears" class="table">
                 <thead>
-                    <tr>
+                    <tr class="text-uppercase">
                         <th>ACADEMIC YEAR</th>
                         <th>DESCRIPTION</th>
                         <th>Actions</th>
@@ -35,6 +35,12 @@
         </div>
     </div>
 </div>
+
+
+
+
+
+
 <!-- Student Table Area End Here -->
 <script src="~/js/site.js"></script>
 <script src="~/js/jquery-3.3.1.min.js"></script>
@@ -69,12 +75,18 @@
                 ],
             "columns": [
                 { "data": "year", "name": "year", "autoWidth": true },
+                 // { "data": "auditKey", "name": "auditKey", "autoWidth": true },
                 { "data": "description", "name": "description", "autoWidth": true },
+             
                 {
                     "render": function (data, type, data, meta) {
+                        debugger;
                         var links = "<div style='text-align:center'>";
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/academicyears/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.AcademicYears\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:4px" href="/academicyears/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:4px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.AcademicYears\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+
+                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:4px" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.AcademicYears\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         links = links + "</div>"
                         return links
                     }

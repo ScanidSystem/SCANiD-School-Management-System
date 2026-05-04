@@ -1,0 +1,138 @@
+﻿@{
+    ViewBag.Title = "School Master";
+    ViewBag.detail = "all";
+}
+
+<div class="card height-auto">
+    <div class="card-body">
+        <div class="float-right">
+            <a href="@Url.Action("Create","School")" class="newlink">
+                <i class="fa fa-plus"></i> &nbsp; Add New School
+            </a>
+        </div>
+
+        <form class="mg-b-20">
+            <div class="row gutters-8">
+                <div class="col-4-xxxl col-xl-4 col-lg-3 col-4 form-group">
+                    @Html.DropDownList("txtSection", new SelectList(ViewBag.id, "Value", "Name"), "-- SELECT ID --", new { id = "txtSection", @class = "select2" })
+                </div>
+                <div class="col-4-xxxl col-xl-4 col-lg-3 col-4 form-group">
+                    @Html.DropDownList("txtStandard", new SelectList(ViewBag.SchoolName, "Value", "Name"), "-- SELECT SCHOOL --", new { id = "txtStandard", @class = "select2" })
+                </div>
+
+                <div class="col-1-xxxl col-xl-1 col-lg-1 col-3 form-group">
+                    <button type="button" class="fw-btn-fill btn-gradient-yellow" onclick="Search()">SEARCH</button>
+                </div>
+
+                <div class="col-1-xxxl col-xl-1 col-lg-1 col-3 form-group">
+                    <button type="button" class="fw-btn-fill bg-blue-dark" onclick="Reset()">RESET</button>
+                </div>
+            </div>
+
+            <div class="row gutters-8 form-group m-3">
+                <h3 class="newlink">
+                    Total No. Of Schools:
+                    <span id="recordCount" class="newlink">0</span>
+                </h3>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table id="tblExams" class="table display data-table text-nowrap">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>School Name</th>
+                        <th>Address</th>
+                        <th></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/jquery-3.3.1.min.js"></script>
+<script src="~/js/site.js"></script>
+
+<script>
+    var searchModel = {};
+    var deleteRow;
+
+    $(document).ready(function () {
+
+        var table = $("#tblExams").DataTable({
+            "processing": true,
+            "serverSide": true,
+            "filter": true,
+            "orderMulti": false,
+            "order": [[1, "desc"]],
+            "lengthMenu": [[10, 20, 50, 100], [10, 20, 50, 100]],
+            "ajax": {
+                "url": "/School/Read",
+                "datatype": "json",
+                "type": "POST",
+                "dataSrc": "data",
+                "data": function (d) {
+                    InitSearchModel();
+                    return $.extend({}, d, {
+                        "school": searchModel.school,
+                        "sectionId": searchModel.sectionId
+                    });
+                }
+            },
+            "columns": [
+                { "data": "id", "autoWidth": true },
+                { "data": "schoolname", "autoWidth": true },
+                { "data": "address", "autoWidth": true },
+                {
+                    "render": function (data, type, row, meta) {
+                        var links = "<div style='text-align:right'>";
+                        // links += '<a class="tablealinks" href="/School/preview/' + row.id + '"><i class="fas fa-eye"></i>&nbsp; Preview</a>';
+                        links += '<a class="tablealinks" href="/School/Details/' + row.id + '"><i class="fas fa-edit"></i>&nbsp; Edit</a>';
+                        links += '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + row.id + ',\'@Lookup_TableTypes.SchoolMasters\')" href="#"><i class="fas fa-trash"></i>&nbsp;Delete</a>';
+                         links += '<a class="tablealinks"  style="text-decoration:none;margin-left:5px" onclick="AuditLog('+ row.auditKey + ',\'@Lookup_TableTypes.SchoolMasters\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
+                        links += "</div>";
+                        return links;
+                    }
+                }
+            ],
+            "drawCallback": function (settings) {
+                var api = this.api();
+                var totalRecords = api.page.info().recordsTotal;
+                $("#recordCount").text(totalRecords);
+            }
+        });
+
+        $.fn.dataTable.ext.errMode = 'none';
+        $('#tblExams').on('error.dt', function (e, settings, techNote, message) {
+            console.log('DataTables error: ', message);
+        });
+    });
+
+     
+
+    function InitSearchModel() {
+        searchModel.sectionId = $("#txtSection").val();   // ID dropdown
+        searchModel.school    = $("#txtStandard").val();  // School dropdown
+
+    }
+
+    function Search() {
+        InitSearchModel();
+        $("#tblExams").DataTable().ajax.reload();
+    }
+
+    function Reset() {
+        $("#txtSection").val(null).trigger('change');
+        $("#txtStandard").val(null).trigger('change');
+        Search();
+    }
+</script>
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>

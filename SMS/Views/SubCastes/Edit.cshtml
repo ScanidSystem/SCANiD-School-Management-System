@@ -7,25 +7,24 @@
 <!-- Admit Form Area Start Here -->
 <div class="card height-auto">
     <div class="card-body">
-        <div class="heading-layout1">
+        @* <div class="heading-layout1">
             <div class="item-title">
                 <h3>Edit Sub Caste Record</h3>
             </div>
 
-        </div>
+        </div> *@
 
         @using (Html.BeginForm("Edit", "SubCastes", FormMethod.Post, new { @id = "editform" }))
         {
             @Html.HiddenFor(m => m.id)
-            @Html.HiddenFor(m => m.isactive)
-            @Html.HiddenFor(m => m.createdon)
-            @Html.HiddenFor(m => m.createdby)
+            @Html.HiddenFor(m => m.AuditKey)
+            
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">
                         <div class="col-xl-6 col-lg-12 col-12 form-group">
                             @Html.LabelFor(m => m.subcaste, new { @class="requiredlabel" })
-                            @Html.TextBoxFor(m => m.subcaste, new{ @class="form-control", maxlength="40", autocomplete="off" })
+                            @Html.TextBoxFor(m => m.subcaste, new { @class = "form-control only-text", maxlength = "40", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.subcaste,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-6 col-lg-12 col-12 form-group">

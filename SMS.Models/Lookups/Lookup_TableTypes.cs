@@ -71,6 +71,13 @@ namespace SMS.Models.Lookups
         public const string SubjectMaster = "SubjectMaster";
         public const string TeachersDetails = "TeachersDetails";
         public const string Subjectteachersdetails = "subjectteachersdetails";
+        public const string Studentmanster = "studentmaster";
+        public const string LeavingCertificate = "LeavingCertificate";
+        public const string DriverMaster = "DriverMaster";
+        public const string MenuMaster = "MenuMaster";
+        public const string SchoolMasters = "SchoolMaster";
+
+
     }
 
    

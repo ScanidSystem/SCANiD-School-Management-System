@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -189,6 +191,10 @@
         </div>
     </div>
 
+    
+   
+
+
     <!-- Error Modal -->
     <div class="modal fade" id="error-modal" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog success-modal-content" role="document">
@@ -216,6 +222,8 @@
             </div>
         </div>
     </div>
+
+
 
     @* Fees Account Not Selected *@
     @if (!string.IsNullOrEmpty(ViewBag.FeesAccountValidation))
@@ -299,22 +307,49 @@
                 </li>
             </ul>
             <ul class="navbar-nav">
+
+                @* <li class="navbar-item header-search-bar" style="display: flex; align-items: center;">
+                        <div style="display: flex; align-items: center;">
+                           <img id=""
+                                 src="~/img/rad.png"
+                                 alt="School Logo"
+                                 style="width: 70px; height: auto; margin-right: 8px;" />
+
+                           <label class="h4" id="" style="margin: 0;font-family:sans-serif">
+                                Radcliffe Group of School
+                            </label> 
+                        </div>
+                    </li> *@
                 <li class="navbar-item header-search-bar" style="display:flex;">
                     <div style="float:left;">
-                        <img id="schoollogoimage" src="/img/figure/admin.jpg" style="width:30px;margin-right:4px;" alt="school logo" />
+                      @*   <img id="schoollogoimage" src="/img/figure/admin.jpg" style="width:30px;margin-right:4px;" alt="school logo" /> *@
                         <label class="h4" id="divSchoolName" style="margin-top:10px;margin-right:5px;">
                            
                         </label>
                     </div>
-                </li>
+                </li> 
                 <li class="navbar-item dropdown header-admin">
                     <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
                        aria-expanded="false">
                         <div class="admin-title">
-                            <h5 class="item-title" id="lblUsername">@Context?.User?.Identity?.Name</h5>
+                        
+                            <h5 class="item-title" id="lblUsername"></h5>
+                            @if (HttpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false)
+                            {
+                                var fullName = HttpContextAccessor.HttpContext?.User?.Identity?.Name;
+                              
+                                <h5 class="item-title" id="lblUsername">@fullName</h5>
+                            }
+                            else
+                            {
+                                <span>Guest</span>
+                            }
+                            @* <h5 class="item-title" id="lblUsername"></h5> 
+                            <h5 class="item-title" id="lblUsername">@Context?.User?.Identity?.Name</h5>*@
                         </div>
                         <div class="admin-img">
-                            <img src="/img/figure/admin.jpg" alt="Admin">
+                           <img src="~/img/boy.jpg" alt="Admin" style="width:55px;" />
+                           
                         </div>
                     </a>
                     <div class="dropdown-menu dropdown-menu-right">
@@ -472,8 +507,42 @@
             </ul>
         </div>
     </div>
-    <!-- Header Menu Area End Here -->
 
+    <div class="modal fade" id="auditLogModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+     
+  @*   <div class="modal fade" id="auditLogModal" tabindex="-1" data-backdrop="static" role="dialog" aria-labelledby="auditLogModalLabel" aria-hidden="true"> *@
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Audit Log</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+            </div>
+            <div class="modal-body" id="auditLogModalBody">
+              <div class="table-responsive">
+                    <table class="table table-bordered table-striped" id="tblAudittable">
+                    <thead>
+                        <tr>
+                          <th>Table Name</th>
+                            <th>Action Type</th>
+                            <th>Column Name</th>
+                            <th>New Value</th>
+                            <th>Old Value</th>
+                            <th>User</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="Audittable">
+                    </tbody>
+                </table>
+               </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Header Menu Area End Here -->
     <div class="dashboard-page-one">
         <!-- Sidebar Area Start Here -->
         <div class="sidebar-main sidebar-menu-one sidebar-expand-md sidebar-color">
@@ -487,7 +556,9 @@
                     <li class="nav-item" id="lidashbboard" onclick="setactiveli('lidashbboard')">
                         <a href="/home/dashboard" class="nav-link"><i class="flaticon-dashboard"></i><span>Dashboard</span></a>
                     </li>
-                    @if (User.IsInRole(Rights_Lookup.Masters))
+                    @await Component.InvokeAsync("Menu")
+                
+                    @* @if (User.IsInRole(Rights_Lookup.Masters))
                     {
                         <li class="nav-item sidebar-nav-item " id="limaster" onclick="setactiveli('limaster')">
                             <a href="#" class="nav-link " onclick="setmenuselectn('master')"><i class="flaticon-menu-1"></i><span>Masters</span></a>
@@ -561,11 +632,14 @@
                                 <li class="nav-item">
                                     <a href="/OrganizationMaster/Index" class="nav-link"><i class="fas fa-angle-right"></i>Organization</a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="@Url.Action("Index","DriverMaster")" class="nav-link"><i class="fas fa-angle-right"></i>Driver Master</a>
+                                </li>
                               
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Attendance))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Attendance))
                     {
                         <li class="nav-item sidebar-nav-item" id="liattendance" onclick="setactiveli('liattendance')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('attendance')"><i class="flaticon-back-arrow-circular-symbol"></i><span>Attendance</span></a>
@@ -596,8 +670,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Students))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Students))
                     {
                         <li class="nav-item sidebar-nav-item" id="listudent" onclick="setactiveli('listudent')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('students')"><i class="flaticon-classmates"></i><span>Students</span></a>
@@ -620,8 +694,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Student_Promotion))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Student_Promotion))
                     {
                         <li class="nav-item sidebar-nav-item" id="listudentpromotion" onclick="setactiveli('listudentpromotion')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('studentpromotion')">
@@ -645,8 +719,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Student_ID_Cards))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Student_ID_Cards))
                     {
                         <li class="nav-item sidebar-nav-item" id="liidcard" onclick="setactiveli('liidcard')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('idcard')"><i class="flaticon-open-book"></i><span>Student Id Cards</span></a>
@@ -675,8 +749,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Student_Fees))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Student_Fees))
                     {
                         <li class="nav-item sidebar-nav-item" id="lifees" onclick="setactiveli('lifees')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('fees')"><i class="flaticon-money"></i><span>Student Fees</span></a>
@@ -728,8 +802,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Exams))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Exams))
                     {
                         <li class="nav-item sidebar-nav-item" id="liexams" onclick="setactiveli('liexams')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('exams')">
@@ -823,8 +897,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Results))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Results))
                     {
                         <li class="nav-item sidebar-nav-item" id="liresults" onclick="setactiveli('liresults')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('results')">
@@ -842,9 +916,9 @@
                                     </a>
                                 </li>
                             </ul>
-                        </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.BonafideCertificates))
+                        </li >
+                    }*@
+                   @*  @if (User.IsInRole(Rights_Lookup.BonafideCertificates))
                     {
                         <li class="nav-item sidebar-nav-item" id="libonafide" onclick="setactiveli('libonafide')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('bonafide')">
@@ -863,8 +937,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.LeavingCertificate))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.LeavingCertificate))
                     {
                         <li class="nav-item sidebar-nav-item" id="lileavingcertificate" onclick="setactiveli('lileavingcertificate')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('leavingcertificate')">
@@ -893,8 +967,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Staffs))
+                    } *@
+                   @*  @if (User.IsInRole(Rights_Lookup.Staffs))
                     {
                         <li class="nav-item sidebar-nav-item" id="listaff" onclick="setactiveli('listaff')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('staff')">
@@ -921,8 +995,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Notifications))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Notifications))
                     {
                         <li class="nav-item sidebar-nav-item" id="linotification" onclick="setactiveli('linotification')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('notification')">
@@ -1030,8 +1104,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.Access_Management))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.Access_Management))
                     {
                         <li class="nav-item sidebar-nav-item" id="liaccessmanagement" onclick="setactiveli('liaccessmanagement')">
                             <a href="#" class="nav-link"><i class="flaticon-books"></i><span>Access Management</span></a>
@@ -1048,8 +1122,8 @@
                                 </li>
                             </ul>
                         </li>
-                    }
-                    @if (User.IsInRole(Rights_Lookup.ApplicationSettings))
+                    } *@
+                    @* @if (User.IsInRole(Rights_Lookup.ApplicationSettings))
                     {
                         <li class="nav-item sidebar-nav-item" id="liapplicationsettings" onclick="setactiveli('liapplicationsettings')">
                             <a href="#" class="nav-link" onclick="setmenuselectn('applicationsettings')">
@@ -1063,7 +1137,7 @@
                                 </li>
                             </ul>
                         </li>
-                    }
+                    } *@
                 </ul>
             </div>
         </div>
@@ -1138,6 +1212,7 @@
     <script src="/js/buttons.print.min.js"></script>
     <!-- Custom Js -->
     <script src="/js/main.js"></script>
+    <script src="/js/custom.js"></script>
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
     <script src="~/js/jquery.dirtyfields.js"></script>
@@ -1170,14 +1245,16 @@
     }
 
     <script>
-                document.querySelector('.sidebar-toggle-mobile').addEventListener('click', () => {
-          document.querySelector('.sidebar').classList.toggle('.sidebar-menu-content ');
-        });
+            //             document.querySelector('.sidebar-toggle-mobile').addEventListener('click', () => {
+            // document.querySelector('.sidebar').classList.toggle('sidebar-menu-content');
+        //});
+
+      
 
         $(document).ready(function(){
             $('.sidebar-toggle-mobile').on('click',function(){
                 $('.sidebar-toggle-mobile').toggleClass('active');
-                alert("Hello"); 
+               
             });
         });
 
@@ -1220,13 +1297,20 @@
         function setactiveli(name) {
             localStorage.setItem('activepanel', name);
             resetactivemenu();
+
             if (name == "lidashbboard") {
                 jQuery("#lidashbboard").addClass("active");
+            }
+            else if(name=="Master"){
+                   jQuery("#limaster").addClass("active");
+            }
+              else if(name=="Attendance"){
+                     jQuery("#liattendance").addClass("active");
             }
             else if (name == "limaster") {
                 jQuery("#limaster").addClass("active");
             }
-            else if (name == "listudent") {
+              else if (name == "Students") {
                 jQuery("#listudent").addClass("active");
             }
             else if (name == "listudentpromotion") {
@@ -1345,23 +1429,81 @@
                     jQuery("#lblUsernameHeader").text("");
                 }
 
-                if (result.school != "" && result.school != undefined) {
-                    jQuery("#divSchoolName").text(result.school);
-                    jQuery("#divSchoolName").text(result.school);
-                }
-                else {
-                    jQuery("#divSchoolName").text("");
-                    jQuery("#divSchoolName").text("");
-                }
+                // if (result.school != "" && result.school != undefined) {
+                //     jQuery("#divSchoolName").text(result.school);
+                //     jQuery("#divSchoolName").text(result.school);
+                // }
+                // else {
+                //     jQuery("#divSchoolName").text("");
+                //     jQuery("#divSchoolName").text("");
+                // }
 
-                if (result.schoologo != "" && result.schoologo != undefined) {
-                    jQuery("#schoollogoimage").attr("src", result.schoologo);
-                }
-                else {
-                    jQuery("#schoollogoimage").attr("src", "/img/figure/admin.jpg");
+                // if (result.schoologo != "" && result.schoologo != undefined) {
+                //     jQuery("#schoollogoimage").attr("src", result.schoologo);
+                // }
+                // else {
+                //     jQuery("#schoollogoimage").attr("src", "/img/figure/admin.jpg");
+                // }
+            });
+        }
+
+
+      function AuditLog(auditkey, tblName) {
+            $.ajax({
+                url: '/Audit/Index',
+                type: 'get',
+                data: {
+                    AuditKey: auditkey,
+                    tbl: tblName
+                },
+                success: function (data) {
+                    if (Array.isArray(data) && data.length > 0) {
+                        // Clear previous rows before adding new ones
+                        $('#Audittable').empty();
+
+                        var tbl = '';
+                        $.each(data, function (index, item) {
+                            debugger;
+                            tbl += '<tr>';
+                             // tbl += '<td>' + item.keyId + '</td>';
+                               // tbl += '<td>' + item.auditKey + '</td>';
+                            tbl += '<td>' + item.tableName + '</td>';
+                            tbl += '<td>' + item.actionType + '</td>';
+                            tbl+='<td>'+item.columnName+'</td>';
+                            tbl += '<td>' + item.newValues + '</td>';
+                            tbl += '<td>' + item.oldValues + '</td>';
+
+                            tbl += '<td>' + item.userId + '</td>';
+                            tbl += '<td>' + (item.createDate ? new Date(item.createDate).toLocaleString() : '-') + '</td>';
+                            tbl += '</tr>';
+                        });
+
+                        // Inject rows into table
+                        $('#Audittable').append(tbl);
+             var myModal = new bootstrap.Modal(document.getElementById('auditLogModal'), {
+              backdrop: 'static',
+              keyboard: false
+          });
+               myModal.show();
+
+                    } else {
+                        swal("No Data", "No audit log found for this record.", "info");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error:", error);
+                    swal("Error", "Something went wrong while loading the audit log.", "error");
                 }
             });
         }
+        $(document).ready(function () {
+          $(".sidebar-toggle .item-link").on("click", function () {
+            $(".sidebar").toggleClass("collapsed");
+            $("body").toggleClass("sidebar-open");
+            $(this).toggleClass("active");
+          });
+        });
+
     </script>
 
     <style>
@@ -1440,7 +1582,10 @@
         .h10{
             height: 54px;
         }
-        
+        .dataTables_filter {
+            display: none;
+        }
+
     </style>
 </body>
 </html>

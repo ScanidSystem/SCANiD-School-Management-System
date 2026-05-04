@@ -9,9 +9,8 @@
         @using (Html.BeginForm("Edit", "City", FormMethod.Post))
         {
            @Html.HiddenFor(x=>x.Id)
-            @Html.HiddenFor(x => x.isactive)
-            @Html.HiddenFor(x => x.createdon)
-            @Html.HiddenFor(x => x.createdby)
+            @Html.HiddenFor(x => x.AuditKey)
+           
             <div class="row">
                 <div class="col-xl-12 col-lg-24 col-12 form-group">
                     <div class="row">

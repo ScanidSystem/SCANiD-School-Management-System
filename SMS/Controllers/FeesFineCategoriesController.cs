@@ -147,11 +147,6 @@ namespace SMS.Controllers
                     }).OrderBy(a => a.Name).ToList();
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.FineCategories.Add(_mapper.Map<FineCategoryModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "New Fine Category created successfully";
@@ -164,7 +159,6 @@ namespace SMS.Controllers
         [Route("feesfinecategories/edit/{id}")]
         public IActionResult Edit(int id)
         {
-           
             var model = _mapper.Map<FineCategoryViewModel>(_context.FineCategories.Where(s => s.id == id).FirstOrDefault());
             model.FeesAccounts = _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
             {

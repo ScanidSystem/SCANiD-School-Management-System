@@ -32,9 +32,9 @@ namespace SMS.Models.ViewModels.Masters
         [RegularExpression(RegExpression.Alphanumeric, ErrorMessage = RegExpression.AlphanumericError)]
         public string? city { get; set; }
         [Display(Name = "Pin")]
-        [MaxLength(7)]
+        [MaxLength(6)]
         [Required]
-        [RegularExpression(RegExpression.pin, ErrorMessage = RegExpression.pinError)]
+        [RegularExpression(RegExpression.pinCode, ErrorMessage = "Enter a valid 6-digit PIN code")]
         public string? pin { get; set; }
         [Display(Name = "State")]
         [Required]
@@ -45,9 +45,9 @@ namespace SMS.Models.ViewModels.Masters
         [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
         public string? phone { get; set; }
         [Display(Name = "Mobile")]
-        [MaxLength(10)]
         [Required]
         [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
+
         public string? mobile { get; set; }
         [Display(Name = "Email ID")]
         [MaxLength(50)]
@@ -75,9 +75,9 @@ namespace SMS.Models.ViewModels.Masters
         [RegularExpression(RegExpression.Numeric, ErrorMessage = RegExpression.NumericError)]
         public string? smslimit { get; set; }
         [Display(Name = "Scanid Contact")]
-        [MaxLength(10)]
         [Required]
         [RegularExpression(RegExpression.PhoneNumber, ErrorMessage = RegExpression.PhoneNumberError)]
+
         public string? scanidcontact { get; set; }
         [Display(Name = "Scanid Incharge Contact")]
         [MaxLength(50)]
@@ -98,11 +98,14 @@ namespace SMS.Models.ViewModels.Masters
         public bool enableemail { get; set; }
         //[Display(Name = "Bus No")]
         //public string? busnos { get; set; }
+        public string? Whatsapp { get; set; }
+        public string? AuditKey { get; set; }
+        public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
-
+       
         public List<ValuePairModel>? states { get; set; }
         public string? weblogopath { get; set; }
         public string? webcardbackgroundpath { get; set; }

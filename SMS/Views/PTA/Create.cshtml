@@ -13,26 +13,26 @@
             @Html.HiddenFor( m=> m.childname, new { id ="hiddenChildName"})
             <div class="row">
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
-                    @Html.LabelFor(m => m.section, new { @class = "requiredlabel" })
-                    @Html.DropDownListFor(m => m.section, new SelectList(Model.sections, "Value", "Name"), "Select Section", new { id = "ddlSection", @class = "select2", autocomplete = "off" })
-                    @Html.ValidationMessageFor(m => m.section, string.Empty, new { @class = "required" })
+                    @Html.LabelFor(m => m.SectionId, new { @class = "requiredlabel" })
+                    @Html.DropDownListFor(m => m.SectionId, new SelectList(Model.sections, "Value", "Name"), "Select Section", new { id = "ddlSection", @class = "select2", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.SectionId, string.Empty, new { @class = "required" })
                 </div>
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
-                    @Html.LabelFor(m => m.std, new { @class = "requiredlabel" })
-                    @Html.DropDownListFor(m => m.std, new SelectList(Model.stds, "Value", "Name"), "Select Standard", new { id = "ddlStandard", @class = "select2", autocomplete = "off" })
-                    @Html.ValidationMessageFor(m => m.std, string.Empty, new { @class = "required" })
+                    @Html.LabelFor(m => m.StdId, new { @class = "requiredlabel" })
+                    @Html.DropDownListFor(m => m.StdId, new SelectList(Model.stds, "Value", "Name"), "Select Standard", new { id = "ddlStandard", @class = "select2", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.StdId, string.Empty, new { @class = "required" })
                 </div>
                 <div class="col-xl-4 col-lg-4 col-4 form-group">
-                    @Html.LabelFor(m => m.div, new { @class = "requiredlabel" })
-                    @Html.DropDownListFor(m => m.div, new SelectList(Model.divs, "Value", "Name"), "Select Division", new { id = "ddlDivision", @class = "select2", autocomplete = "off" })
-                    @Html.ValidationMessageFor(m => m.div, string.Empty, new { @class = "required" })
+                    @Html.LabelFor(m => m.DivId, new { @class = "requiredlabel" })
+                    @Html.DropDownListFor(m => m.DivId, new SelectList(Model.divs, "Value", "Name"), "Select Division", new { id = "ddlDivision", @class = "select2", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.DivId, string.Empty, new { @class = "required" })
                 </div>
                 </div>
                     <div class="row">
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
-                            @Html.LabelFor(m => m.studentid, new { @class="requiredlabel" })
-                            @Html.DropDownListFor(m => m.studentid, new SelectList(Model.students, "Value", "Name"),"Select Student" , new{ id="ddlStudent", @class="select2", autocomplete="off" })
-                            @Html.ValidationMessageFor(m => m.studentid,string.Empty,new{ @class="required" })
+                            @Html.LabelFor(m => m.students, new { @class="requiredlabel" })
+                            @Html.DropDownListFor(m => m.students, new SelectList(Model.students, "Value", "Name"),"Select Student" , new{ id="ddlStudent", @class="select2", autocomplete="off" })
+                            @Html.ValidationMessageFor(m => m.students,string.Empty,new{ @class="required" })
                         </div>
                         <div class="col-xl-4 col-lg-4 col-4 form-group">
                             @Html.LabelFor(m => m.mob, new { @class="requiredlabel" })
@@ -89,12 +89,14 @@
         getstudents();
     });
 
+
     $("#ddlDivision").on("change", function () {
         getstudents();
     });
 
 
     function getstudents() {
+        
         jQuery('#ddlStudent').empty();
         jQuery("#txtMobile").val('');
         jQuery("#txtoffice").val('');
@@ -117,8 +119,10 @@
     });
 
     function getstudentdetails() {
+        debugger;
         jQuery.post("/PTA/GetStudentDetails",
             {
+               
                 Id: $('#ddlStudent').val(),
             }, function (result) {
                 jQuery("#txtMobile").val(result.mobile);

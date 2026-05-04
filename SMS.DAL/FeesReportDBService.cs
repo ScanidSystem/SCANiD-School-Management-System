@@ -29,29 +29,73 @@ namespace SMS.DAL
         {
             _connectionString = configuration.GetConnectionString("SMSAppDBContext");
         }
-        public List<MonthAndAmountViewModel> GetFeesDetailsByAcademicYear(string academicyear)
+        //public async List<MonthAndAmountViewModel> GetFeesDetailsByAcademicYear(string academicyear)
+        //{
+        //    var monthAndAmounts = new List<MonthAndAmountViewModel>();
+        //    //var sql = "select month(receiptdate) as [Month],sum(Cast(Amtpaid as int)) from studentfees where " +
+        //    //          "academicyear='" + academicyear + "' and (receiptstatus is null or receiptstatus='ChequeCleared') " +
+        //    //          "Group By month(receiptdate) order by [Month]";
+        //    var sql = "select MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) as [Month],sum(Cast(Amtpaid as int)) from studentfees where " +
+        //              "academicyear='" + academicyear + "' and (receiptstatus is null or receiptstatus='ChequeCleared') " +
+        //              "Group By MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) order by [Month]";
+        //    SqlConnection con = new SqlConnection(_connectionString);
+        //    con.Open();
+        //    var cmd = new SqlCommand(sql, con);
+        //    var reader = cmd.ExecuteReader();
+        //    while (reader.Read())
+        //    {
+        //        var monthAndAmount = new MonthAndAmountViewModel();
+        //        monthAndAmount.month = reader[0].ToString();
+        //        monthAndAmount.amount = reader[1].ToString();
+        //        monthAndAmounts.Add(monthAndAmount);
+        //    }
+        //    con.Close();
+        //    return monthAndAmounts;
+        //}
+
+        public async Task<List<MonthAndAmountViewModel>> GetFeesDetailsByAcademicYearAsync(string academicyear)
         {
             var monthAndAmounts = new List<MonthAndAmountViewModel>();
-            //var sql = "select month(receiptdate) as [Month],sum(Cast(Amtpaid as int)) from studentfees where " +
-            //          "academicyear='" + academicyear + "' and (receiptstatus is null or receiptstatus='ChequeCleared') " +
-            //          "Group By month(receiptdate) order by [Month]";
-            var sql = "select MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) as [Month],sum(Cast(Amtpaid as int)) from studentfees where " +
-                      "academicyear='" + academicyear + "' and (receiptstatus is null or receiptstatus='ChequeCleared') " +
-                      "Group By MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) order by [Month]";
-            SqlConnection con = new SqlConnection(_connectionString);
-            con.Open();
-            var cmd = new SqlCommand(sql, con);
-            var reader = cmd.ExecuteReader();
-            while (reader.Read())
+
+            var sql = @"
+        SELECT 
+            MONTH(CONVERT(date, studentfees.Receiptdate, " + DateFormat_Lookup.SQLDateFormat + @")) AS [Month],
+            SUM(CAST(Amtpaid AS INT)) 
+        FROM studentfees
+        WHERE academicyear = @academicyear
+          AND (receiptstatus IS NULL OR receiptstatus = 'ChequeCleared')
+        GROUP BY MONTH(CONVERT(date, studentfees.Receiptdate, " + DateFormat_Lookup.SQLDateFormat + @"))
+        ORDER BY [Month]";
+
+            using (var con = new SqlConnection(_connectionString))
             {
-                var monthAndAmount = new MonthAndAmountViewModel();
-                monthAndAmount.month = reader[0].ToString();
-                monthAndAmount.amount = reader[1].ToString();
-                monthAndAmounts.Add(monthAndAmount);
+                await con.OpenAsync();
+
+                using (var cmd = new SqlCommand(sql, con))
+                {
+                    // use SQL parameter
+                    cmd.Parameters.AddWithValue("@academicyear", academicyear);
+
+                    using (var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            monthAndAmounts.Add(new MonthAndAmountViewModel
+                            {
+                                month = reader[0].ToString(),
+                                amount = reader[1].ToString()
+                            });
+                        }
+                    }
+                }
             }
-            con.Close();
+
             return monthAndAmounts;
         }
+
+
+
+
 
         public DataTable GetFeesCollectionExcelData()
         {

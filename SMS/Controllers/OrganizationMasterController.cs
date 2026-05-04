@@ -1,6 +1,10 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+<<<<<<< HEAD
 using Microsoft.Extensions.Configuration;
+=======
+using Microsoft.AspNetCore.Mvc.Rendering;
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;
@@ -32,28 +36,29 @@ namespace SMS.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
             return View(new OrganizationViewModel());
         }
 
         [HttpPost]
         [AutoValidateAntiforgeryToken]
-        public IActionResult Create(OrganizationViewModel model)
+        public async Task<IActionResult> Create(OrganizationViewModel model)
         {
             if (ModelState.IsValid)
             {
                 
                var nextId = (_context.organizationMaster.Max(x => (int?)x.Id) ?? 0) + 1; // get the number of existing records
                 model.Code = model.Code +string.Format("D5")+ nextId; // appending the count+1 to ensure uniqueness
-                model.isactive = true;
-                model.createdby = GetUsername();
-                model.createdon = DateTime.Now;
                 _context.organizationMaster.Add(_mapper.Map<OrganizationMasterModel>(model));
-                _context.SaveChanges();
-
+               await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
 
             }
-
+            ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName");
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
+            ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name");
             return View();
         }
 
@@ -108,13 +113,41 @@ namespace SMS.Controllers
             
             if (searchModel != null && !string.IsNullOrEmpty(searchModel.NameSearch))
             {
-                return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(a => a.Name == searchModel.NameSearch && a.isactive == true).OrderByDescending(o => o.Name).ToList());
+                return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(a => a.Name == searchModel.NameSearch && a.isactive == true).OrderByDescending(o => o.Id).ToList());
             }
             else
             {
-              return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(m => m.isactive == true).OrderByDescending(o => o.Name).ToList());
+              return _mapper.Map<List<OrganizationViewModel>>(_context.organizationMaster.Where(m => m.isactive == true).OrderByDescending(o => o.Id).ToList());
             }
         }
 
+
+        [HttpGet]
+        public IActionResult Edit(int Id)
+        {
+            if (Id > 0)
+            {
+                var query =_mapper.Map< OrganizationViewModel>(_context.organizationMaster.Where(x => x.isactive == true && x.Id == Id).FirstOrDefault());
+                ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName",query?.CountryId);
+                ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
+                //ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name", query?.CityId);
+                ViewBag.city = new SelectList(_context.cityModels.Where(x => x.isactive == true), "Id", "CityName");
+                return View(query);
+            }
+            ModelState.AddModelError("Not found", "Not Found");
+            return View();
+        }
+
+        public async Task<IActionResult> Edit(OrganizationViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.organizationMaster.Update(_mapper.Map<OrganizationMasterModel>(model));
+                await _context.SaveChangesAsync();
+                return RedirectToAction("Index");
+            }
+            ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
+            return View(model);
+        }
     }
 }

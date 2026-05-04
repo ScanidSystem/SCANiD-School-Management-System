@@ -46,12 +46,16 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Sr No")]
         public string? srno { get; set; }
         [Display(Name = "Description")]
+        [Required]
+        [RegularExpression(RegExpression.DescriptionRegex, ErrorMessage = RegExpression.DescriptionLength)]
+        [MaxLength(100)]
         public string? description { get; set; }
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public string? AuditKey { get; set; }
         public List<ValuePairModel>? outpunchs { get; set; }
     }
 }

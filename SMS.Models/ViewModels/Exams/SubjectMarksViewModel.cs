@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Exams
     public class SubjectMarksViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         public string srno { get; set; }
         public int subject { get; set; }
         public int std { get; set; }

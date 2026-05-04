@@ -9,6 +9,10 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+<<<<<<< HEAD
+=======
+using Microsoft.AspNetCore.Identity;
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -27,6 +31,10 @@ using SMS.Models.ViewModels.Staff;
 using SMS.Models.ViewModels.Users;
 using System;
 using System.Collections.Generic;
+<<<<<<< HEAD
+=======
+using System.Data.Entity;
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using System.IdentityModel.Tokens.Jwt;
 using System.IO;
 using System.Linq;
@@ -39,7 +47,7 @@ using System.Threading.Tasks;
 
 namespace SMS.Controllers
 {
-    [ServiceFilter(typeof(SMSExceptionFilter))]
+   [ServiceFilter(typeof(SMSExceptionFilter))]
     public class AccountController : Controller
     {
         readonly IMapper _mapper;
@@ -58,220 +66,190 @@ namespace SMS.Controllers
           
         }
 
-        
-
         [HttpGet]
-        public IActionResult Login()
+        public ActionResult Login()
         {
-            {
-                try
-                {
-                    var schoolSettings = GetSchools();
-                    var AcademicYears = GetAcademicYears();
-                    var model = new UserViewModel() { username = "admin", password = "1" };
-                    model.academicyears = AcademicYears.Select(s => new ValuePairModel
-                    {
-                        Name = s.year,
-                        Value = s.year,
-                    }).OrderBy(a => a.Name).ToList();
-                    if (model.academicyears.Any())
-                    {
-                        model.academicyear = model.academicyears.Last().Value;
-                    }
-                    if (schoolSettings.Any())
-                    {
-                        model.schools = schoolSettings.Select(s => new ValuePairModel
-                        {
-                            Name = s.schoolname,
-                            Value = s.schoolname,
-                        }).OrderBy(a => a.Name).ToList();
-                        model.school = model.schools.First().Value;
-                    }
-                    return View(model);
-                }
-                catch (Exception ex)
-                {
-                    var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                    System.IO.File.WriteAllText(Path.Combine(FolderPath, DateTime.Now.ToString("yyyyMMddhhmmssfff") + ".txt"), ex.Message + " - " + ex.StackTrace);
-                    return View(new UserViewModel() { username = "admin", password = "1" });
-                }
-            }
-
-
+            return View();
         }
 
 
-        //    public IActionResult Login(UserViewModel model)
-        //    {
-        //        Dictionary<string, string> connections = new Dictionary<string, string>();
-        //        var schoolConnections = GetSchools();
-        //        if (schoolConnections.Any())
-        //        {
-        //            foreach (var connection in schoolConnections)
-        //            {
-        //                connections.Add(connection.schoolname, connection.dbconnection);
-        //            }
-        //        }
-
-        //        BaseDBService.connectionstring = schoolConnections
-        //            .Where(s => s.schoolname == model.school)
-        //            .FirstOrDefault()?.dbconnection;
-
-        //        DBContextFactory.SetConnectionString(connections);
-        //        var _context = DBContextFactory.Create(model.school);
-
-        //        // 🔓 Bypass actual user check
-        //        var staffRecord = _context.Staffs.FirstOrDefault(); // get first user as dummy
-        //        var user = _mapper.Map<StaffMasterViewModel>(staffRecord);
-
-        //        // If no user exists at all, just fail safely
-        //        if (user == null)
-        //        {
-        //            ModelState.AddModelError("Login", "No users exist in database.");
-        //            return View(model);
-        //        }
-
-        //        // Skipping password check intentionally
-        //        // 🚫 Do NOT use this in production!
-
-        //        var claims = new List<Claim>
-        //{
-        //    new Claim(ClaimTypes.Name, user.mobile ?? "admin"),
-        //    new Claim(ClaimTypes.Email, string.IsNullOrEmpty(user.email) ? "" : user.email),
-        //    new Claim(ClaimTypes.GroupSid, user.id.ToString()),
-        //    new Claim(ClaimTypes.GivenName, model.academicyear ?? ""),
-        //    new Claim(ClaimTypes.SerialNumber, user.fname ?? ""),
-        //    new Claim(ClaimTypes.Locality, model.school ?? "")
-        //};
-
-        //        var rights = _context.RoleAndRights
-        //            .Where(a => a.roleid == user.roleid && a.isactive == true);
-
-        //        foreach (var right in rights)
-        //        {
-        //            claims.Add(new Claim(ClaimTypes.Role, right.rightid.ToString()));
-        //        }
-
-        //        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-        //        var authProperties = new AuthenticationProperties
-        //        {
-        //            AllowRefresh = false,
-        //            ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60),
-        //            IsPersistent = false,
-        //            IssuedUtc = DateTime.Now
-        //        };
-
-        //        var login = HttpContext.SignInAsync(
-        //            CookieAuthenticationDefaults.AuthenticationScheme,
-        //            new ClaimsPrincipal(claimsIdentity),
-        //            authProperties
-        //        );
-
-        //        return RedirectToAction("dashboard", "home");
-        //    }
-
+      
         [HttpPost]
-        public IActionResult Login(UserViewModel model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(UserLogin model)
         {
-            //     🔓 Bypass actual user check
-            var staffRecord = _appDBContext.Staffs.FirstOrDefault();
-            //get first user as dummy
-            var user = _mapper.Map<StaffMasterViewModel>(staffRecord);
+            if (!ModelState.IsValid)
+                return View(model);
 
-            //    If no user exists at all, just fail safely
-            if (user == null)
+            var userId = model.UserId?.Trim().ToLower();
+
+            var user =  _appDBContext.Users
+                .Where(u => u.UserId != null && u.UserId.ToLower() == userId && u.isactive).IgnoreQueryFilters().FirstOrDefault();
+
+            if (user == null ||
+                new PasswordHasher<UserModel>().VerifyHashedPassword(user, user.password ?? string.Empty, model.Password)
+                != PasswordVerificationResult.Success)
             {
-                ModelState.AddModelError("Login", "No users exist in database.");
+                ModelState.AddModelError(string.Empty, "The credentials you entered are not valid. Please try again.");
                 return View(model);
             }
 
-            //    Skipping password check intentionally
-            //     🚫 Do NOT use this in production!
-
             var claims = new List<Claim>
+                {
+                    new Claim(ClaimTypes.Name, user.personname ?? string.Empty),
+                    new Claim("UserId", user.UserId ?? string.Empty),
+                    new Claim("LoginId", user.Id.ToString()),
+                    new Claim("OrgId", user.OrgId.ToString()),  
+                    new Claim(ClaimTypes.GivenName, user.Academicyear.ToString()),
+                    new Claim(ClaimTypes.Locality, "SurajLocality")
+                };
+
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+
+            var authProps = new AuthenticationProperties
             {
-                new Claim(ClaimTypes.Name, user.mobile ?? "admin"),
-                new Claim(ClaimTypes.Email, string.IsNullOrEmpty(user.email) ? "" : user.email),
-                new Claim(ClaimTypes.GroupSid, user.id.ToString()),
-                new Claim(ClaimTypes.GivenName, model.academicyear ?? ""),
-                new Claim(ClaimTypes.SerialNumber, user.fname ?? ""),
-                new Claim(ClaimTypes.Locality, model.school ?? "")
+                IsPersistent = true, // persistent cookie
+                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30),
+                AllowRefresh = true,
             };
+        
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProps);
 
-            var rights = _appDBContext.RoleAndRights
-                .Where(a => a.roleid == user.roleid && a.isactive == true);
-
-            foreach (var right in rights)
-            {
-                claims.Add(new Claim(ClaimTypes.Role, right.rightid.ToString()));
-            }
-
-            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var authProperties = new AuthenticationProperties
-            {
-                AllowRefresh = false,
-                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60),
-                IsPersistent = false,
-                IssuedUtc = DateTime.Now
-            };
-
-            var login = HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(claimsIdentity),
-                authProperties
-            );
-
-            return RedirectToAction("dashboard", "home");
+            return RedirectToAction("Dashboard", "Home");
         }
+
+
+
+
+       
 
 
         [HttpPost]
         [Route("APILogin")]
         [AllowAnonymous]
+        [HttpPost("api/login")]
         public IActionResult APILogin([FromBody] UserViewModel model)
         {
             if (model == null || string.IsNullOrEmpty(model.username) || string.IsNullOrEmpty(model.password))
             {
-                return Ok(new { StatusCodes.Status401Unauthorized, message = "User id and password is wrong" });
+                return Unauthorized(new { message = "User ID and password are required." });
             }
-           
-            var result = (from user in _appDBContext.Users
-                          join org in _appDBContext.organizationMaster
-                      on user.org_Id equals org.Id
-                          join role in _appDBContext.Roles
-                          on user.RoleId equals role.id
-                          where user.username == model.username && user.password == model.password // Compare with hashed password
-                          select new
-                          {
-                              userId = user.username,
-                              UserEmailId = user.emailid,
-                              usercontactNo = user.contact,
-                              UserName = user.personname,
-                              userisactive = user.isactive,
-                              OrgId = org.Id,
-                              OrganizationName = org.Name,
-                              OrgIsActive = org.isactive,
-                              RoleId = role.id,
-                              RoleType = role.role,
-                              userkey= user.usercode
 
-                          }).FirstOrDefault();
-            var token= GenerateAccessToken(result.UserName, result.RoleType);
-            var referesh = GenerateRefreshToken(result.userkey);
-            
-            if ((result.OrgIsActive ?? false) == false || result.userisactive == false || result.OrgIsActive == null || result.userisactive == null)
+            // Step 1: Find user with organization and role
+            var userWithDetails = (from user in _appDBContext.Users
+                                   join org in _appDBContext.organizationMaster
+                                       on user.OrgId equals org.Id
+                                   join role in _appDBContext.Roles
+                                       on user.RoleId equals role.id
+                                   where user.UserId == model.username
+                                   select new
+                                   {
+                                       user,
+                                       org,
+                                       role
+                                   }).FirstOrDefault();
+
+         
+            if (userWithDetails == null)
             {
-                return Unauthorized(new
-                {
-                    Message = "Contact the administrator"
-                });
+                return Unauthorized(new { message = "Invalid username or password." });
             }
-            if (result == null)
+
+  
+            if (userWithDetails.org.isactive == false || userWithDetails.user.isactive == false)
             {
-                return Ok(new { StatusCodes.Status401Unauthorized, message = "credentials are wrong" });
+                return Unauthorized(new { message = "User or organization is inactive. Contact admin." });
             }
-            return Ok(new { result,token, referesh, StatusCodes.Status200OK, message = "Login successfully" });
+
+          
+            var token = GenerateAccessToken(userWithDetails.user.personname, userWithDetails.role.role);
+            var refreshToken = GenerateRefreshToken(userWithDetails.user.Id);
+
+         
+            var response = new
+            {
+                userId = userWithDetails.user.UserId,
+                userEmail = userWithDetails.user.emailid,
+                contactNo = userWithDetails.user.contact,
+                userName = userWithDetails.user.personname,
+                userIsActive = userWithDetails.user.isactive,
+                orgId = userWithDetails.org.Id,
+                orgName = userWithDetails.org.Name,
+                orgIsActive = userWithDetails.org.isactive,
+                roleId = userWithDetails.role.id,
+                roleType = userWithDetails.role.role,
+                userKey = userWithDetails.user.Id
+            };
+
+           
+            HttpContext.Session.SetInt32("OrganisationId", userWithDetails.org.Id);
+            HttpContext.Session.SetInt32("UserId", userWithDetails.user.Id);
+            HttpContext.Session.SetString("UserName", userWithDetails.user.personname);
+
+            return Ok(new
+            {
+                result = response,
+                token,
+                refreshToken,
+                message = "Login successful."
+            });
         }
+
+
+
+
+        //public IActionResult APILogin([FromBody] UserViewModel model)
+        //{
+        //    if (model == null || string.IsNullOrEmpty(model.username) || string.IsNullOrEmpty(model.password))
+        //    {
+        //        return Ok(new { StatusCodes.Status401Unauthorized, message = "User id and password is wrong" });
+        //    }
+
+        //    var result = (from user in _appDBContext.Users
+        //                  join org in _appDBContext.organizationMaster
+        //              on user.org_Id equals org.Id
+        //                  join role in _appDBContext.Roles
+        //                  on user.RoleId equals role.id
+        //                  where user.username == model.username && user.password == model.password // Compare with hashed password
+        //                  select new
+        //                  {
+        //                      userId = user.username,
+        //                      UserEmailId = user.emailid,
+        //                      usercontactNo = user.contact,
+        //                      UserName = user.personname,
+        //                      userisactive = user.isactive,
+        //                      OrgId = org.Id,
+        //                      OrganizationName = org.Name,
+        //                      OrgIsActive = org.isactive,
+        //                      RoleId = role.id,
+        //                      RoleType = role.role,
+        //                      userkey= user.usercode,
+
+
+        //                  }).FirstOrDefault();
+        //    var token= GenerateAccessToken(result.UserName, result.RoleType);
+        //    var referesh = GenerateRefreshToken(result.userkey);
+
+        //    if ((result.OrgIsActive) == false || result.userisactive == false || result.userisactive == null)
+        //    {
+        //        return Unauthorized(new
+        //        {
+        //            Message = "Contact the administrator"
+        //        });
+        //    }
+
+        //    if (result == null)
+        //    {
+        //        return Ok(new { StatusCodes.Status401Unauthorized, message = "credentials are wrong" });
+        //    }
+        //    HttpContext.Session.SetInt32("OrganisationId", result.OrgId);
+        //    HttpContext.Session.SetInt32("UserId", result.userkey);
+        //    HttpContext.Session.SetString("UserName", result.UserName);
+
+
+        //    return Ok(new { result,token, referesh, StatusCodes.Status200OK, message = "Login successfully" });
+        //}
 
 
         public string GenerateAccessToken(string username,string Role)
@@ -279,7 +257,7 @@ namespace SMS.Controllers
             var claims = new[]
             {
                 new Claim (ClaimTypes. Name, username),
-                new Claim (ClaimTypes. Role, Role)
+                new Claim (ClaimTypes. Role, Role),
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]));
@@ -360,7 +338,7 @@ namespace SMS.Controllers
             if (query != null)
             {
                 // Get the user by usercode
-                var userdetail = _appDBContext.Users.FirstOrDefault(x => x.usercode == query.UserId);
+                var userdetail = _appDBContext.Users.FirstOrDefault(x => x.Id == query.UserId);
 
 
                 if (userdetail == null)
@@ -377,7 +355,7 @@ namespace SMS.Controllers
                 // Get the role using user's RoleId
                 var userRole = _appDBContext.Roles.FirstOrDefault(role => role.id == userdetail.RoleId);
               //  bool? roleIsActive = string.IsNullOrEmpty(userRole.isactive)? (bool?)null: Convert.ToBoolean(userRole.isactive);
-                if (userRole.isactive == false)
+                if (userRole?.isactive == false)
                 {
                     // Handle missing role
                     return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
@@ -405,6 +383,7 @@ namespace SMS.Controllers
             await HttpContext.SignOutAsync(
            CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Login", "Account");
+          
         }
 
         private List<SchoolSettingsViewModel> GetSchools()

@@ -112,11 +112,7 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Freeship Type entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
+              
                 _context.FreeshipTypes.Add(_mapper.Map<FreeshipTypeModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Freeship Type entry created successfully";

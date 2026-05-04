@@ -146,8 +146,7 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Role with same name already exists";
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
+           
                 _context.Roles.Update(_mapper.Map<RoleModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Role record updated successfully";

@@ -14,6 +14,8 @@ namespace SMS.Models.ViewModels.Staff
     public class StaffMasterViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
+
         [Display(Name = "Full Name")]
         [Required]
         [MaxLength(50)]

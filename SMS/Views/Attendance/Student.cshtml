@@ -3,7 +3,7 @@
 @{
     ViewBag.Title = "Attendance";
     ViewBag.detail = "Index";
-}
+ }
 
 <!-- Student Table Area Start Here -->
  <div class="card height-auto">
@@ -43,6 +43,7 @@
         <div class="row gutters-8" style="margin-top:5px;">
             <div class="col-3-xxxl col-xl-3 col-lg-3 col-3 form-group">
                 <button type="button" class="fw-btn-fill gradient-pastel-green" onclick="ManualAttendanceValidation()">Manual Attendance</button>
+                
             </div>
         </div>
         <div class="row gutters-8">
@@ -169,7 +170,41 @@
 
 <script>
 
-    function SaveAttendance() {
+    // function SaveAttendance() {
+    //     jQuery("#lblAttendanceError").hide();
+    //     if (jQuery("#txtInTime").val() == undefined || jQuery("#txtInTime").val() == ""
+    //         || jQuery("#txtOutTime").val() == undefined || jQuery("#txtOutTime").val() == ""
+    //         || jQuery("#txtReason").val() == undefined || jQuery("#txtReason").val() == "") {
+    //         jQuery("#lblAttendanceError").show();
+    //     }
+    //     else {
+    //         jQuery("#attendance-modal").modal('hide');
+    //         jQuery.post("/Attendance/UpdateAttendance",
+    //             {
+    //                 Students: studentids,
+    //                 InTime: jQuery("#txtInTime").val(),
+    //                 OutTime: jQuery("#txtOutTime").val(),
+    //                 Reason: jQuery("#txtReason").val(),
+    //                 AttendanceDate: jQuery("#txtAttendanceDate").val(),
+    //             }, function (result) {
+    //                 console.log(result);
+    //                 if (result == 'success') {
+    //                     jQuery("#promotion-success-message").html("Attendance updated successfully for the selected students.");
+    //                     jQuery("#promotion-success-modal").modal('show');
+    //                 }
+    //                 else {
+    //                     jQuery("#searcherrormessage").html("Some error occured while processing your request, Please try again later.");
+    //                     jQuery("#search-error-modal").modal('show');
+    //                 }
+    //                 jQuery("#tblStudents").DataTable().draw();
+
+    //             });
+    //     }
+    // }
+
+
+
+     function SaveAttendance() {
         jQuery("#lblAttendanceError").hide();
         if (jQuery("#txtInTime").val() == undefined || jQuery("#txtInTime").val() == ""
             || jQuery("#txtOutTime").val() == undefined || jQuery("#txtOutTime").val() == ""
@@ -201,63 +236,169 @@
         }
     }
 
-    var studentids = "";
+
+
+
+
+
+
+
+    // var studentids = "";
+
+    // function ManualAttendanceValidation() {
+    //     studentids = "";
+    //    jQuery.each(jQuery('.standardcheckbox'), function (i, p) {
+    //         if (this.checked) {
+    //             if (studentids == "") {
+    //                 studentids = this.id;
+    //             }
+    //             else {
+    //                 studentids = studentids + "," + this.id;
+    //             }
+    //         }
+    //     });
+
+
+
+
+    //     var selectedstudents = [];
+
+    // function manualattendancevalidation() {
+
+    //     selectedstudents = [];
+
+    //     jquery('.standardcheckbox:checked').each(function () {
+
+    //         selectedstudents.push({
+    //             id: jquery(this).data('id'),
+    //             shift: jquery(this).data('shift'),
+    //             grno: jquery(this).data('grno'),
+    //             std: jquery(this).data('std'),
+    //             div: jquery(this).data('div')
+    //         });
+    //     });
+
+    //     // ✅ validation
+    //     if (selectedstudents.length === 0) {
+    //         jquery("#searcherrormessage").html("please select students from table.");
+    //         jquery("#search-error-modal").modal('show');
+    //         return;
+    //     }
+
+    //     // attendance date validation
+    //     if (jquery("#txtattendancedate").val() == "") {
+    //         jquery("#searcherrormessage").html("please select attendance date.");
+    //         jquery("#search-error-modal").modal('show');
+    //         return;
+    //     }
+
+    //     // ✅ set modal values
+    //     jquery("#txtdate").val(jquery("#txtattendancedate").val());
+    //     jquery("#txtintime").val("");
+    //     jquery("#txtouttime").val("");
+    //     jquery("#txtreason").val("");
+
+    //     jquery("#attendance-modal").modal('show');
+    // }
+
+
+
+
+
+        var selectedStudents = [];
+    var selectedShift = "";
 
     function ManualAttendanceValidation() {
-        studentids = "";
-        jQuery.each(jQuery('.standardcheckbox'), function (i, p) {
-            if (this.checked) {
-                if (studentids == "") {
-                    studentids = this.id;
-                }
-                else {
-                    studentids = studentids + "," + this.id;
-                }
+
+        selectedStudents = [];
+        selectedShift = "";
+
+        jQuery('.standardcheckbox:checked').each(function () {
+
+            if (selectedShift === "") {
+                selectedShift = jQuery(this).data('shift');
             }
+
+            selectedStudents.push({
+                Id: jQuery(this).data('id')
+            });
         });
 
-        // validation
-        if (studentids == "" || jQuery("#txtShift").val() == undefined || jQuery("#txtShift").val() == ""
-            || jQuery("#txtAttendanceDate").val() == undefined || jQuery("#txtAttendanceDate").val() == "") {
-            jQuery("#searcherrormessage").html("Please select shift, students and attendance date to mark manual attendance");
+        if (selectedStudents.length === 0) {
+            jQuery("#searcherrormessage").html("Please select students from table.");
             jQuery("#search-error-modal").modal('show');
             return;
         }
-        else {
-            jQuery("#txtInTime").val("");
-            jQuery("#txtOutTime").val("");
-            jQuery("#txtReason").val("");
-            jQuery("#lblAttendanceError").hide();
-            jQuery("#txtDate").val(jQuery("#txtAttendanceDate").val());
-            if (jQuery("#txtShift").val() != undefined && jQuery("#txtShift").val() != "") {
-                jQuery.post("/Attendance/GetShiftDetails",
-                    {
-                        Shift: jQuery("#txtShift").val()
-                    }, function (result) {
-                        console.log(result);
-                        if (result == 'error') {
-                        }
-                        else {
-                            jQuery("#txtInTime").val(result.starttime);
-                            jQuery("#txtOutTime").val(result.endtime);
-                        }
-                        jQuery("#attendance-modal").modal('show');
-                    });
-            }
-            else {
-                jQuery("#attendance-modal").modal('show');
-            }
+
+        if (jQuery("#txtAttendanceDate").val() == "") {
+            jQuery("#searcherrormessage").html("Please select attendance date.");
+            jQuery("#search-error-modal").modal('show');
+            return;
         }
+
+        // 🔥 AUTO FILL IN / OUT TIME
+        jQuery.post("/attendance/getshiftdetails",
+            { shift: selectedShift },
+            function (result) {
+
+                if (result != 'error') {
+                    jQuery("#txtInTime").val(result.starttime);
+                    jQuery("#txtOutTime").val(result.endtime);
+                }
+
+                jQuery("#txtDate").val(jQuery("#txtAttendanceDate").val());
+                jQuery("#txtReason").val("");
+
+                jQuery("#attendance-modal").modal('show');
+            });
     }
 
-    jQuery('#selectallchekbox').click(function () {
-        if (jQuery("#selectallchekbox").is(":checked")) {
-            jQuery(".standardcheckbox").prop('checked', true);
-        }
-        else {
-            jQuery(".standardcheckbox").prop('checked', false);
-        }
-    });
+
+     
+
+
+    //   // validation
+    //      if (studentids == "" || jquery("#txtshift").val() == undefined || jquery("#txtshift").val() == ""
+    //         || jquery("#txtattendancedate").val() == undefined || jquery("#txtattendancedate").val() == "") {
+    //         jquery("#searcherrormessage").html("please select shift, students and attendance date to mark manual attendance");
+    //         jquery("#search-error-modal").modal('show');
+    //         return;
+    //     }
+    //     else {
+    //         jquery("#txtintime").val("");
+    //         jquery("#txtouttime").val("");
+    //         jquery("#txtreason").val("");
+    //         jquery("#lblattendanceerror").hide();
+    //         jquery("#txtdate").val(jquery("#txtattendancedate").val());
+    //         if (jquery("#txtshift").val() != undefined && jquery("#txtshift").val() != "") {
+    //             jquery.post("/attendance/getshiftdetails",
+    //                 {
+    //                     shift: jquery("#txtshift").val()
+    //                 }, function (result) {
+    //                     console.log(result);
+    //                     if (result == 'error') {
+    //                     }
+    //                     else {
+    //                         jquery("#txtintime").val(result.starttime);
+    //                         jquery("#txtouttime").val(result.endtime);
+    //                     }
+    //                     jquery("#attendance-modal").modal('show');
+    //                 });
+    //         }
+    //         else {
+    //             jquery("#attendance-modal").modal('show');
+    //         }
+    //     }
+    // }
+
+    // jQuery('#selectallchekbox').click(function () {
+    //     if (jQuery("#selectallchekbox").is(":checked")) {
+    //         jQuery(".standardcheckbox").prop('checked', true);
+    //     }
+    //     else {
+    //         jQuery(".standardcheckbox").prop('checked', false);
+    //     }
+    // });
 
     $(document).ready(function () {
         $.noConflict();
@@ -300,24 +441,48 @@
                 },
                     //{ "orderable": false, "targets": [1, 2] }
                 ],
-            "columns": [
-                {
-                    "render": function (data, type, data, meta) {
-                        var link = data.id;
-                        var links = "";
-                        links = links + '<input checked type="checkbox" name="' + link + '" id="' + link + '" class="standardcheckbox"> &nbsp;';
-                        return links
-                    }
-                },
-                { "data": "grno", "name": "grno", "autoWidth": true },
-                { "data": "fullname", "name": "fullname", "autoWidth": true },
-                { "data": "shiftname", "name": "shiftname", "autoWidth": true },
-                { "data": "std", "name": "std", "autoWidth": true },
-                { "data": "div", "name": "div", "autoWidth": true },
-                { "data": "intime", "name": "intime", "autoWidth": true },
-                { "data": "outtime", "name": "outtime", "autoWidth": true },
-                { "data": "ispresent", "name": "ispresent", "autoWidth": true },
-            ]
+                    "columns": [
+                        {
+                            "render": function (data, type, row, meta) {
+
+                                return `<input type="checkbox"
+                                        class="standardcheckbox"
+                                        data-id="${row.id}"
+                                        data-shift="${row.shiftname}"
+                                        data-grno="${row.grno}"
+                                        data-std="${row.std}"
+                                        data-div="${row.div}"
+                                        checked />`;
+                            }
+                        },
+                        { "data": "grno", "name": "grno" },
+                        { "data": "fullname", "name": "fullname" },
+                        { "data": "shiftname", "name": "shiftname" },
+                        { "data": "std", "name": "std" },
+                        { "data": "div", "name": "div" },
+                        { "data": "intime", "name": "intime" },
+                        { "data": "outtime", "name": "outtime" },
+                        { "data": "ispresent", "name": "ispresent" }
+                    ]
+
+            // "columns": [
+            //     {
+            //         "render": function (data, type, data, meta) {
+            //             var link = data.id;
+            //             var links = "";
+            //             links = links + '<input checked type="checkbox" name="' + link + '" id="' + link + '" class="standardcheckbox"> &nbsp;';
+            //             return links
+            //         }
+            //     },
+            //     { "data": "grno", "name": "grno", "autoWidth": true },
+            //     { "data": "fullname", "name": "fullname", "autoWidth": true },
+            //     { "data": "shiftname", "name": "shiftname", "autoWidth": true },
+            //     { "data": "std", "name": "std", "autoWidth": true },
+            //     { "data": "div", "name": "div", "autoWidth": true },
+            //     { "data": "intime", "name": "intime", "autoWidth": true },
+            //     { "data": "outtime", "name": "outtime", "autoWidth": true },
+            //     { "data": "ispresent", "name": "ispresent", "autoWidth": true },
+            // ]
         });
 
         jQuery.fn.dataTable.ext.errMode = 'none';
@@ -398,6 +563,7 @@
             Search();
         }
     });
+    
 
 </script>
 

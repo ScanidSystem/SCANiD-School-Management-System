@@ -1,10 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SMS.EF;
 using SMS.Models.Database.Exams;
 using SMS.Models.Database.Masters;
 using SMS.Models.ViewModels.Exams;
+<<<<<<< HEAD
 using System.Collections.Generic;
 using System.Linq;
+=======
+using System.Threading.Tasks;
+>>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 
 namespace SMS.Controllers
 {
@@ -52,16 +57,20 @@ namespace SMS.Controllers
         }
 
         [HttpPost]
-        public IActionResult Save(List<ExamStdMappingViewModel> model)
+        public async Task<IActionResult> Save(List<ExamStdMappingViewModel> model)
+        
         {
           
-            var currentYear = GetAcademicYear();
+           var currentYear = GetAcademicYear();
 
-            // remove old mappings
+            //remove old mappings
             var oldMappings = _context.ExamStdMapping
-                .Where(m => m.academicyear == currentYear)
-                .ToList();
+               .Where(m => m.academicyear == currentYear)
+               .ToList();
             _context.ExamStdMapping.RemoveRange(oldMappings);
+            //deactivate old mappings instead of deleting
+
+
 
             // insert new mappings
             foreach (var row in model)
@@ -70,19 +79,20 @@ namespace SMS.Controllers
                 {
                     if (exam.IsSelected)
                     {
-                        _context.ExamStdMapping.Add(new ExamStdMapping
-                        {
-                            ExamId = exam.ExamId,
-                            StanderdId = row.StdId,
-                            academicyear = currentYear,
-                            createdby = GetUsername(),
-                            createdon = DateTime.Now
-                        });
+                    _context.ExamStdMapping.Add(new ExamStdMapping
+                    {
+                        isactive = exam.IsSelected,
+                        ExamId = exam.ExamId,
+                        StanderdId = row.StdId,
+                        academicyear = currentYear,
+                        createdby = GetUsername(),
+                        createdon = DateTime.Now
+                    });
                     }
                 }
             }
 
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             TempData["SuccessMessage"] = "Mapping saved successfully";
             return RedirectToAction("All");
         }

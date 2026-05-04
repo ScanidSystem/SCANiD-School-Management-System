@@ -13,6 +13,7 @@ namespace SMS.Models.ViewModels.Exams
     public class ExamViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Required]
         [Display(Name = "Exam Name")]
         [MaxLength(200)]

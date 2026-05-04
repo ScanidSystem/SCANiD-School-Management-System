@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SMS.Models.IActiveInterface;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,10 +10,11 @@ using System.Threading.Tasks;
 namespace SMS.Models.Database.Masters
 {
     [Table("SchoolMaster")]
-    public class SchoolMasterModel
+    public class SchoolMasterModel:IEntity
     {
         [Key]
-        public int id { get; set; } 
+        public int Id { get; set; }
+        public string? AuditKey { get; set; }
         public string? schoolname { get; set; }
         public string? shortname { get; set; }
         public string? address { get; set; }
@@ -42,10 +44,13 @@ namespace SMS.Models.Database.Masters
         public bool? autobirthsms { get; set; }
         public bool? enablewhatsapp { get; set; }
         public bool? enableemail { get; set; }
-        // public string? busnos { get; set; }
+        public string? Whatsapp { get; set; }
+        public bool isactive { get; set; } = true;
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public int? OrgId { get; set; }
     }
+
 }

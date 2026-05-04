@@ -70,9 +70,11 @@
                 { "data": "description", "name": "description", "autoWidth": true },
                 {
                     "render": function (data, type, data, meta) {
-                        var links = "<div style='text-align:right'>";
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" href="/subcastes/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
-                        links = links + '<a class="tablealinks" style="text-decoration:none;margin-left:5px" onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.SubCastes\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        var links = "<div   >";
+                        links = links + '<a class="tablealinks"  href="/subcastes/edit/' + data.id + '"> <i class="fas fa-edit" ></i>&nbsp;Edit</a>';
+                        links = links + '<a class="tablealinks"  onclick="Delete(' + data.id + ',\'@Lookup_TableTypes.SubCastes\')" href="#"> <i class="fas fa-trash" ></i>&nbsp;Delete</a>';
+                        links = links + '<a class="tablealinks" onclick="AuditLog('+ data.auditKey + ',\'@Lookup_TableTypes.SubCastes\')" href="#"> <i class="fa fa-history"></i>&nbsp;Audit</a>';
+
                         links = links + "</div>"
                         return links
                     }

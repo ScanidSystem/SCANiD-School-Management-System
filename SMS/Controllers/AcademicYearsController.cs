@@ -22,6 +22,7 @@ namespace SMS.Controllers
             _configuration = configuration;
             _mapper = mapper;
             _context = context;
+            //test
         }
 
         public IActionResult All()
@@ -89,7 +90,7 @@ namespace SMS.Controllers
             }
             else
             {
-                return _mapper.Map<List<AcademicYearViewModel>>(_context.AcademicYears.Where(m => m.isactive == true).OrderBy(o => o.year).ToList());
+                return _mapper.Map<List<AcademicYearViewModel>>(_context.AcademicYears.Where(m => m.isactive == true).OrderByDescending(o => o.id).ToList());
             }
         }
 
@@ -104,16 +105,11 @@ namespace SMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (_context.AcademicYears.Where(s => s.isactive == true && s.year.ToLower() == model.year.ToLower()).FirstOrDefault() != null)
+                if (_context.AcademicYears.Where(s => s.isactive == true && s.year.ToLower() == model.year.ToLower() && s.OrgId==Convert.ToInt32(_context.GetOrgId())).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Academic Year entry with same name already exists";
                     return View(model);
                 }
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.AcademicYears.Add(_mapper.Map<AcademicYearModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Academic Year entry created successfully";
@@ -140,8 +136,7 @@ namespace SMS.Controllers
                     ViewBag.ErrorMessage = "Academic Year entry with same name already exists";
                     return View(model);
                 }
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
+              
                 _context.AcademicYears.Update(_mapper.Map<AcademicYearModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Academic Year record updated successfully";

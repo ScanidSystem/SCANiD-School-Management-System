@@ -3,12 +3,16 @@ using DocumentFormat.OpenXml.Office2010.CustomUI;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.SqlServer.Server;
 using SMS.EF;
 using SMS.Models.Database.Users;
 using SMS.Models.ViewModels.Users;
+using System;
 using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -139,7 +143,7 @@ namespace SMS.Helpers
             if (query!=null)
             {
                 // Get the user by usercode
-                var userdetail = _context.Users.FirstOrDefault(x => x.usercode == query.UserId);
+                var userdetail = _context.Users.FirstOrDefault(x => x.Id == query.UserId);
 
 
                 if (userdetail == null)
@@ -167,8 +171,8 @@ namespace SMS.Helpers
                 }
 
                 // Generate tokens
-                refere.newtoken = GenerateAccessRefreshToken(userdetail.username,userRole.role??"");
-                refere.newrefreshtoken = GenerateRefreshToken(userdetail.usercode);
+                refere.newtoken = GenerateAccessRefreshToken(userdetail.UserId,userRole.role??"");
+                refere.newrefreshtoken = GenerateRefreshToken(userdetail.Id);
                 
                 
             }

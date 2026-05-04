@@ -21,10 +21,13 @@ namespace SMS.Models.ViewModels.Masters
         [Display(Name = "Description")]
         [MaxLength(50)]
         public string? description { get; set; }
+       
         public bool? isactive { get; set; }
         public DateTime? createdon { get; set; }
         public string? createdby { get; set; }
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
+        public string? AuditKey { get; set; }
+
     }
 }

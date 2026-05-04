@@ -11,6 +11,7 @@ namespace SMS.Models.ViewModels.Notifications
     public class WhatsappSettingViewModel
     {
         public int id { get; set; }
+        public string? AuditKey { get; set; }
         [Display(Name = "Provider")]
         [Required]
         public string provider { get; set; }

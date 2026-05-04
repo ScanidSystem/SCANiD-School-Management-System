@@ -3,10 +3,12 @@ using DocumentFormat.OpenXml.Drawing.Diagrams;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
 using SMS.EF;
@@ -235,11 +237,6 @@ namespace SMS.Controllers
                 string pwdHashed = PasswordHelper.HashPassword(model.password, salt, 10101, 70);
                 model.password = pwdHashed;
                 model.passwordsalt = salt;
-                model.isactive = true;
-                model.createdon = DateTime.Now;
-                model.lastupdatedon = DateTime.Now;
-                model.createdby = GetUsername();
-                model.lastupdatedby = GetUsername();
                 _context.Staffs.Add(_mapper.Map<StaffMasterModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Staff entry created successfully";
@@ -261,7 +258,6 @@ namespace SMS.Controllers
         [Route("staff/edit/{id}")]
         public IActionResult Edit(int id)
         {
-
             var model = _mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(s => s.id == id).FirstOrDefault());
             ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName", model.CountryId);
             if (model != null)
@@ -311,9 +307,6 @@ namespace SMS.Controllers
                     model.photopath = (!string.IsNullOrEmpty(photo)) ? photo : string.Empty;
                     model.webphotopath = (!string.IsNullOrEmpty(photo)) ? Path.Combine(_configuration["StaffPhotoPath"].ToString() + GetSchoolName() + "//", photo) : string.Empty;
                 }
-
-                model.lastupdatedon = DateTime.Now;
-                model.lastupdatedby = GetUsername();
                 _context.Staffs.Update(_mapper.Map<StaffMasterModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Staff record updated successfully";
