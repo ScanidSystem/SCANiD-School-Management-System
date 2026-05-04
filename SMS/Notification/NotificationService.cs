@@ -13,11 +13,9 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Mail;
-<<<<<<< HEAD
 using System.Threading.Tasks;
-=======
 using System.Web.Mvc;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
+
 
 namespace SMS.Notification
 {

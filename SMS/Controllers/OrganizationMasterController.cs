@@ -1,10 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-<<<<<<< HEAD
 using Microsoft.Extensions.Configuration;
-=======
 using Microsoft.AspNetCore.Mvc.Rendering;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using SMS.EF;
 using SMS.Models.Database.Masters;
 using SMS.Models.SearchModels;

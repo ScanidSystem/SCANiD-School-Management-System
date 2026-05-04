@@ -16,17 +16,14 @@ using SMS.Models.ViewModels.Audit;
 using SMS.Models.ViewModels.Fees;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Student;
-<<<<<<< HEAD
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
-=======
 using System.Data.Entity;
 using System.Diagnostics;
 using System.Globalization;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using System.Threading.Tasks;
 
 namespace SMS.Controllers

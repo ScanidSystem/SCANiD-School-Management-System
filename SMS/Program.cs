@@ -2,26 +2,20 @@ using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
-<<<<<<< HEAD
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-=======
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Net.Http.Headers;
 using Rotativa.AspNetCore;
 using SMS.DAL;
 using SMS.DAL.Interfaces;
-<<<<<<< HEAD
-=======
 using SMS.Data;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using SMS.EF;
 using SMS.Filters;
 using SMS.Helpers;
@@ -185,14 +179,12 @@ builder.Services.AddScoped<SMSExceptionFilter>();
 #region
 builder.Services.AddScoped<IStudentMasterDbService, StudentMasterDbService>();
 #endregion
-<<<<<<< HEAD
+
 //builder.Services.AddHttpContextAccessor();
-=======
 builder.Services.AddHttpContextAccessor();
 
 
 
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 var app = builder.Build();
 
 

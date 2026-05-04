@@ -9,10 +9,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-<<<<<<< HEAD
-=======
 using Microsoft.AspNetCore.Identity;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -31,10 +28,7 @@ using SMS.Models.ViewModels.Staff;
 using SMS.Models.ViewModels.Users;
 using System;
 using System.Collections.Generic;
-<<<<<<< HEAD
-=======
 using System.Data.Entity;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
 using System.IdentityModel.Tokens.Jwt;
 using System.IO;
 using System.Linq;

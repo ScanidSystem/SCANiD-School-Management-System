@@ -6,14 +6,12 @@ using SMS.Models.Database.Notifications;
 using SMS.Models.Lookups;
 using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Notifications;
-<<<<<<< HEAD
 using Microsoft.Extensions.Configuration;
 using System.Linq;
 using System;
 using System.Collections.Generic;
-=======
 using System.Linq;
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
+
 
 namespace SMS.Controllers
 {
