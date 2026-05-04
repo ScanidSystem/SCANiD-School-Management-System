@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-<<<<<<< HEAD
     <Compile Remove="bin\**" />
     <Compile Remove="obj\**" />
     <Content Remove="bin\**" />
@@ -17,12 +16,10 @@
     <EntityDeploy Remove="bin\**" />
     <EntityDeploy Remove="obj\**" />
     <None Remove="bin\**" />
-=======
     <Compile Remove="obj\**" />
     <Content Remove="obj\**" />
     <EmbeddedResource Remove="obj\**" />
     <EntityDeploy Remove="obj\**" />
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
     <None Remove="obj\**" />
   </ItemGroup>
 
@@ -53,8 +50,6 @@
   </ItemGroup>
 
   <ItemGroup>
-<<<<<<< HEAD
-=======
     <None Include="bin\Debug\net8.0\AutoMapper.dll" />
     <None Include="bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll" />
     <None Include="bin\Debug\net8.0\Azure.Core.dll" />
@@ -132,7 +127,6 @@
     <None Include="bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll" />
     <None Include="bin\Debug\net8.0\System.Security.Permissions.dll" />
     <None Include="bin\Debug\net8.0\System.Windows.Extensions.dll" />
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
     <None Include="Views\IdCardData\ExportToStudentMaster.cshtml" />
   </ItemGroup>
 
@@ -161,8 +155,6 @@
 
   <ItemGroup>
     <Content Include=".config\dotnet-tools.json" />
-<<<<<<< HEAD
-=======
     <Content Include="bin\Debug\net8.0\appsettings.Development.json" />
     <Content Include="bin\Debug\net8.0\appsettings.json" />
     <Content Include="bin\Debug\net8.0\Data\academicyears.json" />
@@ -171,7 +163,6 @@
     <Content Include="bin\Debug\net8.0\SMS.runtimeconfig.json" />
     <Content Include="bin\Debug\net8.0\SMS.staticwebassets.endpoints.json" />
     <Content Include="bin\Debug\net8.0\SMS.staticwebassets.runtime.json" />
->>>>>>> 54f603a8ba0f036f147877ed838b31cdefe783f8
   </ItemGroup>
 
   <ItemGroup>
