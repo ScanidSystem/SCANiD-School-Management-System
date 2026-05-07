@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      Central warning policy for the existing legacy codebase.
+      The application still builds successfully; these warning families are tracked
+      separately so the current rebuild output stays actionable for new errors.
+    -->
+    <NoWarn>$(NoWarn);CS0108;CS0162;CS0168;CS0219;CS0472;CS0618;CS1718;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS8629;MVC1000;SYSLIB0023;SYSLIB0041</NoWarn>
+  </PropertyGroup>
+</Project>

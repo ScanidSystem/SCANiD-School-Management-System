@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -207,32 +207,11 @@ namespace SMS.Controllers
                 studentImage.CopyTo(fileStream);
             }
 
-            return uniqueFileName; // or return a relative path if needed
+            return uniqueFileName;
         }
 
 
-        //[HttpGet]
-        ////[Route("Examsmaster/preview/{id}")]
-        //public IActionResult Preview(int id)
-        //{
 
-        //    var model = _mapper.Map<SchoolMasterViewModel>(_context.Schools.Where(s => s.Id == id).FirstOrDefault());
-        //    return View("Preview", model);
-        //}
-
-
-        //private string AddSchoolLogo(IFormFile StudentImage)
-        //{
-        //    var studentimage = Guid.NewGuid().ToString();
-        //    var FolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot" + _configuration["SchoolDocs"].ToString() + GetSchoolName() + "\\");
-        //    studentimage = studentimage + System.IO.Path.GetExtension(StudentImage.FileName);
-        //    var storepath = Path.Combine(FolderPath, studentimage);
-        //    using (Stream fileStream = new FileStream(storepath, FileMode.Create, FileAccess.Write))
-        //    {
-        //        StudentImage.CopyTo(fileStream);
-        //    }
-        //    return studentimage;
-        //}
 
         [HttpPost]
         public IActionResult Details(SchoolMasterViewModel model)
@@ -325,7 +304,6 @@ namespace SMS.Controllers
             model.academicyear = (User != null && User.Claims != null && User.Claims.Count() > 0 && User.Claims.Where(i => i.Type == ClaimTypes.GivenName).FirstOrDefault() != null) ? User.Claims.Where(i => i.Type == ClaimTypes.GivenName).FirstOrDefault().Value : string.Empty;
             model.feeaccount = (HttpContext != null && HttpContext.Session != null && HttpContext.Session.Keys.Contains("Session_Fees_Account")) ? HttpContext.Session.GetString("Session_Fees_Account").ToString() : string.Empty;
             model.personname = (User != null && User.Claims != null && User.Claims.Count() > 0 && User.Claims.Where(i => i.Type == ClaimTypes.SerialNumber).FirstOrDefault() != null) ? User.Claims.Where(i => i.Type == ClaimTypes.SerialNumber).FirstOrDefault().Value : string.Empty;
-            //var schoolDetails = GetContext().Schools.FirstOrDefault();
             var schoolDetails = _context.Schools.FirstOrDefault();
             if (schoolDetails != null)
             {

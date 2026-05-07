@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -9,7 +9,6 @@ namespace SMS.Models.Infrastucture
 {
     public class AcademicMonthClass
     {
-        //singleton class
         private static AcademicMonthClass _instance;
 
         private static DataTable _monthtable = null;
@@ -126,7 +125,7 @@ namespace SMS.Models.Infrastucture
                 if (row != null)
                 {
                     int id = Convert.ToInt32(row[1]);
-                    id = id + 1;//set the next id value for month to be retrieved
+                    id = id + 1;
                     DataRow row2 = _monthtable.AsEnumerable().Where(r => r.Field<int>("id").Equals(id)).DefaultIfEmpty(null).FirstOrDefault();
                     if (row2 != null)
                         nextmonth = row2[0].ToString();
@@ -147,7 +146,6 @@ namespace SMS.Models.Infrastucture
             setAcademicMonth(academicyear);
             StringBuilder strbldr = new StringBuilder();
 
-            //get the id of the current tomonth variable
             DataRow row = _monthtable.AsEnumerable().Where(r => r.Field<string>("month").Equals(tomonth)).DefaultIfEmpty(null).FirstOrDefault();
             if (row != null)
             {
@@ -176,7 +174,6 @@ namespace SMS.Models.Infrastucture
             setAcademicMonth(academicyear);
             StringBuilder strbldr = new StringBuilder();
 
-            //get the id of the current tomonth variable
             DataRow row = _monthtable.AsEnumerable().Where(r => r.Field<string>("month").Equals(tomonth)).DefaultIfEmpty(null).FirstOrDefault();
             if (row != null)
             {
@@ -188,7 +185,6 @@ namespace SMS.Models.Infrastucture
                 {
                     if (rs[0].ToString().Split(' ')[0].Equals(excludemonth))
                     {
-                        //donot add excluded month in fees month
                     }
                     else
                     {
@@ -212,7 +208,6 @@ namespace SMS.Models.Infrastucture
             setAcademicMonth(academicyear);
             List<string> monthslist = new List<string>();
 
-            //get the id of the current tomonth variable
             DataRow row = _monthtable.AsEnumerable().Where(r => r.Field<string>("month").Equals(tomonth)).DefaultIfEmpty(null).FirstOrDefault();
             if (row != null)
             {
@@ -224,7 +219,6 @@ namespace SMS.Models.Infrastucture
                 {
                     if (rs[0].ToString().Split(' ')[0].Equals(excludemonth))
                     {
-                        //donot add excluded month in fees month
                     }
                     else
                     {
@@ -250,7 +244,6 @@ namespace SMS.Models.Infrastucture
             {
                 if (rs[0].ToString().Split(' ')[0].Equals(excludemonth))
                 {
-                    //donot add excluded month in fees month
                 }
                 else
                 {
@@ -289,7 +282,6 @@ namespace SMS.Models.Infrastucture
             {
                 if (rs[0].ToString().Split(' ')[0].Equals(excludemonth))
                 {
-                    //donot add excluded month in fees month
                 }
                 else
                 {

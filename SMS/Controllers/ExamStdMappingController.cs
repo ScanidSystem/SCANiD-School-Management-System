@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SMS.EF;
 using SMS.Models.Database.Exams;
@@ -61,16 +61,13 @@ namespace SMS.Controllers
           
            var currentYear = GetAcademicYear();
 
-            //remove old mappings
             var oldMappings = _context.ExamStdMapping
                .Where(m => m.academicyear == currentYear)
                .ToList();
             _context.ExamStdMapping.RemoveRange(oldMappings);
-            //deactivate old mappings instead of deleting
 
 
 
-            // insert new mappings
             foreach (var row in model)
             {
                 foreach (var exam in row.Exams)

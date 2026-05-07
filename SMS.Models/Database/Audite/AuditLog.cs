@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Newtonsoft.Json;
 using SMS.Models.Database.Audite;
 using SMS.Models.IActiveInterface;
@@ -20,7 +20,7 @@ namespace SMS.Models.Database.Audite
         public string? AuditKey { get; set; }
         public string? TableName { get; set; }
         public string? ActionType { get; set; }
-        public int KeyId { get; set; }   // Primary key(s)
+        public int KeyId { get; set; }
         public string? OldValues { get; set; }   
         public string? NewValues { get; set; }  
         public string? UserId { get; set; }
@@ -28,7 +28,6 @@ namespace SMS.Models.Database.Audite
         public DateTime? CreateDate { get; set; }
         [NotMapped]
         public string? Keyprimary { get; set; }
-        //public Dictionary<string, object> KeyIds { get; }
     }
 
 
@@ -47,7 +46,6 @@ public class AuditEntry
     public string TableName { get; set; }
     public string? ColumnName { get; set; }
     public Dictionary<string, object> KeyValues { get; } = new Dictionary<string, object>();
-   // public string KeyValues { get; set; }
     public Dictionary<string, object> OldValues { get; } = new Dictionary<string, object>();
     public Dictionary<string, object> NewValues { get; } = new Dictionary<string, object>();
     public string ActionType { get; set; }

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Office.CustomUI;
 using DocumentFormat.OpenXml.Office2010.CustomUI;
@@ -41,11 +41,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -72,7 +69,6 @@ namespace SMS.Controllers
                 entities.ForEach(e => e.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + e.photopath);
             }
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(IdCardDataModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -85,18 +81,14 @@ namespace SMS.Controllers
                         entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
                 }
             }
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
         private List<IdCardDataModel> GetStudents(StudentSearchModel searchModel)
         {
-           // var _context = GetContext(); 
             if (!string.IsNullOrEmpty(searchModel.JobId))
             {
                 var jobdetails = _context.IdCardJobs.Where(j => j.jobname == searchModel.JobId).Select(j => j.studentid).ToList();
@@ -125,7 +117,6 @@ namespace SMS.Controllers
             }
             else
             {
-                // return _context.IdCards.Where(x => x.academicyear == GetAcademicYear()).OrderBy(s => s.std).ThenBy(s => s.div).ToList();
                 return new List<IdCardDataModel>();
             }
         }
@@ -134,11 +125,8 @@ namespace SMS.Controllers
 
         public IActionResult PrintRead(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -151,7 +139,6 @@ namespace SMS.Controllers
                 entities.ForEach(e => e.photopath = _configuration.GetSection("StudentsPhotoPath").Value  + GetSchoolName() + "//" + e.photopath);
             }
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(IdCardDataModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -167,12 +154,9 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -289,7 +273,6 @@ namespace SMS.Controllers
                         }
                         else
                         {
-                            // idCardViewModel.Logo = "data:image/png;base64,/img/SCANIDlogo.png";
                         }
                         cardorientation = idcardsettings.orientation;
                     }
@@ -318,101 +301,15 @@ namespace SMS.Controllers
         }
 
 
-        //[AllowAnonymous]
-        //[HttpPost]
-        //public IActionResult PrintCards(StudentSearchModel searchModel)
-        //{
-        //    var idCardViewModel = new IdCardViewModel();
-        //    idCardViewModel.Students = _mapper.Map <List<StudentViewModel>>(GetStudents(searchModel));
-        //    idCardViewModel.SchoolDetails = _mapper.Map<SchoolMasterViewModel>(_context.Schools.FirstOrDefault());
-        //    idCardViewModel.Logo = string.Empty;
-        //    idCardViewModel.Sign = string.Empty;
-        //    idCardViewModel.Card = string.Empty;
-        //    if (idCardViewModel.SchoolDetails != null && !string.IsNullOrEmpty(idCardViewModel.SchoolDetails.logopath))
-        //    {
-        //        var logoPath = _hostingEnvironment.WebRootPath + _configuration.GetSection("SchoolDocs").Value + idCardViewModel.SchoolDetails.logopath;
-        //        if (System.IO.File.Exists(logoPath))
-        //        {
-        //            byte[] imageArray = System.IO.File.ReadAllBytes(logoPath);
-        //            idCardViewModel.Logo = "data:image/png;base64," + Convert.ToBase64String(imageArray);
-        //        }
-        //        else
-        //        {
-        //            idCardViewModel.Logo = "data:image/png;base64,/img/SCANIDlogo.png";
-        //        }
-        //    }
-        //    if (idCardViewModel.SchoolDetails != null && !string.IsNullOrEmpty(idCardViewModel.SchoolDetails.cardbackground))
-        //    {
-        //        var cardPath = _hostingEnvironment.WebRootPath + _configuration.GetSection("SchoolDocs").Value + idCardViewModel.SchoolDetails.cardbackground;
-        //        if (System.IO.File.Exists(cardPath))
-        //        {
-        //            byte[] imageArray = System.IO.File.ReadAllBytes(cardPath);
-        //            idCardViewModel.Card = "data:image/jpeg;base64," + Convert.ToBase64String(imageArray);
-        //        }
-        //        else
-        //        {
-        //            // idCardViewModel.Logo = "data:image/png;base64,/img/SCANIDlogo.png";
-        //        }
-        //    }
-        //    if (idCardViewModel.SchoolDetails != null && !string.IsNullOrEmpty(idCardViewModel.SchoolDetails.principalsignpath))
-        //    {
-        //        var signPath = _hostingEnvironment.WebRootPath + _configuration.GetSection("SchoolDocs").Value + idCardViewModel.SchoolDetails.principalsignpath;
-        //        if (System.IO.File.Exists(signPath))
-        //        {
-        //            byte[] imageArray = System.IO.File.ReadAllBytes(signPath);
-        //            idCardViewModel.Sign = "data:image/png;base64," + Convert.ToBase64String(imageArray);
-        //        }
-        //        else
-        //        {
-        //            // idCardViewModel.Sign = "data:image/png;base64,/img/SCANIDlogo.png";
-        //        }
-        //    }
-        //    if (idCardViewModel.Students == null || idCardViewModel.Students.Count == 0)
-        //    {
-        //        return Json("NoRecords");
-        //    }
-        //    else
-        //    {
-        //        idCardViewModel.Students.ForEach(e => e.photopath = _configuration.GetSection("StudentsPhotoPath").Value + e.photopath);
-        //        return new Rotativa.AspNetCore.ViewAsPdf("PrintCards", idCardViewModel)
-        //        {
-        //            PageMargins = new Rotativa.AspNetCore.Options.Margins(0, 0, 0, 0)
-        //        };
-        //    }
-        //}
 
         private StudentSearchModel getSearchMasters(StudentSearchModel model)
         {
             var students = _context.IdCards.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
-            //model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.cardid,
-            //    Value = s.cardid,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
-
-            // model.FNames = students.Where(s => !string.IsNullOrEmpty(s.fname)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.fname,
-            //    Value = s.fname,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
 
 
-            // model.MNames = students.Where(s => !string.IsNullOrEmpty(s.mname)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.mname,
-            //    Value = s.mname,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
 
-            // model.LNames = students.Where(s => !string.IsNullOrEmpty(s.lname)).Select(s =>
-            //new ValuePairModel
-            //{
-            //    Name = s.lname,
-            //    Value = s.lname,
-            //}).OrderBy(a => a.Name).Distinct().ToList();
+
 
             model.Classes = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
@@ -21,9 +21,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
-using System.Data.Entity;
-using System.Diagnostics;
-using System.Globalization;
 using System.Threading.Tasks;
 
 namespace SMS.Controllers
@@ -51,7 +48,6 @@ namespace SMS.Controllers
         {
             var academicYear = GetAcademicYear();
 
-            // async call (your service must expose async method)
             var details = await _reportDBService.GetFeesDetailsByAcademicYearAsync(academicYear);
 
             var model = new MonthlyCollectionViewModel
@@ -60,7 +56,6 @@ namespace SMS.Controllers
                 months = new List<MonthAndAmountViewModel>()
             };
 
-            // Month number mapping (1,2,3...) to display text
             var monthMap = new Dictionary<int, string>
     {
         {4, "Apr"}, {5, "May"}, {6, "Jun"}, {7, "July"}, {8, "Aug"},
@@ -68,7 +63,6 @@ namespace SMS.Controllers
         {1, "Jan"}, {2, "Feb"}, {3, "Mar"}
     };
 
-            // Iterate in order
             foreach (var kv in monthMap)
             {
                 int monthNumber = kv.Key;
@@ -86,12 +80,10 @@ namespace SMS.Controllers
                 model.total += Convert.ToDecimal(amount);
             }
 
-            // Last month
             int currentMonth = DateTime.Now.Month;
             var lastEntry = details?.FirstOrDefault(x => x.month == currentMonth.ToString());
             model.lastmonth = lastEntry?.amount ?? "0";
 
-            // Build chart strings
             model.monthstring = string.Join(",", model.months.Select(m => $"'{m.monthname}'"));
             model.amountstring = string.Join(",", model.months.Select(m => $"'{m.amount}'"));
 
@@ -148,30 +140,6 @@ namespace SMS.Controllers
 
 
 
-        //[HttpGet("APIdashboard")]
-        //public IActionResult APIdashboard()
-        //{
-        //    var dashBoard = new DashBoard();
-        // var Students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()).
-        //                   Select(s => new StudentViewModel
-        //                   { gender = s.gender });
-        //        dashBoard.TotalStudent = Students.Count();
-        //        dashBoard.TotalTeachers = _context.Staffs.Where(s => s.isactive == true).Count();
-        //        var AbsentStudents = 0;
-        //        var PresentStudents = 0;
-        //        var Boys = 0;
-        //        var Girls = 0;
-        //        if (Students.Any())
-        //        {
-        //            Girls = Students.Where(s => s.gender == Gender_Code_Lookup.Female).Count();
-        //            Boys = Students.Where(s => s.gender == Gender_Code_Lookup.Male).Count();
-        //        }
-        //        dashBoard.TotalGirl = Girls;
-        //        dashBoard.TotalBoy = Boys;
-        //        dashBoard.AbsentStudents = AbsentStudents;
-        //        dashBoard.PresentStudents = PresentStudents;
-        //        return Ok(new { Status = StatusCodes.Status200OK, Data = dashBoard });
-        //}
 
 
 
@@ -187,7 +155,6 @@ namespace SMS.Controllers
         {
             if (id > 0)
             {
-                // You should fetch states based on the country id
                 var filteredStates = _context.States.Where(x => x.isactive == true && x.CountryId == id).ToList();
                 return Json(filteredStates);
             }

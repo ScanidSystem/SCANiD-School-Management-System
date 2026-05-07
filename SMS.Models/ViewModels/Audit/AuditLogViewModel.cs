@@ -14,7 +14,7 @@ namespace SMS.Models.ViewModels.Audit
         public string? AuditKey { get; set; }
         public string? TableName { get; set; }
         public string? ActionType { get; set; }
-        public int KeyId { get; set; }   // Primary key(s)
+        public int KeyId { get; set; }
         public string? OldValues { get; set; }
         public string? ColumnName { get; set; }
         public string? NewValues { get; set; }

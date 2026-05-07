@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models;
 using SMS.DataTransfer.Models.DataSetXsds.Students;
@@ -51,7 +51,6 @@ namespace SMS.DAL
                 var outpunch = string.Empty;
                 DateTime dt = DateTime.ParseExact(datevall, "dd/MM/yyyy", CultureInfo.InvariantCulture);
 
-                // now convert to string in "yyyy/MM/dd" format
                 string dateval = dt.ToString("yyyy/MM/dd");
 
 
@@ -117,7 +116,6 @@ namespace SMS.DAL
             string query = "";
             DateTime dt = DateTime.ParseExact(datee, "dd/MM/yyyy", CultureInfo.InvariantCulture);
 
-            // now convert to string in "yyyy/MM/dd" format
             string date = dt.ToString("yyyy/MM/dd");
             SqlCommand cmd = null;
             if (string.IsNullOrEmpty(Shift))
@@ -207,11 +205,9 @@ namespace SMS.DAL
             DataTable totalStudents = new DataTable();
             DataTable AttendanceTable = new DataTable();
             WeeklyDs wds = new WeeklyDs();
-            // change here fromdate and to date beacuse in table it in yyyy/mm/dd format
             DateTime fromDateParsed = DateTime.ParseExact(fromdatee, "dd/MM/yyyy", null);
             DateTime toDateParsed = DateTime.ParseExact(todatee, "dd/MM/yyyy", null);
 
-            // Format safely for SQL Server
             string fromdate = fromDateParsed.ToString("yyyy/MM/dd");
             string todate = toDateParsed.ToString("yyyy/MM/dd");
             var query = "";
@@ -263,14 +259,12 @@ namespace SMS.DAL
                     }
                     int presentstud = 0, absentstud = 0, percentatt = 0;
                     var presentdatarow = AttendanceTable.AsEnumerable().Where(x => x.Field<string>("Date1").Equals(day.ToString("yyyy/MM/dd")) && x.Field<string>("std").Equals(std) && x.Field<string>("div").Equals(div) && x.Field<string>("att_status").Equals("P")).FirstOrDefault();
-                    //var presentdatarow = AttendanceTable.AsEnumerable().Where(x => x.Field<string>("Date1").Equals(day.ToString("dd/MM/yyyy")) && x.Field<string>("std").Equals(std) && x.Field<string>("div").Equals(div) && x.Field<string>("att_status").Equals("P")).FirstOrDefault();
 
                     if (presentdatarow != null)
                     {
                         presentstud = Convert.ToInt32(presentdatarow["totalcount"]);
                     }
                      var absentdatarow = AttendanceTable.AsEnumerable().Where(x => x.Field<string>("Date1").Equals(day.ToString("yyyy/MM/dd")) && x.Field<string>("std").Equals(std) && x.Field<string>("div").Equals(div) && x.Field<string>("att_status").Equals("A")).FirstOrDefault();
-                   // var absentdatarow = AttendanceTable.AsEnumerable().Where(x => x.Field<string>("Date1").Equals(day.ToString("yyyy/MM/dd")) && x.Field<string>("std").Equals(std) && x.Field<string>("div").Equals(div) && x.Field<string>("att_status").Equals("A")).FirstOrDefault();
                     if (absentdatarow != null)
                     {
                         absentstud = Convert.ToInt32(absentdatarow["totalcount"]);
@@ -377,9 +371,7 @@ namespace SMS.DAL
                             string query7 = "Select Count(DISTINCT [Cardid]) From AttendanceEntry where [Date1]='" + date + "' And [att_Status]='P' And [std]='" + reader[0].ToString() + "' And [Div]='" + reader2[0].ToString() + "' And [Gender]='M';";
                             string query8 = "Select Count(DISTINCT [Cardid]) From AttendanceEntry where [Date1]='" + date + "' And [att_Status]='P' And [std]='" + reader[0].ToString() + "' And [Div]='" + reader2[0].ToString() + "' And [Gender]='F';";
                             string query9 = "Select Count(DISTINCT [Cardid]) From AttendanceEntry where [Date1]='" + date + "' And [att_Status]='A' And [std]='" + reader[0].ToString() + "' And [Div]='" + reader2[0].ToString() + "' And [Gender]='M';";
-                            // string query9 = "Select Count(DISTINCT [Cardid]) From AttendanceEntry where [Date1]='" + formattedDate + "' And [att_Status]='A' And [std]='" + reader[0].ToString() + "' And [Div]='" + reader2[0].ToString() + "' And [Gender]='M';";
                             string query10 = "Select Count(DISTINCT [Cardid]) From AttendanceEntry where [Date1]='" + date + "' And [att_Status]='A' And [std]='" + reader[0].ToString() + "' And [Div]='" + reader2[0].ToString() + "' And [Gender]='F';";
-                            // string query10 = "Select Count(DISTINCT [Cardid]) From AttendanceEntry where [Date1]='" + formattedDate + "' And [att_Status]='A' And [std]='" + reader[0].ToString() + "' And [Div]='" + reader2[0].ToString() + "' And [Gender]='F';";
                             SqlCommand cmd3 = new SqlCommand(query3, con);
                             SqlCommand cmd4 = new SqlCommand(query4, con);
                             SqlCommand cmd7 = new SqlCommand(query7, con);
@@ -454,11 +446,9 @@ namespace SMS.DAL
             cmd3.ExecuteNonQuery();
             string query = "";
 
-            // change here fromdate and to date beacuse in table it in yyyy/mm/dd format
             DateTime fromDateParsed = DateTime.ParseExact(fromdatee, "dd/MM/yyyy", null);
             DateTime toDateParsed = DateTime.ParseExact(todatee, "dd/MM/yyyy", null);
 
-            // Format safely for SQL Server
             string fromdate = fromDateParsed.ToString("yyyy/MM/dd");
             string todate = toDateParsed.ToString("yyyy/MM/dd");
             if (string.IsNullOrEmpty(std) && string.IsNullOrEmpty(div) && string.IsNullOrEmpty(stuname))
@@ -549,13 +539,9 @@ namespace SMS.DAL
             SqlCommand cmd = new SqlCommand(query, con);
             cmd.ExecuteNonQuery();
 
-            // change here fromdate and to date beacuse in table it in yyyy/mm/dd format
             DateTime fromDateParsed = DateTime.ParseExact(fromdatee, "dd/MM/yyyy", null);
-            //   DateTime toDateParsed = DateTime.ParseExact(todatee, "dd/MM/yyyy", null);
 
-            // Format safely for SQL Server
             string fromdate = fromDateParsed.ToString("yyyy/MM/dd");
-            //  string todate = toDateParsed.ToString("yyyy/MM/dd");
 
             string query2 = "";
             if (string.IsNullOrEmpty(shift) && string.IsNullOrEmpty(std) && string.IsNullOrEmpty(div) && string.IsNullOrEmpty(name))
@@ -654,11 +640,9 @@ namespace SMS.DAL
             cmd3.ExecuteNonQuery();
             string query = "";
 
-            // change here fromdate and to date beacuse in table it in yyyy/mm/dd format
             DateTime fromDateParsed = DateTime.ParseExact(fromdatee, "dd/MM/yyyy", null);
             DateTime toDateParsed = DateTime.ParseExact(todatee, "dd/MM/yyyy", null);
 
-            // Format safely for SQL Server
             string fromdate = fromDateParsed.ToString("yyyy/MM/dd");
             string todate = toDateParsed.ToString("yyyy/MM/dd");
             if (string.IsNullOrEmpty(std) && string.IsNullOrEmpty(div) && string.IsNullOrEmpty(stuname))
@@ -766,11 +750,9 @@ namespace SMS.DAL
             SqlCommand cmd5 = new SqlCommand(query5, con);
             cmd5.ExecuteNonQuery();
             string query = "";
-            // change here fromdate and to date beacuse in table it in yyyy/mm/dd format
             DateTime fromDateParsed = DateTime.ParseExact(fromdatee, "dd/MM/yyyy", null);
             DateTime toDateParsed = DateTime.ParseExact(todatee, "dd/MM/yyyy", null);
 
-            // Format safely for SQL Server
             string fromdate = fromDateParsed.ToString("yyyy/MM/dd");
             string todate = toDateParsed.ToString("yyyy/MM/dd");
             SqlCommand cmd = null;
@@ -916,11 +898,9 @@ namespace SMS.DAL
             con.Open();
             string query1 = "DELETE FROM PUPILREGISTER;";
             string query = "";
-            // change here fromdate and to date beacuse in table it in yyyy/mm/dd format
             DateTime fromDateParsed = DateTime.ParseExact(fromdatee, "dd/MM/yyyy", null);
             DateTime toDateParsed = DateTime.ParseExact(todatee, "dd/MM/yyyy", null);
 
-            // Format safely for SQL Server
             string fromdate = fromDateParsed.ToString("yyyy/MM/dd");
             string todate = toDateParsed.ToString("yyyy/MM/dd");
             SqlCommand cmd1 = new SqlCommand(query1, con);
@@ -1098,7 +1078,6 @@ namespace SMS.DAL
                 SqlDataReader reader10 = cmd10.ExecuteReader();
                 while (reader10.Read())
                 {
-                    // pr.SetParameterValue("gtotal", reader10[0].ToString());
                     model.gtotal = reader10[0].ToString();
                 }
             }
@@ -1110,11 +1089,9 @@ namespace SMS.DAL
         {
             SqlConnection con = new SqlConnection(connectionstring);
             con.Open();
-            // change here fromdate and to date beacuse in table it in yyyy/mm/dd format
             DateTime fromDateParsed = DateTime.ParseExact(startdatee, "dd/MM/yyyy", null);
             DateTime toDateParsed = DateTime.ParseExact(enddatee, "dd/MM/yyyy", null);
 
-            // Format safely for SQL Server
             string startdate = fromDateParsed.ToString("yyyy/MM/dd");
             string enddate = toDateParsed.ToString("yyyy/MM/dd");
             var monthinoutds = new Monthlyinoutds();
@@ -1149,7 +1126,6 @@ namespace SMS.DAL
                 var outtimedate = new AttendanceDateDetailViewModel();
                 foreach (DateTime day in EachDay(Convert.ToDateTime(startdate), Convert.ToDateTime(enddate)))
                 {
-                    //inpunch
                     stud.intype = "Intime";
                     intimedate = new AttendanceDateDetailViewModel();
                     intimedate.date = day.Date.ToString("dd/MM/yyyy");
@@ -1169,7 +1145,6 @@ namespace SMS.DAL
                         intimedate.time = "-";
                     }
                     stud.intimedetails.Add(intimedate);
-                    //outpunch
                     int j = 0;
                     stud.outtype = "OutTime";
                     outtimedate = new AttendanceDateDetailViewModel();

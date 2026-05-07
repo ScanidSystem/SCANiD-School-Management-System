@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using SMS.Models.IActiveInterface;
 using System;
@@ -18,7 +18,6 @@ namespace SMS.Models.AppGlobleFilter
             {
                 var clrType = entityType.ClrType;
 
-                // Only apply to entities that implement IActiveCheck
                 if (typeof(IActiveCheck).IsAssignableFrom(clrType))
                 {
                     var parameter = Expression.Parameter(clrType, "e");

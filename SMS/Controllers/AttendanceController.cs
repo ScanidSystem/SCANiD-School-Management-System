@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
@@ -102,18 +102,15 @@ namespace SMS.Controllers
                             String section = "", grno = "";
                             String staffsection = "", empcode = "";
 
-                            //Check for RFID if present in studentmaster
                            _attendanceDBService.GetStudentRfIdDetails(arrtext[0], GetAcademicYear(), ref rfidcount, ref section, ref grno, ref isStudent);
 
                             if (isbiometric == 0)
                             {
-                                //Check for RFID if present in staffmaster
                                 _attendanceDBService.GetStaffRfIdDetails(arrtext[0], GetAcademicYear(), ref rfidcount2, ref staffsection, ref empcode, ref isStudent);
                             }
 
                             if (rfidcount >= 1)
                             {
-                                //check for cardid ,date and intime present in attendanceentry table
                                 int count2 = _attendanceDBService.GetAttendanceEntryCounts(arrtext[0], arrtext[1], arrtext[2]);
                                 if (count2 == 0)
                                 {
@@ -143,7 +140,6 @@ namespace SMS.Controllers
                                                 Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent, isStudent, attstatus, arrtext2[1], arrtext2[2],
                                                 arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
 
-                                            // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus);
                                         }
                                         else if (AttendanceStatus == AttendanceStatuses_Lookup.Absent)
                                         {
@@ -174,13 +170,11 @@ namespace SMS.Controllers
                                             }
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                 Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent2, isStudent, attstatus2, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
-                                            // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus2);
                                         }
 
                                     }
                                     else if (carddate == 0)
                                     {
-                                        //Between spantime and graceintime mark present
                                         int pcount = _attendanceDBService.GetShiftCounts(section, arrtext[2]);
                                         if (pcount > 0)
                                         {
@@ -198,7 +192,6 @@ namespace SMS.Controllers
                                             }
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                 Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent, isStudent, attstatus, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
-                                            // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus);
                                         }
 
                                         int acount = 0;
@@ -220,10 +213,8 @@ namespace SMS.Controllers
                                             }
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent2, isStudent, attstatus2, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
-                                            // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus2);
                                         }
 
-                                        //After Endtime mark absent
                                         int endcount = _attendanceDBService.GetShiftCountByEndTime(section, arrtext[2]);
                                         if (endcount > 0)
                                         {
@@ -240,13 +231,10 @@ namespace SMS.Controllers
                                                 arrtext2[5] = studentEntry.shiftname ?? "";
                                             }
 
-                                            //updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus3);
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent3, isStudent, attstatus3, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
                                         }
 
-                                        //After Endtime mark absent
-                                        //Before spanintime mark present
                                         int spancount = _attendanceDBService.GetShiftCountBySpanTime(section, arrtext[2]);
                                         if (spancount > 0)
                                         {
@@ -263,7 +251,6 @@ namespace SMS.Controllers
                                                 arrtext2[5] = studentEntry.shiftname ?? "";
                                             }
 
-                                            //updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus4);
                                             _attendanceDBService.AddEntryToTempAttendanceTable(arrtext[0], dateTime.ToString("yyyy/MM/dd"),
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent4, isStudent, attstatus4, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5], grno, _deviceid, studentEntry.Id, GetUsername());
                                         }
@@ -272,14 +259,12 @@ namespace SMS.Controllers
                             }
                             if (isbiometric == 0)
                             {
-                                //for staff
                                 if (rfidcount2 >= 1)
                                 {
                                     int count2 = _attendanceDBService.GetAttendanceEntryCounts(arrtext[0], arrtext[1], arrtext[2]);
 
                                     if (count2 == 0)
                                     {
-                                        //if carid already present for the date with attstatus either P or A check what is the status
                                         int carddate = _attendanceDBService.GetAttendanceEntryCountsByCardAndDate(arrtext[0], arrtext[1]);
 
                                         if (carddate > 0)
@@ -304,7 +289,6 @@ namespace SMS.Controllers
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent,
                                                     isStudent, attstatus, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5],
                                                     empcode, _deviceid, staff.id, GetUsername());
-                                                // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus);
                                             }
                                             else if (att == AttendanceStatuses_Lookup.Absent)
                                             {
@@ -336,13 +320,11 @@ namespace SMS.Controllers
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent2,
                                                     isStudent, attstatus2, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5],
                                                     empcode, _deviceid, staff.id, GetUsername());
-                                                // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus2);
                                             }
 
                                         }
                                         else if (carddate == 0)
                                         {
-                                            //Between spantime and graceintime mark present
                                             int pcount = _attendanceDBService.GetShiftCountsBySpanAndGraceTime(staffsection, arrtext[2]);
                                             if (pcount > 0)
                                             {
@@ -362,11 +344,8 @@ namespace SMS.Controllers
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent,
                                                     isStudent, attstatus, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5],
                                                     empcode, _deviceid, staff.id, GetUsername());
-                                                // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus);
                                             }
 
-                                            //Between spantime and graceintime
-                                            //Between Graceintime and endtime  mark present
                                             int acount = _attendanceDBService.GetShiftCountsByGraceAndEndTime(staffsection, arrtext[2]);
                                             if (acount > 0)
                                             {
@@ -387,11 +366,8 @@ namespace SMS.Controllers
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent2,
                                                     isStudent, attstatus2, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5],
                                                     empcode, _deviceid, staff.id, GetUsername());
-                                                // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus2);
                                             }
 
-                                            //Between Graceintime and endtime
-                                            //After Endtime mark absent
                                             int endcount = _attendanceDBService.GetShiftCountByEndTime(staffsection, arrtext[2]);
 
                                             if (endcount > 0)
@@ -413,11 +389,8 @@ namespace SMS.Controllers
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent3,
                                                     isStudent, attstatus3, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5],
                                                     empcode, _deviceid, staff.id, GetUsername());
-                                                // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus3);
                                             }
 
-                                            //After Endtime mark absent
-                                            //Before spanintime mark present
                                             int spancount = _attendanceDBService.GetShiftCountBySpanTime(staffsection, arrtext[2]);
                                             if (spancount > 0)
                                             {
@@ -437,7 +410,6 @@ namespace SMS.Controllers
                                                Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), ispresent4,
                                                     isStudent, attstatus4, arrtext2[1], arrtext2[2], arrtext2[4], arrtext2[3], arrtext2[0], arrtext2[5],
                                                     empcode, _deviceid, staff.id, GetUsername());
-                                                // updategrid(arrtext[0], arrtext2[4], arrtext2[0], Convert.ToDateTime(arrtext[2]).ToString("HH:mm"), attstatus4);
                                             }
                                         }
 
@@ -473,7 +445,6 @@ namespace SMS.Controllers
         private void MarkStaffAbsent(string date, string _deviceid)
         {
            
-            //var count = 0;
             var staffs = _context.Staffs.Where(s => s.isactive == true);
             if (staffs.Any())
             {
@@ -482,13 +453,6 @@ namespace SMS.Controllers
                     String name = staff.fname??string.Empty;
                     if (!string.IsNullOrEmpty(staff.cardid))
                     {
-                        //count = count = _attendanceDBService.CheckIfStaffIsPresent(staff.cardid, date);
-                        //if (count == 0)
-                        //{
-                        //    _attendanceDBService.AddStaffEntryToTempAttendanceTable(staff.cardid, Convert.ToDateTime(date).ToString("yyyy/MM/dd"), "00:00", 0,
-                        //                            0, AttendanceStatuses_Lookup.Absent, "NONE", "NONE", "NONE-NONE", staff.gender, staff.fname, staff.shiftname,
-                        //                            staff.empcode, _deviceid, staff.id, GetUsername());
-                        //}
                     }
                 }
             }
@@ -497,24 +461,11 @@ namespace SMS.Controllers
         private void MarkStudentAbsent(string date, string _deviceid)
         {
            
-           // int count = 0;
             var students = _context.Students.Where(s => !string.IsNullOrEmpty(s.cardid) && s.academicyear == GetAcademicYear());
             if (students.Any())
             {
                 foreach (var student in students)
                 {
-                    //String name = student.fullname;
-                    //if (!string.IsNullOrEmpty(student.cardid))
-                    //{
-                    //    count = _attendanceDBService.CheckIfStudentIsPresent(student.cardid, date);
-                    //    if (count == 0)
-                    //    {
-                    //        _attendanceDBService.AddEntryToTempAttendanceTable(student.cardid, Convert.ToDateTime(date).ToString("yyyy/MM/dd"),
-                    //                                "00:00", 0, 1, AttendanceStatuses_Lookup.Absent, student.std, student.div,
-                    //                               student.std + "-" + student.div, student.gender, student.fullname, student.shiftname,
-                    //                               student.grno, _deviceid, student.Id, GetUsername());
-                    //    }
-                    //}
                 }
             }
         }
@@ -530,11 +481,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -557,7 +505,6 @@ namespace SMS.Controllers
                 entities.ForEach(e => e.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + e.photopath);
             }
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(StudentViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -573,12 +520,9 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -615,7 +559,6 @@ namespace SMS.Controllers
                
 
 
-                //students = new List<StudentViewModel>();
             }
             if (students.Any())
             {
@@ -625,7 +568,6 @@ namespace SMS.Controllers
                 }
                 else
                 {
-                    // Parse the existing date string to DateTime first
                     DateTime parsedDate;
                     bool success = DateTime.TryParse(searchModel.AttendanceDate, out parsedDate);
                     if (success)
@@ -634,8 +576,6 @@ namespace SMS.Controllers
                     }
                     else
                     {
-                        // Handle invalid date format if needed (optional)
-                        // For example, set to today or throw an error
                         searchModel.AttendanceDate = DateTime.Now.ToString("yyyy/MM/dd");
                     }
                 }
@@ -734,7 +674,6 @@ namespace SMS.Controllers
             if (!string.IsNullOrEmpty(Students) && !string.IsNullOrEmpty(InTime)
                 && !string.IsNullOrEmpty(OutTime) && !string.IsNullOrEmpty(Reason) && !string.IsNullOrEmpty(AttendanceDate))
             {
-                // for changing date format
                 DateTime parsedDate = DateTime.ParseExact(AttendanceDate, "dd/MM/yyyy", CultureInfo.InvariantCulture);
                 string formattedDate = parsedDate.ToString("yyyy/MM/dd");
 
@@ -755,7 +694,6 @@ namespace SMS.Controllers
                                 {
                                     _context.AttendanceEntries.Remove(existingAttendanceEntry);
                                 }
-                                // If marking manual attendance then remove rfid attendance of that particular student
                                 var existingEntries = _context.AttendanceEntries.Where(e => e.date1 == formattedDate && e.studentid == id).ToList();
 
                                 foreach (var entry in existingEntries)
@@ -766,7 +704,6 @@ namespace SMS.Controllers
                                 _context.AttendanceEntries.Add(new Models.Database.Attendance.AttendanceEntryModel
                                 {
                                     cardid = studentdetails.cardid,
-                                    // date1 = AttendanceDate,
                                     date1 = formattedDate,
                                     intime = InTime,
                                     outtime = OutTime,

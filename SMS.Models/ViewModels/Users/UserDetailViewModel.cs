@@ -1,4 +1,4 @@
-﻿using SMS.Models.Database.Masters;
+using SMS.Models.Database.Masters;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -6,7 +6,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.Mvc;
 
 namespace SMS.Models.ViewModels.Users
 {
@@ -16,7 +15,6 @@ namespace SMS.Models.ViewModels.Users
 
         [Required]
         [Display(Name ="User Id")]
-        //[Remote(action: "CheckUserId", controller: "Validate")]
         public string? UserId { get; set; }
 
         public string? AuditKey { get; set; }

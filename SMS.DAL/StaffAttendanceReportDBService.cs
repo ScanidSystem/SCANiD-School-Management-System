@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models;
@@ -59,7 +59,6 @@ namespace SMS.DAL
             }
             SqlCommand cmd = new SqlCommand(query, con);
             cmd.ExecuteNonQuery();
-            //code for outtime entry
             DataTable dbtable = new DataTable();
             SqlDataReader reader = null;
             query = "select Date1,CardID From AbsentPresentReport;";
@@ -603,7 +602,6 @@ namespace SMS.DAL
                         intimedate.time = "-";
                     }
                     stud.intimedetails.Add(intimedate);
-                    //outpunch
                     int j = 0;
                     stud.outtype = "OutTime";
                     outtimedate = new AttendanceDateDetailViewModel();

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Mvc;
@@ -66,11 +66,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -84,7 +81,6 @@ namespace SMS.Controllers
             var grno = (!string.IsNullOrEmpty(Request.Form["grno"])) ? Convert.ToString(Request.Form["grno"]).Trim() : string.Empty;
             var entities = GetBusStudents(busnumber, busgroup, section, std, div, grno);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(BusStudentViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -98,12 +94,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -116,7 +109,6 @@ namespace SMS.Controllers
             {
                 var data= _mapper.Map<List<BusStudentViewModel>>(
                       GetBusList().Where(x => x.isactive == true
-                       //&& x.academicyear == GetAcademicYear()
                        && (!string.IsNullOrEmpty(busnumber) ? x.busnumber == busnumber : x.busnumber == x.busnumber)
                        && (!string.IsNullOrEmpty(busgroup) ? x.busgroupname == busgroup : x.busgroupname == x.busgroupname)
                        && (!string.IsNullOrEmpty(section) ? x.section == busgroup : x.section == x.section)
@@ -129,7 +121,6 @@ namespace SMS.Controllers
             }
             else
             {
-                // return _mapper.Map<List<BusStudentViewModel>>(_context.BusStudents.Where(m => m.isactive == true).OrderBy(o => o.busnumber).ToList());
                return GetBusList();
             }
         }

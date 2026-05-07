@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using SMS.Models.ViewModels.Helpers;
 using System;
 using System.Collections.Generic;
@@ -96,8 +96,6 @@ namespace SMS.Models.ViewModels.Masters
         public bool enablewhatsapp { get; set; }
         [Display(Name = "Enable Email")]
         public bool enableemail { get; set; }
-        //[Display(Name = "Bus No")]
-        //public string? busnos { get; set; }
         public string? Whatsapp { get; set; }
         public string? AuditKey { get; set; }
         public bool? isactive { get; set; }

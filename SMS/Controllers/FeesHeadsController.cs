@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Mvc;
@@ -19,12 +19,10 @@ namespace SMS.Controllers
     {
         private readonly SMSAppDBContext _context;
         readonly IMapper _mapper;
-        //readonly IStudentFeesDBService dBService;IStudentFeesDBService _dBService
         public FeesHeadsController(IMapper mapper, SMSAppDBContext context)
         {
             this._context = context;
             this._mapper = mapper;
-            // dBService = _dBService;
         }
 
         public IActionResult Index()
@@ -62,11 +60,8 @@ namespace SMS.Controllers
 
         public IActionResult ReadAccountHeaders(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -76,7 +71,6 @@ namespace SMS.Controllers
             var FeeCategory = (!string.IsNullOrEmpty(Request.Form["FeeCategory"])) ? Convert.ToString(Request.Form["FeeCategory"]).Trim() : string.Empty;
             var entities = GetAccountHeaders(AccountName, FeeCategory);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(FeesHeaderViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -90,12 +84,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -121,11 +112,8 @@ namespace SMS.Controllers
 
         public IActionResult ReadMonths(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -135,7 +123,6 @@ namespace SMS.Controllers
             var FeeCategory = (!string.IsNullOrEmpty(Request.Form["FeeCategory"])) ? Convert.ToString(Request.Form["FeeCategory"]).Trim() : string.Empty;
             var entities = GetMonths();
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(FeeMonthViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -151,12 +138,9 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -226,7 +210,6 @@ namespace SMS.Controllers
                             };
                             _context.FeesHeaders.Add(FeeHeader);
                             _context.SaveChanges();
-                            // particularss 
                             AddFeeParticularColum(fee_header);
                             AddStudetFeeCoulmn(fee_header);
                         }
@@ -254,7 +237,6 @@ namespace SMS.Controllers
                     header.lastupdatedby = GetUsername();
                     _context.Remove(header);
                     _context.SaveChanges();
-                    // particulars
                     RemoveFeeParticularColum(Header);
                     RemoveStudetFeeCoulmn(Header);
                     return Json("success");
@@ -269,22 +251,18 @@ namespace SMS.Controllers
 
         private void AddFeeParticularColum(string Header)
         {
-           // dBService.AddFeeParticularColum(Header);
         }
 
         private void AddStudetFeeCoulmn(string Header)
         {
-           // dBService.AddStudetFeeCoulmn(Header);
         }
 
         private void RemoveFeeParticularColum(string Header)
         {
-           // dBService.RemoveFeeParticularColum(Header);
         }
 
         private void RemoveStudetFeeCoulmn(string Header)
         {
-            //dBService.RemoveStudetFeeCoulmn(Header);
         }
     }
 }

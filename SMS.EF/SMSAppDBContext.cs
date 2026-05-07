@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
@@ -36,17 +36,19 @@ using System.Reflection.Emit;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.Mvc;
-using System.Web.Providers.Entities;
-
-
 
 namespace SMS.EF
 {
+    /// <summary>
+    /// EF Core database context for SCANiD ERP data, including tenant filters and audit preparation.
+    /// </summary>
     public partial class SMSAppDBContext : DbContext
     {
       private readonly ICurrentUserService _currentUserService;
      
+        /// <summary>
+        /// Creates a database context bound to the current user service so query filters can resolve organization scope.
+        /// </summary>
         public SMSAppDBContext(DbContextOptions<SMSAppDBContext> options,ICurrentUserService currentUserService) : base(options)
         {
           
@@ -55,21 +57,36 @@ namespace SMS.EF
          
         }
         public int CurrentOrgId { get; set; } = 0;
+
+        /// <summary>
+        /// Returns the current authenticated user identifier for audit metadata.
+        /// </summary>
         public string? GetUserId()
         {
             return _currentUserService.UserId??string.Empty;
 
         }
+
+        /// <summary>
+        /// Returns the current organization id as an integer for tenant-scoped query filters.
+        /// </summary>
         public int CurrentOrg()
         {
             return Convert.ToInt32(_currentUserService.OrgId); 
         }
-       
+
+        /// <summary>
+        /// Returns the display name of the current user for audit metadata.
+        /// </summary>
         public  string? GetUserName()
         {
             return  _currentUserService.UserName ?? string.Empty;
 
         }
+
+        /// <summary>
+        /// Stores and returns the current organization id from the active user context.
+        /// </summary>
         public string? GetOrgId()
         {
             CurrentOrgId=Convert.ToInt32(_currentUserService.OrgId);
@@ -77,30 +94,16 @@ namespace SMS.EF
 
         }
 
-        //private void SetTenantFilter<TEntity>(ModelBuilder builder)
-        //where TEntity : class, IOrgId
-        //{
-        //    builder.Entity<TEntity>()
-        //           .HasQueryFilter(e => e.OrgId == CurrentOrgId);
-        //}
+        /// <summary>
+        /// Configures entity keys, generated values, and tenant/active-record filters for the model.
+        /// </summary>
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
             ApplyFilters(modelBuilder);
-            //modelBuilder.Entity<UserModel>().HasQueryFilter(x => x.OrgId == _currentUserService.OrgIdNew);
           
 
-            //foreach (var entityType in modelBuilder.Model.GetEntityTypes())
-            //{
-            //    if (typeof(IOrgId)
-            //        .IsAssignableFrom(entityType.ClrType))
-            //    {
-            //        var method = typeof(SMSAppDBContext)
-            //            .GetMethod(nameof(SetTenantFilter),  BindingFlags.NonPublic | BindingFlags.Instance).MakeGenericMethod(entityType.ClrType);
 
-            //        method.Invoke(this, new object[] { modelBuilder });
-            //    }
-            //}
 
 
 
@@ -134,7 +137,6 @@ namespace SMS.EF
             modelBuilder.Entity<ApplicationSettingModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
             modelBuilder.Entity<BonafideModel>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
 
-            //modelBuilder.Entity<sta>().HasQueryFilter(c => c.OrgId == _currentUserService.OrgIdNew);
 
 
 
@@ -411,6 +413,9 @@ namespace SMS.EF
         }
 
        
+        /// <summary>
+        /// Applies the shared active-record filter to entities that implement <see cref="IActiveCheck"/>.
+        /// </summary>
         private void ApplyFilters(ModelBuilder modelBuilder)
         {
             foreach (var entity in modelBuilder.Model.GetEntityTypes())
@@ -508,12 +513,18 @@ namespace SMS.EF
         public DbSet<MenuMasterModel> menuMaster { get; set; }
      
         
+        /// <summary>
+        /// Applies audit metadata before asynchronously saving pending entity changes.
+        /// </summary>
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             OnBeforeSaveChanges();
             return base.SaveChangesAsync(cancellationToken);
         }
 
+        /// <summary>
+        /// Applies audit metadata before synchronously saving pending entity changes.
+        /// </summary>
         public  override int SaveChanges()
         {
             if (!ChangeTracker.HasChanges())
@@ -521,7 +532,6 @@ namespace SMS.EF
             OnBeforeSaveChanges();
             var result = base.SaveChanges();
 
-            //OnAfterSaveChanges(auditEntries);
 
             return result;
         }

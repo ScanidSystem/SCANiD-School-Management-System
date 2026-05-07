@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.CustomUI;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
@@ -41,9 +41,6 @@ namespace SMS.Controllers
         public IActionResult APIDashBoard()
         {
             var dashBoard = new DashBoard();
-            //var Students = _context.Students.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()).
-            //                  Select(s => new StudentViewModel
-            //                  { gender = s.gender });
             var Students = _context.Students.Where(x=>x.isactive==true && x.academicyear== "2024-2025").ToList();
             dashBoard.TotalStudent = Students.Count();
             dashBoard.TotalTeachers = _context.Staffs.Where(s => s.isactive == true).Count();
@@ -72,9 +69,7 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                user.isactive = true;
-                //user.createdby=""
                 user.createdon = DateTime.Now;
-                //user.lastupdatedby = "";
                 user.lastupdatedon = DateTime.Now;  
                 _context.Users.Add(user);
                 _context.SaveChanges();
@@ -88,13 +83,5 @@ namespace SMS.Controllers
 
 
 
-        //private string? GetAcademicYear()
-        //{
-        //    if (User.Identity.IsAuthenticated)
-        //    {
-        //        return User.Claims.Where(i => i.Type == ClaimTypes.GivenName).FirstOrDefault().Value;
-        //    }
-        //    return string.Empty;
-        //}
     }
 }

@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models.DataSetXsds.Notifications;
 using SMS.Models.ViewModels.Helpers;
@@ -98,7 +98,6 @@ namespace SMS.DAL
                 NotificationPunchModel smsp = new NotificationPunchModel();
                 smsp.std = reader[0].ToString();
                 smsp.div = reader[1].ToString();
-                // smsp.month = month;
                 smsp.fromdate = fromdate;
                 smsp.todate = todate;
                 smsp.section = shift;
@@ -261,7 +260,6 @@ namespace SMS.DAL
                 smsp.fromdate = FromDate;
                 smsp.todate = ToDate;
                 smsp.section = Shift;
-                // for insms and inpunch
                 string query2 = "Select Count(*) From sms_log where punchtype=1 and std=@std and div=@div and smsdate Between @from and @to and smsstatus=1;";
                 SqlCommand cmd2 = new SqlCommand(query2, con);
                 cmd2.Parameters.AddWithValue("@std", smsp.std);
@@ -275,7 +273,6 @@ namespace SMS.DAL
                     smsp.totalinsms = reader2[0].ToString();
                 }
                 reader2.Close();
-                //for outsms and outpunch
                 string query3 = "Select Count(*) From sms_log where punchtype=2 and std=@std and div=@div and smsdate Between @from and @to and smsstatus=1;";
                 SqlCommand cmd3 = new SqlCommand(query3, con);
                 cmd3.Parameters.AddWithValue("@std", smsp.std);
@@ -357,7 +354,6 @@ namespace SMS.DAL
             string query = "Select [shiftname],[std] From studentmaster where isactive =1 and shiftname='" + shiftname + "' and academicyear = '" + academicyear + "' Group By shiftname,std Order By std;";
             SqlDataAdapter adap = new SqlDataAdapter(query, con);
             adap.Fill(shiftstddb);
-            //for totalinsms
 
             if (shiftstddb.Rows.Count > 0)
             {
@@ -391,7 +387,6 @@ namespace SMS.DAL
                 }
             }
 
-            //for totalinpunch
             query = "Select Count(*) from AttendanceEntry where Date1='" + date + "' and shiftname='" + shiftname + "' and isstudent=1 and att_status='P' and InTime Between '" + spantime + "' and '" + gracetime + "';";
             var cmd = new SqlCommand(query, con);
             var reader = cmd.ExecuteReader();
@@ -400,7 +395,6 @@ namespace SMS.DAL
                 totalinpunch = reader[0].ToString();
             }
             reader.Close();
-            //for totaloutpunch
             query = "Select Count(*) from AttendanceEntry where Date1='" + date + "' and shiftname='" + shiftname + "' and isstudent=1 and att_status='P' and InTime >='" + endtime + "';";
             cmd = new SqlCommand(query, con);
             reader = cmd.ExecuteReader();
@@ -420,13 +414,11 @@ namespace SMS.DAL
                     string[] arr = new string[12];
                     for (int j = 0; j < stdlist.Count; j++)
                     {
-                        //for inpunch
                         query = "Select Count(*) from AttendanceEntry where Date1='" + date + "' and std='" + stdlist[j] + "' and isstudent=1 and att_status='P' and InTime Between '" + spantime + "' and '" + gracetime + "';";
                         cmd = new SqlCommand(query, con);
                         reader = cmd.ExecuteReader();
                         while (reader.Read())
                         {
-                            //punchsms.Tables[0].Rows.Add(date, "In Punch", reader[0].ToString(), "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", totalinpunch, totalinsms, "-", "-");
                             arr[j] = reader[0].ToString();
                         }
                         reader.Close();
@@ -438,7 +430,6 @@ namespace SMS.DAL
                     string[] arr = new string[12];
                     for (int j = 0; j < stdlist.Count; j++)
                     {
-                        //for Outpunch
                         query = "Select Count(*) from AttendanceEntry where Date1='" + date + "' and std='" + stdlist[j] + "' and isstudent=1 and att_status='P' and InTime >='" + endtime + "';";
                         cmd = new SqlCommand(query, con);
                         reader = cmd.ExecuteReader();
@@ -467,7 +458,6 @@ namespace SMS.DAL
             inoutmonthlyds inoutds = new inoutmonthlyds();
             if (shiftname == "ALL")
             {
-                // query = "Select shiftname From shiftmaster where shiftname <> 'ALL';";
                 query = "Select [shiftname],[std] From studentmaster where isactive =1 and shiftname <> 'ALL' and academicyear = '" + academicyear + "' Group By shiftname,std Order By std;";
                 cmd = new SqlCommand(query, con);
                 reader = cmd.ExecuteReader();
@@ -541,7 +531,6 @@ namespace SMS.DAL
 
                 foreach (var model in shiftlist)
                 {
-                    //insms count
                     long insmscount = 0, outsmscount = 0;
                     query = "Select Count(*) from sms_log where smsdate between '" + firstdate + "' and '" + lastdate + "' and std='" + model.Value + "' and punchtype=1 and smsstatus=1;";
                     cmd = new SqlCommand(query, con);
@@ -552,7 +541,6 @@ namespace SMS.DAL
                     }
                     reader.Close();
 
-                    //outsms count
                     query = "Select Count(*) from sms_log where smsdate between '" + firstdate + "' and '" + lastdate + "' and std='" + model.Value + "' and punchtype=2 and smsstatus=1;";
                     cmd = new SqlCommand(query, con);
                     reader = cmd.ExecuteReader();

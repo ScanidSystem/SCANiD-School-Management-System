@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.InkML;
 using DocumentFormat.OpenXml.Vml;
@@ -425,7 +425,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //without freeship
                 if (rulename.Length == 0)
                 {
                     row["totalbookedfees"] = Convert.ToInt64(totalamt) + admissionamt;
@@ -525,7 +524,6 @@ namespace SMS.Controllers
                         }
                     }
 
-                    //without freeship
                     if (string.IsNullOrEmpty(rulename) || rulename.Length == 0)
                     {
                         bookedtotal = bookedtotal + Convert.ToInt64(totalamt) + admissionamt;
@@ -583,7 +581,6 @@ namespace SMS.Controllers
 
                 DataTable dbtable = _reportService.GetFeeHeaderAndRecipetRecords(model.FromDate, model.ToDate, grno, std1, receiptno, model.SubType);
 
-                //for tution fee
                 var dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("feecategory").Equals(FeeCategory_Lookup.TutionFee));
                 foreach (var rowTutionFee in dtFees)
                 {
@@ -597,7 +594,6 @@ namespace SMS.Controllers
                 }
 
 
-                //for term fee 1
                 dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("particular").Equals("TermFee1_June"));
                 foreach (var feesRow in dtFees)
                 {
@@ -605,7 +601,6 @@ namespace SMS.Controllers
                     matchfound = true;
                 }
 
-                //for term fee 2
                 dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("particular").Equals("TermFee2_December"));
                 foreach (var feesRow in dtFees)
                 {
@@ -615,10 +610,8 @@ namespace SMS.Controllers
 
                 if (model.SubType == "FullReport")
                 {
-                    //for term Latefee
                     _feecollection.LateFees = "0";
 
-                    //for miscellneous
                     dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("feecategory").Equals(FeeCategory_Lookup.Miscellaneous));
                     foreach (var feesRow in dtFees)
                     {
@@ -626,7 +619,6 @@ namespace SMS.Controllers
                         matchfound = true;
                     }
 
-                    //for Examworksheet
                     dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("feecategory").Equals(FeeCategory_Lookup.ExamFees));
                     foreach (var feesRow in dtFees)
                     {
@@ -634,7 +626,6 @@ namespace SMS.Controllers
                         matchfound = true;
                     }
 
-                    //for Hitech
                     dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("feecategory").Equals(FeeCategory_Lookup.Hitech));
                     foreach (var feesRow in dtFees)
                     {
@@ -642,7 +633,6 @@ namespace SMS.Controllers
                         matchfound = true;
                     }
 
-                    //for Computer
                     dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("feecategory").Equals(FeeCategory_Lookup.Computer));
                     foreach (var feesRow in dtFees)
                     {
@@ -650,7 +640,6 @@ namespace SMS.Controllers
                         matchfound = true;
                     }
 
-                    //for registration
                     dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("particular").Equals("Registration_June"));
                     foreach (var feesRow in dtFees)
                     {
@@ -658,15 +647,12 @@ namespace SMS.Controllers
                         matchfound = true;
                     }
 
-                    //for LateFees
                     _feecollection.LateFees = _reportService.GetLateFeesByReceiptNo(receiptno, grno, _feecollection.LateFees).ToString();
 
-                    //for Concession
 
                     _feecollection.concession = _reportService.GetConcessionByRecipetNo(receiptno, grno, _feecollection.concession).ToString();
                 }
 
-                //for admission
                 dtFees = dbtable.AsEnumerable().Where(r => r.Field<string>("particular").Equals("Admission_June"));
                 foreach (var feesRow in dtFees)
                 {
@@ -684,10 +670,8 @@ namespace SMS.Controllers
                     _feecollection.Period = dbtable.Rows[0]["period"].ToString();
                 }
 
-                //calculate total amt
                 _feecollection.TotalAmt = (Convert.ToInt32(_feecollection.TutnFees) + Convert.ToInt32(_feecollection.TermFeeI) + Convert.ToInt32(_feecollection.TermFeeII) + Convert.ToInt32(_feecollection.LateFees) + Convert.ToInt32(_feecollection.MisclsFees) + Convert.ToInt32(_feecollection.ExmWrkSheets) + Convert.ToInt32(_feecollection.hitech) + Convert.ToInt32(_feecollection.computer) + Convert.ToInt32(_feecollection.Admsn) + Convert.ToInt32(_feecollection.Rgistratn) - Convert.ToInt32(_feecollection.concession)).ToString();
 
-                //fill in the dataset column
                 if (_feecollection.RcptDate.Length != 0)
                     _primarydataset.Tables[0].Rows.Add(_feecollection.RcptDate, _feecollection.RcptNo, _feecollection.GRNO, _feecollection.STD, _feecollection.Period, _feecollection.TutnFees, _feecollection.TermFeeI, _feecollection.TermFeeII, _feecollection.LateFees, _feecollection.MisclsFees, _feecollection.computer, _feecollection.ExmWrkSheets, _feecollection.hitech, _feecollection.TotalAmt, _feecollection.Admsn, _feecollection.Rgistratn, _feecollection.concession, 0, _feecollection.OtherFees);
 
@@ -874,7 +858,6 @@ namespace SMS.Controllers
 
             long paidamt = 0, freeshipamt = 0, balanceamt = 0, concession = 0;
             string freeshiprule = "", lastperiod = "", nextmonth = "";
-            //calculate freeship amount for the particular account
             List<FreeshipRuleViewModel> _listfreeship = null;
 
             foreach (DataRow rows in _feesbalancds.Tables[0].Rows)
@@ -959,7 +942,6 @@ namespace SMS.Controllers
 
                 if (rows[11].ToString().ToLower().Equals("monthly") || rows[11].ToString().Equals(""))
                 {
-                    //get the respective months consectuive
                     List<string> monthlist = academic.getSeriesofMonthList(model.Month, "", GetAcademicYear());
 
                     foreach (string str in monthlist)
@@ -1009,7 +991,6 @@ namespace SMS.Controllers
                 }
             }
 
-            //Remove Rows with zero amount value
             for (int i = _feesbalancds.Tables[0].Rows.Count - 1; i >= 0; i--)
             {
                 DataRow dr = _feesbalancds.Tables[0].Rows[i];
@@ -1069,7 +1050,6 @@ namespace SMS.Controllers
 
         public PartialViewResult _FeesConcession()
         {
-            // ViewBag.FeesAccounts = GetAccounts();
             ViewBag.FeesAccounts = GetAcademicYear();
             ViewBag.Standards = GetStandards();
             ViewBag.Divisions = GetDivisions();
@@ -1080,7 +1060,6 @@ namespace SMS.Controllers
 
         public PartialViewResult _FeesSummary()
         {
-            // ViewBag.FeesAccounts = GetAccounts();
             ViewBag.FeesAccounts = GetFeesAccount();
             ViewBag.Standards = GetStandards();
             ViewBag.Divisions = GetDivisions();
@@ -1091,7 +1070,6 @@ namespace SMS.Controllers
 
         public PartialViewResult _StudentFreeship()
         {
-            // ViewBag.FeesAccounts = GetAccounts();
             ViewBag.FeesAccounts = GetFeesAccount();
             ViewBag.Standards = GetStandards();
             ViewBag.Divisions = GetDivisions();
@@ -1103,7 +1081,6 @@ namespace SMS.Controllers
 
         public PartialViewResult _RecieptCancellation()
         {
-            // ViewBag.FeesAccounts = GetAccounts();
             ViewBag.FeesAccounts = GetFeesAccount();
             ViewBag.Standards = GetStandards();
             ViewBag.Divisions = GetDivisions();
@@ -1114,7 +1091,6 @@ namespace SMS.Controllers
 
         public PartialViewResult _FeesDailyRegister()
         {
-            // ViewBag.FeesAccounts = GetAccounts();
             ViewBag.FeesAccounts = GetFeesAccount();
             ViewBag.Standards = GetStandards();
             ViewBag.Divisions = GetDivisions();
@@ -1125,7 +1101,6 @@ namespace SMS.Controllers
 
         public PartialViewResult _FeesCollection()
         {
-            // ViewBag.FeesAccounts = GetAccounts();
             ViewBag.FeesAccounts = GetFeesAccount();
             ViewBag.Standards = GetStandards();
             ViewBag.Divisions = GetDivisions();
@@ -1136,7 +1111,6 @@ namespace SMS.Controllers
 
         public PartialViewResult _FeesOutstanding()
         {
-            // ViewBag.FeesAccounts = GetAccounts();
             ViewBag.FeesAccounts = GetFeesAccount();
             ViewBag.Standards = GetStandards();
             ViewBag.Divisions = GetDivisions();
@@ -1157,15 +1131,6 @@ namespace SMS.Controllers
             return months;
         }
 
-        //private List<ValuePairModel> GetAccounts()
-        //{
-        //    
-        //    return _context.FeesAccounts.Where(a => a.isactive == true && a.accountname == GetFeesAccount()).Select(s => new ValuePairModel
-        //    {
-        //        Name = s.accountname,
-        //        Value = s.accountname,
-        //    }).Distinct().OrderBy(a => a.Name).ToList();
-        //}
 
         private List<ValuePairModel> GetStandards()
         {
@@ -1357,7 +1322,6 @@ namespace SMS.Controllers
 
                     long paidamt = 0, freeshipamt = 0, balanceamt = 0, concession = 0;
                     string freeshiprule = "", lastperiod = "", nextmonth = "";
-                    //calculate freeship amount for the particular account
                     List<FreeshipRuleViewModel> _listfreeship = null;
 
                     foreach (DataRow rows in _feesbalancds.Tables[0].Rows)
@@ -1442,7 +1406,6 @@ namespace SMS.Controllers
 
                         if (rows[11].ToString().ToLower().Equals("monthly") || rows[11].ToString().Equals(""))
                         {
-                            //get the respective months consectuive
                             List<string> monthlist = academic.getSeriesofMonthList(model.Month, "", GetAcademicYear());
 
                             foreach (string str in monthlist)
@@ -1492,7 +1455,6 @@ namespace SMS.Controllers
                         }
                     }
 
-                    //Remove Rows with zero amount value
                     for (int i = _feesbalancds.Tables[0].Rows.Count - 1; i >= 0; i--)
                     {
                         DataRow dr = _feesbalancds.Tables[0].Rows[i];

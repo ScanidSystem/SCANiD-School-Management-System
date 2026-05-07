@@ -1,4 +1,4 @@
-﻿using SMS.DataTransfer.Models.DataSetXsds;
+using SMS.DataTransfer.Models.DataSetXsds;
 using SMS.Models.ViewModels.Fees;
 using System;
 using System.Collections.Generic;
@@ -6,14 +6,12 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.Mvc;
 
 namespace SMS.DAL.Interfaces
 {
     public interface IFeesReportDBService
     {
         Task<List<MonthAndAmountViewModel>> GetFeesDetailsByAcademicYearAsync(string academicyear);
-        //  List<MonthAndAmountViewModel> GetFeesDetailsByAcademicYear(string academicyear);
         DataTable GetFeesCollectionExcelData();
         void GetStudentConcessions(string std, string div, string academicyear, ref ConcessionStudentds concessiondataset);
         void GetStudentsWithFreeship(string freeship, string standard, string division, string academicyear, ref FreeshipStudds freeshipdataset);

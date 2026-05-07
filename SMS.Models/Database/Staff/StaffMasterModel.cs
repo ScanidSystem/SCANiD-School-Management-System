@@ -1,4 +1,4 @@
-﻿using SMS.Models.IActiveInterface;
+using SMS.Models.IActiveInterface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -73,7 +73,6 @@ namespace SMS.Models.Database.Staff
         {
             get
             {
-                // Avoid extra spaces if middle name is null/empty
                 return string.Join(" ", new[] { fname,"-",empcode }
                     .Where(s => !string.IsNullOrWhiteSpace(s)));
             }

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -114,11 +114,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -132,7 +129,6 @@ namespace SMS.Controllers
             };
             var entities = GetStaffs(searchModel);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(StaffMasterViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -146,12 +142,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -172,7 +165,6 @@ namespace SMS.Controllers
             else
             {
                 return GetStaff();
-                //return _mapper.Map<List<StaffMasterViewModel>>(_context.Staffs.Where(m => m.isactive == true).OrderBy(o => o.empcode).ToList());
             }
         }
 
@@ -329,7 +321,6 @@ namespace SMS.Controllers
         public IActionResult View(int id)
         {
 
-            //var model =_mapper.Map<StaffMasterViewModel>(_context.Staffs.Where(x => x.id == id).FirstOrDefault());
             var model = GetStaff().Where(x => x.id == id).FirstOrDefault();
             if (model != null)
             {
@@ -354,36 +345,11 @@ namespace SMS.Controllers
                 Name = s.div,
                 Value = s.div,
             }).Distinct().OrderBy(a => a.Name).ToList();
-            //model.Castes = _context.Castes.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            //{
-            //    Name = s.caste,
-            //    Value = s.caste,
-            //}).Distinct().OrderBy(a => a.Name).ToList();
-            //model.Categories = _context.Categories.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            //{
-            //    Name = s.category,
-            //    Value = s.category,
-            //}).Distinct().OrderBy(a => a.Name).ToList();
-            //model.Religions = _context.Religions.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            //{
-            //    Name = s.religion,
-            //    Value = s.religion,
-            //}).Distinct().OrderBy(a => a.Name).ToList();
-            //model.Shifts = _context.Shifts.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            //{
-            //    Name = s.shiftname,
-            //    Value = s.shiftname,
-            //}).Distinct().OrderBy(a => a.Name).ToList();
             model.States = _context.States.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.state,
                 Value = s.state,
             }).Distinct().OrderBy(a => a.Name).ToList();
-            //model.BloodGroups = _context.BloodGroups.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            //{
-            //    Name = s.bloodgrp,
-            //    Value = s.bloodgrp,
-            //}).Distinct().OrderBy(a => a.Name).ToList();
             model.InitialsList = new List<ValuePairModel>
             {
                new ValuePairModel{ Name = "Mr.", Value = "Mr."},
@@ -396,11 +362,6 @@ namespace SMS.Controllers
                    new ValuePairModel{ Name = Gender_Lookup.Female, Value = Gender_Code_Lookup.Female },
                     new ValuePairModel{ Name = Gender_Lookup.Male, Value = Gender_Code_Lookup.Male },
                 };
-            //model.Designations = _context.Designations.Where(a => a.isactive == true).Select(s => new ValuePairModel
-            //{
-            //    Name = s.desig,
-            //    Value = s.desig,
-            //}).Distinct().OrderBy(a => a.Name).ToList();
             model.Roles = _context.Roles.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
                 Name = s.role,
@@ -467,12 +428,6 @@ namespace SMS.Controllers
             return model;
         }
 
-        //[HttpPost]
-        //public IActionResult Delete(int Id)
-        //{
-        //   int i= _staffDBService.Delete("staffmaster", Id);
-        //    return RedirectToAction("All");
-        //}
 
 
     }

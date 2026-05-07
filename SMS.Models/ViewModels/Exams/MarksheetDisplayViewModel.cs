@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +8,6 @@ namespace SMS.Models.ViewModels.Exams
 {
     public class MarksheetDisplayViewModel
     {
-        //public bool writeen { get; set; }
         public bool oral { get; set; }
         public bool practical { get; set; }
         public bool project { get; set; }

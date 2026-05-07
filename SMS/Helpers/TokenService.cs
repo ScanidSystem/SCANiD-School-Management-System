@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.CustomUI;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -94,7 +94,6 @@ namespace SMS.Helpers
 
             var refreshToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
 
-            // Set the expiry for the refresh token
 
             var expiryDays = Convert.ToInt32(5);
 
@@ -128,13 +127,11 @@ namespace SMS.Helpers
                 return "400 Bad Request - Invalid refresh token length";
             }
 
-            // Optional: Regex check (only alphanumeric)
             if (!Regex.IsMatch(refere.oldrefreshtoken, "^[a-zA-Z0-9]+$"))
             {
                 return "400 Bad Request - Invalid refresh token format";
             }
 
-            // Token logic goes here
             var query = _context.RefreshToken.Where(x => x.TokenId ==refere.oldtoken && x.RefreshUserToken == refere.oldrefreshtoken).Select(x => new
             {
                 UserId = x.UserId,
@@ -142,35 +139,28 @@ namespace SMS.Helpers
 
             if (query!=null)
             {
-                // Get the user by usercode
                 var userdetail = _context.Users.FirstOrDefault(x => x.Id == query.UserId);
 
 
                 if (userdetail == null)
                 {
-                    // Handle not found user
                     return "401 Unauthorized";
                 }
                 if (userdetail.isactive == false)
                 {
-                    // Handle not found user
                     return "401 Unauthorized";
                 }
-                // Get the role using user's RoleId
                 var userRole = _context.Roles.FirstOrDefault(role => role.id == userdetail.RoleId);
 
                 if (userRole?.isactive == false)
                 {
-                    // Handle missing role
                     return "401 Unauthorized";
                 }
                 if (userRole == null)
                 {
-                    // Handle missing role
                     return "401 Unauthorized";
                 }
 
-                // Generate tokens
                 refere.newtoken = GenerateAccessRefreshToken(userdetail.UserId,userRole.role??"");
                 refere.newrefreshtoken = GenerateRefreshToken(userdetail.Id);
                 

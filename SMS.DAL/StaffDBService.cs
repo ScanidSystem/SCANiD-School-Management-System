@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
 using SMS.Models.Database.Audite;
@@ -77,15 +77,12 @@ namespace SMS.DAL
                 DataTable dt = new DataTable();
                 if (!string.IsNullOrEmpty(tblName)==true)
                 {
-                    //connection.Open();
                     string query = $"select * from AuditLog where AuditKey = @Id";
                     var command = new SqlCommand(query, connection);
                     command.Parameters.AddWithValue("@Id", id);
                     SqlDataAdapter sqlData = new SqlDataAdapter(command);
                     sqlData.Fill(dt);  
                     await connection.OpenAsync();
-                    // returns number of rows affected
-                    //connection.Close();
 
                 }
                 foreach (DataRow row in dt.Rows)
@@ -116,13 +113,11 @@ namespace SMS.DAL
                 int count = 0;
                 if (!string.IsNullOrEmpty(tblName) == true)
                 {
-                    //connection.Open();
                     string query = $"UPDATE [{tblName}] SET isactive = 0 WHERE ID = @Id";
                     var command = new SqlCommand(query, connection);
                     command.Parameters.AddWithValue("@Id", id);
                     await connection.OpenAsync();
-                    count = await command.ExecuteNonQueryAsync(); // returns number of rows affected
-                   // connection.Close();
+                    count = await command.ExecuteNonQueryAsync();
                 }
 
                 return count;

@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
 using SMS.Models.Infrastucture;
@@ -174,7 +174,6 @@ namespace SMS.DAL
             }
             reader.Close();
 
-            //calculate concession amount
             query = "select SUM(Cast(Concession as int)) as concession From studentfees where std='" + std + "' and grno='" + grno + "' and (ReceiptStatus IS NULL or Receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "';";
             cmd = new SqlCommand(query, con);
             reader = cmd.ExecuteReader();
@@ -195,7 +194,6 @@ namespace SMS.DAL
             };
             dues.Add(due);
 
-            //freeship
             query = "select freeshiptype,accountname From studentmaster where std='" + std + "' and grno='" + grno + "' and academicyear='" + academicyear + "';";
             cmd = new SqlCommand(query, con);
             reader = cmd.ExecuteReader();
@@ -222,7 +220,6 @@ namespace SMS.DAL
             };
             dues.Add(duefreeshiptype);
 
-            //total
             var paiddue = new FeesDueParticularsModel
             {
                 recipetno = string.Empty,
@@ -231,7 +228,6 @@ namespace SMS.DAL
             };
             dues.Add(paiddue);
 
-            //balance
             long stdtotal = 0;
             String balancequery = "Select Total From FeeParticular where [Std-Div]='" + std + "' and academicyear='" + academicyear + "';";
             SqlCommand balcmd = new SqlCommand(balancequery, con);

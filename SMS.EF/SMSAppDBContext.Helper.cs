@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
@@ -26,7 +26,10 @@ namespace SMS.EF
     public partial class SMSAppDBContext
     {
       private readonly List<AuditLog> auditlist = new List<AuditLog>();
-       
+
+        /// <summary>
+        /// Identifies metadata fields that should not be logged as business-value changes.
+        /// </summary>
         private bool IsSystemField(string propertyName)
         {
             return new[]
@@ -34,10 +37,9 @@ namespace SMS.EF
                 "createdon", "createdby", "lastupdatedon", "lastupdatedby","isactive","id","Id","AuditKey","OrgId","academicyear","subjectCode"
              }.Contains(propertyName, StringComparer.OrdinalIgnoreCase);
         }
-
-
-
-
+        /// <summary>
+        /// Populates audit and ownership fields for pending entity changes before EF Core writes them.
+        /// </summary>
         public void OnBeforeSaveChanges()
         {
             var modifiedEntities = ChangeTracker.Entries().Where(e => e.State == EntityState.Added || e.State == EntityState.Modified || e.State == EntityState.Deleted).ToList();
@@ -61,7 +63,9 @@ namespace SMS.EF
             AuditeSaveChanges(auditlist);
             base.SaveChanges();
         }
-
+        /// <summary>
+        /// Adds audit entries for inserted or modified entity values that are meaningful to users.
+        /// </summary>
         public void AuditLogAdd(EntityEntry modifiedEntity,string AuditId,int PrimaryId)
         {
 
@@ -82,7 +86,6 @@ namespace SMS.EF
                         KeyId = string.IsNullOrEmpty(PrimaryId.ToString()) ? 0 : Convert.ToInt32(PrimaryId),
                         AuditKey = AuditId,
                         ColumnName = columnName,
-                        // OldValues = originalValue,
                         NewValues = currentValue,
                         UserId = GetUserName(),
                         CreateDate = DateTime.Now   
@@ -131,6 +134,9 @@ namespace SMS.EF
             }
 
         }
+        /// <summary>
+        /// Persists generated audit rows independently from the tracked business entity changes.
+        /// </summary>
         private void AuditeSaveChanges(List<AuditLog> auditLogs)
         {
             try
@@ -147,6 +153,9 @@ namespace SMS.EF
                 ex.Message.ToString();
             }
         }
+        /// <summary>
+        /// Sets create/update metadata and protects immutable system fields from accidental modification.
+        /// </summary>
         private void DeleteManager(EntityEntry entityEntry)
         {
             if (entityEntry.Entity is IEntity entity)
@@ -178,6 +187,9 @@ namespace SMS.EF
             }
         }
 
+        /// <summary>
+        /// Marks a property as unchanged when it exists on the tracked entity.
+        /// </summary>
         private void SetNotModifiedIfExists(EntityEntry entityEntry, string propertyName)
         {
             if (entityEntry.Metadata.FindProperty(propertyName) != null)

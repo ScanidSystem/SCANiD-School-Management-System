@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using SMS.DAL.Interfaces;
 using SMS.Models.Database.Menu;
 using System;
@@ -11,11 +11,6 @@ namespace SMS.DAL
 {
     public class MenuMasterService : IMenuMasterService
     {
-        //private readonly string _connectionString;
-        //public MenuMasterService(IConfiguration configuration)
-        //{
-        //    _connectionString = configuration.GetConnectionString("SMSAppDBContext");
-        //}
 
      
 

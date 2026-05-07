@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using SMS.Models.IActiveInterface;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -19,7 +19,6 @@ namespace SMS.Filters
                     var filter = Expression.Lambda(Expression.Equal(Expression.Property(parm, nameof(IActiveCheck.isactive)), Expression.Constant(true)), parm);
                     modelBuilder.Entity(entity.ClrType).HasQueryFilter(filter);
                 }
-                // var entityType = entity.GetType();
             }
         }
     }

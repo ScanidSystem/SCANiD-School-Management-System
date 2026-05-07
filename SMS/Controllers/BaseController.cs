@@ -1,4 +1,4 @@
-﻿using DocumentFormat.OpenXml.Office2016.Excel;
+using DocumentFormat.OpenXml.Office2016.Excel;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
@@ -23,10 +23,6 @@ namespace SMS.Controllers
     {
         
 
-        //public SMSAppDBContext GetContext()
-        //{
-        //    return DBContextFactory.Create("");
-        //}
 
 
         public string? GetNewUserId()
@@ -113,7 +109,6 @@ namespace SMS.Controllers
 
                             if (pI.PropertyType == typeof(bool) || pI.PropertyType == typeof(bool?))
                             {
-                                // Handle Boolean conversion explicitly
                                 if (value == DBNull.Value || value == null)
                                 {
                                     pI.SetValue(objT, null);
@@ -133,14 +128,12 @@ namespace SMS.Controllers
                                     }
                                     else
                                     {
-                                        // Log or handle the error as appropriate
                                         throw new InvalidCastException($"Unable to convert '{value}' to Boolean.");
                                     }
                                 }
                             }
                             else if (pI.PropertyType == typeof(byte[]))
                             {
-                                // Handle byte[] conversion explicitly
                                 if (value == DBNull.Value || value == null)
                                 {
                                     pI.SetValue(objT, null);
@@ -152,7 +145,6 @@ namespace SMS.Controllers
                             }
                             else
                             {
-                                // For other types, use Convert.ChangeType
                                 pI.SetValue(objT, value == DBNull.Value ? null : Convert.ChangeType(value, pI.PropertyType));
                             }
                         }
@@ -235,7 +227,7 @@ namespace SMS.Controllers
                             {
                                 DocumentFormat.OpenXml.Spreadsheet.Cell cell = new DocumentFormat.OpenXml.Spreadsheet.Cell();
                                 cell.DataType = DocumentFormat.OpenXml.Spreadsheet.CellValues.String;
-                                cell.CellValue = new DocumentFormat.OpenXml.Spreadsheet.CellValue(dsrow[col].ToString()); //
+                                cell.CellValue = new DocumentFormat.OpenXml.Spreadsheet.CellValue(dsrow[col].ToString());
                                 newRow.AppendChild(cell);
                             }
 
@@ -320,7 +312,7 @@ namespace SMS.Controllers
                             {
                                 DocumentFormat.OpenXml.Spreadsheet.Cell cell = new DocumentFormat.OpenXml.Spreadsheet.Cell();
                                 cell.DataType = DocumentFormat.OpenXml.Spreadsheet.CellValues.String;
-                                cell.CellValue = new DocumentFormat.OpenXml.Spreadsheet.CellValue(dsrow[col].ToString()); //
+                                cell.CellValue = new DocumentFormat.OpenXml.Spreadsheet.CellValue(dsrow[col].ToString());
                                 newRow.AppendChild(cell);
                             }
 
@@ -347,25 +339,18 @@ namespace SMS.Controllers
             ErrorMessages = new List<string>();
             DataTable dataTable = new DataTable();
 
-            // Open the Excel file in Read Mode using OpenXml.
             using (SpreadsheetDocument doc = SpreadsheetDocument.Open(FileName, false))
             {
-                //Read the first Sheet from Excel file.
                 Sheet sheet = doc.WorkbookPart.Workbook.Sheets.GetFirstChild<Sheet>();
 
-                //Get the Worksheet instance.
                 Worksheet worksheet = (doc.WorkbookPart.GetPartById(sheet.Id.Value) as WorksheetPart).Worksheet;
 
-                //Fetch all the rows present in the Worksheet.
                 IEnumerable<Row> rows = worksheet.GetFirstChild<SheetData>().Descendants<Row>();
 
-                //Create a new DataTable.
                 var RowIndex = 0;
-                //Loop through the Worksheet rows.
                 foreach (Row row in rows)
                 {
                     RowIndex++;
-                    //Use the first row to add columns to DataTable.
                     if (RowIndex == 1)
                     {
                         foreach (Cell cell in row.Descendants<Cell>())
@@ -375,7 +360,6 @@ namespace SMS.Controllers
                     }
                     else
                     {
-                        //Add rows to DataTable.
                         dataTable.Rows.Add();
                         int i = 0;
                         foreach (Cell cell in SpreedsheetHelper.GetRowCells(row))
@@ -395,28 +379,21 @@ namespace SMS.Controllers
             ErrorMessages = new List<string>();
             var dataTables = new List<DataTable>();
 
-            // Open the Excel file in Read Mode using OpenXml.
             using (SpreadsheetDocument doc = SpreadsheetDocument.Open(FileName, false))
             {
-                //Read the first Sheet from Excel file.
                 var sheets = doc.WorkbookPart.Workbook.Sheets;
 
                 foreach (Sheet sheet in sheets)
                 {
-                    //Get the Worksheet instance.
                     Worksheet worksheet = (doc.WorkbookPart.GetPartById(sheet.Id.Value) as WorksheetPart).Worksheet;
 
-                    //Fetch all the rows present in the Worksheet.
                     IEnumerable<Row> rows = worksheet.GetFirstChild<SheetData>().Descendants<Row>();
 
-                    //Create a new DataTable.
                     var RowIndex = 0;
                     var dataTable = new DataTable();
-                    //Loop through the Worksheet rows.
                     foreach (Row row in rows)
                     {
                         RowIndex++;
-                        //Use the first row to add columns to DataTable.
                         if (RowIndex == 1)
                         {
                             foreach (Cell cell in row.Descendants<Cell>())
@@ -426,7 +403,6 @@ namespace SMS.Controllers
                         }
                         else
                         {
-                            //Add rows to DataTable.
                             dataTable.Rows.Add();
                             int i = 0;
                             foreach (Cell cell in SpreedsheetHelper.GetRowCells(row))

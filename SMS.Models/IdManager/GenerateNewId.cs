@@ -1,4 +1,4 @@
-﻿using SMS.Models.IActiveInterface;
+using SMS.Models.IActiveInterface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,10 +34,6 @@ namespace SMS.Models.IdManager
         {
             return NextId.ToString();
         }
-        //public static string GetNextValue(this IEntity entity, string id)
-        //{
-        //    return entity.PrifixKey() + (id ?? NextId);
-        //}
 
 
     }

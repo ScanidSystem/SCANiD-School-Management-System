@@ -137,22 +137,6 @@
   <ItemGroup>
     <_ContentIncludedByDefault Remove="Views\IdCard\ExportToStudentMaster.cshtml" />
   </ItemGroup>
-	<ItemGroup>
-		<FrameworkReference Include="Microsoft.AspNetCore.App" />
-	</ItemGroup>
-  <ItemGroup>
-    <COMReference Include="HTTP_API_COM_Object">
-      <VersionMinor>0</VersionMinor>
-      <VersionMajor>1</VersionMajor>
-      <Guid>cb09ca3e-187f-4b42-9b01-dec9caf48aa7</Guid>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>false</Isolated>
-      <EmbedInteropTypes>true</EmbedInteropTypes>
-      <Private>True</Private>
-    </COMReference>
-  </ItemGroup>
-
   <ItemGroup>
     <Content Include=".config\dotnet-tools.json" />
     <Content Include="bin\Debug\net8.0\appsettings.Development.json" />

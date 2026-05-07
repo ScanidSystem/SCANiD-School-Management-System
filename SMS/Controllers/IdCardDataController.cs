@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.CSharp;
@@ -43,7 +43,6 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult Import(ExcelImportModel model)
         {
-            //var _context = GetContext();
             var fileId = Guid.NewGuid();
             string FileExtension = Path.GetExtension(model.Attachment.FileName);
 
@@ -62,7 +61,6 @@ namespace SMS.Controllers
                 int Inserts = 0;
                 if (dataTable.Rows.Count > 0)
                 {
-                    //
                     if (!dataTable.Columns.Contains("FNAME"))
                         ErrorMessage.Add("Excel file is missing FNAME column");
                     if (!dataTable.Columns.Contains("MNAME"))
@@ -78,7 +76,6 @@ namespace SMS.Controllers
                     if (!dataTable.Columns.Contains("MOBILE"))
                         ErrorMessage.Add("Excel file is missing MOBILE column");
 
-                    //
                     if (!dataTable.Columns.Contains("ADDRESS"))
                         ErrorMessage.Add("Excel file is missing ADDRESS column");
                     if (!dataTable.Columns.Contains("CITY"))
@@ -148,7 +145,6 @@ namespace SMS.Controllers
                                     existingEntry.email = item.email;
                                     existingEntry.shiftname = item.shiftname;
                                     existingEntry.doa = item.doa;
-                                    // existingEntry.cardid = item.cardid;
                                     existingEntry.validfrom = item.validfrom;
                                     existingEntry.validto = item.validto;
                                     existingEntry.sms = item.sms;
@@ -266,7 +262,6 @@ namespace SMS.Controllers
         {
             if (students != null && students.Count > 0)
             {
-                //var _context = GetContext();
                 var imagePrefixEntry = _context.IdCardImageSettings.FirstOrDefault();
                 foreach (var student in students)
                 {
@@ -325,7 +320,6 @@ namespace SMS.Controllers
         [HttpPost]
         public IActionResult DataCorrectionImport(ExcelImportModel model)
         {
-            //var _context = GetContext();
             var fileId = Guid.NewGuid();
             string FileExtension = Path.GetExtension(model.Attachment.FileName);
 
@@ -345,7 +339,6 @@ namespace SMS.Controllers
                 int Inserts = 0;
                 if (dataTable.Rows.Count > 0)
                 {
-                    //
                     if (!dataTable.Columns.Contains("FNAME"))
                         ErrorMessage.Add("Excel file is missing FNAME column");
                     if (!dataTable.Columns.Contains("MNAME"))
@@ -363,7 +356,6 @@ namespace SMS.Controllers
                     if (!dataTable.Columns.Contains("CONTACT2"))
                         ErrorMessage.Add("Excel file is missing CONTACT2 column");
 
-                    //
                     if (!dataTable.Columns.Contains("PHOTOPATH"))
                         ErrorMessage.Add("Excel file is missing PHOTOPATH column");
                     if (!dataTable.Columns.Contains("CARDID"))
@@ -429,11 +421,6 @@ namespace SMS.Controllers
                             ErrorMessage.Add("Photopaths are duplicate for some of the gr number");
                         }
 
-                        //var missingPhotos = items.Where(a => string.IsNullOrEmpty(a.photopath));
-                        //if(missingPhotos.Any())
-                        //{
-                        //    ErrorMessage.Add("Photopath is blank for some of the gr number");
-                        //}
 
                         if (ErrorMessage.Count == 0)
                         {
@@ -457,7 +444,6 @@ namespace SMS.Controllers
                                     existingEntry.mobile = (!string.IsNullOrEmpty(item.mobile)) ? item.mobile : string.Empty;
                                     existingEntry.contact2 = (!string.IsNullOrEmpty(item.contact2)) ? item.contact2 : string.Empty;
 
-                                    // existingEntry.photopath = (!string.IsNullOrEmpty(item.photopath)) ? item.photopath : string.Empty;
                                     if (!string.IsNullOrEmpty(item.photopath))
                                     {
                                         if (imagePrefixEntry != null)
@@ -539,34 +525,10 @@ namespace SMS.Controllers
         {
             var students = _context.IdCards.Where(s => s.academicyear == GetAcademicYear() && s.isactive == true);
 
-           // model.RFIDs = students.Where(s => !string.IsNullOrEmpty(s.cardid)).Select(s =>
-           // new ValuePairModel
-           // {
-           //     Name = s.cardid,
-           //     Value = s.cardid,
-           // }).OrderBy(a => a.Name).Distinct().ToList();
-
-           // model.FNames = students.Where(s => !string.IsNullOrEmpty(s.fname)).Select(s =>
-           //new ValuePairModel
-           //{
-           //    Name = s.fname,
-           //    Value = s.fname,
-           //}).OrderBy(a => a.Name).Distinct().ToList();
 
 
-           // model.MNames = students.Where(s => !string.IsNullOrEmpty(s.mname)).Select(s =>
-           //new ValuePairModel
-           //{
-           //    Name = s.mname,
-           //    Value = s.mname,
-           //}).OrderBy(a => a.Name).Distinct().ToList();
 
-           // model.LNames = students.Where(s => !string.IsNullOrEmpty(s.lname)).Select(s =>
-           //new ValuePairModel
-           //{
-           //    Name = s.lname,
-           //    Value = s.lname,
-           //}).OrderBy(a => a.Name).Distinct().ToList();
+
 
             model.Classes = students.Where(a => a.isactive == true).Select(s => new ValuePairModel
             {
@@ -606,11 +568,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -633,7 +592,6 @@ namespace SMS.Controllers
 
             var entities = GetStudents(searchModel);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(IdCardDataModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -649,12 +607,9 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 

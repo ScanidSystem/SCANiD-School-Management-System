@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 
 using Microsoft.AspNetCore.Mvc;
 using SMS.DAL.Interfaces;
@@ -52,11 +52,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -69,7 +66,6 @@ namespace SMS.Controllers
             };
             var entities = GetPromotedStandards(searchModel);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(PromotedStandardViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -85,12 +81,9 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -105,7 +98,6 @@ namespace SMS.Controllers
             else
             {
                 return _mapper.Map<List<PromotedStandardViewModel>>(GetList());
-                //return _mapper.Map<List<PromotedStandardViewModel>>(_context.PromotedStandards.Where(m => m.isactive == true).OrderBy(o => o.std).ToList());
             }
         }
         public List<PromotedStandardViewModel> GetList()
@@ -147,12 +139,6 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
               
-                //if (_context.PromotedStandards.Where(s => s.StdId.ToLower() == model.StdId && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
-                //{
-                //    ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
-                //    model.standards = getStadnadards();
-                //    return View(model);
-                //}
             
                 _context.PromotedStandards.Add(_mapper.Map<PromotedStandardModel>(model));
                 _context.SaveChanges();
@@ -179,12 +165,6 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                
-                //if (_context.PromotedStandards.Where(s => s.id != model.id && s.std.ToLower() == model.std.ToLower() && s.promotedstd == model.promotedstd).FirstOrDefault() != null)
-                //{
-                //    ViewBag.ErrorMessage = "Same standard and promoted standard mapping is already done.";
-                //    model.standards = getStadnadards();
-                //    return View(model);
-                //}
                 model.lastupdatedon = DateTime.Now;
                 model.lastupdatedby = GetUsername();
                 _context.PromotedStandards.Update(_mapper.Map<PromotedStandardModel>(model));

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -68,11 +68,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -86,7 +83,6 @@ namespace SMS.Controllers
 
             var entities = GetStudents(Standard, Division, GrNo, CardNo, Name);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(FeesDueScreenViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -102,12 +98,9 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -124,7 +117,6 @@ namespace SMS.Controllers
                                                     && (!string.IsNullOrWhiteSpace(Standard) ? x.std == Standard : x.std == x.std)
                                                     && (!string.IsNullOrWhiteSpace(Name) ? x.fullname.Contains(Name) : x.fullname == x.fullname)).ToList();
 
-                // due and dute date calculation
                 if (students.Any())
                 {
                     foreach (var student in students)
@@ -204,7 +196,6 @@ namespace SMS.Controllers
                 freeshiptotal = freeshiptotal + fd.freeshipamt;
             }
 
-            //calculate balance
             stdtotal = service.GetStandanrdTotal(std, GetAcademicYear());
             balance = stdtotal - paidtotal - concessionamt - freeshiptotal;
             return balance;

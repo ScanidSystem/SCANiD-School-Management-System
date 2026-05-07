@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -46,8 +46,8 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                 
-               var nextId = (_context.organizationMaster.Max(x => (int?)x.Id) ?? 0) + 1; // get the number of existing records
-                model.Code = model.Code +string.Format("D5")+ nextId; // appending the count+1 to ensure uniqueness
+               var nextId = (_context.organizationMaster.Max(x => (int?)x.Id) ?? 0) + 1;
+                model.Code = model.Code +string.Format("D5")+ nextId;
                 _context.organizationMaster.Add(_mapper.Map<OrganizationMasterModel>(model));
                await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -63,11 +63,8 @@ namespace SMS.Controllers
         public IActionResult Read(string draw, string start, int length)
         {
           
-            //Sort Column Name
            var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -79,7 +76,6 @@ namespace SMS.Controllers
             };
             var entities = GetOrganizationViewModels(searchModel);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(OrganizationViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -95,9 +91,7 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
           
@@ -127,7 +121,6 @@ namespace SMS.Controllers
                 var query =_mapper.Map< OrganizationViewModel>(_context.organizationMaster.Where(x => x.isactive == true && x.Id == Id).FirstOrDefault());
                 ViewBag.country = new SelectList(_context.countries.Where(x => x.isactive == true).ToList(), "Id", "CountryName",query?.CountryId);
                 ViewBag.State = new SelectList(_context.States.Where(x => x.isactive == true), "id", "state");
-                //ViewBag.city = new SelectList(Enumerable.Empty<dynamic>(), "Id", "Name", query?.CityId);
                 ViewBag.city = new SelectList(_context.cityModels.Where(x => x.isactive == true), "Id", "CityName");
                 return View(query);
             }

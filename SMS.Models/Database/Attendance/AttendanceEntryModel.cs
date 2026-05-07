@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -12,7 +12,6 @@ namespace SMS.Models.Database.Attendance
     public class AttendanceEntryModel
     {
         [Key]
-       // public Guid id { get; set; } // change it to int because in attendency entry table it is Int and  auto increment
         public int id { get; set; }
         public string? cardid { get; set; }
         public string? date1 { get; set; }

@@ -1,4 +1,4 @@
-﻿using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Spreadsheet;
 using System;
 using System.Collections.Generic;
 
@@ -38,7 +38,6 @@ namespace SMS.Helpers
         public static string GetColumnName(string cellReference)
         {
             if (string.IsNullOrEmpty(cellReference)) return string.Empty;
-            // Match the column name portion of the cell name.
             var regex = new System.Text.RegularExpressions.Regex("[A-Za-z]+");
             var match = regex.Match(cellReference);
             return match.Value;
@@ -65,7 +64,7 @@ namespace SMS.Helpers
             for (int i = 0; i < colLetters.Length; i++)
             {
                 char letter = colLetters[i];
-                int current = i == 0 ? letter - 65 : letter - 64; // ASCII 'A' = 65
+                int current = i == 0 ? letter - 65 : letter - 64;
                 convertedValue += current * (int)Math.Pow(26, i);
             }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +8,6 @@ namespace SMS.Models.Lookups
 {
     public class ApiLookup
     {
-        // Fees Reports
         public const string Report_Receipt_Cash = "//FeesReceipts//CashReceipt";
         public const string Report_Receipt_Chqeue = "//FeesReceipts//ChqeueReceipt";
         public const string Report_Fees_DailyCollection = "//FeesReports//DailyCollection";
@@ -23,7 +22,6 @@ namespace SMS.Models.Lookups
         public const string Report_Fees_StudentFreeshipReport = "//FeesReports//StudentFreeshipReport";
         public const string Report_Fees_StudentConcessionReport = "//FeesReports//StudentConcessionReport";
 
-        // Student Attendance Reports
         public const string Report_Attendance_StudentInOutReport = "//StudentAttendanceReports//InOutReport";
         public const string Report_Attendance_StudentDayBookReport = "//StudentAttendanceReports//DayBook";
         public const string Report_Attendance_StudentWeeklyReport = "//StudentAttendanceReports//StudentWeeklyReport";
@@ -35,7 +33,6 @@ namespace SMS.Models.Lookups
         public const string Report_Attendance_StudentMonthlyReport = "//StudentAttendanceReports//StudentMonthlyReport";
         public const string Report_Attendance_StudentMonthlyInOutPunchReport = "//StudentAttendanceReports//StudentMonthlyInOutPunchReport";
 
-        // Staff Attendance Reports
         public const string Report_StaffAttendance_PresentisomReport = "//StaffAttendanceReports//PresentisomReport";
         public const string Report_StaffAttendance_AbsentisomReport = "//StaffAttendanceReports//AbsentisomReport";
         public const string Report_StaffAttendance_LateComers = "//StaffAttendanceReports//LateComers";
@@ -44,7 +41,6 @@ namespace SMS.Models.Lookups
         public const string Report_StaffAttendance_MonthlyInOutPunchReport = "//StaffAttendanceReports//MonthlyInOutPunchReport";
         public const string Report_StaffAttendance_ConsolidatedReport = "//StaffAttendanceReports//ConsolidatedReport";
 
-        // Student Notification Reports
         public const string Report_StudentNotification_PreviewReport = "//StudentNotification//PreviewReport";
         public const string Report_StudentNotification_SMSNotSentReport = "//StudentNotification//SMSNotSentReport";
         public const string Report_StudentNotification_InOutReport = "//StudentNotification//InOutReport";
@@ -53,10 +49,8 @@ namespace SMS.Models.Lookups
         public const string Report_StudentNotification_AutoPreviewReport = "//StudentNotification//AutoPreviewReport";
         public const string Report_StudentNotification_AutoInOutReport = "//StudentNotification//AutoInOutReport";
 
-        // Staff Notification Reports
         public const string Report_StaffNotification_StaffReport = "//StaffNotification//StaffReport";
 
-        // certificates
         public const string Report_Certificates_BonafideReport = "//Certificates//BonafideReport";
         public const string Report_Certificates_BulkBonafideReport = "//Certificates//BulkBonafideReport";
         public const string Report_Certificates_LeavingCertificateReport = "//Certificates//LeavingCertificateReport";

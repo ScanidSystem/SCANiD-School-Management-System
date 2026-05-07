@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -73,7 +73,6 @@ namespace SMS.Controllers
 
              
 
-            // update existing records
             var existingRights = _context.RoleAndRights.Where(s => s.roleid == role);
             if (existingRights.Any())
             {
@@ -87,7 +86,6 @@ namespace SMS.Controllers
                 _context.SaveChanges();
             }
 
-            // save rights
             foreach (var right in rights.Split(","))
             {
                 if(!string.IsNullOrEmpty(right))
@@ -138,11 +136,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -154,7 +149,6 @@ namespace SMS.Controllers
             };
             var entities = GetRoles(searchModel);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(RoleViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -167,12 +161,9 @@ namespace SMS.Controllers
                         entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
                 }
             }
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -189,64 +180,8 @@ namespace SMS.Controllers
             }
         }
 
-        //[HttpGet]
-        //public IActionResult Create()
-        //{
-        //    return View(new RoleViewModel());
-        //}
 
-        //[HttpPost]
-        //public IActionResult Create(RoleViewModel model)
-        //{
-        //    if (ModelState.IsValid)
-        //    {
-        //         
-        //        if (_context.Roles.Where(s => s.isactive == true && s.role.ToLower() == model.role.ToLower()).FirstOrDefault() != null)
-        //        {
-        //            ViewBag.ErrorMessage = "Role with same name already exists";
-        //            return View(model);
-        //        }
-        //        model.isactive = true;
-        //        model.createdon = DateTime.Now;
-        //        model.lastupdatedon = DateTime.Now;
-        //        model.createdby = GetUsername();
-        //        model.lastupdatedby = GetUsername();
-        //        _context.Divisions.Add(_mapper.Map<DivisionModel>(model));
-        //        _context.SaveChanges();
-        //        TempData["SuccessMessage"] = "New Role created successfully";
-        //        return RedirectToAction("all");
-        //    }
-        //    return View(model);
-        //}
 
-        //[HttpGet]
-        //[Route("roles/edit/{id}")]
-        //public IActionResult Edit(int id)
-        //{
-        //     
-        //    var model = _mapper.Map<RoleViewModel>(_context.Roles.Where(s => s.id == id).FirstOrDefault());
-        //    return View(model);
-        //}
 
-        //[HttpPost]
-        //public IActionResult Edit(RoleViewModel model)
-        //{
-        //    if (ModelState.IsValid)
-        //    {
-        //         
-        //        if (_context.Roles.Where(s => s.isactive == true && s.id != model.id && s.role.ToLower() == model.role.ToLower()).FirstOrDefault() != null)
-        //        {
-        //            ViewBag.ErrorMessage = "Role with same name already exists";
-        //            return View(model);
-        //        }
-        //        model.lastupdatedon = DateTime.Now;
-        //        model.lastupdatedby = GetUsername();
-        //        _context.Divisions.Update(_mapper.Map<DivisionModel>(model));
-        //        _context.SaveChanges();
-        //        TempData["SuccessMessage"] = "Role record updated successfully";
-        //        return RedirectToAction("all");
-        //    }
-        //    return View(model);
-        //}
     }
 }

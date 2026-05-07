@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using SMS.Models.ViewModels.Helpers;
 using System;
 using System.Collections.Generic;
@@ -30,11 +30,9 @@ namespace SMS.Models.ViewModels.Staff
         [MaxLength(50)]
         public string? empcode { get; set; }
         [Display(Name = "Standanrd")]
-        //[Required]
         [MaxLength(50)]
         public string? std { get; set; }
         [Display(Name = "Division")]
-        //[Required]
         [MaxLength(50)]
         public string? div { get; set; }
         [Display(Name = "Class Teacher")]
@@ -112,7 +110,6 @@ namespace SMS.Models.ViewModels.Staff
         public byte[]? photo { get; set; }
         public string? webphotopath { get; set; }
         [Display(Name = "Card Id")]
-        //[Required]
         [MaxLength(24)]
         public string? cardid { get; set; }
         public string? validfrom { get; set; }

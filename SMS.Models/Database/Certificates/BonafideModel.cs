@@ -1,4 +1,4 @@
-﻿using SMS.Models.IActiveInterface;
+using SMS.Models.IActiveInterface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -27,7 +27,6 @@ namespace SMS.Models.Database.Certificates
         public string? nationality { get; set; }
         public string? dob { get; set; }
         public string? placeofbirth { get; set; }
-        //public string? academic { get; set; }
         public string? saralid { get; set; }
         public string? aadharcard { get; set; }
         public string? issuedate { get; set; }

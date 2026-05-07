@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -47,7 +47,6 @@ namespace SMS.Models.ViewModels.Masters
         [Required]
         [Display(Name = "Date of Birth")]
         [DataType(DataType.Date)]
-        //[RegularExpression(RegExpression.DateRegex, ErrorMessage = RegExpression.DateError)]
         public DateTime? DOB { get; set; }
 
         [Required]

@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using SCANiD.DataSetxsd;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models.DataSetXsds.Certificates;
@@ -31,8 +31,6 @@ namespace SMS.DAL
 
         public DataTable GetLeavingCertificateDetails(int LeavingCertificateId)
         {
-            //string query = "Select (LCNo) as LCNo,Cardid,Grno,Lname as [Surname],Fname as [Studentname],Mname as [Fathername],Mothername,Religion,Caste,Nationality,CONVERT(VARCHAR(10),Cast(dob as Date), 103) as [DateofBirth],PlaceofBirth,Lastschool,CONVERT(VARCHAR(10),Cast(DOA as Date), 103) as [DateofAdmission],Progress,CONVERT(VARCHAR(10),Cast(DateofLeaving as Date), 103) as DateofLeaving,stdstudying as [Stdstudying],Reasonforleaving,saralid,aadharcard as [aadharno],Subcaste,birthtaluka as [taluka],birthdistrict as [district],birthstate as [state],birthcountry as [country],dobwords,admissionstd,conduct,remark,mothertongue,photopath " +
-            //                    "From LeavingCertificate where id='" + LeavingCertificateId + "';";
 
             string query = "Select (LCNo) as LCNo,Cardid,Grno,Lname as [Surname],Fname as [Studentname],Mname as [Fathername],Mothername,Religion,Caste,Nationality,CONVERT(VARCHAR(10),Cast(dob as Date), 103) as [DateofBirth],PlaceofBirth,Lastschool,CONVERT(VARCHAR(10),Cast(DOA as Date), 103) as [DateofAdmission],Progress,DateofLeaving ,stdstudying as [Stdstudying],Reasonforleaving,saralid,aadharcard as [aadharno],Subcaste,birthtaluka as [taluka],birthdistrict as [district],birthstate as [state],birthcountry as [country],dobwords,admissionstd,conduct,remark,mothertongue,photopath " +
                                 "From LeavingCertificate where id='" + LeavingCertificateId + "';";

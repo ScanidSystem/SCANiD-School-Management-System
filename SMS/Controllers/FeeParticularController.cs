@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Office.Word;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
@@ -149,7 +149,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                // remove 
                 service.RemoveParticularDetails(GetAcademicYear());
                 if (feeparticular != null && feeparticular.Rows.Count > 0)
                 {
@@ -218,7 +217,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                // dt.Columns.Add("Gender", typeof(string));
 
                 dt.Columns.Add("Total", typeof(string));
 

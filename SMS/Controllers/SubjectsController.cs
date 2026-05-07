@@ -1,4 +1,4 @@
-﻿
+
 using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.AspNetCore.Mvc;
@@ -37,11 +37,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -50,7 +47,6 @@ namespace SMS.Controllers
             var subject = (!string.IsNullOrEmpty(Request.Form["subject"])) ? Convert.ToString(Request.Form["subject"]).Trim() : string.Empty;
             var entities = GetSubjects(subject);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(SubjectViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -64,12 +60,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -100,7 +93,7 @@ namespace SMS.Controllers
                 model.subject = model.subject.ToUpper()??string.Empty;
                 model.description = model.description?.ToUpper();
                 
-                if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear == ""/*GetAcademicYear()*/ && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
+                if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear == "" && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Subject with same name already exists";
                     return View(model);
@@ -130,7 +123,7 @@ namespace SMS.Controllers
                 model.subject = model.subject.ToUpper() ?? string.Empty;
                 model.description = model.description?.ToUpper();
                 
-                if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear ==""/* GetAcademicYear()*/ && s.id != model.id && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
+                if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear == "" && s.id != model.id && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Subject with same name already exists";
                     return View(model);
@@ -157,14 +150,12 @@ namespace SMS.Controllers
             if (ModelState.IsValid)
             {
                 
-                if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear == ""/*GetAcademicYear()*/ && s.id != model.id && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
+                if (_context.Subjects.Where(s => s.isactive == true && s.acamdeicyear == "" && s.id != model.id && s.subject.ToLower() == model.subject.ToLower()).FirstOrDefault() != null)
                 {
                     ViewBag.ErrorMessage = "Subject with same name already exists";
                     return View(model);
                 }
                 model.lastupdatedon = DateTime.Now;
-                //model.lastupdatedby = GetUsername();
-                //model.acamdeicyear = GetAcademicYear();
                 _context.Subjects.Update(_mapper.Map<SubjectModel>(model));
                 _context.SaveChanges();
                 TempData["SuccessMessage"] = "Subject record updated successfully";
@@ -175,16 +166,13 @@ namespace SMS.Controllers
         [HttpPost]
         [Route("subjects/delete")]
         public IActionResult Delete(int id) {
-             // your DbContext
             var subject = _context.Subjects.FirstOrDefault(s => s.id == id);
 
             if (subject == null)
-                return Json("error"); // subject not found
+                return Json("error");
 
-            // Soft delete
             subject.isactive = false;
             subject.lastupdatedon = DateTime.Now;
-           // subject.lastupdatedby = GetUsername(); // your helper to get current user
 
             _context.SaveChanges();
 

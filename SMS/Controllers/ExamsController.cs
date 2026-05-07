@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -14,7 +14,6 @@ namespace SMS.Controllers
     public class ExamsController : BaseController
     {
         private readonly SMSAppDBContext _context;
-       // readonly IConfiguration _configuration;IConfiguration configuration
         readonly IMapper _mapper;
 
         public object MonthsHelper { get; private set; }
@@ -22,7 +21,6 @@ namespace SMS.Controllers
         public ExamsController(IMapper mapper,SMSAppDBContext context)
         {
             _context = context;
-           // _configuration = configuration;
             _mapper = mapper;
         }
 
@@ -42,11 +40,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -57,7 +52,6 @@ namespace SMS.Controllers
             var month = (!string.IsNullOrEmpty(Request.Form["month"])) ? Convert.ToString(Request.Form["month"]).Trim() : string.Empty;
             var entities = GetExams(standard, exam, month);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(ExamViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -71,12 +65,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -145,7 +136,6 @@ namespace SMS.Controllers
                 model.examname = model.examname?.ToUpper();
                  
 
-                // Check duplicates
                 if (_context.Exams.Any(s => s.isactive == true
                     && s.academicyear == GetAcademicYear()
                     && s.examname.ToLower() == model.examname.ToLower()
@@ -158,13 +148,12 @@ namespace SMS.Controllers
                     return View(model);
                 }
 
-                // ✅ Fetch examcode from Examsmaster
                 var masterExam = _context.Examsmaster
                     .FirstOrDefault(e => e.examname.ToLower() == model.examname.ToLower());
                 if (masterExam != null)
                 {
                     model.examcode = masterExam.examcode;
-                    model.examorder = masterExam.examorder; // keep consistency
+                    model.examorder = masterExam.examorder;
                 }
 
                 model.grandtotal = true;
@@ -236,7 +225,6 @@ namespace SMS.Controllers
                 model.months = MonthHelper.GetMonths();
                 model.stds = GetStandards();
 
-                // Map std ID to Name from standards table
                 var standardEntry = model.stds.FirstOrDefault(s => s.Value == model.std.ToString());
                 if (standardEntry != null)
                     model.standard = standardEntry.Name;
@@ -252,7 +240,7 @@ namespace SMS.Controllers
             var exam = _context.Exams.FirstOrDefault(e => e.id == id);
             if (exam != null)
             {
-                exam.isactive = false;   // soft delete
+                exam.isactive = false;
                 exam.lastupdatedon = DateTime.Now;
                 exam.lastupdatedby = GetUsername();
 

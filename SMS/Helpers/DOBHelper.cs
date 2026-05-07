@@ -75,7 +75,7 @@ namespace SMS.Helpers
         public static string NumberToText(int number, bool isUK)
         {
             if (number == 0) return "Zero";
-            string and = isUK ? "and " : ""; // deals with UK or US numbering
+            string and = isUK ? "and " : "";
             if (number == -2147483648) return "Minus Two Billion One Hundred " + and +
             "Forty Seven Million Four Hundred " + and + "Eighty Three Thousand " +
             "Six Hundred " + and + "Forty Eight";
@@ -92,12 +92,12 @@ namespace SMS.Helpers
             string[] words1 = { "Ten ", "Eleven ", "Twelve ", "Thirteen ", "Fourteen ", "Fifteen ", "Sixteen ", "Seventeen ", "Eighteen ", "Nineteen " };
             string[] words2 = { "Twenty ", "Thirty ", "Forty ", "Fifty ", "Sixty ", "Seventy ", "Eighty ", "Ninety " };
             string[] words3 = { "Thousand ", "Million ", "Billion " };
-            num[0] = number % 1000;           // units
+            num[0] = number % 1000;
             num[1] = number / 1000;
             num[2] = number / 1000000;
-            num[1] = num[1] - 1000 * num[2];  // thousands
-            num[3] = number / 1000000000;     // billions
-            num[2] = num[2] - 1000 * num[3];  // millions
+            num[1] = num[1] - 1000 * num[2];
+            num[3] = number / 1000000000;
+            num[2] = num[2] - 1000 * num[3];
             for (int i = 3; i > 0; i--)
             {
                 if (num[i] != 0)
@@ -109,10 +109,10 @@ namespace SMS.Helpers
             for (int i = first; i >= 0; i--)
             {
                 if (num[i] == 0) continue;
-                u = num[i] % 10;              // ones
+                u = num[i] % 10;
                 t = num[i] / 10;
-                h = num[i] / 100;             // hundreds
-                t = t - 10 * h;               // tens
+                h = num[i] / 100;
+                t = t - 10 * h;
                 if (h > 0) sb.Append(words0[h] + "Hundred ");
                 if (u > 0 || t > 0)
                 {

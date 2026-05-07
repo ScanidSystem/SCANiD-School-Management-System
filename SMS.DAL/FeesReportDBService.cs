@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.VisualBasic;
@@ -29,29 +29,6 @@ namespace SMS.DAL
         {
             _connectionString = configuration.GetConnectionString("SMSAppDBContext");
         }
-        //public async List<MonthAndAmountViewModel> GetFeesDetailsByAcademicYear(string academicyear)
-        //{
-        //    var monthAndAmounts = new List<MonthAndAmountViewModel>();
-        //    //var sql = "select month(receiptdate) as [Month],sum(Cast(Amtpaid as int)) from studentfees where " +
-        //    //          "academicyear='" + academicyear + "' and (receiptstatus is null or receiptstatus='ChequeCleared') " +
-        //    //          "Group By month(receiptdate) order by [Month]";
-        //    var sql = "select MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) as [Month],sum(Cast(Amtpaid as int)) from studentfees where " +
-        //              "academicyear='" + academicyear + "' and (receiptstatus is null or receiptstatus='ChequeCleared') " +
-        //              "Group By MONTH(CONVERT(date, studentfees.Receiptdate ,"+ DateFormat_Lookup.SQLDateFormat + ")) order by [Month]";
-        //    SqlConnection con = new SqlConnection(_connectionString);
-        //    con.Open();
-        //    var cmd = new SqlCommand(sql, con);
-        //    var reader = cmd.ExecuteReader();
-        //    while (reader.Read())
-        //    {
-        //        var monthAndAmount = new MonthAndAmountViewModel();
-        //        monthAndAmount.month = reader[0].ToString();
-        //        monthAndAmount.amount = reader[1].ToString();
-        //        monthAndAmounts.Add(monthAndAmount);
-        //    }
-        //    con.Close();
-        //    return monthAndAmounts;
-        //}
 
         public async Task<List<MonthAndAmountViewModel>> GetFeesDetailsByAcademicYearAsync(string academicyear)
         {
@@ -73,7 +50,6 @@ namespace SMS.DAL
 
                 using (var cmd = new SqlCommand(sql, con))
                 {
-                    // use SQL parameter
                     cmd.Parameters.AddWithValue("@academicyear", academicyear);
 
                     using (var reader = await cmd.ExecuteReaderAsync())
@@ -102,7 +78,6 @@ namespace SMS.DAL
             SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
             DataTable table = new DataTable();
-            // string query3 = "Select ROW_NUMBER() OVER (ORDER BY fc.Receiptdate) AS srno,fc.[Grno],fc.[Receiptno],''+CONVERT(varchar(20), cast(fc.[Receiptdate] as date),103) as [Receiptdate],fc.[std],fc.[div],fc.[Studentname],fc.[Amtpaid],fc.[TotalAmt],sm.[SchoolName],sm.[Address],sm.[logopath] From FeesCollection as fc, SchoolMaster as sm Order by fc.[Receiptdate],fc.[Receiptno] ASC;";
             string query3 = "Select ROW_NUMBER() OVER (ORDER BY fc.Receiptdate) AS srno,fc.[Grno],fc.[Receiptno],''+fc.[Receiptdate] as [Receiptdate],fc.[std],fc.[div],fc.[Studentname],fc.[Amtpaid],fc.[TotalAmt],sm.[SchoolName],sm.[Address],sm.[logopath] From FeesCollection as fc, SchoolMaster as sm Order by fc.[Receiptdate],fc.[Receiptno] ASC;";
             SqlCommand cmd3 = new SqlCommand(query3, con);
             SqlDataAdapter adap = new SqlDataAdapter();
@@ -649,7 +624,6 @@ namespace SMS.DAL
         {
             SqlConnection con = new SqlConnection(_connectionString);
             con.Open();
-            // string query = "Select fs.cashiername as [user], fc.[Grno],fc.[Receiptno], CONVERT(varchar(20), cast(fc.[Receiptdate] as date),103) as [Receiptdate], fc.[std],fc.[div],fc.[Studentname],fc.[Amtpaid],fc.[TotalAmt],sm.[SchoolName],sm.[Address],sm.[logopath] From FeesCollection fc INNER JOIN StudentFees fs on fc.Receiptno = fs.Receiptno, SchoolMaster as sm Order by fc.[Receiptdate],fc.[Receiptno] ASC";
             string query = "Select distinct fs.cashiername as [user], fc.[Grno],fc.[Receiptno], fc.[Receiptdate] as [Receiptdate], fc.[std],fc.[div],fc.[Studentname],fc.[Amtpaid],fc.[TotalAmt],sm.[SchoolName],sm.[Address],sm.[logopath] From FeesCollection fc INNER JOIN StudentFees fs on fc.Receiptno = fs.Receiptno, SchoolMaster as sm Order by fc.[Receiptdate],fc.[Receiptno] ASC";
             SqlCommand cmd = new SqlCommand(query, con);
             SqlDataAdapter adap = new SqlDataAdapter();
@@ -667,12 +641,10 @@ namespace SMS.DAL
             {
                 if (accountname.Equals("ALL"))
                 {
-                    // query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+Convert(varchar(20),cast([Receiptdate] as date),103) as receiptdate,amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by cast([Receiptdate] as date),cast(receiptno as int) asc;";
                     query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+ [Receiptdate] as [Receiptdate],amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by [Receiptdate],cast(receiptno as int) asc;";
                 }
                 else
                 {
-                    // query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+Convert(varchar(20),cast([Receiptdate] as date),103) as receiptdate,amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where accountname='" + accountname + "' and [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by cast([Receiptdate] as date),cast(receiptno as int) asc;";
                     query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+ [Receiptdate] as [Receiptdate],amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where accountname='" + accountname + "' and [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by [Receiptdate],cast(receiptno as int) asc;";
                 }
             }
@@ -680,12 +652,10 @@ namespace SMS.DAL
             {
                 if (accountname.Equals("ALL"))
                 {
-                    // query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+Convert(varchar(20),cast([Receiptdate] as date),103) as receiptdate,amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and Paymode='" + paymode + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by cast([Receiptdate] as date),cast(receiptno as int) asc;";
                     query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+ [Receiptdate] as [Receiptdate],amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and Paymode='" + paymode + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by [Receiptdate],cast(receiptno as int) asc;";
                 }
                 else
                 {
-                    // query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+Convert(varchar(20),cast([Receiptdate] as date),103) as receiptdate,amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where accountname='" + accountname + "' and [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and Paymode='" + paymode + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by cast([Receiptdate] as date),cast(receiptno as int) asc;";
                     query = "select ROW_NUMBER() OVER (ORDER BY Receiptdate) AS srno2,paymode,Cast(receiptno as int) as receiptno,accountname,std,div,grno,studentname,''''+ [Receiptdate] as [Receiptdate],amtpaid as amountpaid,fine,modeno,bankname,branch From studentfees where accountname='" + accountname + "' and [ReceiptDate] between '" + fromdate + "' and '" + todate + "' and Paymode='" + paymode + "' and (receiptstatus is NULL or receiptstatus='" + ChequeStatusTypes.ChequeCleared + "') and academicyear='" + academicyear + "' order by [Receiptdate],cast(receiptno as int) asc;";
                 }
             }

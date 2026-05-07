@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using SCANiD.MarksheetModule.Datasetxsd;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models;
@@ -283,7 +283,6 @@ namespace SMS.DAL
             var query = "select std,div,Subjectname,count(Distinct grno) as cnt " +
                         "from MarksheetPerformanace " +
                         "where std='" + std + "' and div='" + div + "'  and academicyear='" + academicyear + "' and total <> 0 " +
-                        // "and Round(( Cast(total as float)/2),2,0) between 80.50 and 100 " +
                         "and Round(( Cast(total as float)/2),2,0) between " + frompercent + " and " + topercent + " " +
                         "group by std,div,Subjectname ";
             var cmd = new SqlCommand(query, con);
@@ -337,7 +336,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.eng))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -363,7 +361,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.mar))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -388,7 +385,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.maths))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -413,7 +409,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.evs))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -423,7 +418,6 @@ namespace SMS.DAL
                             }
                             readerMarks.Close();
                             total = totla / 2;
-                            // studtotal = studtotal + totla;
 
                             query = "select g.grade AS grade from standardgrades sg inner join grades g ON sg.grade = g.id where CAST('" + total + "' AS float) between minmarks and maxmarks and sg.standard = " + stdid;
                             cmd = new SqlCommand(query, con);
@@ -438,7 +432,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.we))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -463,7 +456,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.pt))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -488,7 +480,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.art))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -548,7 +539,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.eng))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -572,7 +562,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.mar))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -596,7 +585,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.hindi))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -620,7 +608,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.maths))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -644,7 +631,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.evs))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -668,7 +654,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.we))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -692,7 +677,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.art))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -716,7 +700,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.pt))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -779,7 +762,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.eng))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -789,7 +771,6 @@ namespace SMS.DAL
                             }
                             readerMarks.Close();
 
-                            //get grace marks also
                             gracetotal = 0;
                             query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
@@ -808,7 +789,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.mar))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -818,7 +798,6 @@ namespace SMS.DAL
                             }
                             readerMarks.Close();
 
-                            //get grace marks also
                             gracetotal = 0;
                             query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
@@ -837,7 +816,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.hindi))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -847,7 +825,6 @@ namespace SMS.DAL
                             }
                             readerMarks.Close();
 
-                            //get grace marks also
                             gracetotal = 0;
                             query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
@@ -866,7 +843,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.maths))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -876,7 +852,6 @@ namespace SMS.DAL
                             }
                             readerMarks.Close();
 
-                            //get grace marks also
                             gracetotal = 0;
                             query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
@@ -895,7 +870,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.evs))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -905,7 +879,6 @@ namespace SMS.DAL
                             }
                             readerMarks.Close();
 
-                            //get grace marks also
                             gracetotal = 0;
                             query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
@@ -924,7 +897,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.art))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -949,7 +921,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.pt))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -974,7 +945,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.we))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1035,7 +1005,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.eng))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1059,7 +1028,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.mar))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1083,7 +1051,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.hindi))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1107,7 +1074,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.maths))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1131,7 +1097,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.sci))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1155,7 +1120,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.socstudy))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1179,7 +1143,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.art))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1203,7 +1166,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.pt))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1227,7 +1189,6 @@ namespace SMS.DAL
                         if (examsubject.subject.Equals(ResultSubjectLookup.we))
                         {
                             totla = 0; total = 0;
-                            //check for both exams
                             query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                             cmd = new SqlCommand(query, con);
                             var readerMarks = cmd.ExecuteReader();
@@ -1337,7 +1298,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.eng))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1347,7 +1307,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1366,7 +1325,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.mar))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1376,7 +1334,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1395,7 +1352,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.hindi))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1405,7 +1361,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1424,7 +1379,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.maths))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1434,7 +1388,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1453,7 +1406,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.sci))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1463,7 +1415,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1482,7 +1433,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.socstudy))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1492,7 +1442,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1511,7 +1460,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.art))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1537,7 +1485,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.pt))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1563,7 +1510,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.we))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1648,7 +1594,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.eng))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1658,7 +1603,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1677,7 +1621,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.mar))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1687,7 +1630,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1706,7 +1648,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.hindi))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1716,7 +1657,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1735,7 +1675,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.maths))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1745,7 +1684,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1764,7 +1702,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.sci))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1774,7 +1711,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
@@ -1793,7 +1729,6 @@ namespace SMS.DAL
                     if (examsubject.subject.Equals(ResultSubjectLookup.socstudy))
                     {
                         totla = 0; total = 0;
-                        //check for both exams
                         query = "select ISNULL(grandtotal, 0) as grandtotal From studentmarksheets where examsubject='" + examsubject.id + "' and student ='" + studentid + "' and exam in(" + examids + ")";
                         cmd = new SqlCommand(query, con);
                         var readerMarks = cmd.ExecuteReader();
@@ -1803,7 +1738,6 @@ namespace SMS.DAL
                         }
                         readerMarks.Close();
 
-                        //get grace marks also
                         gracetotal = 0;
                         query = "select ISNULL(gracemrk, 0) as gracemrk From gracemarks where subjectname='" + examsubject.id + "' and student ='" + studentid + "' and examname in(" + examids + ")";
                         cmd = new SqlCommand(query, con);

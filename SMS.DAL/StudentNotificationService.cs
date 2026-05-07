@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
@@ -26,8 +26,6 @@ namespace SMS.DAL
             var students = new List<StudentViewModel>();
             SqlConnection con = new SqlConnection(connectionstring);
             con.Open();
-            //string query = "Select smt.[id],sm.[Cardid],sm.[fullname],sm.[std],sm.[Div],sm.[MOBILE],sm.[contact2],smt.[SchoolName] From SchoolMaster as smt," +
-            //                   "attendanceEntry ae  Inner Join studentmaster sm on ae.[CardID]=sm.[CARDID] where ae.[Date1]='" + date.ToString("yyyy/MM/dd") + "' and ae.[isStudent]=1 and ae.[att_status]='A' and ae.[Shiftname]='" + shift + "' and ae.[std] ='" + standard + "' and ae.[div] = '" + division + "' and sm.sms=1;";
             string query = "Select smt.[id],sm.[Cardid],sm.[fullname],sm.[std],sm.[Div],sm.[MOBILE],sm.[contact2],smt.[SchoolName] From SchoolMaster as smt," +
                                "attendanceEntry ae  Inner Join studentmaster sm on ae.[CardID]=sm.[CARDID] where ae.[Date1]='" + date.ToString("yyyy/MM/dd") + "' and ae.[isStudent]=1 and ae.[att_status]='A' and ae.[Shiftname]='" + shift + "' and ae.[std] ='" + standard + "' and ae.[div] = '" + division + "' and sm.Academicyear= '" + academicyear + "';";
             SqlCommand cmd = new SqlCommand(query, con);

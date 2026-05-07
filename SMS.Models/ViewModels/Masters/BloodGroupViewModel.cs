@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -17,7 +17,6 @@ namespace SMS.Models.ViewModels.Masters
         public string bloodgrp { get; set; }
         [Display(Name = "Description")]
         [MaxLength(50)]
-        // [RegularExpression(@"^[a-zA-Z0-9][\w -]*$", ErrorMessage = "Please enter valid string")]
         public string? description { get; set; }
         public string? AuditKey { get; set; }
         public bool? isactive { get; set; }

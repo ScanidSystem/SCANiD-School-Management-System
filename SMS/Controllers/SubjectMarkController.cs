@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using Microsoft.AspNetCore.Mvc;
 using SMS.EF;
@@ -70,11 +70,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -84,7 +81,6 @@ namespace SMS.Controllers
             var exam = (!string.IsNullOrEmpty(Request.Form["exam"])) ? Convert.ToString(Request.Form["exam"]).Trim() : string.Empty;
             var entities = GetSubjectMarks(standard, exam);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(ExamViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -98,12 +94,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -190,21 +183,7 @@ namespace SMS.Controllers
             }
             else
             {
-               //return _context.SubjectMarks.Select(x => new SubjectMarksViewModel()
-               //{
-               //    id=x.id,
-               //    //examname=x.examname,
-               //    subject=x.subject,
-               //    srno=x.srno,
-               //    std=x.std,
-               //    minmarks=x.minmarks,
-               //    maxmarks=x.maxmarks,
-               //    academicyear=x.academicyear,
-               //    grade=x.grade
-               //    //subjectname=x.subjectname,
 
-               //}).Where(q=>q.isactive==true).ToList();
-               //var query= _mapper.Map<List<SubjectMarksViewModel>>(_context.SubjectMarks.ToList());
                 return new List<SubjectMarksViewModel>();
             }
         }

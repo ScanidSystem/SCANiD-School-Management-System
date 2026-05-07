@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -42,8 +42,6 @@ namespace SMS.Controllers
                 var query = _context.Examsmaster.Where(x => x.isactive == true && x.academicyear == GetAcademicYear()).ToList();
                 ViewBag.Exams = new SelectList(query, "examname", "examname");
 
-                //ViewBag.Standards = GetStandards();
-                //ViewBag.Months = MonthHelper.GetMonths();
                 return View();
             }
             catch (Exception ex)
@@ -171,7 +169,6 @@ namespace SMS.Controllers
         }
 
         [HttpGet]
-       // [Route("Examsmaster/edit/{id}")]
         public IActionResult Edit(int id)
         {
              
@@ -228,7 +225,6 @@ namespace SMS.Controllers
 
 
         [HttpGet]
-        //[Route("Examsmaster/preview/{id}")]
         public IActionResult Preview(int id)
         {
              

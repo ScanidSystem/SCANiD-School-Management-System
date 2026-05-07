@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Mvc;
@@ -75,11 +75,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -98,11 +95,9 @@ namespace SMS.Controllers
             var ChequeReceipt = (!string.IsNullOrEmpty(Request.Form["ChequeReceipt"])) ? Convert.ToBoolean(Request.Form["ChequeReceipt"]) : false;
             var NetBanking = (!string.IsNullOrEmpty(Request.Form["NetBanking"])) ? Convert.ToBoolean(Request.Form["NetBanking"]) : false;
             var UPI = (!string.IsNullOrEmpty(Request.Form["UPI"])) ? Convert.ToBoolean(Request.Form["UPI"]) : false;
-            // var AllDate = (!string.IsNullOrEmpty(Request.Form["AllDate"])) ? Convert.ToBoolean(Request.Form["AllDate"]) : false;
 
             var entities = GetReceipts(FromDate, ToDate, AllDate, ReceiptNo, Standard, Division, Name, GrNo, CardNo, CashReceipet, ChequeReceipt, NetBanking, UPI);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(StudentFeesModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -115,12 +110,9 @@ namespace SMS.Controllers
                         entities = entities.OrderByDescending(c => sortValue.GetValue(c, null)).ToList();
                 }
             }
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -205,7 +197,6 @@ namespace SMS.Controllers
                 }
                 if (fine == 1)
                 {
-                    //Add fine amount in the receipt report
                     foreach (DataRow row in dbtable.Rows)
                     {
                         receipt.Tables["DataTable1"].Rows.Add("", "", row[0].ToString(), row[1].ToString(), row[2].ToString(), row[3].ToString(), row[4].ToString(), "Fine", "", row[6].ToString(), row[7].ToString(), row[8].ToString(), row[9].ToString(), row[10].ToString(), row[11].ToString(), fineamt, row[14].ToString(), row[15].ToString(), row["academicyear"].ToString());
@@ -214,7 +205,6 @@ namespace SMS.Controllers
                 }
                 if (concestion == 1)
                 {
-                    //Subtract concession amount in the receipt report
                     foreach (DataRow row in dbtable.Rows)
                     {
                         receipt.Tables["DataTable1"].Rows.Add("", "", row[0].ToString(), row[1].ToString(), row[2].ToString(), row[3].ToString(), row[4].ToString(), "Concession", "", row[6].ToString(), row[7].ToString(), row[8].ToString(), row[9].ToString(), row[10].ToString(), row[11].ToString(), recipetconces, row[14].ToString(), row[15].ToString(), row["academicyear"].ToString());
@@ -277,19 +267,13 @@ namespace SMS.Controllers
                                                    && (!string.IsNullOrWhiteSpace(Name) ? x.studentname.Contains(Name) : x.studentname == x.studentname)
                                                    && (!string.IsNullOrWhiteSpace(CardNo) ? x.cardid == CardNo : x.cardid == x.cardid)
                                                    && (!string.IsNullOrWhiteSpace(paymentmode) ? x.paymode == paymentmode : x.paymode == x.paymode)
-                                                   // && (!string.IsNullOrWhiteSpace(FromDate) && x.receiptdate != null && x.receiptdate != DateTime.MinValue ? x.receiptdate >= DateTime.Parse(FromDate) : x.receiptdate == x.receiptdate)
-                                                   // && (!string.IsNullOrWhiteSpace(ToDate) && x.receiptdate != null && x.receiptdate != DateTime.MinValue ? x.receiptdate <= DateTime.ParseExact(ToDate, "yyyy/MM/dd", provider) : x.receiptdate == x.receiptdate)
                                                    ).OrderBy(s => s.receiptdate).ToList();
                 var feesrecords = new List<StudentFeesModel>();
                 foreach (var result in results)
                 {
                     if (!string.IsNullOrEmpty(FromDate) && !string.IsNullOrEmpty(ToDate))
                     {
-                        //var fromdate = FromDate.Split("/");
-                        //FromDate = fromdate[2] + "/" + fromdate[1] + "/" + fromdate[0];
-                        //var todate = ToDate.Split("/");
-                        //ToDate = todate[2] + "/" + todate[1] + "/" + todate[0];
-                        string[] dateFormats = { "dd-MM-yyyy", "MM/dd/yyyy", "yyyy-MM-dd" }; // Add your formats here
+                        string[] dateFormats = { "dd-MM-yyyy", "MM/dd/yyyy", "yyyy-MM-dd" };
                         DateTime receiptDate;
                         DateTime fromDate;
                         DateTime toDate;
@@ -298,7 +282,6 @@ namespace SMS.Controllers
                             return DateTime.TryParseExact(dateString, dateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out dateValue);
                         }
 
-                        // Try to parse all dates once to avoid parsing them multiple times.
                         if (TryParseDate(result.receiptdate, out receiptDate) &&
                             TryParseDate(FromDate, out fromDate) &&
                             TryParseDate(ToDate, out toDate))
@@ -308,16 +291,9 @@ namespace SMS.Controllers
                                 feesrecords.Add(result);
                             }
                         }
-                        //if (DateTime.ParseExact(result.receiptdate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture) >= DateTime.ParseExact(FromDate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture) 
-                        //    && DateTime.ParseExact(result.receiptdate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture) <= DateTime.ParseExact(ToDate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture))
-                        //{
-                        //    feesrecords.Add(result);
-                        //}
                     }
                     else if (!string.IsNullOrEmpty(FromDate))
                     {
-                        //var fromdate = FromDate.Split("/");
-                        //FromDate = fromdate[2] + "/" + fromdate[1] + "/" + fromdate[0];
                         if (DateTime.ParseExact(result.receiptdate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture) >= DateTime.ParseExact(FromDate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture))
                         {
                             feesrecords.Add(result);
@@ -325,8 +301,6 @@ namespace SMS.Controllers
                     }
                     else if (!string.IsNullOrEmpty(ToDate))
                     {
-                        //var todate = ToDate.Split("/");
-                        //ToDate = todate[2] + "/" + todate[1] + "/" + todate[0];
                         if (DateTime.ParseExact(result.receiptdate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture) <= DateTime.ParseExact(ToDate, _configuration.GetSection("DateFormt").Value, CultureInfo.InvariantCulture))
                         {
                             feesrecords.Add(result);
@@ -350,8 +324,6 @@ namespace SMS.Controllers
                                                     && (!string.IsNullOrWhiteSpace(Name) ? x.studentname.Contains(Name) : x.studentname == x.studentname)
                                                     && (!string.IsNullOrWhiteSpace(CardNo) ? x.cardid == CardNo : x.cardid == x.cardid)
                                                     && (!string.IsNullOrWhiteSpace(paymentmode) ? x.paymode == paymentmode : x.paymode == x.paymode)
-                                                    // && (!string.IsNullOrWhiteSpace(FromDate) && x.receiptdate != null && x.receiptdate != DateTime.MinValue ? x.receiptdate >= DateTime.Parse(FromDate) : x.receiptdate == x.receiptdate)
-                                                    // && (!string.IsNullOrWhiteSpace(ToDate) && x.receiptdate != null && x.receiptdate != DateTime.MinValue ? x.receiptdate <= DateTime.ParseExact(ToDate, "yyyy/MM/dd", provider) : x.receiptdate == x.receiptdate)
                                                     ).OrderBy(s => s.receiptdate).ToList();
             }
             else if(AllDate)

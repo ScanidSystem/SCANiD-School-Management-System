@@ -1,4 +1,4 @@
-﻿using SMS.Models.IActiveInterface;
+using SMS.Models.IActiveInterface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -13,7 +13,6 @@ namespace SMS.Models.Database.Menu
     public class MenuMasterModel:IEntity
     {
         [Key]
-        //[DatabaseGenerated(DatabaseGeneratedOption.Identity)]   
         public int Id { get; set; }
         public string? AuditKey { get; set; }
         [NotMapped]

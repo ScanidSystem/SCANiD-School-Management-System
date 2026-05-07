@@ -1,4 +1,4 @@
-﻿using SMS.Models.IActiveInterface;
+using SMS.Models.IActiveInterface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -58,7 +58,6 @@ namespace SMS.Models.Database.Certificates
         public string? cid { get; set; }
         public string? fingerid { get; set; }
         public string? freeshiptype { get; set; }
-        // public string? status { get; set; }
         public string? otp { get; set; }
         public string? admissiontype { get; set; }
         public string? subjects { get; set; }
@@ -82,7 +81,6 @@ namespace SMS.Models.Database.Certificates
         public string? accountname { get; set; }
         public string? iqld { get; set; }
         public string? schoolsection { get; set; }
-        // public string? leftstatus { get; set; }
         public string? academicyear { get; set; }
         public string? stdstudying { get; set; }
         public string? lcstatus { get; set; }

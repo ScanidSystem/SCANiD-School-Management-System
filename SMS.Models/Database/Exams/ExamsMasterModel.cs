@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using SMS.Models.IActiveInterface;
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -10,7 +10,6 @@ namespace SMS.Models.Database.Exams
     public class ExamsMasterModel:IEntity
     {
         [Key]
-        //[DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id { get; set; }
         public string? AuditKey { get; set; }
         public int? OrgId { get; set; }

@@ -29,7 +29,7 @@ namespace SMS.Models.ViewModels.Exams
         public DateTime? lastupdatedon { get; set; }
         public string? lastupdatedby { get; set; }
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-        [ScaffoldColumn(false)] // hides it from scaffolding forms
+        [ScaffoldColumn(false)]
 
         public string? subjectCode { get; private set; }
 

@@ -1,4 +1,3 @@
-using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -8,14 +7,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Net.Http.Headers;
 using Rotativa.AspNetCore;
 using SMS.DAL;
 using SMS.DAL.Interfaces;
-using SMS.Data;
 using SMS.EF;
 using SMS.Filters;
 using SMS.Helpers;
@@ -30,18 +27,14 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Sachin - Enable Session
 builder.Services.AddSession(options => options.Cookie.HttpOnly = true);
 builder.Services.AddSession(options => options.Cookie.SecurePolicy = Microsoft.AspNetCore.Http.CookieSecurePolicy.SameAsRequest);
 builder.Services.AddSession(options => options.Cookie.SameSite = Microsoft.AspNetCore.Http.SameSiteMode.Strict);
 
-// Sachin - Automapper
 builder.Services.AddAutoMapper(typeof(Program));
 
-// Sachin - Authentication with JWT
 builder.Services.AddAuthentication(x =>
 {
     x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -124,13 +117,7 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddControllers();
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
-//builder.Services.AddDbContext<SMSAppDBContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("SMSAppDBContext")
-//    , provideroptions =>
-//    {
-//        provideroptions.CommandTimeout(20);
-//    }));
 
 
 builder.Services.AddDbContext<SMSAppDBContext>(options =>
@@ -180,7 +167,6 @@ builder.Services.AddScoped<SMSExceptionFilter>();
 builder.Services.AddScoped<IStudentMasterDbService, StudentMasterDbService>();
 #endregion
 
-//builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpContextAccessor();
 
 
@@ -188,32 +174,16 @@ builder.Services.AddHttpContextAccessor();
 var app = builder.Build();
 
 
-//using(var scope= app.Services.CreateScope())
-//{
-//    var context = scope.ServiceProvider.GetRequiredService<SMSAppDBContext>();
-//    context.Database.EnsureCreated();
-//    var usercredentials = new Usercredentials();
-//    usercredentials.Usercreate(context);
     
-//}
 
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-//app.Use(async (context, next) =>
-//{
-//    var dbContext = context.RequestServices.GetRequiredService<SMSAppDBContext>();
-//    var currentUser = context.RequestServices.GetRequiredService<ICurrentUserService>();
 
-//    dbContext.CurrentOrgId = currentUser.OrgIdNew??0; // safe now
-//    await next();
-//});
 
 
 

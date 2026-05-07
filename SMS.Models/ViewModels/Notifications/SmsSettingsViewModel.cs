@@ -1,4 +1,4 @@
-﻿using SMS.Models.ViewModels.Helpers;
+using SMS.Models.ViewModels.Helpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -16,15 +16,12 @@ namespace SMS.Models.ViewModels.Notifications
         [MaxLength(500)]
         public string? smsprovider { get; set; }
         [Display(Name = "Url")]
-        // [Required]
         [MaxLength(500)]
         public string? smsurl { get; set; }
         [Display(Name = "Username")]
-        // [Required]
         [MaxLength(100)]
         public string? smsuser { get; set; }
         [Display(Name = "Password")]
-        // [Required]
         [MaxLength(100)]
         public string? smspassword { get; set; }
         [Display(Name = "SMS Type")]

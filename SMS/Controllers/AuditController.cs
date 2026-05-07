@@ -1,4 +1,4 @@
-﻿    using AspNetCoreGeneratedDocument;
+    using AspNetCoreGeneratedDocument;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SMS.DAL.Interfaces;
@@ -26,13 +26,11 @@ namespace SMS.Controllers
         {
             if (string.IsNullOrEmpty(AuditKey))
             {
-                return PartialView("_AuditLogPartial", new List<AuditLog>()); // or handle error
+                return PartialView("_AuditLogPartial", new List<AuditLog>());
             }
-            // var result=_staffDBService.AuditAsync(tbl, AuditKey);
 
             var result = _mapper.Map<List<AuditLogViewModel>>(_context.AuditLog.Where(x => x.AuditKey == AuditKey).ToList());
 
-             //return PartialView("_AuditLogPartial", result);
             return Json(result);
 
             

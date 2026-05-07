@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Mvc;
@@ -47,11 +47,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -71,7 +68,6 @@ namespace SMS.Controllers
                 Division = "0";
             var entities = GetMarkSheets(Convert.ToInt16(Standard), Convert.ToInt16(Division), Convert.ToInt16(Exam), Convert.ToInt16(Subject));
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(MarksheetViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -85,12 +81,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -329,7 +322,6 @@ namespace SMS.Controllers
                     var existingRecord = _context.StudentMarksheets.Where(s => s.isactive == true && s.academicyear == GetAcademicYear()
                                          && s.student == model.studentid && s.exam == Exam && s.examsubject == ExamSubject).FirstOrDefault();
 
-                    // var standardGrade = _context.StandardGrades.Where(s => s.standard == )
 
                     if (existingRecord == null)
                     {
@@ -530,7 +522,6 @@ namespace SMS.Controllers
                         {
                             var table = ToDataTable(marksheets);
 
-                            // remove columns
                             if (table.Columns.Contains("studentid"))
                                 table.Columns.Remove("studentid");
                             if (table.Columns.Contains("writeen"))

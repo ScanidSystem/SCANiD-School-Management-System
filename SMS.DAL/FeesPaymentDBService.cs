@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens;
 using SMS.DAL.Interfaces;
 using SMS.DataTransfer.Models.DataSetXsds;
@@ -57,7 +57,6 @@ namespace SMS.DAL
                     SqlDataReader reader2 = cmd2.ExecuteReader();
                     while (reader2.Read())
                     {
-                        //for junior college section if particular amount is zero than dont show it
                         if (reader2[0].ToString().Equals("0"))
                         {
                         }
@@ -141,7 +140,6 @@ namespace SMS.DAL
             List<string> stdlist = new List<string>();
             SqlConnection con = new SqlConnection(connectionstring);
             con.Open();
-            //get fee particular respective to AdmissionFee
             String query = "select Fee_Header,month,accountname,feecategory From View_FeeAccStd_View_FeeAccFeeHeader where std='" + studentstd + "' and accountname='" + accountname + "' and feecategory='" + FeeCategoryTypes.AdmissionFee + "';";
             SqlCommand cmd = new SqlCommand(query, con);
             SqlDataReader reader = cmd.ExecuteReader();
@@ -150,7 +148,6 @@ namespace SMS.DAL
                 admissiontb.Rows.Add(reader[0].ToString(), reader[1].ToString());
             }
             reader.Close();
-            //get the admission ammount from the new admission std 
             query = "SELECT dbo.std.std AS Expr1, dbo.FeesAccounts_Std.Accountname FROM   dbo.FeesAccounts_Std INNER JOIN dbo.std ON dbo.FeesAccounts_Std.std = dbo.std.std where accountname='" + accountname + "';";
             cmd = new SqlCommand(query, con);
             reader = cmd.ExecuteReader();
@@ -159,7 +156,6 @@ namespace SMS.DAL
                 stdlist.Add(reader[0].ToString());
             }
             reader.Close();
-            //this variable is used if new admission student std is selected , whose admission amount is already entered.
             Boolean alreadyNewAdmission = false;
             foreach (String std in stdlist)
             {
@@ -177,7 +173,6 @@ namespace SMS.DAL
 
                             if (tempstd == studentstd)
                             {
-                                //already new admission feeheader added donot add again
                                 row[2] = 0;
                                 alreadyNewAdmission = true;
                             }
@@ -189,7 +184,6 @@ namespace SMS.DAL
                             }
 
                         }
-                        //  break;
                     }
                     reader.Close();
                 }
@@ -308,7 +302,6 @@ namespace SMS.DAL
                 }
 
 
-                // Enter fine and concession
                 String query7 = "Select [Fine],[Concession],[balanceamt] From StudentFees where [Receiptno]=@receipt and accountname='" + accountname + "' and academicyear='" + academicyear + "';";
                 SqlCommand cmd7 = new SqlCommand(query7, con);
                 cmd7.Parameters.AddWithValue("@receipt", receiptno);
@@ -367,8 +360,6 @@ namespace SMS.DAL
             var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                //var exitingItem = feecategory.Where(f => f.ToLower().Equals(reader[0].ToString().ToLower()));
-                //if (exitingItem == null)
                     feecategory.Add(reader[0].ToString());
             }
             reader.Close();
@@ -400,7 +391,6 @@ namespace SMS.DAL
             SqlDataAdapter adap = new SqlDataAdapter();
             adap.SelectCommand = cmd6;
 
-            //For Category Wise Receipt
             DataTable dbtable = new DataTable();
             adap.Fill(dbtable);
             con.Close();
@@ -496,8 +486,6 @@ namespace SMS.DAL
             cmd.Parameters.AddWithValue("@cashier", username);
             cmd.Parameters.AddWithValue("@createdon", DateTime.Now);
             cmd.Parameters.AddWithValue("@createdby", username);
-            //cmd.Parameters.AddWithValue("@lastupdatedon", DateTime.Now);
-            //cmd.Parameters.AddWithValue("@lastupdatedby", username);
             var result = cmd.ExecuteNonQuery();
             con.Close();
             return result;

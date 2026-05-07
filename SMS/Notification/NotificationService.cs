@@ -1,11 +1,7 @@
-﻿using Azure;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
-using SMS.DAL.Interfaces;
 using SMS.EF;
-using SMS.Helpers;
 using SMS.Models.Infrastucture;
 using SMS.Models.Lookups;
 using System;
@@ -14,28 +10,31 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Mail;
 using System.Threading.Tasks;
-using System.Web.Mvc;
-
 
 namespace SMS.Notification
 {
+    /// <summary>
+    /// Coordinates SMS, WhatsApp, and email notification delivery and records the delivery outcome.
+    /// </summary>
     public class NotificationService : INotificationService
     {
 
-        private readonly IConfiguration _connectionString;
         private readonly SMSAppDBContext _context;
-        //.GetConnectionString("SMSAppDBContext")
-        public NotificationService(IConfiguration configuration, SMSAppDBContext sMSAppDB)
+        /// <summary>
+        /// Initializes the notification service with the active EF Core context.
+        /// </summary>
+        public NotificationService(SMSAppDBContext sMSAppDB)
         {
-            _connectionString = configuration;
             _context = sMSAppDB;
            
         }
 
+        /// <summary>
+        /// Sends configured student, staff, PTA, or bus notifications through enabled providers and logs each attempt.
+        /// </summary>
         public NotificationResultModel StudentNotification(string schoolname, int studentid, string mobile, string alternamemobile,
             string email, string messagetemplate, string message, string sentby, string academicyear, string Log_Type = Notification_Log_Type.Student, int punchtype = 0)
         {
-           // var _context = GetContext(schoolname);
             var schoolDetails = _context.Schools.FirstOrDefault();
             if (schoolDetails == null)
             {
@@ -52,31 +51,26 @@ namespace SMS.Notification
                 if (smsProvider.smsprovider == SMS_Provider_Lookup.SMSCountry)
                 {
                     var status = SMS_COUNTRY_SMS(schoolname, mobile, message).Result;
-                    // log
                     Log(schoolname, studentid, message, status.result, status.message, Notification_Types_Lookup.SMS, SMS_Provider_Lookup.SMSCountry, mobile, sentby, academicyear, Log_Type, punchtype);
                     if (!status.result && !string.IsNullOrEmpty(alternamemobile))
                     {
                         status = SMS_COUNTRY_SMS(schoolname, alternamemobile, message).Result;
-                        // log
                         Log(schoolname, studentid, message, status.result, status.message, Notification_Types_Lookup.SMS, SMS_Provider_Lookup.SMSCountry, alternamemobile, sentby, academicyear, Log_Type, punchtype);
                     }
                 }
                 else if (smsProvider.smsprovider == SMS_Provider_Lookup.NimbusBizSMS)
                 {
                     var status = NIMBUS_BIZ_SMS(schoolname, mobile, message, messagetemplate.ToString()).Result;
-                    // log
                     Log(schoolname, studentid, message, status.result, status.message, Notification_Types_Lookup.SMS, SMS_Provider_Lookup.NimbusBizSMS, mobile, sentby, academicyear, Log_Type, punchtype);
                     if (!status.result && !string.IsNullOrEmpty(alternamemobile))
                     {
                         status = NIMBUS_BIZ_SMS(schoolname, alternamemobile, message, messagetemplate.ToString()).Result;
-                        // log
                         Log(schoolname, studentid, message, status.result, status.message, Notification_Types_Lookup.SMS, SMS_Provider_Lookup.NimbusBizSMS, alternamemobile, sentby, academicyear, Log_Type, punchtype);
                     }
                 }
                 else if (smsProvider.smsprovider == SMS_Provider_Lookup.PINNACLE)
                 {
                     var status = PINNACLE_SMS(schoolname, mobile, message, messagetemplate.ToString());
-                    // log
                     Log(schoolname, studentid, message, status.result, status.message, Notification_Types_Lookup.SMS, SMS_Provider_Lookup.PINNACLE, mobile, sentby, academicyear, Log_Type, punchtype);
                     if (!status.result && !string.IsNullOrEmpty(alternamemobile))
                     {
@@ -85,23 +79,19 @@ namespace SMS.Notification
                     }
                 }
             }
-            // send whatsapp message
             if (Convert.ToBoolean(schoolDetails.enablewhatsapp))
             {
                 if (!string.IsNullOrEmpty(mobile))
                 {
                     var status = Whatsapp(schoolname, messagetemplate, message, mobile).Result;
-                    // log
                     Log(schoolname, studentid, message, status.result, status.message, Notification_Types_Lookup.WHATSAPP, Whatsapp_Provider_Lookup.Telebu, mobile, sentby, academicyear, Log_Type, punchtype);
                     if (!status.result && !string.IsNullOrEmpty(alternamemobile))
                     {
                         status = Whatsapp(schoolname, messagetemplate, message, alternamemobile).Result;
-                        // log
                         Log(schoolname, studentid, message, status.result, status.message, Notification_Types_Lookup.WHATSAPP, Whatsapp_Provider_Lookup.Telebu, alternamemobile, sentby, academicyear, Log_Type, punchtype);
                     }
                 }
             }
-            // send email message
             if (Convert.ToBoolean(schoolDetails.enableemail))
             {
                 if (!string.IsNullOrEmpty(email))
@@ -113,12 +103,14 @@ namespace SMS.Notification
             return new NotificationResultModel { status = ResponseMessages.success, message = "Notification(s) are sent successfully." };
         }
 
+        /// <summary>
+        /// Persists a notification delivery record for the entity type represented by the supplied log type.
+        /// </summary>
         public void Log(string schoolname, int studentid, string message, bool status, string response, string notificationtype,
             string provider, string mobile, string sentby, string academicyear, string log_type, int punchtype)
         {
             if (log_type == Notification_Log_Type.Student)
             {
-               //var _context = GetContext(schoolname);
                 var student = _context.Students.Where(s => s.Id == studentid).FirstOrDefault();
                 if (student == null) { return; }
                 using (var context = _context)
@@ -185,7 +177,6 @@ namespace SMS.Notification
                         var p_punctype = new SqlParameter("@punchtype", punchtype);
                         var p_shift = new SqlParameter("@shift", student.shiftname);
 
-                        // insert
                         context.Database.ExecuteSqlRaw(commandText, p_cardid, p_sms_date, p_message, p_studentname, p_studentid,
                            p_grno, p_std, p_div, p_smstime, p_mob, p_smsresponse, p_messagesent, p_smsprovider, p_notificationtype,
                           p_sentby, p_academicyear, p_punctype, p_shift);
@@ -195,7 +186,6 @@ namespace SMS.Notification
             }
             else if (log_type == Notification_Log_Type.Staff)
             {
-               // var _context = GetContext(schoolname);
                 var teacher = _context.Staffs.Where(s => s.id == studentid).FirstOrDefault();
                 if (teacher == null) { return; }
                 using (var context = _context)
@@ -256,7 +246,6 @@ namespace SMS.Notification
                         var p_sentby = new SqlParameter("@sentby", sentby);
                         var p_academicyear = new SqlParameter("@academicyear", academicyear);
 
-                        // insert
                         context.Database.ExecuteSqlRaw(commandText, p_cardid, p_sms_date, p_message, p_studentname, p_studentid,
                            p_grno, p_std, p_div, p_smstime, p_mob, p_smsresponse, p_messagesent, p_smsprovider, p_notificationtype,
                           p_sentby, p_academicyear);
@@ -266,7 +255,6 @@ namespace SMS.Notification
             }
             else if (log_type == Notification_Log_Type.PTAMember)
             {
-                //var _context = GetContext(schoolname);
                 var ptaMember = _context.PTAMembers.Where(s => s.id == studentid).FirstOrDefault();
                 if (ptaMember == null) { return; }
                 using (var context = _context)
@@ -327,7 +315,6 @@ namespace SMS.Notification
                         var p_sentby = new SqlParameter("@sentby", sentby);
                         var p_academicyear = new SqlParameter("@academicyear", academicyear);
 
-                        // insert
                         context.Database.ExecuteSqlRaw(commandText, p_cardid, p_sms_date, p_message, p_studentname, p_studentid,
                            p_grno, p_std, p_div, p_smstime, p_mob, p_smsresponse, p_messagesent, p_smsprovider, p_notificationtype,
                           p_sentby, p_academicyear);
@@ -337,7 +324,6 @@ namespace SMS.Notification
             }
             else if (log_type == Notification_Log_Type.BusStudent)
             {
-               // var _context = GetContext(schoolname);
                 var busStudent = _context.BusStudents.Where(s => s.id == studentid).FirstOrDefault();
                 if (busStudent == null) { return; }
                 using (var context = _context)
@@ -398,7 +384,6 @@ namespace SMS.Notification
                         var p_sentby = new SqlParameter("@sentby", sentby);
                         var p_academicyear = new SqlParameter("@academicyear", academicyear);
 
-                        // insert
                         context.Database.ExecuteSqlRaw(commandText, p_cardid, p_sms_date, p_message, p_studentname, p_studentid,
                            p_grno, p_std, p_div, p_smstime, p_mob, p_smsresponse, p_messagesent, p_smsprovider, p_notificationtype,
                           p_sentby, p_academicyear);
@@ -408,14 +393,12 @@ namespace SMS.Notification
             }
         }
 
-        //public SMSAppDBContext GetContext(string schoolname)
-        //{
-        //    return DBContextFactory.Create(schoolname);
-        //}
 
+        /// <summary>
+        /// Sends a text message through the Pinnacle SMS provider using its JSON API contract.
+        /// </summary>
         private NotificationResultModel PINNACLE_SMS(string schoolname, string phoneno, string message, string templateid)
         {
-           // var _context = GetContext(schoolname);
             var smsProvider = _context.SmsSettings.Where(s => s.isactive == true && s.smsprovider == SMS_Provider_Lookup.PINNACLE).FirstOrDefault();
             if (smsProvider != null)
             {
@@ -427,7 +410,6 @@ namespace SMS.Notification
                     request.Headers.Add("apikey", smsProvider.entityid);
                     var content = new StringContent(customContent, null, "application/json");
                     request.Content = content;
-                    //to create ssl/tls secure channel
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls;
                     System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     ServicePointManager.ServerCertificateValidationCallback = (snder, cert, chain, error) => true;
@@ -449,9 +431,11 @@ namespace SMS.Notification
                 return new NotificationResultModel { result = false, message = "No Settings found for SMS" };
         }
 
+        /// <summary>
+        /// Sends a text message through SMSCountry and returns the provider response for logging.
+        /// </summary>
         private async Task<NotificationResultModel> SMS_COUNTRY_SMS(string schoolname, string phoneno, string message)
         {
-            //var _context = GetContext(schoolname);
             var smsProvider = _context.SmsSettings.Where(s => s.isactive == true && s.smsprovider == SMS_Provider_Lookup.SMSCountry).FirstOrDefault();
             if (smsProvider != null)
             {
@@ -479,9 +463,11 @@ namespace SMS.Notification
                 return new NotificationResultModel { result = false, message = "No Settings found for SMS" };
         }
 
+        /// <summary>
+        /// Sends a text message through Nimbus Biz SMS and converts the provider result into the common notification result.
+        /// </summary>
         private async Task<NotificationResultModel> NIMBUS_BIZ_SMS(string schoolname, string phoneno, string message, string templateid)
         {
-            //var _context = GetContext(schoolname);
             var smsProvider = _context.SmsSettings.Where(s => s.isactive == true && s.smsprovider == SMS_Provider_Lookup.NimbusBizSMS).FirstOrDefault();
             if (smsProvider != null)
             {
@@ -519,9 +505,11 @@ namespace SMS.Notification
                 return new NotificationResultModel { result = false, message = "No Settings found for SMS" };
         }
 
+        /// <summary>
+        /// Sends an email notification using the active SMTP settings for the current organization.
+        /// </summary>
         private NotificationResultModel Email(string schoolname, string emailto, string message)
         {
-           // var _context = GetContext(schoolname);
             var emailProvider = _context.EmailSettings.Where(s => s.isactive == true).FirstOrDefault();
             if (emailProvider != null)
             {
@@ -529,7 +517,7 @@ namespace SMS.Notification
                 {
                     MailMessage mailmessage = new MailMessage(emailProvider.email, emailto);
                     mailmessage.Subject = "Message from - " + schoolname;
-                    mailmessage.Body = message; //your mail body
+                    mailmessage.Body = message;
 
                     SmtpClient smtpclient = new SmtpClient(emailProvider.smtpserver, Convert.ToInt16(emailProvider.port));
                     smtpclient.Credentials = new System.Net.NetworkCredential()
@@ -550,9 +538,11 @@ namespace SMS.Notification
                 return new NotificationResultModel { result = false, message = "No Settings found for Email" };
         }
 
+        /// <summary>
+        /// Sends a WhatsApp template message through the active WhatsApp provider and captures the response.
+        /// </summary>
         private async Task<NotificationResultModel> Whatsapp(string schoolname, string templatename, string message, string mobileno)
         {
-           // var _context = GetContext(schoolname);
             var whatsappProvider = _context.WhatsappSettings.Where(s => s.isactive == true && s.defaultsender).FirstOrDefault();
             if (whatsappProvider != null)
             {
@@ -572,15 +562,12 @@ namespace SMS.Notification
                     responseFromServer = await response.Content.ReadAsStringAsync();
                     if (!string.IsNullOrEmpty(responseFromServer))
                     {
-                        // dynamic responsejson = JsonConvert.DeserializeObject(responseFromServer);
                         if (!string.IsNullOrEmpty(responseFromServer) && responseFromServer.Contains("1000"))
                         {
-                            // return "ok";
                             return new NotificationResultModel { result = true, message = responseFromServer };
                         }
                         else
                         {
-                            // return responsejson.status.desc;
                             return new NotificationResultModel { result = false, message = responseFromServer };
                         }
                     }

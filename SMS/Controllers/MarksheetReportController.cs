@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Mvc;
@@ -1119,7 +1119,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -1273,7 +1272,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -1430,7 +1428,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -1641,7 +1638,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                // calculate total Term2
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -1678,7 +1674,6 @@ namespace SMS.Controllers
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.pttotal)).ToString();
                 }
 
-                // calculate total Term1
                 if (!string.IsNullOrEmpty(trpt.engtotal1) && trpt.engtotal1.All(char.IsDigit))
                 {
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.engtotal1)).ToString();
@@ -1726,7 +1721,6 @@ namespace SMS.Controllers
                         trpt.grade = grade.grade;
                 }
                 string attendance = "0";
-                // get attendace
                 var attendanceEntry = _context.MarksheetAttendances.Where(ma => ma.isactive == true &&
                                       ma.academicyear == GetAcademicYear() && ma.student == student.Id).FirstOrDefault();
                 if (attendanceEntry != null)
@@ -1847,7 +1841,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -2087,7 +2080,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                // calculate total Term2
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -2130,7 +2122,6 @@ namespace SMS.Controllers
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.pttotal)).ToString();
                 }
 
-                // calculate total Term1
                 if (!string.IsNullOrEmpty(trpt.engtotal1) && trpt.engtotal1.All(char.IsDigit))
                 {
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.engtotal1)).ToString();
@@ -2183,7 +2174,6 @@ namespace SMS.Controllers
                         trpt.grade = grade.grade;
                 }
                 string attendance = "0";
-                // get attendace
                 var attendanceEntry = _context.MarksheetAttendances.Where(ma => ma.isactive == true &&
                                       ma.academicyear == GetAcademicYear() && ma.student == student.Id).FirstOrDefault();
                 if (attendanceEntry != null)
@@ -2304,7 +2294,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -2591,7 +2580,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                // calculate total Term2
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -2618,7 +2606,6 @@ namespace SMS.Controllers
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.evstotal)).ToString();
                 }
 
-                //add grace total also
                 if (!string.IsNullOrEmpty(trpt.engGr) && trpt.engGr.All(char.IsDigit))
                 {
                     trpt.grace_total = (Convert.ToInt32(trpt.grace_total) + Convert.ToInt32(trpt.engGr)).ToString();
@@ -2657,13 +2644,11 @@ namespace SMS.Controllers
                         trpt.grade = grade.grade;
                 }
                 string attendance = "0";
-                // get attendace
                 var attendanceEntry = _context.MarksheetAttendances.Where(ma => ma.isactive == true &&
                                       ma.academicyear == GetAcademicYear() && ma.student == student.Id).FirstOrDefault();
                 if (attendanceEntry != null)
                     attendance = attendanceEntry.grandtotal;
 
-                // null fields
                 trpt.engGr = trpt.engGr == "0" ? " " : trpt.engGr;
                 trpt.marGr = trpt.marGr == "0" ? " " : trpt.marGr;
                 trpt.hinGr = trpt.hinGr == "0" ? " " : trpt.hinGr;
@@ -2807,7 +2792,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                // calculate total Term2
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -2834,7 +2818,6 @@ namespace SMS.Controllers
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.evstotal)).ToString();
                 }
 
-                //add grace total also
                 if (!string.IsNullOrEmpty(trpt.engGr) && trpt.engGr.All(char.IsDigit))
                 {
                     trpt.grace_total = (Convert.ToInt32(trpt.grace_total) + Convert.ToInt32(trpt.engGr)).ToString();
@@ -2873,13 +2856,11 @@ namespace SMS.Controllers
                         trpt.grade = grade.grade;
                 }
                 string attendance = "0";
-                // get attendace
                 var attendanceEntry = _context.MarksheetAttendances.Where(ma => ma.isactive == true &&
                                       ma.academicyear == GetAcademicYear() && ma.student == student.Id).FirstOrDefault();
                 if (attendanceEntry != null)
                     attendance = attendanceEntry.grandtotal;
 
-                // null fields
                 trpt.engGr = trpt.engGr == "0" ? " " : trpt.engGr;
                 trpt.marGr = trpt.marGr == "0" ? " " : trpt.marGr;
                 trpt.hinGr = trpt.hinGr == "0" ? " " : trpt.hinGr;
@@ -3005,7 +2986,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -3264,7 +3244,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                // calculate total Term2
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -3311,7 +3290,6 @@ namespace SMS.Controllers
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.pttotal)).ToString();
                 }
 
-                // calculate total Term1
                 if (!string.IsNullOrEmpty(trpt.engtotal1) && trpt.engtotal1.All(char.IsDigit))
                 {
                     trpt.total = (Convert.ToInt32(trpt.total) + Convert.ToInt32(trpt.engtotal1)).ToString();
@@ -3368,7 +3346,6 @@ namespace SMS.Controllers
                         trpt.grade = grade.grade;
                 }
                 string attendance = "0";
-                // get attendace
                 var attendanceEntry = _context.MarksheetAttendances.Where(ma => ma.isactive == true &&
                                       ma.academicyear == GetAcademicYear() && ma.student == student.Id).FirstOrDefault();
                 if (attendanceEntry != null)
@@ -3457,7 +3434,6 @@ namespace SMS.Controllers
                                 trpt.engW = reExamMarkEntry.summativewriteen;
                                 trpt.engO = reExamMarkEntry.summativeoral;
                                 trpt.engTotal = reExamMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3469,7 +3445,6 @@ namespace SMS.Controllers
                                 trpt.marW = reExamMarkEntry.summativewriteen;
                                 trpt.marO = reExamMarkEntry.summativeoral;
                                 trpt.marTotal = reExamMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3481,7 +3456,6 @@ namespace SMS.Controllers
                                 trpt.hinW = reExamMarkEntry.summativewriteen;
                                 trpt.hinO = reExamMarkEntry.summativeoral;
                                 trpt.hinTotal = reExamMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3493,7 +3467,6 @@ namespace SMS.Controllers
                                 trpt.hinsansW = reExamMarkEntry.summativewriteen;
                                 trpt.hinsansO = reExamMarkEntry.summativeoral;
                                 trpt.hinsansTotal = reExamMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3505,7 +3478,6 @@ namespace SMS.Controllers
                                 trpt.matW = reExamMarkEntry.summativewriteen;
                                 trpt.matO = reExamMarkEntry.summativeoral;
                                 trpt.matTotal = reExamMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3517,7 +3489,6 @@ namespace SMS.Controllers
                                 trpt.sciW = reExamMarkEntry.summativewriteen;
                                 trpt.sciO = reExamMarkEntry.summativeoral;
                                 trpt.sciTotal = reExamMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3529,7 +3500,6 @@ namespace SMS.Controllers
                                 trpt.socsciW = reExamMarkEntry.summativewriteen;
                                 trpt.socsciO = reExamMarkEntry.summativeoral;
                                 trpt.socsciTotal = reExamMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3559,7 +3529,6 @@ namespace SMS.Controllers
                                 trpt.engW = examMarkEntry.summativewriteen;
                                 trpt.engO = examMarkEntry.summativeoral;
                                 trpt.engTotal = examMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3571,7 +3540,6 @@ namespace SMS.Controllers
                                 trpt.marW = examMarkEntry.summativewriteen;
                                 trpt.marO = examMarkEntry.summativeoral;
                                 trpt.marTotal = examMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3583,7 +3551,6 @@ namespace SMS.Controllers
                                 trpt.hinW = examMarkEntry.summativewriteen;
                                 trpt.hinO = examMarkEntry.summativeoral;
                                 trpt.hinTotal = examMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3595,7 +3562,6 @@ namespace SMS.Controllers
                                 trpt.hinsansW = examMarkEntry.summativewriteen;
                                 trpt.hinsansO = examMarkEntry.summativeoral;
                                 trpt.hinsansTotal = examMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3607,7 +3573,6 @@ namespace SMS.Controllers
                                 trpt.matW = examMarkEntry.summativewriteen;
                                 trpt.matO = examMarkEntry.summativeoral;
                                 trpt.matTotal = examMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3619,7 +3584,6 @@ namespace SMS.Controllers
                                 trpt.sciW = examMarkEntry.summativewriteen;
                                 trpt.sciO = examMarkEntry.summativeoral;
                                 trpt.sciTotal = examMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3631,7 +3595,6 @@ namespace SMS.Controllers
                                 trpt.socsciW = examMarkEntry.summativewriteen;
                                 trpt.socsciO = examMarkEntry.summativeoral;
                                 trpt.socsciTotal = examMarkEntry.grandtotal;
-                                // gracemark 
                                 var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                       && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                       .FirstOrDefault();
@@ -3657,7 +3620,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -3729,7 +3691,6 @@ namespace SMS.Controllers
                     trpt.socsciTotal = "0";
                 }
 
-                //grace total
                 if (!string.IsNullOrEmpty(trpt.engGr) && trpt.engGr.All(char.IsDigit))
                 {
                     trpt.grace_total = (Convert.ToInt32(trpt.grace_total) + Convert.ToInt32(trpt.engGr)).ToString();
@@ -3845,7 +3806,6 @@ namespace SMS.Controllers
                             trpt.engW = examMarkEntry.summativewriteen;
                             trpt.engO = examMarkEntry.summativeoral;
                             trpt.engTotal = examMarkEntry.grandtotal;
-                            // gracemark 
                             var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                   && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                   .FirstOrDefault();
@@ -3857,7 +3817,6 @@ namespace SMS.Controllers
                             trpt.marW = examMarkEntry.summativewriteen;
                             trpt.marO = examMarkEntry.summativeoral;
                             trpt.marTotal = examMarkEntry.grandtotal;
-                            // gracemark 
                             var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                   && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                   .FirstOrDefault();
@@ -3869,7 +3828,6 @@ namespace SMS.Controllers
                             trpt.hinW = examMarkEntry.summativewriteen;
                             trpt.hinO = examMarkEntry.summativeoral;
                             trpt.hinTotal = examMarkEntry.grandtotal;
-                            // gracemark 
                             var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                   && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                   .FirstOrDefault();
@@ -3881,7 +3839,6 @@ namespace SMS.Controllers
                             trpt.hinsansW = examMarkEntry.summativewriteen;
                             trpt.hinsansO = examMarkEntry.summativeoral;
                             trpt.hinsansTotal = examMarkEntry.grandtotal;
-                            // gracemark 
                             var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                   && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                   .FirstOrDefault();
@@ -3893,7 +3850,6 @@ namespace SMS.Controllers
                             trpt.matW = examMarkEntry.summativewriteen;
                             trpt.matO = examMarkEntry.summativeoral;
                             trpt.matTotal = examMarkEntry.grandtotal;
-                            // gracemark 
                             var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                   && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                   .FirstOrDefault();
@@ -3905,7 +3861,6 @@ namespace SMS.Controllers
                             trpt.sciW = examMarkEntry.summativewriteen;
                             trpt.sciO = examMarkEntry.summativeoral;
                             trpt.sciTotal = examMarkEntry.grandtotal;
-                            // gracemark 
                             var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                   && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                   .FirstOrDefault();
@@ -3917,7 +3872,6 @@ namespace SMS.Controllers
                             trpt.socsciW = examMarkEntry.summativewriteen;
                             trpt.socsciO = examMarkEntry.summativeoral;
                             trpt.socsciTotal = examMarkEntry.grandtotal;
-                            // gracemark 
                             var gramcemarkentry = _context.GraceMarks.Where(g => g.isactive == true && g.academicyear == GetAcademicYear()
                                                   && g.student == student.Id && g.subjectname == subject.id && g.examname == model.Exam)
                                                   .FirstOrDefault();
@@ -3942,7 +3896,6 @@ namespace SMS.Controllers
                     }
                 }
 
-                //calculate total
                 trpt.total = "0";
                 if (!string.IsNullOrEmpty(trpt.engTotal) && trpt.engTotal.All(char.IsDigit))
                 {
@@ -4014,7 +3967,6 @@ namespace SMS.Controllers
                     trpt.socsciTotal = "0";
                 }
 
-                //grace total
                 if (!string.IsNullOrEmpty(trpt.engGr) && trpt.engGr.All(char.IsDigit))
                 {
                     trpt.grace_total = (Convert.ToInt32(trpt.grace_total) + Convert.ToInt32(trpt.engGr)).ToString();
@@ -4603,7 +4555,6 @@ namespace SMS.Controllers
                 clgrp.total = "-";
                 clgrp.average = "-";
 
-                // UNIT I
                 var UnitIExam = _context.Exams.Where(e => e.isactive == true && e.academicyear == GetAcademicYear() &&
                             e.examname == ResultCollageExamLookup.u1 && e.std == model.Standard).FirstOrDefault();
                 if (UnitIExam != null)
@@ -4626,7 +4577,6 @@ namespace SMS.Controllers
                     clgrp.u1 = "-";
                 }
 
-                // UNIT II
                 var UnitIIExam = _context.Exams.Where(e => e.isactive == true && e.academicyear == GetAcademicYear() &&
                             e.examname == ResultCollageExamLookup.u2 && e.std == model.Standard).FirstOrDefault();
                 if (UnitIIExam != null)
@@ -4647,7 +4597,6 @@ namespace SMS.Controllers
                     clgrp.u2 = "-";
                 }
 
-                // Semister I
                 var SemIExam = _context.Exams.Where(e => e.isactive == true && e.academicyear == GetAcademicYear() &&
                             e.examname == ResultCollageExamLookup.sem1 && e.std == model.Standard).FirstOrDefault();
                 if (SemIExam != null)
@@ -4668,7 +4617,6 @@ namespace SMS.Controllers
                     clgrp.s1 = "-";
                 }
 
-                // Semister II
                 var SemIIExam = _context.Exams.Where(e => e.isactive == true && e.academicyear == GetAcademicYear() &&
                             e.examname == ResultCollageExamLookup.sem2 && e.std == model.Standard).FirstOrDefault();
                 if (SemIIExam != null)
@@ -5428,7 +5376,7 @@ namespace SMS.Controllers
                                     else if (alpha2.Length == 1)
                                         trpt.sdaagrade = alpha2;
                                     else
-                                        trpt.sdaagrade = alpha2;//For absent students
+                                        trpt.sdaagrade = alpha2;
 
                                 }
                                 else if (subjectname.Equals(ResultSubjectLookup.ds))
@@ -5451,12 +5399,11 @@ namespace SMS.Controllers
                                     else if (alpha2.Length == 1)
                                         trpt.dsgrade = alpha2;
                                     else
-                                        trpt.dsgrade = alpha2;//For absent students
+                                        trpt.dsgrade = alpha2;
                                 }
                             }
                         }
                     }
-                    // English Avg
                     if (!string.IsNullOrEmpty(trpt.engw) && trpt.engw.All(char.IsDigit))
                     {
                         trpt.engw = (Convert.ToDouble(trpt.engw) / 2).ToString("##.#");
@@ -5486,7 +5433,6 @@ namespace SMS.Controllers
                         trpt.engavg = trpt.engtotal;
                     }
 
-                    // Marathi Avg
                     if (!string.IsNullOrEmpty(trpt.marw) && trpt.marw.All(char.IsDigit))
                     {
                         trpt.marw = (Convert.ToDouble(trpt.marw) / 2).ToString("##.#");
@@ -5516,7 +5462,6 @@ namespace SMS.Controllers
                         trpt.maravg = trpt.martotal;
                     }
 
-                    //Hindi Avg
                     if (!string.IsNullOrEmpty(trpt.hindiw) && trpt.hindiw.All(char.IsDigit))
                     {
                         trpt.hindiw = (Convert.ToDouble(trpt.hindiw) / 2).ToString("##.#");
@@ -5544,7 +5489,6 @@ namespace SMS.Controllers
                         trpt.hindiavg = trpt.hinditotal;
                     }
 
-                    //Hindi Sanskrit Avg
                     if (!string.IsNullOrEmpty(trpt.hiniw) && trpt.hiniw.All(char.IsDigit))
                     {
                         trpt.hiniw = (Convert.ToDouble(trpt.hiniw) / 2).ToString("##.#");
@@ -5587,7 +5531,6 @@ namespace SMS.Controllers
                         trpt.hinsanavg = trpt.hinsantotal;
                     }
 
-                    //Maths Avg
                     if (!string.IsNullOrEmpty(trpt.math1w) && trpt.math1w.All(char.IsDigit))
                     {
                         trpt.math1w = (Convert.ToDouble(trpt.math1w) / 2).ToString("##.#");
@@ -5629,7 +5572,6 @@ namespace SMS.Controllers
                         trpt.mathsavg = trpt.mathstotal;
                     }
 
-                    //Science Avg
                     if (!string.IsNullOrEmpty(trpt.sci1w) && trpt.sci1w.All(char.IsDigit))
                     {
                         trpt.sci1w = (Convert.ToDouble(trpt.sci1w) / 2).ToString("##.#");
@@ -5669,7 +5611,6 @@ namespace SMS.Controllers
                         trpt.scienceavg = trpt.sciencetotal;
                     }
 
-                    //Social Studies Avg
                     if (!string.IsNullOrEmpty(trpt.ss1w) && trpt.ss1w.All(char.IsDigit))
                     {
                         trpt.ss1w = (Convert.ToDouble(trpt.ss1w) / 2).ToString("##.#");
@@ -5712,8 +5653,6 @@ namespace SMS.Controllers
                         trpt.socstudavg = trpt.socstudtotal;
                     }
 
-                    //calculate total
-                    //as per principal instruction extra should should be given to the students.
                     trpt.total = "0";
                     if (!string.IsNullOrEmpty(trpt.engavg) && trpt.engavg.All(char.IsDigit))
                     {
@@ -5881,7 +5820,6 @@ namespace SMS.Controllers
                             }
                         }
                     }
-                    //calculate total
                     trpt.total = "0";
                     if (trpt.english.All(char.IsDigit) && trpt.english.Length > 0)
                     {
@@ -6039,7 +5977,6 @@ namespace SMS.Controllers
                             }
                         }
                     }
-                    //calculate total
                     trpt.total = "0";
                     if (trpt.english.All(char.IsDigit) && trpt.english.Length > 0)
                     {
@@ -6214,8 +6151,6 @@ namespace SMS.Controllers
                                     trpt.hinw = mkrows.formativetotal;
                                 if (!string.IsNullOrEmpty(mkrows.formativetotal))
                                     trpt.hino = mkrows.summativetotal;
-                                //trpt.sanw = mkrows["marks40"].ToString();
-                                //trpt.sani = mkrows["marks10"].ToString();
                                 if (!string.IsNullOrEmpty(mkrows.formativetotal))
                                     trpt.hindisant = mkrows.grandtotal;
                                 if (!string.IsNullOrEmpty(trpt.hindisant) && trpt.hindisant.All(char.IsDigit))
@@ -6245,8 +6180,6 @@ namespace SMS.Controllers
                                     trpt.mathsw = mkrows.formativetotal;
                                 if (!string.IsNullOrEmpty(mkrows.summativetotal))
                                     trpt.mathso = mkrows.summativetotal;
-                                //trpt.maths2w = mkrows["marks40"].ToString();
-                                //trpt.maths2o = mkrows["marks10"].ToString();
                                 if (!string.IsNullOrEmpty(mkrows.grandtotal))
                                     trpt.mathst = mkrows.grandtotal;
 
@@ -6277,8 +6210,6 @@ namespace SMS.Controllers
                                     trpt.sciw = mkrows.formativetotal;
                                 if (!string.IsNullOrEmpty(mkrows.summativetotal))
                                     trpt.scio = mkrows.summativetotal;
-                                //trpt.sci2w = mkrows["marks40"].ToString();
-                                //trpt.sci2o = mkrows["marks10"].ToString();
                                 if (!string.IsNullOrEmpty(mkrows.grandtotal))
                                     trpt.scit = mkrows.grandtotal;
 
@@ -6309,8 +6240,6 @@ namespace SMS.Controllers
                                     trpt.ss1w = mkrows.formativetotal;
                                 if (!string.IsNullOrEmpty(mkrows.summativetotal))
                                     trpt.ss1o = mkrows.summativetotal;
-                                //trpt.ss2w = mkrows["marks40"].ToString();
-                                //trpt.ss2o = mkrows["marks10"].ToString();
                                 if (!string.IsNullOrEmpty(mkrows.grandtotal))
                                     trpt.socstudt = mkrows.grandtotal;
 
@@ -6353,7 +6282,6 @@ namespace SMS.Controllers
                                     trpt.dsgrade = mkrows.grandtotal;
                             }
                         }
-                        //calculate total
                         trpt.total = "0";
                         if (trpt.engt.All(char.IsDigit) && trpt.engt.Length > 0)
                         {
@@ -6403,7 +6331,6 @@ namespace SMS.Controllers
                     int total = 0, averagetotal = 0;
                     double percenttotal = 0, averagepercent = 0;
                     total = Convert.ToInt32(engtotal) + Convert.ToInt32(marathitotal) + Convert.ToInt32(hinditotal) + Convert.ToInt32(hindisantotal) + Convert.ToInt32(mathtotal) + Convert.ToInt32(scitotal) + Convert.ToInt32(socstudytotal);
-                    // As per principal instruction extra marks should be given to children
                     if (engtotal2.Length > 0 && engtotal2.All(char.IsDigit))
                         averagetotal = averagetotal + Convert.ToInt32(engtotal2);
                     if (marathitotal2.Length > 0 && marathitotal2.All(char.IsDigit))
@@ -6420,7 +6347,6 @@ namespace SMS.Controllers
                         averagetotal = averagetotal + Convert.ToInt32(socstudytotal2);
                     percenttotal = (Convert.ToDouble(total) * 100) / (sem1total + sem2total);
                     averagepercent = (Convert.ToDouble(averagetotal) * 100) / (sem1total);
-                    //written and oral average
                     engwtotal2 = (Convert.ToDouble(engwtotal) / 2).ToString("#");
                     engototal2 = (Convert.ToDouble(engototal) / 2).ToString("#");
                     marathiwtotal2 = (Convert.ToDouble(marathiwtotal) / 2).ToString("#");
@@ -6478,7 +6404,6 @@ namespace SMS.Controllers
                         socstudytotal = "";
                         socstudytotal2 = "";
                     }
-                    //add total and average
                     _std9consolidatedds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "Total", engwtotal, engototal, engtotal, marathiwtotal, marathiototal, marathitotal, hinwtotal, hinototal, sanwtotal, sanototal, hindisantotal, hindiwtotal, hindiototal, hinditotal, math1wtotal, math1ototal, math2wtotal, math2ototal, mathtotal, sci1wtotal, sci1ototal, sci2wtotal, sci2ototal, scitotal, ss1wtotal, ss1ototal, ss2wtotal, ss2ototal, socstudytotal, "", "", "", total.ToString(), percenttotal.ToString("0.00"), "");
                     _std9consolidatedds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "Average", engwtotal2, engototal2, engtotal2, marathiwtotal2, marathiototal2, marathitotal2, hinwtotal2, hinototal2, sanwtotal2, sanototal2, hindisantotal2, hindiwtotal2, hindiototal2, hinditotal2, math1wtotal2, math1ototal2, math2wtotal2, math2ototal2, mathtotal2, sci1wtotal2, sci1ototal2, sci2wtotal2, sci2ototal2, scitotal2, ss1wtotal2, ss1ototal2, ss2wtotal2, ss2ototal2, socstudytotal2, "", "", "", averagetotal.ToString(), averagepercent.ToString("0.00"), "");
                     _std9consolidatedds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "");
@@ -6688,7 +6613,6 @@ namespace SMS.Controllers
                                 }
                             }
                         }
-                        //calculate total
                         trpt.total = "0";
                         if (trpt.engt.All(char.IsDigit) && trpt.engt.Length > 0)
                         {
@@ -6754,7 +6678,6 @@ namespace SMS.Controllers
                     mathtotal2 = (Convert.ToDouble(mathtotal) / 2).ToString("##");
 
                     string avgtotal = "0", avgpercentage = "0";
-                    //avgtotal = (Convert.ToInt32(engtotal2) + Convert.ToInt32(hinditotal2) + Convert.ToInt32(marathitotal2) + Convert.ToInt32(ittotal2) + Convert.ToInt32(ecototal2) + Convert.ToInt32(octotal2) + Convert.ToInt32(bktotal2) + Convert.ToInt32(sptotal2) + Convert.ToInt32(mathtotal2)).ToString();
                     if (engtotal2.Length > 0 && engtotal2.All(char.IsDigit))
                     {
                         avgtotal = (Convert.ToInt32(avgtotal) + Convert.ToInt32(engtotal2)).ToString();
@@ -6837,7 +6760,6 @@ namespace SMS.Controllers
                         mathtotal = "";
                         mathtotal2 = "";
                     }
-                    //add total and average
                     _StdXICommMarklistds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "Total", "", "", engtotal, "", "", hinditotal, "", "", marathitotal, "", "", ittotal, "", "", ecototal, "", "", bktotal, "", "", octotal, "", "", sptotal, "", "", mathtotal, "", "", "", "");
                     _StdXICommMarklistds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "Average", "", "", engtotal2, "", "", hinditotal2, "", "", marathitotal2, "", "", ittotal2, "", "", ecototal2, "", "", bktotal2, "", "", octotal2, "", "", sptotal2, "", "", mathtotal2, "", "", avgtotal, avgpercentage);
                     _StdXICommMarklistds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "");
@@ -7042,7 +6964,6 @@ namespace SMS.Controllers
                                 }
                             }
                         }
-                        //calculate total
                         trpt.total = "0";
                         if (trpt.engt.All(char.IsDigit) && trpt.engt.Length > 0)
                         {
@@ -7198,7 +7119,6 @@ namespace SMS.Controllers
                         mathtotal2 = "";
                     }
 
-                    //add total and average
                     _StdXISciMarklistds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "Total", "", "", engtotal, "", "", hinditotal, "", "", marathitotal, "", "", ittotal, "", "", mathtotal, "", "", geogtotal, "", "", physicstotal, "", "", chemtotal, "", "", biototal, "", "", "", "");
                     _StdXISciMarklistds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "Average", "", "", engtotal2, "", "", hinditotal2, "", "", marathitotal2, "", "", ittotal2, "", "", mathtotal2, "", "", geogtotal2, "", "", physicstotal2, "", "", chemtotal2, "", "", biototal2, "", "", avgtotal, avgpercentage);
                     _StdXISciMarklistds.Tables[0].Rows.Add(trpt.rollno, trpt.grno, trpt.studentname, trpt.std, trpt.div, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "");
@@ -9546,11 +9466,10 @@ namespace SMS.Controllers
                                     }
                                 }
                                 if (standard == "V")
-                                    em.grade2 = ""; //for 5 std no grade to shown
+                                    em.grade2 = "";
                             }
                         }
 
-                        //get gracemarks details
                         if (standard == "V")
                         {
                             var graceMarkEntry = _context.GraceMarks.Where(gm => gm.isactive == true && gm.academicyear == GetAcademicYear()
@@ -10675,7 +10594,6 @@ namespace SMS.Controllers
                             }
                         }
 
-                        //get gracemarks details
                         var graceMarkEntry = _context.GraceMarks.Where(gm => gm.isactive == true && gm.academicyear == GetAcademicYear()
                                      && gm.student == student.Id && gm.subjectname == examsubject.subject
                                      && gm.examname == secondSemExam.id).FirstOrDefault();

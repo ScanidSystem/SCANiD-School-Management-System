@@ -1,8 +1,7 @@
-﻿
+
     public class RegExpression
     {
 
-    // Regular Expressions for common validation patterns
 
     public const string OnlyAlphabets = "^[a-zA-Z ]*$";
     public const string Alphanumeric = "^[a-zA-Z0-9 ]*$";
@@ -19,8 +18,8 @@
     public const string EmailId = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
     public const string ZipCode = @"^\d{5}(-\d{4})?$";
     public const string Password = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$";
-    public const string Date = @"^\d{4}-\d{2}-\d{2}$"; // YYYY-MM-DD format
-    public const string Time = @"^(?:[01]\d|2[0-3]):[0-5]\d$"; // HH:MM 24-hour format
+    public const string Date = @"^\d{4}-\d{2}-\d{2}$";
+    public const string Time = @"^(?:[01]\d|2[0-3]):[0-5]\d$";
     public const string IPv4 = @"^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$";
     public const string IPv6 = @"^(([0-9a-fA-F]{1,4}:){7}([0-9a-fA-F]{1,4}|:)|(([0-9a-fA-F]{1,4}:){1,7}:)|(([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4})|(([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2})|(([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3})|(([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4})|(([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5})|([0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6}))|(:((:[0-9a-fA-F]{1,4}){1,7}|:)))(%.+)?$";
     public const string HexColor = @"^#?([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$";
@@ -30,8 +29,8 @@
     public const string UUID = @"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$";
     public const string HTMLTag = @"<[^>]+>";
     public const string BloodGroup=@"^(A|B|AB|O)[+-]$";
-    public const string VahicleNumber=@"^[A-Za-z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$"; // Example: MH01AB1234
-    public const string AadharNumber = @"^[0-9]{12}$"; // Example: 1234 5678 9123
+    public const string VahicleNumber=@"^[A-Za-z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$";
+    public const string AadharNumber = @"^[0-9]{12}$";
     public const string Grade = @"^[A-F][+-]?$";
     public const string PenNo = @"^[A-Z]{5}[0-9]{4}[A-Z]{1}$";
     public const string LicenseNo = @"^[A-Z]{2}[0-9]{13}$";
@@ -40,7 +39,6 @@
     public const string GstNo = @"^[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}[A-Za-z0-9]{1}Z[A-Za-z0-9]{1}$";
     public const string DescriptionRegex = "^.{0,100}$";
 
-    // Add more as needed errors messages, etc.
     public const string OnlyAlphabetsError = "Only Alphabets are allowed";
     public const string AlphanumericError = "Only Alphanumeric are allowed";
     public const string EmailError = "Invalid Email Address";

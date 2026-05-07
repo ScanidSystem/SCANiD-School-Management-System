@@ -1,6 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Identity.Client;
 using SMS.DAL.Interfaces;
 using SMS.Models.ViewModels.Student;
 using System;
@@ -234,8 +233,6 @@ namespace SMS.DAL
             SqlConnection con = new SqlConnection(connectionstring);
             con.Open();
             string formattedCreatedOn = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-            //string query = "insert into temp_AttendanceEntry([Cardid],[Date1],[InTime],[IsPresent],[isStudent],[att_Status],[std],[div],[stddiv],[Gender],[StuName],[Shiftname],[devid],[studentid],[createdby],[createdon]) " +
-            //                                                 "values('" + cardid + "','" + date + "','" + time + "','" + ispresent + "','" + isStudent + "','" + attstatus + "','" + std + "','" + div + "','" + stddiv + "','" + gender + "','" + fullname + "','" + shiftname + "','" + _deviceid + "','" + studentid + "','" + createdby + "','" + DateTime.Now + "');";
             string query = "insert into temp_AttendanceEntry([Cardid],[Date1],[InTime],[IsPresent],[isStudent],[att_Status],[std],[div],[stddiv],[Gender],[StuName],[Shiftname],[devid],[studentid],[createdby],[createdon]) " +
                      "values('" + cardid + "','" + date + "','" + time + "','" + ispresent + "','" + isStudent + "','" + attstatus + "','" + std + "','" + div + "','" + stddiv + "','" + gender + "','" + fullname + "','" + shiftname + "','" + _deviceid + "','" + studentid + "','" + createdby + "','" + formattedCreatedOn + "');";
 

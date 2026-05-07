@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using DocumentFormat.OpenXml.InkML;
 using DocumentFormat.OpenXml.Math;
@@ -52,7 +52,6 @@ namespace SMS.Controllers
 
         public AccountController(IMapper mapper, IWebHostEnvironment hostingEnvironment, SMSAppDBContext appDBContext, IConfiguration configuration)
         {
-            // _context = context;
             _mapper = mapper;
             _hostingEnvironment = hostingEnvironment;
             _appDBContext = appDBContext;
@@ -80,6 +79,8 @@ namespace SMS.Controllers
             var user =  _appDBContext.Users
                 .Where(u => u.UserId != null && u.UserId.ToLower() == userId && u.isactive).IgnoreQueryFilters().FirstOrDefault();
 
+
+
             if (user == null ||
                 new PasswordHasher<UserModel>().VerifyHashedPassword(user, user.password ?? string.Empty, model.Password)
                 != PasswordVerificationResult.Success)
@@ -103,7 +104,7 @@ namespace SMS.Controllers
 
             var authProps = new AuthenticationProperties
             {
-                IsPersistent = true, // persistent cookie
+                IsPersistent = true,
                 ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30),
                 AllowRefresh = true,
             };
@@ -112,11 +113,6 @@ namespace SMS.Controllers
 
             return RedirectToAction("Dashboard", "Home");
         }
-
-
-
-
-       
 
 
         [HttpPost]
@@ -130,7 +126,6 @@ namespace SMS.Controllers
                 return Unauthorized(new { message = "User ID and password are required." });
             }
 
-            // Step 1: Find user with organization and role
             var userWithDetails = (from user in _appDBContext.Users
                                    join org in _appDBContext.organizationMaster
                                        on user.OrgId equals org.Id
@@ -189,63 +184,6 @@ namespace SMS.Controllers
                 message = "Login successful."
             });
         }
-
-
-
-
-        //public IActionResult APILogin([FromBody] UserViewModel model)
-        //{
-        //    if (model == null || string.IsNullOrEmpty(model.username) || string.IsNullOrEmpty(model.password))
-        //    {
-        //        return Ok(new { StatusCodes.Status401Unauthorized, message = "User id and password is wrong" });
-        //    }
-
-        //    var result = (from user in _appDBContext.Users
-        //                  join org in _appDBContext.organizationMaster
-        //              on user.org_Id equals org.Id
-        //                  join role in _appDBContext.Roles
-        //                  on user.RoleId equals role.id
-        //                  where user.username == model.username && user.password == model.password // Compare with hashed password
-        //                  select new
-        //                  {
-        //                      userId = user.username,
-        //                      UserEmailId = user.emailid,
-        //                      usercontactNo = user.contact,
-        //                      UserName = user.personname,
-        //                      userisactive = user.isactive,
-        //                      OrgId = org.Id,
-        //                      OrganizationName = org.Name,
-        //                      OrgIsActive = org.isactive,
-        //                      RoleId = role.id,
-        //                      RoleType = role.role,
-        //                      userkey= user.usercode,
-
-
-        //                  }).FirstOrDefault();
-        //    var token= GenerateAccessToken(result.UserName, result.RoleType);
-        //    var referesh = GenerateRefreshToken(result.userkey);
-
-        //    if ((result.OrgIsActive) == false || result.userisactive == false || result.userisactive == null)
-        //    {
-        //        return Unauthorized(new
-        //        {
-        //            Message = "Contact the administrator"
-        //        });
-        //    }
-
-        //    if (result == null)
-        //    {
-        //        return Ok(new { StatusCodes.Status401Unauthorized, message = "credentials are wrong" });
-        //    }
-        //    HttpContext.Session.SetInt32("OrganisationId", result.OrgId);
-        //    HttpContext.Session.SetInt32("UserId", result.userkey);
-        //    HttpContext.Session.SetString("UserName", result.UserName);
-
-
-        //    return Ok(new { result,token, referesh, StatusCodes.Status200OK, message = "Login successfully" });
-        //}
-
-
         public string GenerateAccessToken(string username,string Role)
         {
             var claims = new[]
@@ -278,7 +216,6 @@ namespace SMS.Controllers
 
                 var refreshToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
 
-                // Set the expiry for the refresh token
 
                 var expiryDays = Convert.ToInt32(5);
 
@@ -317,13 +254,11 @@ namespace SMS.Controllers
                 return Ok(new { StatusCodes.Status400BadRequest, message = "400 Bad Request - Invalid refresh token length" });
             }
 
-            // Optional: Regex check (only alphanumeric)
             if (!Regex.IsMatch(refere.oldrefreshtoken, "^[a-zA-Z0-9]+$"))
             {
                 return Ok(new { StatusCodes.Status400BadRequest, message = "400 Bad Request - Invalid refresh token format" });
             }
 
-            // Token logic goes here
             var query = _appDBContext.RefreshToken.Where(x => x.TokenId == refere.oldtoken && x.RefreshUserToken == refere.oldrefreshtoken).Select(x => new
             {
                 UserId = x.UserId,
@@ -331,38 +266,27 @@ namespace SMS.Controllers
 
             if (query != null)
             {
-                // Get the user by usercode
                 var userdetail = _appDBContext.Users.FirstOrDefault(x => x.Id == query.UserId);
 
 
                 if (userdetail == null)
                 {
-                    // Handle not found user
-                    //return "401 Unauthorized";
                     return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
                 }
                 if (userdetail.isactive == false)
                 {
-                    // Handle not found user
                     return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
                 }
-                // Get the role using user's RoleId
                 var userRole = _appDBContext.Roles.FirstOrDefault(role => role.id == userdetail.RoleId);
-              //  bool? roleIsActive = string.IsNullOrEmpty(userRole.isactive)? (bool?)null: Convert.ToBoolean(userRole.isactive);
                 if (userRole?.isactive == false)
                 {
-                    // Handle missing role
                     return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
                 }
                 if (userRole == null)
                 {
-                    // Handle missing role
                     return Ok(new { StatusCodes.Status401Unauthorized, message = "401 Unauthorized" });
                 }
 
-                // Generate tokens
-                //refere.newtoken =_tokenService.GenerateAccessRefreshToken(userdetail.username, userRole.role);
-                //refere.newrefreshtoken = GenerateRefreshToken(userdetail.usercode);
 
 
             }
@@ -382,34 +306,34 @@ namespace SMS.Controllers
 
         private List<SchoolSettingsViewModel> GetSchools()
         {
-            var rootPath = _hostingEnvironment.ContentRootPath; //get the root path
+            var rootPath = _hostingEnvironment.ContentRootPath;
 
-            var fullPath = Path.Combine(rootPath, "data/schools.json"); //combine the root path with that of our json file inside mydata directory
+            var fullPath = Path.Combine(rootPath, "data/schools.json");
 
-            var jsonData = System.IO.File.ReadAllText(fullPath); //read all the content inside the file
+            var jsonData = System.IO.File.ReadAllText(fullPath);
 
-            if (string.IsNullOrWhiteSpace(jsonData)) return new List<SchoolSettingsViewModel>(); //if no data is present then return null or error if you wish
+            if (string.IsNullOrWhiteSpace(jsonData)) return new List<SchoolSettingsViewModel>();
 
-            var schools = JsonConvert.DeserializeObject<List<SchoolSettingsViewModel>>(jsonData); //deserialize object as a list of users in accordance with your json file
+            var schools = JsonConvert.DeserializeObject<List<SchoolSettingsViewModel>>(jsonData);
 
-            if (schools == null || schools.Count == 0) return new List<SchoolSettingsViewModel>(); //if there's no data inside our list then return null or error if you wish
+            if (schools == null || schools.Count == 0) return new List<SchoolSettingsViewModel>();
 
             return schools;
         }
 
         private List<AcademicYearSettingsViewModel> GetAcademicYears()
         {
-            var rootPath = _hostingEnvironment.ContentRootPath; //get the root path
+            var rootPath = _hostingEnvironment.ContentRootPath;
 
-            var fullPath = Path.Combine(rootPath, "data/academicyears.json"); //combine the root path with that of our json file inside mydata directory
+            var fullPath = Path.Combine(rootPath, "data/academicyears.json");
 
-            var jsonData = System.IO.File.ReadAllText(fullPath); //read all the content inside the file
+            var jsonData = System.IO.File.ReadAllText(fullPath);
 
-            if (string.IsNullOrWhiteSpace(jsonData)) return new List<AcademicYearSettingsViewModel>(); //if no data is present then return null or error if you wish
+            if (string.IsNullOrWhiteSpace(jsonData)) return new List<AcademicYearSettingsViewModel>();
 
-            var schools = JsonConvert.DeserializeObject<List<AcademicYearSettingsViewModel>>(jsonData); //deserialize object as a list of users in accordance with your json file
+            var schools = JsonConvert.DeserializeObject<List<AcademicYearSettingsViewModel>>(jsonData);
 
-            if (schools == null || schools.Count == 0) return new List<AcademicYearSettingsViewModel>(); //if there's no data inside our list then return null or error if you wish
+            if (schools == null || schools.Count == 0) return new List<AcademicYearSettingsViewModel>();
 
             return schools;
         }

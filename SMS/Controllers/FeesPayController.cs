@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
 using DocumentFormat.OpenXml.Office.Word;
@@ -69,11 +69,8 @@ namespace SMS.Controllers
 
         public IActionResult Read(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -96,7 +93,6 @@ namespace SMS.Controllers
                 entities.ForEach(e => e.photopath = _configuration.GetSection("StudentsPhotoPath").Value + GetSchoolName() + "//" + e.photopath);
             }
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(StudentModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -112,12 +108,9 @@ namespace SMS.Controllers
 
 
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -146,11 +139,8 @@ namespace SMS.Controllers
 
         public IActionResult ReadFeesHeaders(string draw, string start, int length)
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -166,10 +156,8 @@ namespace SMS.Controllers
             var Fine = (!string.IsNullOrEmpty(Request.Form["Fine"])) ? Request.Form["Fine"].ToString() : string.Empty;
             var entities = GetFeeHeaders(GrNo, StudentId, Standard, FeesAccount, NewAdmission, FeesAmount, Concession, Fine);
 
-            //total number of rows count 
             recordsTotal = entities.Count();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = entities });
         }
 
@@ -180,7 +168,6 @@ namespace SMS.Controllers
             var feeheaders = service.GetFeesHeaders(FeesAccount, Std, GetAcademicYear()).Distinct().ToList();
             var feesentries = service.GetPaidFeesEntriesByGrAndStd(GrNo, Std, GetAcademicYear());
 
-            // fourth child
             if (student.isfourthchild == null || student.isfourthchild == false)
             {
                 var fourthchildentries = _context.FourthChildMasters.Where(s => s.std == student.std && s.isactive == true && s.academicyear == GetAcademicYear());
@@ -208,7 +195,6 @@ namespace SMS.Controllers
                 {
                     if (feeheaders.Where(f => f.category == FeeCategoryTypes.AdmissionFee.ToString()).FirstOrDefault() != null)
                     {
-                        // feeheaders.Where(f => f.category == FeeCategoryTypes.AdmissionFee.ToString()).FirstOrDefault().amount = "0";
                         feeheaders.Remove(feeheaders.Where(f => f.category == FeeCategoryTypes.AdmissionFee.ToString()).FirstOrDefault());
                     }
                 }
@@ -231,7 +217,6 @@ namespace SMS.Controllers
                 foreach (var header in feeheaders)
                 {
                     annualtotal = annualtotal + Convert.ToInt64(header.feeheadmount);
-                    // freeship
                     if (student != null && !string.IsNullOrEmpty(student.freeshiptype))
                     {
                         freeship = _context.FreeshipRules.Where(a => a.isactive == true && a.feeheadername == header.particular &&
@@ -267,7 +252,6 @@ namespace SMS.Controllers
                         amountpaid = amountpaid + entrytotal;
                         if (Convert.ToInt64(header.amount) == entrytotal)
                         {
-                            // if (string.IsNullOrEmpty(FeesAmount))
                             header.tick = true;
                             header.receiptno = recipetno;
                             header.alreadypaid = "yes";
@@ -345,7 +329,6 @@ namespace SMS.Controllers
                 foreach (var header in feeheaders)
                 {
                     annualtotal = annualtotal + Convert.ToInt64(header.feeheadmount);
-                    // freeship
                     if (student != null && !string.IsNullOrEmpty(student.freeshiptype))
                     {
                         freeship = _context.FreeshipRules.Where(a => a.isactive == true && a.feeheadername == header.particular &&
@@ -391,7 +374,6 @@ namespace SMS.Controllers
                 }
             }
 
-            // fees status
             string feesstatus = string.Empty;
             long fineamount = service.GetFineAmount(GrNo, Std, FeesAccount, GetAcademicYear());
             if (getbalanceamount(FeesAmount, Concession, total, amountpaid) == 0)
@@ -404,7 +386,6 @@ namespace SMS.Controllers
                 feesstatus = "Fees Balance Amount: " + getbalanceamount("0", Concession, total, amountpaid).ToString() + ", Total Fees Paid Amount : " + amountpaid.ToString() + ", Freeship Amount : " + freeshipamount + ", Fine Amount : " + fineamount;
             }
 
-            // check bounced entries
 
             var bounceTable = service.GetBounceEntries(GrNo, Std, GetAcademicYear());
             if (bounceTable != null && bounceTable.Rows.Count > 0)
@@ -473,7 +454,6 @@ namespace SMS.Controllers
                             service.UpdateFeesOutstanding(student.grno, student.std, GetAcademicYear());
                         }
                     }
-                    //update the fine taken for bounce cheque receipt
                     var bouncetable = service.GetBounceEntries(student.grno, student.std, GetAcademicYear());
                     List<string> bouncechequercpts = new List<string>();
                     if (bouncetable != null && bouncetable.Rows.Count > 0)
@@ -533,16 +513,12 @@ namespace SMS.Controllers
                             }
                             else if (feesheaderamount < paidamount)
                             {
-                                //if feeamount is less than paidamount than keep the feeamt same for feeheader 
                                 feeheaders.Rows.Add(feesparticular, feesheaderpaidamount, feesheaderamount);
-                                //subtract the feeamount from paid amount to check the pending ammount
                                 paidamount = paidamount - feesheaderamount;
                             }
                             else if (feesheaderamount >= paidamount)
                             {
-                                //if feeamount is greater than paidamount than keep the paidamount  for feeheader and this will always be executed for last feeheader
                                 feeheaders.Rows.Add(feesparticular, feesheaderpaidamount, paidamount);
-                                //reset paidamoutn to 0 since the paid amount is fully divided into feeheaders ammount
                                 paidamount = 0;
                             }
                         }
@@ -611,7 +587,6 @@ namespace SMS.Controllers
             }
             if (fine == 1)
             {
-                //Add fine amount in the receipt report
                 foreach (DataRow row in dbtable.Rows)
                 {
                     receipt.Tables["DataTable1"].Rows.Add("", "", row[0].ToString(), row[1].ToString(), row[2].ToString(), row[3].ToString(), row[4].ToString(), "Fine", "", row[6].ToString(), row[7].ToString(), row[8].ToString(), row[9].ToString(), row[10].ToString(), row[11].ToString(), fineamt, row[14].ToString(), row[15].ToString(), row["academicyear"].ToString());
@@ -620,7 +595,6 @@ namespace SMS.Controllers
             }
             if (concestion == 1)
             {
-                //Subtract concession amount in the receipt report
                 foreach (DataRow row in dbtable.Rows)
                 {
                     receipt.Tables["DataTable1"].Rows.Add("", "", row[0].ToString(), row[1].ToString(), row[2].ToString(), row[3].ToString(), row[4].ToString(), "Concession", "", row[6].ToString(), row[7].ToString(), row[8].ToString(), row[9].ToString(), row[10].ToString(), row[11].ToString(), recipetconces, row[14].ToString(), row[15].ToString(), row["academicyear"].ToString());
@@ -633,8 +607,7 @@ namespace SMS.Controllers
             {
                 logopath = _configuration.GetSection("SchoolDocsWebPath").Value + GetSchoolName() + "//" + schoolDetails.logopath;
             }
-            // Create a filtered DataTable that includes only rows with AmtPaid > 0
-            DataTable filteredTable = receipt.Tables["DataTable1"].Clone(); // Clone schema only
+            DataTable filteredTable = receipt.Tables["DataTable1"].Clone();
 
             foreach (DataRow row in receipt.Tables["DataTable1"].Rows)
             {
@@ -644,7 +617,6 @@ namespace SMS.Controllers
                 }
             }
 
-            // Pass only filtered rows to the report service
             if (paymode == "Cash")
             {
                 return _feesService.GetCashRecipet(
@@ -660,14 +632,6 @@ namespace SMS.Controllers
                 );
             }
 
-            //if (paymode == "Cash")
-            //{
-            //    return _feesService.GetCashRecipet(_configuration.GetSection("ReportsApi").Value + ApiLookup.Report_Receipt_Cash, receipt.Tables["DataTable1"], total.ToString(), balance, receiptname, logopath);
-            //}
-            //else
-            //{
-            //    return _feesService.GetChequeReceipt(_configuration.GetSection("ReportsApi").Value + ApiLookup.Report_Receipt_Chqeue, receipt.Tables["DataTable1"], total.ToString(), receiptname, logopath);
-            //}
         }
 
         public bool CheckFullFees(string gridadaa)

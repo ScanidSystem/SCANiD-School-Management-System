@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -70,11 +70,8 @@ namespace SMS.Controllers
         public IActionResult Read(string draw, string start, int length)
         
         {
-            // Sort Column Name  
             var sortColumn = Request.Form["columns[" + Request.Form["order[0][column]"].FirstOrDefault() + "][name]"].FirstOrDefault();
-            // Sort Column Direction ( asc ,desc)  
             var sortColumnDirection = Request.Form["order[0][dir]"].FirstOrDefault();
-            // Search Value from (Search box)  
             var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
             int skip = start != null ? Convert.ToInt32(start) : 0;
@@ -91,7 +88,6 @@ namespace SMS.Controllers
             };
             var entities = GetPTAMembers(searchModel);
 
-            //Sorting  
             if ((!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortColumnDirection)))
             {
                 var sortValue = typeof(PTAMasterViewModel).GetProperty(sortColumn.ToUpper(), System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Instance
@@ -106,12 +102,9 @@ namespace SMS.Controllers
                 }
             }
 
-            //total number of rows count 
             recordsTotal = entities.Count();
-            //Paging   
             var data = entities.Skip(skip).Take(length).ToList();
 
-            //Returning Json Data  
             return Json(new { draw = draw, recordsFiltered = recordsTotal, recordsTotal = recordsTotal, data = data });
         }
 
@@ -158,29 +151,10 @@ namespace SMS.Controllers
                 
                 return query;
 
-               // var filterData = _mapper.Map<List<PTAMasterViewModel>>(_context.PTAMembers.Where(a => a.isactive == true && a.mob == searchModel.mobile && a.SectionId == searchModel.section && a.StdId == searchModel.std && a.DivId == searchModel.div).OrderBy(o => o.std).ToList());
 
-               // //var filterData = _mapper.Map<List<PTAMasterViewModel>>(_context.PTAMembers.Where
-               // //     (a => a.isactive == true && a.mob== searchModel.mobile && a.SectionId== searchModel.section && a.StdId== searchModel.std && a.DivId== searchModel.div).OrderBy(o => o.std).ToList());
-               // foreach (var list in filterData)
-               // {
-               //     list.section =  _context.Sections
-               //                 .Where(d => d.id == list.SectionId)
-               //                 .Select(d => d.sectionname)
-               //                 .FirstOrDefault();
 
-               //     list.std = _context.Standards
-               //                 .Where(d => d.id == list.StdId)
-               //                 .Select(d => d.std)
-               //                 .FirstOrDefault();
 
-               //     list.div = _context.Divisions
-               //                 .Where(d => d.id == list.DivId)
-               //                 .Select(d => d.div)
-               //                 .FirstOrDefault();
-               // }
 
-               //return filterData;
 
             }
 
@@ -216,27 +190,10 @@ namespace SMS.Controllers
                 return query;
 
 
-                //var data = _mapper.Map<List<PTAMasterViewModel>>(_context.PTAMembers.Where(a => a.isactive == true && a.academicyear == GetAcademicYear()).OrderBy(o => o.std).ToList());
 
 
-                //foreach (var list in data)
-                //{
-                //    list.section = _context.Sections
-                //                .Where(d => d.id == list.SectionId)
-                //                .Select(d => d.sectionname)
-                //                .FirstOrDefault();
 
-                //    list.std = _context.Standards
-                //                .Where(d => d.id == list.StdId)
-                //                .Select(d => d.std)
-                //                .FirstOrDefault();
 
-                //    list.div = _context.Divisions
-                //                .Where(d => d.id == list.DivId)
-                //                .Select(d => d.div)
-                //                .FirstOrDefault();
-                //}
-                //return data;
 
 
 
@@ -277,25 +234,11 @@ namespace SMS.Controllers
             return query;
 
 
-            //var query = await (from pta in _context.PTAMembers
-            //                   join section in _context.Sections
-            //                       on pta.SectionId equals section.id into sectionjoin
-            //                   from section in sectionjoin.DefaultIfEmpty() 
-
-            //                   join std in _context.Standards 
-            //                     on pta.std equals std.id into stdjoin
-            //                     from std in stdjoin.defaultifempty()
-
-            //                     join div in _context.Divisions 
-            //                     on pta.divid equals div.id into stddiv 
-            //                        from div in stddiv.defaultifempty()
-
-            //                   select new PTAMasterViewModel
-            //                   {
 
 
-            //                   }).where(x=>x.isactive==true)
-            //            .tolistasync();
+
+
+
 
 
 
@@ -404,8 +347,6 @@ namespace SMS.Controllers
                                         Value = s.Id.ToString(),
                                     }).OrderBy(a => a.Name).ToList();
 
-                    //model.studentid = students.Where(s => s.grno == model.grno && s.schoolsection == model.section && s.std == model.std
-                    //                 && s.div == model.div).FirstOrDefault().Id;
                 }
             }
 

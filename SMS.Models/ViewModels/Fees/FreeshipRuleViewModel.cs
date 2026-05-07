@@ -1,4 +1,4 @@
-﻿using SMS.Models.ViewModels.Helpers;
+using SMS.Models.ViewModels.Helpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -13,24 +13,19 @@ namespace SMS.Models.ViewModels.Fees
     {
         public int id { get; set; }
         [Display(Name = "Freeship Rule")]
-        // [Required]
         [MaxLength(200)]
         public string? rulename { get; set; }
         [Display(Name = "Fees Account")]
-         // [Required]
         [MaxLength(200)]
         public string? accountname { get; set; }
         [Display(Name = "Fees Header")]
-        // [Required]
         [MaxLength(500)]
         public string? feeheadername { get; set; }
         [Display(Name = "Fees Category")]
-        // [Required]
         [MaxLength(200)]
         public string? feecategory { get; set; }
         public string? amount { get; set; }
         [Display(Name = "Freeship %")]
-        // [Required]
         [MaxLength(2)]
         public string? percent { get; set; }
         public string percentamt { get; set; }
