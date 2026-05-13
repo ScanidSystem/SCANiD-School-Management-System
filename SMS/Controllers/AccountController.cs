@@ -1,4 +1,17 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.IdentityModel.Tokens.Jwt;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using AutoMapper;
+using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using DocumentFormat.OpenXml.InkML;
 using DocumentFormat.OpenXml.Math;
@@ -26,18 +39,6 @@ using SMS.Models.ViewModels.Helpers;
 using SMS.Models.ViewModels.Masters;
 using SMS.Models.ViewModels.Staff;
 using SMS.Models.ViewModels.Users;
-using System;
-using System.Collections.Generic;
-using System.Data.Entity;
-using System.IdentityModel.Tokens.Jwt;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace SMS.Controllers
 {
@@ -78,9 +79,9 @@ namespace SMS.Controllers
 
             var user =  _appDBContext.Users
                 .Where(u => u.UserId != null && u.UserId.ToLower() == userId && u.isactive).IgnoreQueryFilters().FirstOrDefault();
-
-
-
+           
+           
+            
             if (user == null ||
                 new PasswordHasher<UserModel>().VerifyHashedPassword(user, user.password ?? string.Empty, model.Password)
                 != PasswordVerificationResult.Success)
@@ -113,7 +114,7 @@ namespace SMS.Controllers
 
             return RedirectToAction("Dashboard", "Home");
         }
-
+        
 
         [HttpPost]
         [Route("APILogin")]
